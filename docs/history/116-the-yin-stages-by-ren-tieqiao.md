@@ -8,3 +8,6 @@ The prompt carries the rule that counted the stages it prints, and names the
 other side. A chart with a yang day master is the same under both.
 
 Every 八字 answer gains `options.yinStages`, so the second term moves, to 0.58.0.
+
+0.58.1, the same day and on the user's word: the Italian catalog calls 日主
+«signore del giorno» throughout, where it had said «padrone» in most places.

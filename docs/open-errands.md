@@ -47,8 +47,4 @@ the one work here printing an element by a day star, prints its gate's:
 
 Those of phases 102 and 104, listed in
 `docs/history/roadmap-2026-12-24-phase107.md`. The user approved those of
-0.55.0 and 0.56.0 on 2026-12-24.
-
-0.57.1 and 0.58.0: `form.bazi.yinStages` with its values and note,
-`notes.parameter.yinStages`, and the two prompt sentences
-`prompt.bazi.stages.yinni` and `prompt.bazi.stages.tongsheng`.
+0.55.0 to 0.58.0 on 2026-12-24.

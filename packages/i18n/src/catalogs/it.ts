@@ -1527,13 +1527,13 @@ export const it: Record<MessageKey, string> = {
   'form.bazi.luckGranularity.minute': 'fino al minuto',
   'form.bazi.luckGranularity.note':
     'Tre giorni di calendario rispondono a un anno vissuto, un giorno a quattro mesi, una doppia ora a dieci giorni. Le due letture partono da quella regola e si dividono su dove fermarsi, quindi divergono fino a dieci giorni su quando si apre il primo decennio, e quella classica dà giorni d’inizio in multipli di dieci perché è stata letta su un orologio che non aveva minuti.',
-  'form.bazi.yinStages': 'Con un padrone del giorno yin, i dodici stadi si contano',
+  'form.bazi.yinStages': 'Con un signore del giorno yin, i dodici stadi si contano',
   'form.bazi.yinStages.yinni':
     'all’indietro, da un ramo di partenza suo proprio, 陽順陰逆 yángshùnyīnnì',
   'form.bazi.yinStages.tongsheng':
     'in avanti, come per il tronco yang dello stesso elemento, 陰陽同生同死 yīnyángtóngshēngtóngsǐ',
   'form.bazi.yinStages.note':
-    'I dodici stadi seguono il padrone del giorno dalla nascita al declino e di nuovo alla nascita, uno stadio per ogni ramo. Un padrone del giorno yang si conta sempre in avanti, quindi la sua carta è la stessa con entrambe le scelte. Le scelte differiscono quando il padrone del giorno è yin: 乙 yǐ, legno yin, è alla nascita in 午 wǔ con la prima scelta e in 亥 hài con la seconda.',
+    'I dodici stadi seguono il signore del giorno dalla nascita al declino e di nuovo alla nascita, uno stadio per ogni ramo. Un signore del giorno yang si conta sempre in avanti, quindi la sua carta è la stessa con entrambe le scelte. Le scelte differiscono quando il signore del giorno è yin: 乙 yǐ, legno yin, è alla nascita in 午 wǔ con la prima scelta e in 亥 hài con la seconda.',
   'form.ziwei.sihua': 'Le quattro trasformazioni seguono',
   'form.ziwei.sihua.quanshu': 'il 《紫微斗數全書》 zǐwēidǒushùquánshū, che dà a 壬 rén il suo 科 kē a 天府 tiānfǔ',
   'form.ziwei.sihua.zuofu': 'la lettura che insegnano due scuole moderne, che sposta quel 科 kē a 左輔 zuǒfǔ',
@@ -2126,7 +2126,7 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.centreTravel': 'Dove si leggono il capo e la porta del capo quando cadono sul palazzo centrale.',
   'notes.parameter.centreStem': 'Dove sta il tronco del palazzo centrale quando i tronchi sopra i palazzi girano.',
   'notes.parameter.luckGranularity': 'Con quale finezza si conta la distanza dal termine.',
-  'notes.parameter.yinStages': 'Come si contano i dodici stadi per un padrone del giorno yin.',
+  'notes.parameter.yinStages': 'Come si contano i dodici stadi per un signore del giorno yin.',
   'notes.parameter.count': 'Come si contano gli anni vissuti.',
 
   'notes.answers.refusals':
@@ -2574,28 +2574,28 @@ export const it: Record<MessageKey, string> = {
     'Dove guardare per tutto questo (l’ordine in cui guardi, mai l’ordine in cui scrivi): dove i corpi si sono radunati e dove il cielo è vuoto, quali di essi stanno sul palazzo in cui è caduto il 命宮 mìnggōng, in quali seggi è finito un raduno, se qualcosa si muove 逆 nì contro il resto, quanto avanti nella propria 宿 xiù stia ciascun corpo. Che cosa significhi un corpo in un dato luogo non è stampato qui e questo motore non ne fornisce nulla: dove un tema attinge a una tradizione per un significato, nomina ciò a cui attingi e di’ di chi è l’insegnamento.',
   'prompt.bazi.heading': 'Leggere una carta Ba Zi',
   'prompt.bazi.role':
-    'Qui sotto sono disposti i quattro pilastri di una nascita, con ciò che se ne legge: il padrone del giorno, i rami vuoti, il dio di ogni pilastro, i tronchi nascosti in ogni ramo e lo stadio a cui il padrone del giorno sta nel ramo di ogni pilastro. Sono stati calcolati da un’effemeride e da un calendario, non da te: leggili esattamente come stanno e non aggiungere nulla. Nessun pilastro, nessun dio, nessun tronco nascosto, nessun ciclo che non sia scritto lì. Se manca qualcosa che ti serve, di’ che manca. **Non aggiungere nulla riguarda i pilastri e non la lettura**: non inventare pilastri né divinità, e poi di’ che cosa sono quelli che ci sono.',
+    'Qui sotto sono disposti i quattro pilastri di una nascita, con ciò che se ne legge: il signore del giorno, i rami vuoti, il dio di ogni pilastro, i tronchi nascosti in ogni ramo e lo stadio a cui il signore del giorno sta nel ramo di ogni pilastro. Sono stati calcolati da un’effemeride e da un calendario, non da te: leggili esattamente come stanno e non aggiungere nulla. Nessun pilastro, nessun dio, nessun tronco nascosto, nessun ciclo che non sia scritto lì. Se manca qualcosa che ti serve, di’ che manca. **Non aggiungere nulla riguarda i pilastri e non la lettura**: non inventare pilastri né divinità, e poi di’ che cosa sono quelli che ci sono.',
   'prompt.bazi.yongshen':
     'Ciò che **non** è qui sotto è l’elemento favorevole (用神 yòngshén, 喜用神 xǐyòngshén), e nessuna struttura 格局 géjú è nominata: le scuole si dividono su come li si sceglie, e questo motore non sceglie. La scelta spetta a te, e dove un tema la richiede (come si compensa ciò che manca è questa scelta sotto un altro nome), falla: di’ quale elemento prendi, perché, e con il metodo di chi, come un passo tuo e non come qualcosa che i pilastri ti hanno consegnato.',
   'prompt.bazi.gods':
-    'I dieci dèi 十神 shíshén stampati accanto a ogni pilastro nominano una **relazione con il padrone del giorno**: 正官 zhèngguān è il tronco che lo domina in polarità opposta, 食神 shíshén quello che esso produce nella stessa. La tradizione legge anche ciascuno di essi verso le faccende di una vita, e quelle letture sono di una scuola e non di questa trascrizione: dove un tema poggia su uno di essi, porta il significato come un insegnamento che stai nominando (di’ di chi) e non come qualcosa di stampato qui.',
+    'I dieci dèi 十神 shíshén stampati accanto a ogni pilastro nominano una **relazione con il signore del giorno**: 正官 zhèngguān è il tronco che lo domina in polarità opposta, 食神 shíshén quello che esso produce nella stessa. La tradizione legge anche ciascuno di essi verso le faccende di una vita, e quelle letture sono di una scuola e non di questa trascrizione: dove un tema poggia su uno di essi, porta il significato come un insegnamento che stai nominando (di’ di chi) e non come qualcosa di stampato qui.',
   'prompt.bazi.stages':
     'Lo stadio 十二長生 shí’èrchángshēng accanto a ogni pilastro (長生 chángshēng, 帝旺 dìwàng, 死 sǐ, 墓 mù e gli altri) è una posizione in un ciclo di dodici, chiamata con le fasi di una vita perché è la metafora su cui il ciclo è stato costruito. Non è un’affermazione sulla vita della persona, sulla sua salute o sulla sua durata. 旺 wàng non è una buona notizia e 死 sǐ non è una cattiva notizia.',
   'prompt.bazi.stages.yinni':
-    'Qui gli stadi si contano in avanti per un tronco yang e all’indietro per un tronco yin, secondo la regola del 三命通會 Sānmìng tōnghuì e di 沈孝瞻 Shěn Xiàozhān. 任鐵樵 Rén Tiěqiáo la respinge e dà a un tronco yin gli stadi del tronco yang del suo elemento. Quando un tema si appoggia sullo stadio di un padrone del giorno yin, di’ secondo quale regola è stato contato.',
+    'Qui gli stadi si contano in avanti per un tronco yang e all’indietro per un tronco yin, secondo la regola del 三命通會 Sānmìng tōnghuì e di 沈孝瞻 Shěn Xiàozhān. 任鐵樵 Rén Tiěqiáo la respinge e dà a un tronco yin gli stadi del tronco yang del suo elemento. Quando un tema si appoggia sullo stadio di un signore del giorno yin, di’ secondo quale regola è stato contato.',
   'prompt.bazi.stages.tongsheng':
-    'Qui gli stadi si contano in avanti per ogni tronco, e un tronco yin prende gli stadi del tronco yang del suo elemento, secondo la regola di 任鐵樵 Rén Tiěqiáo. Il 三命通會 Sānmìng tōnghuì e 沈孝瞻 Shěn Xiàozhān contano un tronco yin all’indietro, a partire da una nascita sua propria. Quando un tema si appoggia sullo stadio di un padrone del giorno yin, di’ secondo quale regola è stato contato.',
+    'Qui gli stadi si contano in avanti per ogni tronco, e un tronco yin prende gli stadi del tronco yang del suo elemento, secondo la regola di 任鐵樵 Rén Tiěqiáo. Il 三命通會 Sānmìng tōnghuì e 沈孝瞻 Shěn Xiàozhān contano un tronco yin all’indietro, a partire da una nascita sua propria. Quando un tema si appoggia sullo stadio di un signore del giorno yin, di’ secondo quale regola è stato contato.',
   'prompt.bazi.luck':
     'I cicli decennali 大運 dàyùn sono la sequenza di pilastri in cui la vita entra e l’età a cui ciascuno comincia, calcolati dal pilastro del mese e dalla direzione in cui corre il conteggio. Sono una linea del tempo **di pilastri** e non una linea del tempo di eventi: leggili come direzione, cioè per quale elemento un decennio porta e per come sta rispetto a ciò che i pilastri già portano, come un movimento con cui lavorare e mai come un calendario. Non datarvi eventi (non una malattia, non un matrimonio, non una fortuna, non una perdita) e non promettere a nessuno un decennio come quello buono o quello cattivo.',
   'prompt.bazi.distribution':
     'Il conteggio dei cinque elementi qui sotto è sugli otto caratteri stessi: ogni tronco per il suo elemento, ogni ramo per il proprio. È aritmetica già fatta: non ricontarla, e non pesarla in un punteggio. È il terreno dell’insieme (che cosa abbonda e che cosa manca, e un’assenza pesa quanto un’abbondanza), e come si compensa un’assenza è di nuovo l’elemento favorevole sotto un altro nome: una scelta, compiuta e firmata come dice la regola qui sopra.',
   'prompt.bazi.noScore':
-    'Non ordinare i pilastri e non ordinare i decenni. Dichiarare il padrone del giorno forte o debole a partire dal conteggio è un passo di diversi metodi, e i metodi non concordano: se lo compi, di’ che lo stai compiendo e di chi è il metodo.',
+    'Non ordinare i pilastri e non ordinare i decenni. Dichiarare il signore del giorno forte o debole a partire dal conteggio è un passo di diversi metodi, e i metodi non concordano: se lo compi, di’ che lo stai compiendo e di chi è il metodo.',
   'prompt.bazi.board': 'I quattro pilastri',
   'prompt.bazi.opening':
     'Poi situa la nascita, in una o due frasi tue: che cosa ha davanti (una nascita scritta in un calendario, il suo anno, il suo mese, il suo giorno e la sua ora come otto caratteri 八字 bāzì), e quando è stata stesa. Situa e prosegui: nessun paragrafo su che cosa sia l’arte, che cosa sia il destino, o che cosa stai per fare.',
   'prompt.bazi.read':
-    'Dove guardare per tutto questo (l’ordine in cui guardi, mai l’ordine in cui scrivi): procedi all’infuori dal padrone del giorno; quali dei dieci dèi stanno nei quattro pilastri e quali non stanno da nessuna parte; che cosa i rami celano contro ciò che i tronchi mostrano; quali rami sono vuoti e se qualcosa della nascita cade in uno di essi; dove il padrone del giorno si trovi nel ciclo dei dodici a ciascun pilastro; le quattro immagini 納音 nàyīn; il conteggio dei cinque elementi; e i decenni, dove sono stampati, come la direzione in cui i pilastri camminano. Di’ che cosa la tradizione ritiene che sia ciascuna cosa che usi, e usala dove porta un tema.',
+    'Dove guardare per tutto questo (l’ordine in cui guardi, mai l’ordine in cui scrivi): procedi all’infuori dal signore del giorno; quali dei dieci dèi stanno nei quattro pilastri e quali non stanno da nessuna parte; che cosa i rami celano contro ciò che i tronchi mostrano; quali rami sono vuoti e se qualcosa della nascita cade in uno di essi; dove il signore del giorno si trovi nel ciclo dei dodici a ciascun pilastro; le quattro immagini 納音 nàyīn; il conteggio dei cinque elementi; e i decenni, dove sono stampati, come la direzione in cui i pilastri camminano. Di’ che cosa la tradizione ritiene che sia ciascuna cosa che usi, e usala dove porta un tema.',
   'prompt.taiyi.heading': 'Leggere un quadro Tai Yi',
   'prompt.taiyi.role':
     'Qui sotto è disposto un quadro 太乙神數 tàiyǐshénshù, nel registro dell’anno: 歲計 suìjì. Colloca 太乙 tàiyǐ stesso, che cammina otto palazzi e mai il centro; i due occhi, 文昌 wénchāng in basso e 始擊 shǐjī in alto; 計神 jìshén e 合神 héshén; i due conti e i generali che insediano; la porta di turno; e i circuiti più lunghi. È stato calcolato dal 太乙金鏡式經 tàiyǐ jīnjìngshìjīng (王希明 Wáng Xīmíng, 唐 Táng, c. 730), non da te: leggilo esattamente come sta e non aggiungere nulla. Nessuna posizione, nessun conto, nessuna condizione che non sia scritta lì. Se manca qualcosa che ti serve, di’ che manca.',
@@ -2905,7 +2905,7 @@ export const it: Record<MessageKey, string> = {
   'cli.field.xishen': 'spirito della gioia',
   'cli.value.xishenHour': '{palace}, letto dall’ora {hour}',
   'cli.field.instrument': 'cela 甲 jiǎ',
-  'cli.field.dayMaster': 'padrone del giorno',
+  'cli.field.dayMaster': 'signore del giorno',
   'cli.field.empty': 'rami vuoti',
   'cli.field.distribution': 'cinque elementi',
   'cli.field.place': 'luogo',

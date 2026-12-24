@@ -34,10 +34,9 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-24
 
-**0.57.0** (phase 114) is on `main`, tagged `v0.57.0`, and is what
-https://shipan.it reads. `v0.56.1` is tagged too; 0.56.2 to 0.56.5 (phases
-110 to 113) carry no tag and went out with 0.57.0. **0.57.1** (phase 115) and
-**0.58.0** (phase 116, `bazi.yinStages`) are not deployed.
+**0.58.1** (phase 116) is on `main`, tagged `v0.58.1`, and is what
+https://shipan.it reads. The tags before it are `v0.57.0` and `v0.56.1`; the
+versions between went out untagged.
 
 ## What to do next, in the user's order
 
