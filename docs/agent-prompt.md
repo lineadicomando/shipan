@@ -338,7 +338,8 @@ neither disputed.
 - **The board of a day is a board of its own, and 月計 and 時計 are not
   computed.** `ji: riji` lays the 日計 of a date, one 局 a day, from a day two
   works date; it turns to the 陰 table on the day after the summer solstice and
-  back on the day after the winter one. It takes a `date` and no hour or place,
+  back on the day after the winter one, unless `taiyi.dayTable` is `yang`, which
+  reads the 陽 table all year. It takes a `date` and no hour or place,
   and carries no gate on duty, 三基, 五福 or 大遊: do not supply them from the
   year's, and do not improvise a month or an hour from either. It has no prompt.
   Report it as the figure of that date, and never as a forecast for the day.
@@ -509,7 +510,8 @@ Not uniformly, and the difference matters when you are asked to justify one.
   differ are all 涉害 boards, and the order of 涉害 is a school the board
   names: `liuren.shehai` grades by the earth palace (`palace`, the default,
   陳公獻's) or counts depth first (`depth`, 《六壬視斯》's and 《六壬大全》's),
-  and the two open at most one 涉害 board in five otherwise. A board
+  or counts depth and gives a tie to the day (`depthDay`, 《大六壬心鏡》's), and any
+  two open at most one 涉害 board in five otherwise. A board
   drawn by 返吟 carries a line saying its rule rests on something no reference
   covers — which now means *checked against a text and not against something
   that runs*: 《六壬大全》 names every day that rule can draw a board on, and

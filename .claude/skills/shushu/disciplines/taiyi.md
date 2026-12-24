@@ -510,8 +510,8 @@ the shelf.
 ## 8. Leads against the register
 
 - **The day's half.** The 金鏡 卷一 and the 淘金歌 date three days on the 陽 table
-  where `ji: riji`, after 《太乙遁局》, lays the 陰. Say so of a day between the
-  solstices: `docs/sources.md` § "《太乙金鏡式經》 in a second copy".
+  where 《太乙遁局》 turns to the 陰: `dayTable: yang` and `solstice`, the default.
+  Say which laid a day between the solstices: `docs/sources.md` § "《太乙金鏡式經》 in a second copy".
 
 None of these is a correction. Each says where a reading would look.
 

@@ -90,19 +90,23 @@ export interface LiurenOptions {
    * a tie, 「以受克多者為用。如受克俱多，則以在地盤四孟上者為用」: 《六壬視斯》,
    * which 《大六壬精解》 transcribes, and 《六壬大全》卷五.
    *
-   * The two open at most one 涉害 board in five otherwise, and nothing else on
-   * the board moves.
+   * `depthDay` counts first and asks no palace: a tie goes straight to the
+   * day's side, 「涉害最深為用始。有時涉害比相似，剛看日上柔支起」, 《大六壬心鏡》
+   * p. 41. The day's side is the last clause of the other two as well.
+   *
+   * Any two of them open at most one 涉害 board in five otherwise, and nothing
+   * else on the board moves.
    */
-  shehai: 'palace' | 'depth';
+  shehai: 'palace' | 'depth' | 'depthDay';
 
   /**
-   * Under `shehai: depth`, whether the palace a candidate stands on is counted.
+   * Where the count comes first, whether the palace a candidate stands on is counted.
    *
    * `next` starts the count one palace on, as the 大全卷五's article, its
    * 訂訛 and its 觀月經 do: 亥 on 丑 suffers five on the 丁卯 board. `seat`
    * counts the palace it stands on as well, as 《六壬視斯》 does: six on the
-   * same board. Under `palace` the count never decides, so this is asked only
-   * inside `depth`.
+   * same board. The 《心鏡》 says neither. Under `palace` the count never
+   * decides, so this is asked only inside `depth` and `depthDay`.
    */
   shehaiFrom: 'next' | 'seat';
 }
@@ -699,8 +703,9 @@ function biyong(context: Context, candidates: readonly Course[], kind: 'zei' | '
  * **Which comes first is a school**, `shehai`. Under `palace` the candidates
  * are graded by where they stand — 見機 a 孟, then 察微 a 仲 — and depth
  * decides inside the grade; under `depth` the count decides and the palaces
- * break a tie. Whether the palace a candidate stands on is counted is the
- * second divergence, `shehaiFrom`, and it can only decide under `depth`:
+ * break a tie; under `depthDay` the count decides and no palace is asked.
+ * Whether the palace a candidate stands on is counted is the second
+ * divergence, `shehaiFrom`, and it can only decide where the count is first:
  * under `palace` no count ever moves a board, over the 1 380 涉害 boards of
  * the space.
  *
@@ -708,11 +713,11 @@ function biyong(context: Context, candidates: readonly Course[], kind: 'zei' | '
  * first on the stem's side on a yang day and on the branch's on a yin one.
  * Under `palace` the order of the courses already gives what it asks for on
  * every board (the 六壬 section of `docs/sources.md`), and the clause is
- * applied under both.
+ * applied under all three.
  */
 function shehai(context: Context, candidates: readonly Course[], kind: 'zei' | 'ke'): Drawn {
   const { shehai: order, shehaiFrom } = context.options;
-  const first = order === 'depth' && shehaiFrom === 'seat' ? 0 : 1;
+  const first = order !== 'palace' && shehaiFrom === 'seat' ? 0 : 1;
   const counts = (element: Element, course: Course): boolean =>
     kind === 'zei' ? controls(element, course.upper.element) : controls(course.upper.element, element);
 
@@ -741,7 +746,10 @@ function shehai(context: Context, candidates: readonly Course[], kind: 'zei' | '
     return pool.filter((course) => depth(course) === most);
   };
 
-  let pool = order === 'palace' ? deepest(byGrade(candidates)) : byGrade(deepest(candidates));
+  let pool: readonly Course[];
+  if (order === 'palace') pool = deepest(byGrade(candidates));
+  else if (order === 'depth') pool = byGrade(deepest(candidates));
+  else pool = deepest(candidates);
   if (pool.length > 1) {
     const side = pool.filter((course) => (context.day.stem.yang ? course.number <= 2 : course.number >= 3));
     if (side.length > 0) pool = side;

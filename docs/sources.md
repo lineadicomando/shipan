@@ -7322,12 +7322,13 @@ data.
 
 | Value | Held by | What the attribution rests on |
 |---|---|---|
-| `yuejiang: zhongqi` | 《六壬大全》, 《大六壬精解》 (1995) | the first in its verse's table; the second states it as its own rule — 「太陽於每月中氣過宮，故月將亦逢中氣而換」 — and is the study through which 陳公獻's 增注 and 《六壬視斯》 reach this register, each named there with its edition |
+| `yuejiang: zhongqi` | 《六壬大全》, 《大六壬精解》 (1995), 《壬學瑣記》 (added 2026-12-24) | the first in its verse's table; the second states it as its own rule — 「太陽於每月中氣過宮，故月將亦逢中氣而換」 — and is the study through which 陳公獻's 增注 and 《六壬視斯》 reach this register, each named there with its edition |
 | `yuejiang: true` | 《景祐六壬神定經》 | 釋歷度第二十四's twelve stretches of 宿度 and 釋日度第二十五's case, read on the plate; added 2026-12-24 |
 | `guiren: chou` | 《六壬大全》, 《大六壬精解》; 陳公獻's 《大六壬指南》 | the verse with the branches interlined, and the same verse glossed stem by stem; 陳公獻 states no verse, and his 125 cases seat the noble by this one on every day-hour case that can tell (§ "陳公獻's cases, read for the noble and the day's cut") |
 | `zhouye: branch` | 《大六壬精解》; 陳公獻's 《大六壬指南》 | p. 26, with a worked example. 《六壬大全》 and 《大六壬課經集》 use the distinction and define neither half. 陳公獻 states no cut, and his cases follow this one by day without exception and two nights in three |
 | `shehai: palace` | 陳公獻's 《大六壬指南》 | the 增注 to the 《指掌賦》, 「涉害取地盤孟仲季發用」, read on the plate 2026-10-30. It grades and counts nothing: depth inside the grade is the engine's |
 | `shehai: depth` | 《六壬視斯》, 《大六壬精解》, 《六壬大全》 | the 視斯's rule, which the 精解 teaches in its words at pp. 10–11; the 大全卷五's article, 訂訛, 觀月經 and 袖中金 |
+| `shehai: depthDay` | 《大六壬心鏡》 | 涉害第三 and its note, p. 41, read on the plate; added 2026-12-24. It works no case |
 | `shehaiFrom: next` | 《六壬大全》 | 卷五's article, 訂訛 and 觀月經 start the count one palace on |
 | `shehaiFrom: seat` | 《六壬視斯》, 《大六壬精解》 | the 丁卯 case counted from 丑 itself, six |
 
@@ -7418,11 +7419,19 @@ and a half 刻 is the one figure held.
 **The 心鏡 orders 涉害 by depth and then by the day**, p. 41:
 「涉害最深為用始。有時涉害比相似，剛看日上柔支起」, and its note, 「涉害復等，剛日以日上，
 柔日以辰上為用」. There is no step of 孟, 仲 and 季, which `depth` takes before that
-tie. It is a third order, recorded with no value.
+tie. **It is a third order, `shehai: depthDay`, on the user's word of the same
+day.** Over the 1 380 涉害 boards of the space it opens 216 otherwise than `palace`
+with the start left out and 276 with it counted. From `depth` it parts on twelve,
+one figure under the twelve 月將: a 甲辰 day whose count leaves 寅 and 子 level,
+where `depth` takes 寅 for its 孟 and this takes 子 for the stem's side. With the
+start counted there is no such tie and the two are one. The note says nothing of
+the start, so `shehaiFrom` is asked inside both. No case is worked there: the
+sentence is what the value stands on.
 
 **程樹勳 turns the general at the 中氣**, sheet 5: the older books part by days
 「然總在中氣之後」, having used mean terms, and 「太陽即於交中氣日時過宮，便換月將，此正合天
-之妙」. That is `yuejiang: zhongqi`, and against `jieqi`, which no text read holds.
+之妙」. That is `yuejiang: zhongqi`, whose holder he is, and against `jieqi`, which no text
+read holds.
 
 Last checked 2026-12-24.
 
@@ -11493,9 +11502,9 @@ gives them for the four 計 alike.
 **The 《統宗》 parts from itself on the half of the year.** 卷三, p. 30: 「歲月日時
 四計皆同，惟時計夏至後用陰局」, the day staying on the 陽 table the whole year;
 卷三十六, p. 386, turns the day after the 夏至 as well, which is the 遁局's and is
-what is computed. Recorded, with no parameter. Two other works lay dated days
-by the first: § "《太乙金鏡式經》 in a second copy: its constants whole, and three
-days dated by two works".
+what is computed. The first is
+`dayTable: yang`, and two other works lay dated days by it: § "《太乙金鏡式經》 in a
+second copy: its constants whole, and three days dated by two works".
 
 Sheet 3 opens a 時記
 起例 that starts the hours at a 甲子 day's 子 hour after each solstice, which is
@@ -11547,17 +11556,17 @@ Its count for the second starts from a 甲子 opening the eleventh month of 423,
 which the anchor makes a 局 1. Four works therefore date the day's count and
 agree on its phase: these two, the 《統宗》 and 《太乙遁局》.
 
-**All three days are laid on the 陽 table, and the engine lays all three on the
-陰.** 504 is sixteen days after the summer solstice; 1019 is a fortnight before
-the winter one; 1450 is the winter solstice itself, where the engine turns the
-day after. 局 45 陰 would be 太乙 二宮 with 大武, and not 八宮 with 和德. The rule is
-beside the cases. The 金鏡's 日計 states no 陰 step where its 時計 states both
-halves; the 歌, sheet 13, says 「惟時計陰遁太乙行宮相反」 and gives the 陰遁 under
-the 時計 alone; the 《統宗》卷三 p. 30 says 「惟時計夏至後用陰局」. Against them stand
-《太乙遁局》, which dates the turn, and the 《統宗》卷三十六. **So the day's half is two
-readings, each with a rule and a dated case**, and `ji: riji` computes the
-second. Whether the first becomes a value is the user's: `docs/open.md` § "Held on
-the user's word".
+**All three days are laid on the 陽 table, and a day that turns at the solstice
+puts all three on the 陰.** 504 is sixteen days after the summer solstice; 1019
+is a fortnight before the winter one; 1450 is the winter solstice itself, and
+the turn is on the day after. 局 45 陰 would be 太乙 二宮 with 大武, and not 八宮 with 和德.
+The rule is beside the cases. The 金鏡's 日計 states no 陰 step where its 時計 states
+both halves; the 歌, sheet 13, says 「惟時計陰遁太乙行宮相反」 and gives the 陰遁 under the 時計
+alone; the 《統宗》卷三 p. 30 says 「惟時計夏至後用陰局」. Against them stand 《太乙遁局》, which dates
+the turn, and the 《統宗》卷三十六. **So the day's half is two readings, each with a
+rule and a dated case**, and a parameter since the same day on the user's word:
+`dayTable: yang` keeps the 陽 table and lays all three days as their works draw
+them; `solstice`, the default, turns it.
 
 **An hour of 卷一 is met whole.** Sheet 24, 十月五日庚申時加寅, 陰遁 局 27:
 `taiyiJu(27, 'yin')` agrees on 太乙, the two eyes, 計神 and both counts with
@@ -11608,7 +11617,9 @@ cast by the 統宗. Its readings reach this register through 盧央's
 | `ji: nianji` | both works | 歲計 in each |
 | `dayouEye: jinjing` | 《太乙金鏡式經》 | 卷五 推大遊天目所在法: the 大遊's 積年 by the 天目元法 of seventy-two, then by eighteen, walked from 天道 |
 | `dayouEye: tongzong` | the 《統宗》 | 卷十一 明大遊天目所主術, p. 110: the 積年 with a 盈差 of 216, by 188, then by eighteen, from the same seat; its printed count for 1520 holds the constants |
-| `ji: riji` | the 《統宗》, 《太乙遁局》 | 局 1 on a 甲子 of 1510 in the notes of 卷二 and 卷三, and on one of 1561, 52 × 360 days on, with one 局 a day; six drawn pages held to the board; added 2026-12-24. The phase is also the 金鏡's and the 淘金歌's, by three dated days, and they keep those on the 陽 table where this value lays the 陰: they hold the count and not the value |
+| `ji: riji` | the 《統宗》, 《太乙遁局》, 《太乙金鏡式經》, 《太乙淘金歌》 | 局 1 on a 甲子 of 1510 in the notes of 卷二 and 卷三, and on one of 1561, 52 × 360 days on, with one 局 a day; six drawn pages held to the board; added 2026-12-24. The last two hold the phase by three dated days |
+| `dayTable: solstice` | 《太乙遁局》, the 《統宗》 | the first dates the turn, 「閏五月初一日庚寅，接用陰二十七局」; the second states it in 卷三十六, p. 386 |
+| `dayTable: yang` | 《太乙金鏡式經》, 《太乙淘金歌》, the 《統宗》 | the day of 504 and the two of 1019 and 1450, drawn 陽 in the other half of the year; 「惟時計陰遁」 in the second, 「惟時計夏至後用陰局」 in the third, 卷三 p. 30; added 2026-12-24 |
 | `ji: yueji`, `shiji` | both works, with different constants | the 金鏡 prints the procedures entire, its constants damaged in the 四庫 and sound in the Ming manuscript; the 統宗's are another system's, read on 2026-10-08: months from the 十一月 before the year, hours from the epoch |
 
 **`yearBoundary` is not attributed, in any of its three values.** The text

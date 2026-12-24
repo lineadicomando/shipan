@@ -1586,27 +1586,26 @@ describe('日計, the board of a day', () => {
     ]).toEqual(page);
   });
 
-  // Three days two other works date: 《太乙金鏡式經》卷一, 梁天監三年六月八日甲申;
-  // 《太乙淘金歌》, the 甲寅 opening the eleventh month before 天禧四年 and the
-  // winter solstice of 景泰元年. The 局 is the engine's. The table is not: all
-  // three are drawn 陽, where `riji` lays the 陰 of 《太乙遁局》. The dates are
-  // proleptic Gregorian.
+  // Three days two other works date and draw on the 陽 table: 《太乙金鏡式經》卷一,
+  // 梁天監三年六月八日甲申; 《太乙淘金歌》, the 甲寅 opening the eleventh month before
+  // 天禧四年 and the winter solstice of 景泰元年. Proleptic Gregorian dates.
   it.each([
     ['0504-07-08', '甲申', 45, [8, '和德']],
     ['1019-12-06', '甲寅', 15, [6, '大威', 9, '大武', 7]],
     ['1450-12-22', '庚戌', 59, [4, '陰德', 12, '武德', 19]],
-  ] as const)('counts %s to the 局 its source gives, drawn there on the 陽 table', (date, day, ju, drawn) => {
-    const board = lay(date);
-    expect([board.day.hanzi, board.ju, board.dun]).toEqual([day, ju, 'yin']);
-    const yang = taiyiJu(ju, 'yang');
+  ] as const)('lays %s as its source draws it under dayTable: yang', (date, day, ju, drawn) => {
+    const board = taiyiDayBoard({ date }, { ...ofDay, dayTable: 'yang' }, context);
+    expect([board.day.hanzi, board.ju, board.dun]).toEqual([day, ju, 'yang']);
     const fields = [
-      yang.taiyi.palace.number,
-      yang.wenchang.hanzi,
-      yang.host.count,
-      yang.shiji.hanzi,
-      yang.guest.count,
+      board.taiyi.palace.number,
+      board.wenchang.hanzi,
+      board.host.count,
+      board.shiji.hanzi,
+      board.guest.count,
     ];
     expect(fields.slice(0, drawn.length)).toEqual(drawn);
+    // The count is the default's too, and the table is not.
+    expect(lay(date)).toMatchObject({ ju, dun: 'yin' });
   });
 
   it('runs one 局 a day without a break, and turns the half on the day after a solstice', () => {

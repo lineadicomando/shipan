@@ -368,6 +368,16 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '六壬大全', pinyin: 'liùréndàquán' },
   },
+  /** 《大六壬心鏡》, 徐道符 of the Tang, collated by 鄭天民 in 1814, whose 涉害 asks depth alone. */
+  xinjing: {
+    kind: 'transmitted',
+    name: { hanzi: '大六壬心鏡', pinyin: 'dàliùrénxīnjìng' },
+  },
+  /** 程樹勳's 《壬學瑣記》, preface of 1881, which changes the general at the 中氣. */
+  suoji: {
+    kind: 'transmitted',
+    name: { hanzi: '壬學瑣記', pinyin: 'rénxuésuǒjì' },
+  },
   /** 毛志道's 《六壬經緯》, whose first 卷 lays the board a section a leaf. */
   jingwei: {
     kind: 'transmitted',

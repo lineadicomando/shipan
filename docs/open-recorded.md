@@ -68,10 +68,7 @@ of [`docs/open.md`](open.md), and held to the code with it by
   fortune or a sentence for 杜, which is computed since 2026-10-15 on the word
   of the 立成 of 卷三十一 and carries neither. Whether the 計大將 of the 定算 is read off
   the tens, as 卷四's one case reads 三十二, or off the units, as 133 of the 144
-  boards draw it: the engine follows the boards. 陰局 after 夏至 as the hour's
-  alone or the day's as well: the 《統宗》 prints both, 卷三 p. 30 and 卷三十六
-  p. 386. `ji: riji` turns the day too, as 《太乙遁局》 dates it; the 《金鏡》 and the
-  《淘金歌》 date three days that do not turn (`docs/open.md` § "Held on the user's word").
+  boards draw it: the engine follows the boards.
 - **紫微斗數.** The stars 卷二 does not place, 解神 off the month among them; 王亭之's
   table at 戊, 庚 and 壬, named by a manual here and printed in none read; the
   six volumes sold as his are not his.

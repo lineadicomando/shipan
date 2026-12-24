@@ -115,6 +115,8 @@ describe('the divergences in force', () => {
       (row) => row.parameter.id,
     );
     expect(named).toContain('shehaiFrom');
+    const byDay = divergencesInForce('liuren', { ...DEFAULT_LIUREN_OPTIONS, shehai: 'depthDay' });
+    expect(byDay.map((row) => row.parameter.id)).toContain('shehaiFrom');
   });
 });
 

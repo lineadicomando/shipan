@@ -66,14 +66,14 @@ export interface TaiyiOptions {
    *
    * `riji` is the register of the day, and its board is a type of its own:
    * `TaiyiDayBoard`, laid by `taiyiDayBoard` on a date. It stands on the count
-   * 《太乙遁局》 and the 《統宗》's note date alike, one 局 a day without a break,
-   * and on 卷一's constants for none of it.
+   * four works date alike, one 局 a day without a break, and on 卷一's constants
+   * for none of it.
    *
    * 月計 and 時計 are declared and refused on the user's word of 2026-10-11.
-   * 卷一 prints the procedures of all three lower registers with constants that
-   * fail the check the text supplies, one character wide each; 《統宗》 states
-   * them on its own calendar. See `docs/sources.md` § "The three registers
-   * whose constants the 金鏡 prints damaged" and § "《太乙淘金歌》 and 《太乙遁局》".
+   * 卷一 prints the procedures of all three lower registers, its constants
+   * damaged in the 四庫 copy and whole in a Ming manuscript; 《統宗》 states them
+   * on its own calendar. See `docs/sources.md` § "《太乙金鏡式經》 in a second
+   * copy" and § "《太乙淘金歌》 and 《太乙遁局》".
    */
   ji: 'nianji' | 'yueji' | 'riji' | 'shiji';
 
@@ -142,6 +142,17 @@ export interface TaiyiOptions {
    * on one seat in one year in nine, and neither work dates a seat.
    */
   dayouEye: 'jinjing' | 'tongzong';
+
+  /**
+   * Under `ji: riji`, which table the days between the solstices are read in.
+   *
+   * `solstice` turns to the 陰 table on the day after 夏至 and back on the day
+   * after 冬至, as 《太乙遁局》 dates it: 「閏五月初一日庚寅，接用陰二十七局」.
+   * `yang` keeps the 陽 table all year: 「惟時計夏至後用陰局」, 《統宗》卷三, and
+   * the days 《太乙金鏡式經》 and 《太乙淘金歌》 date in the other half are drawn
+   * on it. The number of the 局 is the same under both.
+   */
+  dayTable: 'solstice' | 'yang';
 }
 
 export const DEFAULT_TAIYI_OPTIONS: TaiyiOptions = Object.freeze({
@@ -152,6 +163,7 @@ export const DEFAULT_TAIYI_OPTIONS: TaiyiOptions = Object.freeze({
   geChong: 'gong',
   wenchangTaiyi: 'qiu',
   dayouEye: 'jinjing',
+  dayTable: 'solstice',
 });
 
 /**
@@ -791,7 +803,8 @@ const CALENDAR_MERIDIAN = 8 / 24;
  * in order and without a break, the half of the year changing only which of the
  * two tables the 局 is read in. Its case has the 陽 half still on 己丑, the day
  * of the summer solstice, at 局 26, and the 陰 half on the day after at 局 27.
- * The winter solstice is read the same way, the leaf having 「冬至後」.
+ * The winter solstice is read the same way, the leaf having 「冬至後」. Under
+ * `dayTable: yang` neither turns it, and every day is read in the 陽 table.
  *
  * **A date is the whole of the input**, and no hour or place: where a day
  * opens is not asked, because the caller names the day. The solstice is dated
@@ -803,7 +816,7 @@ export function taiyiDayBoard(
   options: TaiyiOptions,
   context: EphemerisContext,
 ): TaiyiDayBoard {
-  requireImplemented(TAIYI_PARAMETERS, options, 'ji', 'geHost', 'geChong', 'wenchangTaiyi');
+  requireImplemented(TAIYI_PARAMETERS, options, 'ji', 'dayTable', 'geHost', 'geChong', 'wenchangTaiyi');
   if (options.ji !== 'riji') throw new Error(`the board of a day is laid under riji, not ${options.ji}`);
 
   // The noon of the date, by its calendar fields and not by an instant: the
@@ -818,7 +831,10 @@ export function taiyiDayBoard(
   // Which solstice was the last to fall on a day before this one.
   const opens = noon - 0.5 - CALENDAR_MERIDIAN;
   const dun =
-    lastCrossingBefore(90, opens, context) > lastCrossingBefore(270, opens, context) ? 'yin' : 'yang';
+    options.dayTable === 'solstice' &&
+    lastCrossingBefore(90, opens, context) > lastCrossingBefore(270, opens, context)
+      ? 'yin'
+      : 'yang';
 
   return {
     date: request.date,

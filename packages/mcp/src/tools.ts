@@ -370,19 +370,21 @@ export function registerComputeLiuren(server: McpServer, context: ToolContext): 
               'transmissions. Default chou.',
           ),
         shehai: z
-          .enum(['palace', 'depth'])
+          .enum(['palace', 'depth', 'depthDay'])
           .optional()
           .describe(
             'Which comes first in 涉害 shèhài, where several lessons control: palace grades the ' +
               'candidates by the 孟 · 仲 · 季 of the earth palace they stand on (陳公獻), depth ' +
-              'counts the controls met on the way home first (《六壬視斯》, 《六壬大全》卷五). It ' +
-              'changes the transmissions on at most one 涉害 board in five. Default palace.',
+              'counts the controls met on the way home first and then asks that palace (《六壬視斯》, ' +
+              '《六壬大全》卷五), depthDay counts them first and gives a tie to the day\'s side, the ' +
+              'stem\'s lessons on a yang day and the branch\'s on a yin one (《大六壬心鏡》). Any two ' +
+              'part on at most one 涉害 board in five. Default palace.',
           ),
         shehai_from: z
           .enum(['next', 'seat'])
           .optional()
           .describe(
-            'Under shehai depth only: whether the palace a candidate stands on is counted. next ' +
+            'Under shehai depth and depthDay only: whether the palace a candidate stands on is counted. next ' +
               'starts one palace on (《六壬大全》卷五), seat counts it too (《六壬視斯》). Default next.',
           ),
         ...optionSchema,
@@ -699,7 +701,13 @@ export function registerComputeTaiyi(server: McpServer, context: ToolContext): v
           .enum(['nianji', 'riji'])
           .optional()
           .describe(
-            'Which register the board is laid in. Default nianji, 歲計, the board of a year: pass year. riji, 日計, is the board of a day: pass date and no year. It counts one arrangement a day from the days the Taiyi Tongzong and the Taiyi Dunju date, reads the yin table from the day after the summer solstice and the yang table from the day after the winter one, and carries 太乙, the two eyes, the three counts and their generals and the conditions. The gate, the 三基, the 五福 and the 大遊 are the year\'s alone, so do not supply them for a day.',
+            'Which register the board is laid in. Default nianji, 歲計, the board of a year: pass year. riji, 日計, is the board of a day: pass date and no year. It counts one arrangement a day from the days the Taiyi Tongzong and the Taiyi Dunju date, reads it in the table day_table chooses, and carries 太乙, the two eyes, the three counts and their generals and the conditions. The gate, the 三基, the 五福 and the 大遊 are the year\'s alone, so do not supply them for a day.',
+          ),
+        day_table: z
+          .enum(['solstice', 'yang'])
+          .optional()
+          .describe(
+            'Under ji riji only: which table the day is read in. Default solstice, the Taiyi Dunju\'s: the yin table from the day after the summer solstice, the yang table from the day after the winter one. yang reads every day in the yang table, as the Taiyi Jinjing Shijing and the Taiyi Taojin Ge lay the days they date. The numbered arrangement is the same under both; from the day after the summer solstice to the winter solstice the two lay different boards.',
           ),
         date: z
           .string()
@@ -751,6 +759,7 @@ export function registerComputeTaiyi(server: McpServer, context: ToolContext): v
         if (args.wenchang_taiyi) options.wenchangTaiyi = args.wenchang_taiyi;
         if (args.dayou_eye) options.dayouEye = args.dayou_eye;
         if (args.ji) options.ji = args.ji;
+        if (args.day_table) options.dayTable = args.day_table;
         if (options.ji === 'riji' && args.year === undefined) {
           const date = args.date ?? taiyiDateAt(julianDayFromMillis(Date.now()));
           return ok(formatTaiyi(taiyiDayBoard({ date }, options, ephemerisOf(context)), t));
@@ -1001,11 +1010,11 @@ export function registerDrawLiuren(server: McpServer, context: ToolContext): voi
             'When the general of the month 月將 changes. Default zhongqi: at each 中氣. true is the 景祐六壬神定經\'s: when the Sun enters the next stretch of the lodges, counted on the equator from the stars themselves. Precession has parted the two, so today the second is from two weeks to three and a half weeks later, and a board laid in between turns its heaven plate one branch differently, with other lessons and transmissions.',
           ),
         guiren: z.enum(['chou', 'wei']).optional().describe('Which verse seats the 貴人.'),
-        shehai: z.enum(['palace', 'depth']).optional().describe('Which comes first in 涉害.'),
+        shehai: z.enum(['palace', 'depth', 'depthDay']).optional().describe('Which comes first in 涉害.'),
         shehai_from: z
           .enum(['next', 'seat'])
           .optional()
-          .describe('Under shehai depth: whether the starting palace is counted.'),
+          .describe('Under shehai depth and depthDay: whether the starting palace is counted.'),
         ...optionSchema,
         size: z.number().int().min(240).max(2048).optional().describe('Side in pixels. Default 900.'),
         lang: langSchema,

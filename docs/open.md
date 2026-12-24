@@ -19,7 +19,7 @@ a work already held is not a witness.
 | `strengths: star` | which of two arrangements from the star it is — 《金鏡寶鑑》卷之四's, or the 《三元經》's that the 符應經, 紀大奎 and the 探索錄 carry — and whether it reaches past the nine stars |
 | `yuejiang: jieqi` | a text stating it as its own. None found, on the plate or in the extracts |
 | `zhouye: solar` | a text stating sunrise as its own. The 《大六壬心鏡》 states the stars' setting and rising, which is another value (below); 程樹勳 reports sunrise |
-| `xiudu: shixian` | the user's word. 《欽定儀象考成續編》 dates its stars to 1844 and has to be transcribed; whether a catalogue of 1844 may carry the name is asked with it |
+| `xiudu: shixian` | the user's word, «wait» (below). 《欽定儀象考成續編》 dates its stars to 1844 and has to be transcribed; whether a catalogue of 1844 may carry the name is asked with it |
 | `minggong: ascendant` | a holder. A second method and not a second reading |
 | `ji: yueji` | the user's word, «wait» (below); read as a procedure |
 | `ji: shiji` | the user's word, «wait» (below). The hours run from the epoch and the 盈差 does not reach them; whether a day's hours open at 子初 or 子正 is asked first |
@@ -36,23 +36,15 @@ a work already held is not a witness.
 - **囚 and 格 on the dated boards of 卷七: rung 5** (2026-10-14).
 - **The test of a count by its digits: not built** (2026-10-15).
 - **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26).
+- **六壬's `zhouye` by the stars: wait** (2026-12-24). The 《大六壬心鏡》 states the
+  limit, 「每以星沒為旦，星出為暮」, and not how far under the horizon the Sun is.
+- **`xiudu: shixian` on the catalogue of 1844: wait** (2026-12-24).
 - **奇門's day board with a plate of stems: wait for a text** (2026-12-24)
   saying which 符頭 opens a 局 when one stands before the term and one after.
   The four worked days are each the head of an 上元 and settle no rule.
 - **奇門's 休門 three months to a palace: wait for a text** (2026-12-24) saying
   whether the round restarts at each 甲子 month. Both boards are lines of
   `docs/open-recorded.md`.
-
-**To be put to the user, each with a text read on 2026-12-24**:
-- **A 日計 kept on the 陽 table all year.** It was left recorded for want of a
-  worked case (2026-12-24, before the reading); there are three, in the 《金鏡》
-  and the 《淘金歌》, with a sentence in each and in the 《統宗》卷三. A parameter for
-  the day's half, two values, and which is the default.
-- **`zhouye` by the stars**, on the 《大六壬心鏡》; the depth of the Sun is not
-  stated there.
-- **A third order of 涉害**, depth and then 日上 or 辰上, on the 《心鏡》 too.
-- **`xiudu: shixian`** on the catalogue of 1844.
-- **程樹勳 as a further holder of `yuejiang: zhongqi`.**
 
 **Answered once, and applied rather than asked again**:
 - Worked cases unanimous on a question make a holder; a study describing a

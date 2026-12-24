@@ -1689,6 +1689,13 @@ export const en = {
   'form.taiyi.ji.bar': 'Board',
   'form.taiyi.ji.bar.nianji': 'of the year · 歲計 suìjì',
   'form.taiyi.ji.bar.riji': 'of the day · 日計 rìjì',
+  'form.taiyi.dayTable': 'The year of a board of the day',
+  'form.taiyi.dayTable.solstice':
+    'divides at the solstices, and the days after 夏至 xiàzhì are read in the yin table, as 《太乙遁局》 tàiyǐdùnjú dates them',
+  'form.taiyi.dayTable.yang':
+    'does not divide, and every day is read in the yang table, as 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng and 《太乙淘金歌》 tàiyǐtáojīngē lay the days they date',
+  'form.taiyi.dayTable.note':
+    'Each day takes a numbered arrangement, from 1 to 72, and the number is the same under both readings. Every number has one board in the yang table and another in the yin table. The two readings therefore lay the same board from the day after 冬至 dōngzhì to 夏至 xiàzhì, and two different boards during the rest of the year. 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn prints both readings, in different chapters.',
   'form.taiyi.yearBoundary': 'The year of this board begins',
   'form.taiyi.yearBoundary.lichun': 'at 立春 lìchūn, where the year of the pillars turns',
   'form.taiyi.yearBoundary.dongzhi':
@@ -2374,6 +2381,7 @@ export const en = {
   'notes.parameter.geHost': 'Whose bodies the condition 格 gé is marked for.',
   'notes.parameter.geChong': 'What makes a 格 gé: the facing palace, or a clash of branches as well.',
   'notes.parameter.wenchangTaiyi': 'What 文昌 wénchāng in the palace of 太乙 tàiyǐ is called.',
+  'notes.parameter.dayTable': 'Which table a board of the day is read in after the summer solstice.',
   'notes.parameter.dayouEye': 'How the eye of the 大遊 dàyóu is counted.',
   'notes.parameter.leapMonth': 'What a birth in an intercalary month counts as.',
   'notes.parameter.sihua': 'Which table of the four transformations.',
@@ -3135,6 +3143,8 @@ export const en = {
   'form.liuren.shehai': 'When several candidates wade the harm (涉害 shèhài), the first transmission is chosen by',
   'form.liuren.shehai.palace': 'the palace each one stands on, then the controls it meets on its way home',
   'form.liuren.shehai.depth': 'the controls each one meets on its way home, then the palace it stands on',
+  'form.liuren.shehai.depthDay':
+    'the controls each one meets on its way home, then the side of the day: the lessons of the stem on a yang day and those of the branch on a yin day, as 《大六壬心鏡》 dàliùrénxīnjìng has it',
   'form.liuren.shehai.note': 'It changes the three transmissions on at most one 涉害 shèhài board in five, and nothing else on the board.',
   'form.liuren.shehaiFrom': 'When the controls of 涉害 shèhài are counted, the palace a candidate stands on',
   'form.liuren.shehaiFrom.next': 'is left out, and the count starts one palace on',
@@ -3268,7 +3278,7 @@ export const en = {
   'cli.heading.taiyi': 'The Tai Yi board of {year}',
   'cli.heading.taiyiDay': 'The Tai Yi board of the day {date}',
   'cli.field.taiyiDay': 'day',
-  'cli.field.taiyiDun': 'half of the year',
+  'cli.field.taiyiDun': 'table read',
   'cli.value.taiyiYang': 'yang, 陽遁 yángdùn',
   'cli.value.taiyiYin': 'yin, 陰遁 yīndùn',
   'cli.field.taiyiSui': 'year',

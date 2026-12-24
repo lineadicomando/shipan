@@ -1212,7 +1212,8 @@ export const LIUREN_PARAMETERS: ParameterSet<LiurenOptions> = {
         says: 'form.liuren.yuejiang.zhongqi',
         note: 'form.liuren.yuejiang.note',
         implemented: true,
-        heldBy: ['liurendaquan', 'jingjie', 'jingwei', 'zhizhi', 'zhinan', 'shisi'],
+        // 程樹勳: 「太陽即於交中氣日時過宮，便換月將，此正合天之妙」.
+        heldBy: ['liurendaquan', 'jingjie', 'jingwei', 'zhizhi', 'zhinan', 'shisi', 'suoji'],
       },
       { id: 'jieqi', name: { hanzi: '節氣', pinyin: 'jiéqì' }, implemented: false },
       // 「至二十一日在南斗十二度，於辰在丑方，用大吉為月將」: the lodge the Sun is
@@ -1295,6 +1296,15 @@ export const LIUREN_PARAMETERS: ParameterSet<LiurenOptions> = {
         // the 觀月經 and the 袖中金.
         heldBy: ['shisi', 'jingjie', 'liurendaquan'],
       },
+      {
+        id: 'depthDay',
+        says: 'form.liuren.shehai.depthDay',
+        note: 'form.liuren.shehai.note',
+        implemented: true,
+        // 「涉害復等，剛日以日上，柔日以辰上為用」, 《大六壬心鏡》 p. 41: no 孟 · 仲 ·
+        // 季 between the depth and the day.
+        heldBy: ['xinjing'],
+      },
     ],
     default: 'palace',
   },
@@ -1302,7 +1312,7 @@ export const LIUREN_PARAMETERS: ParameterSet<LiurenOptions> = {
     board: 'liuren',
     label: 'form.liuren.shehaiFrom',
     // The count decides only where depth comes first.
-    inside: { id: 'shehai', value: 'depth' },
+    inside: { id: 'shehai', value: ['depth', 'depthDay'] },
     values: [
       {
         id: 'next',
@@ -1609,11 +1619,9 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
         says: 'form.taiyi.ji.riji',
         note: 'form.taiyi.ji.note',
         implemented: true,
-        // The 金鏡 and the 淘金歌 date days on this same count and lay them on
-        // the 陽 table past the summer solstice, where these two turn to the
-        // 陰: they hold the phase and not this value. See `docs/sources.md`
-        // § "《太乙金鏡式經》 in a second copy".
-        heldBy: ['taiyitongzong', 'dunju'],
+        // Four works date the count on one phase; the table the 局 is read in
+        // is `dayTable`. See `docs/sources.md` § "《太乙金鏡式經》 in a second copy".
+        heldBy: ['taiyitongzong', 'dunju', 'jinjing', 'taojin'],
       },
       {
         id: 'shiji',
@@ -1623,6 +1631,32 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
       },
     ],
     default: 'nianji',
+  },
+  // The 《統宗》 prints both: 卷三十六 p. 386 turns the day at 夏至, 卷三 p. 30 has
+  // 「惟時計夏至後用陰局」.
+  dayTable: {
+    board: 'taiyi',
+    inside: { id: 'ji', value: 'riji' },
+    label: 'form.taiyi.dayTable',
+    values: [
+      {
+        id: 'solstice',
+        name: { hanzi: '二至', pinyin: 'èrzhì' },
+        says: 'form.taiyi.dayTable.solstice',
+        note: 'form.taiyi.dayTable.note',
+        implemented: true,
+        heldBy: ['dunju', 'taiyitongzong'],
+      },
+      {
+        id: 'yang',
+        name: { hanzi: '陽局', pinyin: 'yángjú' },
+        says: 'form.taiyi.dayTable.yang',
+        note: 'form.taiyi.dayTable.note',
+        implemented: true,
+        heldBy: ['jinjing', 'taojin', 'taiyitongzong'],
+      },
+    ],
+    default: 'solstice',
   },
   // The default has no holder and is a convention: the pillars beside the
   // board turn at 立春 and the 金鏡 names no boundary. `dongzhi` has one — the

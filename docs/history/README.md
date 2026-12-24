@@ -152,6 +152,7 @@ phase.
 | 117 | [the texts that were missing](117-the-texts-that-were-missing.md) | done — the bought works shelved, four read: 《太乙淘金歌》 lays the default's board, 《太乙遁局》 settles the anchor of the day count, 《景祐六壬神定經》 holds the general by the Sun's lodge, 《星平大成》 the day at midnight |
 | 118 | [the Sun by its lodge, and the board of a day](118-the-sun-by-its-lodge-and-the-board-of-a-day.md) | done — `yuejiang: true` on 《景祐六壬神定經》, `ji: riji` on 《太乙遁局》 and the 《統宗》, `epoch: taojin` withdrawn, a second holder for `dayBoundary: midnight`; 0.59.0 |
 | 119 | [the arrivals read](119-the-arrivals-read.md) | done — the constants of the 《金鏡》 whole in a Ming manuscript, three days dated by it and the 《淘金歌》 on the 陽 table, the 《大六壬心鏡》 on day and night and on 涉害, an epoch for the 時憲 frame; nothing built |
+| 120 | [the day's half, and a third order](120-the-days-half-and-a-third-order.md) | done — `taiyi.dayTable`, `solstice` and `yang`; `shehai: depthDay` on 《大六壬心鏡》; 《壬學瑣記》 a holder of `yuejiang: zhongqi`; 0.60.0 |
 
 ## The rest of the record
 

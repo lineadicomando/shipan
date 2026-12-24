@@ -665,7 +665,8 @@
       "geHost": "ke",
       "geChong": "gong",
       "wenchangTaiyi": "qiu",
-      "dayouEye": "jinjing"
+      "dayouEye": "jinjing",
+      "dayTable": "solstice"
     }
   },
   "940, 杜塞": {
@@ -1310,7 +1311,8 @@
       "geHost": "ke",
       "geChong": "gong",
       "wenchangTaiyi": "qiu",
-      "dayouEye": "jinjing"
+      "dayouEye": "jinjing",
+      "dayTable": "solstice"
     }
   },
   "1561-06-23, 日計": {
@@ -1896,7 +1898,8 @@
       "geHost": "ke",
       "geChong": "gong",
       "wenchangTaiyi": "qiu",
-      "dayouEye": "jinjing"
+      "dayouEye": "jinjing",
+      "dayTable": "solstice"
     }
   }
 }

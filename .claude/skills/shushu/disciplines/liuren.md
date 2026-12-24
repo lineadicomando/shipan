@@ -208,7 +208,8 @@ Where other witnesses part from it:
      上剋下 board, what *controls it* on a 下賊上 one: the 精解's 今按 at p. 15
      and the 大全's 庚子 case. The engine counts so.
    - Built 2026-10-30 as `liuren.shehai`: `palace` (default, 陳公獻) or
-     `depth` (視斯, 精解, 大全). Under `palace` the count never decides (0 of
+     `depth` (視斯, 精解, 大全); `depthDay` (心鏡: a tie goes to the day, no palace
+     asked) since 2026-12-24, which parts from `depth` on one 甲辰 figure. Under `palace` the count never decides (0 of
      1 380 boards); `depth` opens 192 to 276 otherwise. When reading a 涉害
      board, say which order laid it.
 4. **遙剋 yáokè**: no control in the four. 神遙剋日 is 蒿矢 hāoshǐ, and comes

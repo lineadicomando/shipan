@@ -332,7 +332,17 @@ describe('涉害, under each school', () => {
     }
   });
 
-  it('asks the starting palace only under depth', () => {
+  it('gives a tie in depth to the day\'s side under depthDay, and asks no palace', () => {
+    // 《大六壬心鏡》 p. 41 works no case. 甲辰, the pair the count leaves level: 寅
+    // stands on a 孟 and `depth` takes it; the day is yang and the stem's side has 子.
+    expect(opening('dahan', '甲辰', '未', { shehai: 'depth' })).toBe('寅未子');
+    expect(opening('dahan', '甲辰', '未', { shehai: 'depthDay' })).toBe('子巳戌');
+    // Where the count parts the candidates the two orders are one.
+    expect(opening('yushui', '丁卯', '丑', { shehai: 'depthDay' })).toBe('亥酉未');
+    expect(opening('yushui', '甲辰', '卯', { shehai: 'depthDay' }).startsWith('子')).toBe(true);
+  });
+
+  it('asks the starting palace only where the count is first', () => {
     // Under the grade no count decides, so the two counts lay one board.
     expect(opening('yushui', '甲辰', '卯', { shehaiFrom: 'seat' })).toBe(opening('yushui', '甲辰', '卯'));
   });

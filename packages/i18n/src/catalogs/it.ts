@@ -1560,6 +1560,13 @@ export const it: Record<MessageKey, string> = {
   'form.taiyi.ji.bar': 'Tavola',
   'form.taiyi.ji.bar.nianji': 'dell’anno · 歲計 suìjì',
   'form.taiyi.ji.bar.riji': 'del giorno · 日計 rìjì',
+  'form.taiyi.dayTable': 'L’anno di una tavola del giorno',
+  'form.taiyi.dayTable.solstice':
+    'si divide ai solstizi, e i giorni dopo 夏至 xiàzhì si leggono nella tavola yin, come li data il 《太乙遁局》 tàiyǐdùnjú',
+  'form.taiyi.dayTable.yang':
+    'non si divide, e ogni giorno si legge nella tavola yang, come nei giorni datati dal 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng e dal 《太乙淘金歌》 tàiyǐtáojīngē',
+  'form.taiyi.dayTable.note':
+    'Ogni giorno riceve una disposizione numerata, da 1 a 72, e il numero è lo stesso con entrambe le letture. A ogni numero corrispondono una disposizione nella tavola yang e un’altra nella tavola yin. Le due letture danno quindi la stessa tavola dal giorno dopo 冬至 dōngzhì fino a 夏至 xiàzhì, e due tavole diverse nel resto dell’anno. Il 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn riporta entrambe le letture, in capitoli diversi.',
   'form.taiyi.yearBoundary': 'L’anno di questa tavola comincia',
   'form.taiyi.yearBoundary.lichun': 'a 立春 lìchūn, dove gira l’anno dei pilastri',
   'form.taiyi.yearBoundary.dongzhi':
@@ -2119,6 +2126,7 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.geHost': 'Per i corpi di chi si segna la condizione 格 gé.',
   'notes.parameter.geChong': 'Che cosa fa un 格 gé: il palazzo di fronte, oppure anche uno scontro di rami.',
   'notes.parameter.wenchangTaiyi': 'Come si chiama 文昌 wénchāng nel palazzo di 太乙 tàiyǐ.',
+  'notes.parameter.dayTable': 'In quale tavola si legge un giorno dopo il solstizio d’estate.',
   'notes.parameter.dayouEye': 'Come si conta l’occhio del 大遊 dàyóu.',
   'notes.parameter.leapMonth': 'Che cosa conta una nascita in un mese intercalare.',
   'notes.parameter.sihua': 'Quale tavola delle quattro trasformazioni.',
@@ -2745,6 +2753,8 @@ export const it: Record<MessageKey, string> = {
   'form.liuren.shehai': 'Quando più candidati guadano il danno (涉害 shèhài), la prima trasmissione la sceglie',
   'form.liuren.shehai.palace': 'il palazzo su cui ciascuno sta, e poi i domìni che incontra tornando a casa',
   'form.liuren.shehai.depth': 'il numero di domìni che ciascuno incontra tornando a casa, e poi il palazzo su cui sta',
+  'form.liuren.shehai.depthDay':
+    'il numero di domìni che ciascuno incontra tornando a casa, e poi il lato del giorno: le lezioni del tronco in un giorno yang e quelle del ramo in un giorno yin, come nel 《大六壬心鏡》 dàliùrénxīnjìng',
   'form.liuren.shehai.note': 'Cambia le tre trasmissioni al massimo su un quadro di 涉害 shèhài ogni cinque, e nient’altro sul quadro.',
   'form.liuren.shehaiFrom': 'Quando si contano i domìni del 涉害 shèhài, il palazzo su cui il candidato sta',
   'form.liuren.shehaiFrom.next': 'resta fuori, e il conto parte dal palazzo successivo',
@@ -2866,7 +2876,7 @@ export const it: Record<MessageKey, string> = {
   'cli.heading.taiyi': 'La tavola di Tai Yi del {year}',
   'cli.heading.taiyiDay': 'La tavola di Tai Yi del giorno {date}',
   'cli.field.taiyiDay': 'giorno',
-  'cli.field.taiyiDun': 'metà dell’anno',
+  'cli.field.taiyiDun': 'tavola letta',
   'cli.value.taiyiYang': 'yang, 陽遁 yángdùn',
   'cli.value.taiyiYin': 'yin, 陰遁 yīndùn',
   'cli.field.taiyiSui': 'anno',

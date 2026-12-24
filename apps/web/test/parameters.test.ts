@@ -270,6 +270,7 @@ describe('what a laid board stands on', () => {
       'geHost',
       'wenchangTaiyi',
       'ji',
+      'dayTable',
     ]);
     expect(inForce('taiyi', {}, {}).map(({ row }) => row.id)).toEqual([
       'yearBoundary',

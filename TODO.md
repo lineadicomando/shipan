@@ -34,14 +34,11 @@ the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-24
 
-**0.59.0** (phase 118) is tagged `v0.59.0` and is what https://shipan.it reads.
-`main` is ahead of the tag by documentation alone.
+**0.60.0** (phase 120) is tagged `v0.60.0` and is what https://shipan.it reads.
 
 ## What to do next, in the user's order
 
-1. **The shelf**: the arrivals of 2026-12-24 are read, and what they could build
-   waits on the user's word: `docs/open.md` § "Held on the user's word", «To be
-   put to the user». Two located sections are left: § "The shelf".
+1. **The shelf**: two located sections are left, `docs/open.md` § "The shelf".
 2. **The rest of the review**: `docs/open-errands.md`.
 3. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
    user wants it.
