@@ -1837,6 +1837,9 @@ under the naming of the spirits alone.
 | `system: yuejia` | 《奇門法竅》 | 論月奇法, the month's twenty years of each 元 enumerated and 「其飛布天地二盤之法與年奇同」; added 2026-11-08 |
 | `monthYuan: ziwu` | 《奇門遁甲統宗》, 《奇門法竅》 | the 統宗's 附月奇門起例, 「甲子至戊辰…為上[元]二十年用陰遁一局　己巳至癸酉…為中元二十年用陰遁四局　甲戌至戊寅…為下元二十年用陰遁七局」, 故宮 p. 20; the 法竅's 論月奇法 enumerating the same spans; added 2026-11-08 |
 | `monthYuan: yinshen` | 《遁甲演義》 | 「甲己遇四孟為上元。在一宮起甲子。甲己遇四仲為中元。在七宮起甲子。甲己遇四季為下元。在四宮起甲子」, on the 四庫 plate; added 2026-11-08 |
+| `monthYuan: yiqisi`, `monthTurn: jiazi` | 《月家奇門定局》 | the month's tables of 遁甲集成 第三冊, pp. 1182–1203: the three 局 stated before each 元 and laid under it, and 「康熙二十七年戊辰十一月甲子交二十八年己巳中元符頭」, p. 1187; added 2026-12-24 |
+| `dayRest: kan` | 《金函玉鏡奇門遁甲秘笈全書》, 《奇門遁甲統宗》, 《寶鏡圖》, 《日家奇門》 | the 定局's rows from 「甲子乙丑丙寅…休坎」; the 統宗's 「甲子日休門起坎一」; and both sets of tables; added 2026-12-24 |
+| `dayRest: siqi` | 《金函玉鏡奇門遁甲秘笈全書》 | 大八門逐日出行訣, 卷十八 pp. 372–373, six verses, with a second copy in 遁甲集成 第三冊 pp. 1218–1221; added 2026-12-24 |
 | `yearYuan: yisiqi` | 《遁甲演義》, 《奇門遁甲統宗》 | 「上元六十年以陰遁一局加之，中元六十年以陰遁四局加之，下元六十年以陰遁七局加之」, on the 四庫 plate; the 統宗's 附年奇門起例 in the same order, 故宮 p. 19; added 2026-11-05 |
 | `plate: fei`, `centreLodging: dunni` | 《奇門法竅》 | the earth plate carried whole and the gates carried over the eight, stated in 卷二 and 卷五, drawn on 36 boards and tabulated over 1080 hours, every printed board lodging 「中五寄艮」 under 陽 and 「中五寄坤」 under 陰; § "《奇門法竅》: the hour board flown whole, stated, drawn and tabulated"; added 2026-11-05 |
 | `gateSeats: eight`, `spiritRing: eight` | 《奇門法竅》 | 「陽遁休死傷杜開驚生景，順飛八宮，不入中五」 and 「八神不用飛宮」, 卷二 論直使 and 論八神, on every drawing of 卷五; added 2026-11-06 |
@@ -5869,9 +5872,16 @@ colophons say it: 「康熙二十七年戊辰十一月甲子交二十八年己�
 and 「癸酉年十一月甲子交甲戌年下元符頭」, p. 1195. So sixty months run from 甲子 to
 癸亥 whole. `monthYuanOf` takes the 元 from the year pillar, cut at 立春, and
 lays those two months on the 局 that is closing: two months in sixty, under
-either value. The 統宗 enumerates years and does not say where the first month
-of a five stands; the 演義's dated clause opens on a 十一月 甲子. Nothing was
-changed on this reading.
+any value. The 統宗 enumerates years and does not say where the first month
+of a five stands; the 演義's dated clause opens on a 十一月 甲子.
+
+**Both are laid since 2026-12-24, on the user's word.** The order is
+`monthYuan: yiqisi` and the turn is an axis of its own, `monthTurn: jiazi`,
+since an order of 局 and the month it begins on are two facts and either
+could be held without the other. The default stays `nianzhu`, the year
+pillar's, for which no text is named. The holder is 月家奇門定局, the heading of
+p. 1182. `test/yuejia.test.ts` holds the sixty years to the three sentences and
+the turn to the colophon of p. 1187.
 
 **九天 and 九地 are counted from two places in one work.** The month's entries
 and 上元's years count them from the palace the 直符 lands in, as the engine
@@ -6307,7 +6317,7 @@ The 定局 names no half of the year, so the engine counts the gates the same wa
 all year under it and runs only the stars back. The same work's next piece
 does divide the year, and differently from everybody:
 
-**大八門逐日出行訣, pp. 372–373, recorded and not computed.** Six verses, one to
+**大八門逐日出行訣, pp. 372–373, is `dayRest: siqi`.** Six verses, one to
 each four terms, each naming the palace 休門 stands in on eight groups of days.
 Read whole on 2026-12-24 in two copies: here, in the typeset edition, and as
 八門總訣逐日出行用 in the 《遁甲集成》 第三冊, series pp. 1218–1221 (PDF 102–103),
@@ -6335,8 +6345,10 @@ So the first row is the 定局's, and the other five are a rule of their own:
 neither `dayDun` as declared, which turns or keeps the direction and starts
 from two palaces at most, nor anything the table does. The verses place 休門
 and say nothing of how the seven behind it stand. Two copies settle the text
-and make one witness. Whether it becomes a value is the user's word, and it
-would be the start of the gates alone, since no verse speaks of the stars.
+and make one witness. It is laid since 2026-12-24, on the user's word, as a
+parameter of the gates alone, `dayRest`, since no verse speaks of the stars.
+`test/rijia.test.ts` holds it to the table above, on all sixty days of every
+term.
 
 **每日出行八門捷訣, p. 374**, is a fourth piece — 「甲乾丙辰戊子風，庚震壬坎起
 休門…此是居處真休門，每宮三日順排輪」 — keyed to stems rather than to the
@@ -7832,7 +7844,7 @@ nothing at all. They are the first entries under the `shensha` parameter of
 | 陽德 · 天馬 · 兵禁 | 「正月起戌，順行六陽辰」, 「正月起午，順行六陽辰」, 「正月起寅，逆行六陽辰」 | the six yang branches, never a yin one |
 | 土符 | enumerated, with 曹震圭's 「春三月歴巳酉丑……夏三月歴寅午戌」 | the month, one branch |
 | 月煞 | 「正月起丑，逆行四季」, and the 按: 「在嵗為嵗煞，在月為月煞，無二義也」 | the year god's own rule, read on the month |
-| 地囊 | enumerated: 「正月庚子庚午，二月癸未癸丑，三月甲子甲寅……」 | two whole day pillars to a month |
+| 地囊 | the 按's corrected list, from the 納甲 of the season's three trigrams: 「正月庚子庚午，二月乙未癸丑，三月甲子壬午……」 | two whole day pillars to a month |
 | 月害 | 「正月起巳，逆行十二辰」, and 曹震圭's 六害 reading | the 六害 of the month's branch |
 | 天吏 | 「正月起酉，逆行四仲」, and 「三合五行死氣之位」 | the 死 of the month's triad |
 | 四絕 | 「四立前一辰也」 | **calendrical**: the eve of each 立 |
@@ -7851,14 +7863,14 @@ rule on every one of 3 650 days, which settles it from outside the text.
 and the 成 day — two clauses of 建除, which this layer already computes. All
 twelve of 歴例's branches fall out.
 
-**Its valence is the one the 協紀 overrules.** The engine carries `xiong`,
-after the 《樞要歷》's 「其日忌臨民、訴訟」. The 按 under it, p. 124 of the 華齡
+**Its valence is the 協紀's own, `ji`, and not the one it overrules.** The
+《樞要歷》 has 「其日忌臨民、訴訟」. The 按 under it, p. 124 of the 華齡
 typesetting, says 「其義尤吉」 and 「是宜為臨民受訟之吉占。乃《樞要歷》以為忌者，
 蓋誤也」; the memorial, p. 7, asks that it be made a 吉 day, the 《通書》 and
 《萬年書》 having it 凶 by mistake; and 卷四's 按 under 死氣 traces the mistake
 to a year's bearing read on a day. `lunar-javascript` lists it among the 吉神.
-Read 2026-12-24. The day it falls on is right and its weight is not; the
-change waits with 地囊's.
+Read 2026-12-24, and the engine, which had carried it `xiong`, carries `ji`
+since that day on the user's word.
 
 **Most of these are stated twice, and the second statement is the check.** 六合
 is walked — 「正月在亥，逆行十二辰」 — and also named, 「月建與月將相合也」; 大時
@@ -7900,7 +7912,7 @@ sentence is 宜忌 — 「其日忌修造倉庫出入貨財」 — and does not 
 | 月害 | 3 650 / 3 650 | **100 %** |
 | 天吏 | 3 644 / 3 650 | 99.84 % |
 | 隂德 · 陽德 | ~3 625 / 3 650 | 99.3 % |
-| 地囊 | 3 462 / 3 650 | **94.85 %**, the weakest here |
+| 地囊 | 3 650 / 3 650 | **100 %**, on the 按's list; the 歷例's gave 94.8 % |
 
 **Three of the twenty-eight have no runnable reference, and they are not in one
 position.** `lunar-javascript` carries no 兵禁, no 四絕 and no 四離, so no
@@ -7924,14 +7936,13 @@ does not carry; it rests on 「正月起寅，逆行六陽辰」 and on nothing 
 An agreement percentage against a reference that lacks the entry is not an
 agreement percentage, and the number is withheld rather than quoted.
 
-**地囊 caught an error of this file's own, and keeps a real disagreement.** The
+**地囊 caught two errors of this file's own.** The
 first implementation matched the day against a *run* of the month's two pillars
 as one string, so `辛未辛酉` matched `未辛` — a day the source never names. That
-is fixed. What remains is 94.85 %, the weakest agreement in the layer, and it is
-a genuine divergence: the reference marks 地囊 on more days than the enumeration
-gives, which suggests a longer table than 卷六 prints. Recorded, not tuned.
+is fixed. What remained was the weakest agreement in the layer, 94.8 %, and it
+was the list and not the reference.
 
-**What parts them is that the engine ships the table the 協紀 corrects.** Read
+**The engine had shipped the table the 協紀 corrects.** Read
 2026-12-24 on the page of the 華齡 typesetting, 卷六 p. 143, and in the
 memorial at the head of the book, p. 7. 卷六 prints the 歷例's list first and
 then its own 按:
@@ -7952,12 +7963,11 @@ serves twice, and states the result whole:
 
 The memorial gives the same list, with 戊寅 for 九月's 辛未, a slip its own
 「外卦初爻」 of 巽 corrects. Against `lunar-javascript` over 3 650 days from
-2000-01-01 this table agrees on **3 650**, where the shipped one agrees on
-3 459. So `shensha: xieji`, declared as what the 協紀 ratifies, carries here a
-list the 協紀 calls a corrupt copy. The fix moves what an address answers and
-waits with the other decisions (`docs/open.md` § "Held on the user's word").
+2000-01-01 this table agrees on **3 650**, where the 歷例's agrees on 3 459.
+`shensha: xieji` is declared as what the 協紀 ratifies, so the 按's list is
+what it lays, since 2026-12-24 on the user's word.
 The commentary of 卷三–卷六 was swept through the OCR layer for 訛, 誤, 謬 and
-改正 the same day: of what ships, 臨日 is the only other entry it corrects.
+改正 the same day: 臨日 is the only other entry carried here that it corrects.
 The sweep locates and is no negative.
 | 九空 · 五合 | 3 645 / 3 650 | 99.86 % |
 | 解神 | 3 637 / 3 650 | 99.64 % |
@@ -9743,8 +9753,11 @@ shoushi`.
 | `qixian: ri` | 《星度指南》 | 起大限法 and the 丙戌 case, counting three days to a year from the 中氣 with ten added |
 | `gong: ci` | 《星學大成》, 《張果星宗》 | the 授時 宿度過宮 wheel, printed in both and read on the plate in both, eight cells agreeing to the 秒; each work opens the limits on it |
 
-**Not yet attributed.** `luohou: ascending` is computed and is put on 湯若望
-and the 時憲曆 with no text on the shelf named for it. `minggong: yuejiang` is
+**Reported and not held.** `luohou: ascending`: the memorials at the head of
+the 《協紀辨方書》, 1740, report that the 《新法算書》 and the 時憲書 lay it so and
+ask that it be undone (`reportedBy`, since 2026-12-24).
+
+**Not yet attributed.** `minggong: yuejiang` is
 quoted — 「以生時加在太陽所在之宮，順數至卯，即是命宮」 — from «the texts»,
 unnamed; since 2026-10-08 it has a text, 《星學大成》卷三 起立命, which is
 declared its holder. `gong: zhongqi` has no text named on this board at all and gains a

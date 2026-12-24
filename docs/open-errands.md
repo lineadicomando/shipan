@@ -37,8 +37,7 @@ register 2026-10-31, 2026-11-05 and 2026-11-06.
 
 - 六壬: 無親, which the 精解 names, closed as unnamed; no row for the
   direction of the generals, the 遁干, or 無依, 自任, 自信, 虎視, 冬蛇掩目.
-- 曆注: 臨日 and 地囊 against the 協紀's own 按, read and waiting
-  (`docs/open-recorded.md`); 十二神 at rung 4 on a
+- 曆注: 十二神 at rung 4 on a
   7 300-day check; the 神煞 row still says seven; 宜忌 refused with no
   entry in `docs/refusals.md`.
 - 八字: yin-stem 長生 is a school (任鐵樵) the prompt does not sign;
@@ -50,9 +49,7 @@ register 2026-10-31, 2026-11-05 and 2026-11-06.
   `docs/sources.md`'s table, which `plate: fei`, `gateSeats` and `spiritRing`
   now compute; the 十干克應 row (a second witness asked for, 70 for
   67).
-- 七政: `luohou: ascending` with no row and no `heldBy`, the 協紀's memorials
-  a report of it since 2026-12-24; the 三辰通載
-  described two ways; `minggong: yuejiang`'s 三命通會 lays on the month's
+- 七政: the 三辰通載 described two ways; `minggong: yuejiang`'s 三命通會 lays on the month's
   palace and would part from the Sun's under `gong: ci`.
 - 太乙: no row for 陽宮/陰宮; 《齊書》 likely 《南齊書》; kintaiyi (MIT)
   exists against `docs/agent-prompt.md`'s «nothing open computes this
@@ -77,7 +74,9 @@ the one work here printing an element by a day star, prints its gate's:
 
 Read by nobody but their writer, both catalogs, none blocking; older ones and
 the glosses are in `docs/history/roadmap-2026-11-08-phase105.md` and the
-roadmaps before it. Phase 104 (2026-11-08): `form.qimen.system.yuejia`,
+roadmaps before it. Phase 107 (2026-12-24): `form.qimen.dayRest`,
+`form.qimen.monthTurn` and `form.qimen.monthYuan.yiqisi` with their values and
+notes, `form.qimen.dayDun.note`, `label.shensha.linri`. Phase 104 (2026-11-08): `form.qimen.system.yuejia`,
 `form.qimen.system.bar.yuejia`, the month's sentence in
 `form.qimen.system.note`, `form.qimen.monthYuan` and its values and note,
 `notes.parameter.monthYuan`, `cli.heading.qimenMonth`, `cli.field.monthPillar`,

@@ -993,7 +993,7 @@ export const it: Record<MessageKey, string> = {
 
 
   'label.shensha.sanhe': 'l’unione triplice',
-  'label.shensha.linri': 'il giorno che sovrasta',
+  'label.shensha.linri': 'il giorno che presiede',
   'label.shensha.liuhe': 'l’unione sestuplice',
   'label.shensha.dashi': 'la grande ora',
   'label.shensha.youhuo': 'la sventura errante',
@@ -1669,8 +1669,15 @@ export const it: Record<MessageKey, string> = {
     'si divide a 冬至 dōngzhì e a 夏至 xiàzhì in una metà yang e una metà yin, come nel 《金函玉鏡奇門遁甲秘笈全書》 jīnhányùjìngqíméndùnjiǎmìjíquánshū',
   'form.qimen.dayDun.yang':
     'non si divide, e ogni giorno si posa come un giorno yang, come prescrive il 《奇門遁甲統宗》 qíméndùnjiǎtǒngzōng e come sono le sessanta tavole del 《寶鏡圖》 bǎojìngtú',
+  'form.qimen.dayRest': 'Da un giorno 甲子 jiǎzǐ, il conto di 休門 xiūmén si apre',
+  'form.qimen.dayRest.kan':
+    'dal palazzo di 坎 kǎn, come nel 《金函玉鏡奇門遁甲秘笈全書》 jīnhányùjìngqíméndùnjiǎmìjíquánshū e nel 《奇門遁甲統宗》 qíméndùnjiǎtǒngzōng',
+  'form.qimen.dayRest.siqi':
+    'da un palazzo che cambia ogni quattro termini solari, come nelle strofe 大八門逐日出行訣 dàbāménzhúrìchūxíngjué',
+  'form.qimen.dayRest.note':
+    'La tavola del giorno tiene 休門 xiūmén su un palazzo per tre giorni e riprende il conto da capo a ogni giorno 甲子 jiǎzǐ. Con la prima lettura il conto si apre da 坎 kǎn; quando le altre sette porte girano e l’anno è diviso, la metà yin lo apre da 離 lí e lo percorre all’indietro. Le strofe dividono invece l’anno in sei parti. Da 冬至 dōngzhì il conto si apre da 坎 kǎn, poi da 兌 duì, poi da 巽 xùn; da 夏至 xiàzhì si apre da 離 lí, poi da 震 zhèn, poi da 乾 qián; e procede sempre in avanti. Le strofe danno il posto della sola 休門 xiūmén: le altre sette porte la seguono secondo la scelta fatta sopra. Le nove stelle restano dove sono.',
   'form.qimen.dayDun.note':
-    'Nella metà yang le nove stelle avanzano di un palazzo ogni giorno, e nella metà yin arretrano di un palazzo. Con la prima lettura la tavola di un giorno dipende quindi dalla stagione oltre che dal giorno. Con la seconda lettura dipende solo dal giorno, e ciascuno dei sessanta giorni ha una sola tavola per tutto l’anno.',
+    'Nella metà yang le nove stelle avanzano di un palazzo ogni giorno, e nella metà yin arretrano di un palazzo. Con la prima lettura la tavola di un giorno dipende quindi dalla stagione oltre che dal giorno. Con la seconda lettura le stelle dipendono solo dal giorno, e ciascuno dei sessanta giorni ha una sola tavola per tutto l’anno, a meno che le porte si aprano secondo i termini solari.',
   'form.qimen.yearYuan': 'I tre periodi di sessant’anni di una tavola dell’anno prendono',
   'form.qimen.yearYuan.yisiqi':
     'le tavole 1, 4 e 7, come le danno il 《遁甲演義》 dùnjiǎ yǎnyì e il 《奇門遁甲統宗》 qíméndùnjiǎtǒngzōng',
@@ -1683,8 +1690,17 @@ export const it: Record<MessageKey, string> = {
     'la tavola 1 quando si aprono su un anno di 子 zǐ, 午 wǔ, 卯 mǎo o 酉 yǒu, la tavola 4 su un anno di 寅 yín, 申 shēn, 巳 sì o 亥 hài, e la tavola 7 su un anno di 辰 chén, 戌 xū, 丑 chǒu o 未 wèi, come le danno il 《奇門遁甲統宗》 qíméndùnjiǎtǒngzōng e il 《奇門法竅》 qíménfǎqiào',
   'form.qimen.monthYuan.yinshen':
     'la tavola 1 quando si aprono su un anno di 寅 yín, 申 shēn, 巳 sì o 亥 hài, la tavola 7 su un anno di 子 zǐ, 午 wǔ, 卯 mǎo o 酉 yǒu, e la tavola 4 su un anno di 辰 chén, 戌 xū, 丑 chǒu o 未 wèi, come le dà il 《遁甲演義》 dùnjiǎ yǎnyì',
+  'form.qimen.monthYuan.yiqisi':
+    'la tavola 1 quando si aprono su un anno di 子 zǐ, 午 wǔ, 卯 mǎo o 酉 yǒu, la tavola 7 su un anno di 寅 yín, 申 shēn, 巳 sì o 亥 hài, e la tavola 4 su un anno di 辰 chén, 戌 xū, 丑 chǒu o 未 wèi, come le danno le tabelle 月家奇門定局 yuèjiāqíméndìngjú del 遁甲集成 dùnjiǎ jíchéng',
   'form.qimen.monthYuan.note':
-    'Una tavola del mese conta gli anni in periodi di cinque, sessanta mesi ciascuno, e ogni periodo si apre su un anno il cui tronco è 甲 jiǎ o 己 jǐ. Il ramo di quell’anno d’apertura decide quale tavola prendono i cinque anni. Ciascuna lettura dà a ciascun gruppo di quattro rami una tavola diversa da quella dell’altra lettura, quindi le due letture non posano mai la stessa tavola del mese.',
+    'Una tavola del mese conta gli anni in periodi di cinque, sessanta mesi ciascuno, e ogni periodo si apre su un anno il cui tronco è 甲 jiǎ o 己 jǐ. Il ramo di quell’anno d’apertura decide quale tavola prendono i cinque anni. Le prime due letture non posano mai la stessa tavola del mese. La terza coincide con la prima quando l’anno d’apertura è di 子 zǐ, 午 wǔ, 卯 mǎo o 酉 yǒu, e con la seconda quando è di 辰 chén, 戌 xū, 丑 chǒu o 未 wèi.',
+  'form.qimen.monthTurn': 'Un periodo di cinque anni lascia il posto al successivo',
+  'form.qimen.monthTurn.nianzhu':
+    'insieme al pilastro dell’anno, a 立春 lìchūn se l’inizio dell’anno non viene spostato',
+  'form.qimen.monthTurn.jiazi':
+    'al mese 甲子 jiǎzǐ, come nelle tabelle 月家奇門定局 yuèjiāqíméndìngjú del 遁甲集成 dùnjiǎ jíchéng',
+  'form.qimen.monthTurn.note':
+    'Cinque anni contengono sessanta mesi, e il primo dei sessanta nomi, 甲子 jiǎzǐ, cade a dicembre, circa due mesi prima di 立春 lìchūn. Con la prima lettura quel mese e il successivo, 乙丑 yǐchǒu, appartengono ancora ai cinque anni che si chiudono. Con la seconda lettura appartengono già ai cinque che seguono, e un periodo percorre in ordine tutti e sessanta i nomi. Le due letture posano tavole diverse in quei due mesi su sessanta e la stessa tavola negli altri.',
   'form.qimen.earth': 'La stagione della terra è',
   'form.qimen.earth.quarters': 'l’intero mese che chiude ciascuna stagione',
   'form.qimen.earth.eighteen':
@@ -2042,10 +2058,14 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.dayGates':
     'Come le altre sette porte seguono 休門 xiūmén su una tavola del giorno.',
   'notes.parameter.dayDun': 'Dove l’anno di una tavola del giorno si divide nelle sue due metà.',
+  'notes.parameter.dayRest':
+    'Da quale palazzo si apre il conto di 休門 xiūmén su una tavola del giorno.',
   'notes.parameter.yearYuan':
     'Quale tavola prende ciascun periodo di sessant’anni di una tavola dell’anno.',
   'notes.parameter.monthYuan':
     'Quale tavola prendono i cinque anni in cui cade una tavola del mese.',
+  'notes.parameter.monthTurn':
+    'Dove, in una tavola del mese, un periodo di cinque anni lascia il posto al successivo.',
   'notes.parameter.trueSolarTime':
     'Se l’ora dell’orologio venga corretta sul Sole del luogo.',
   'notes.parameter.yearBoundary': 'Dove comincia l’anno contato.',

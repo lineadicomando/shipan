@@ -1027,7 +1027,7 @@ export const en = {
 
 
   'label.shensha.sanhe': 'the threefold union',
-  'label.shensha.linri': 'the overbearing day',
+  'label.shensha.linri': 'the presiding day',
   'label.shensha.liuhe': 'the sixfold union',
   'label.shensha.dashi': 'the great hour',
   'label.shensha.youhuo': 'the roving misfortune',
@@ -1810,8 +1810,15 @@ export const en = {
     'divides at 冬至 dōngzhì and 夏至 xiàzhì into a yang half and a yin half, as 《金函玉鏡奇門遁甲秘笈全書》 jīnhányùjìngqíméndùnjiǎmìjíquánshū has it',
   'form.qimen.dayDun.yang':
     'does not divide, and every day is laid as a yang day, as 《奇門遁甲統宗》 qíméndùnjiǎtǒngzōng states and as the sixty boards of 《寶鏡圖》 bǎojìngtú are',
+  'form.qimen.dayRest': 'From a 甲子 jiǎzǐ day, the count of 休門 xiūmén opens at',
+  'form.qimen.dayRest.kan':
+    'the palace of 坎 kǎn, as 《金函玉鏡奇門遁甲秘笈全書》 jīnhányùjìngqíméndùnjiǎmìjíquánshū and 《奇門遁甲統宗》 qíméndùnjiǎtǒngzōng have it',
+  'form.qimen.dayRest.siqi':
+    'a palace that changes every four solar terms, as the verses 大八門逐日出行訣 dàbāménzhúrìchūxíngjué have it',
+  'form.qimen.dayRest.note':
+    'The day board keeps 休門 xiūmén on one palace for three days, and takes the count up again on every 甲子 jiǎzǐ day. Under the first reading the count opens at 坎 kǎn; where the seven other gates turn and the year is divided, the yin half opens it at 離 lí and runs it back. The verses divide the year into six parts instead. From 冬至 dōngzhì the count opens at 坎 kǎn, then at 兌 duì, then at 巽 xùn; from 夏至 xiàzhì it opens at 離 lí, then at 震 zhèn, then at 乾 qián; and it always runs forward. They say where 休門 xiūmén stands and nothing of the other seven gates, which follow it by the choice above. The nine stars stay where they were.',
   'form.qimen.dayDun.note':
-    'In the yang half the nine stars move one palace on each day, and in the yin half they move one palace back. Under the first reading the board of a day therefore depends on the season as well as on the day. Under the second reading the board depends on the day alone, so each of the sixty days has one board all year.',
+    'In the yang half the nine stars move one palace on each day, and in the yin half they move one palace back. Under the first reading the board of a day therefore depends on the season as well as on the day. Under the second reading the stars depend on the day alone, and each of the sixty days has one board all year, unless the gates are opened by the solar terms.',
   'form.qimen.yearYuan': 'The three sixty-year periods of a board of the year take',
   'form.qimen.yearYuan.yisiqi':
     'boards 1, 4 and 7, as 《遁甲演義》 dùnjiǎ yǎnyì and 《奇門遁甲統宗》 qíméndùnjiǎtǒngzōng give them',
@@ -1824,8 +1831,16 @@ export const en = {
     'board 1 when they open on a year of 子 zǐ, 午 wǔ, 卯 mǎo or 酉 yǒu, board 4 on a year of 寅 yín, 申 shēn, 巳 sì or 亥 hài, and board 7 on a year of 辰 chén, 戌 xū, 丑 chǒu or 未 wèi, as 《奇門遁甲統宗》 qíméndùnjiǎtǒngzōng and 《奇門法竅》 qíménfǎqiào give them',
   'form.qimen.monthYuan.yinshen':
     'board 1 when they open on a year of 寅 yín, 申 shēn, 巳 sì or 亥 hài, board 7 on a year of 子 zǐ, 午 wǔ, 卯 mǎo or 酉 yǒu, and board 4 on a year of 辰 chén, 戌 xū, 丑 chǒu or 未 wèi, as 《遁甲演義》 dùnjiǎ yǎnyì gives them',
+  'form.qimen.monthYuan.yiqisi':
+    'board 1 when they open on a year of 子 zǐ, 午 wǔ, 卯 mǎo or 酉 yǒu, board 7 on a year of 寅 yín, 申 shēn, 巳 sì or 亥 hài, and board 4 on a year of 辰 chén, 戌 xū, 丑 chǒu or 未 wèi, as the 月家奇門定局 yuèjiāqíméndìngjú tables of 遁甲集成 dùnjiǎ jíchéng give them',
   'form.qimen.monthYuan.note':
-    'A board of the month counts the years in periods of five, sixty months each, and every period opens on a year whose stem is 甲 jiǎ or 己 jǐ. The branch of that opening year decides which board the five years take. Each reading gives each group of four branches a different board from the other reading, so the two readings never lay the same board of the month.',
+    'A board of the month counts the years in periods of five, sixty months each, and every period opens on a year whose stem is 甲 jiǎ or 己 jǐ. The branch of that opening year decides which board the five years take. The first two readings never lay the same board of the month. The third agrees with the first where the opening year is one of 子 zǐ, 午 wǔ, 卯 mǎo or 酉 yǒu, and with the second where it is one of 辰 chén, 戌 xū, 丑 chǒu or 未 wèi.',
+  'form.qimen.monthTurn': 'One period of five years gives way to the next',
+  'form.qimen.monthTurn.nianzhu': 'with the year pillar, at 立春 lìchūn unless the start of the year is moved',
+  'form.qimen.monthTurn.jiazi':
+    'at the 甲子 jiǎzǐ month, as the 月家奇門定局 yuèjiāqíméndìngjú tables of 遁甲集成 dùnjiǎ jíchéng lay it',
+  'form.qimen.monthTurn.note':
+    'Five years hold sixty months, and the first of the sixty by name, 甲子 jiǎzǐ, falls in December, about two months before 立春 lìchūn. Under the first reading that month and the next, 乙丑 yǐchǒu, still belong to the five years that are closing. Under the second reading they already belong to the five that follow, so a period runs through the sixty names in order. The two readings lay different boards in those two months of every sixty and the same board in the others.',
   'form.qimen.earth': 'The season of earth is',
   'form.qimen.earth.quarters': 'the whole of each month that closes a season',
   'form.qimen.earth.eighteen':
@@ -2299,10 +2314,14 @@ export const en = {
   'notes.parameter.dayGates':
     'How the seven other gates follow 休門 xiūmén on a board of the day.',
   'notes.parameter.dayDun': 'Where the year of a board of the day divides into its two halves.',
+  'notes.parameter.dayRest':
+    'Which palace the count of 休門 xiūmén opens from on a board of the day.',
   'notes.parameter.yearYuan':
     'Which board each sixty-year period of a board of the year takes.',
   'notes.parameter.monthYuan':
     'Which board the five years a board of the month falls in take.',
+  'notes.parameter.monthTurn':
+    'Where one period of five years gives way to the next on a board of the month.',
   'notes.parameter.trueSolarTime': 'Whether clock time is corrected to the Sun at the place.',
   'notes.parameter.yearBoundary': 'Where the counted year begins.',
   'notes.parameter.dayBoundary': 'Where the day turns over.',

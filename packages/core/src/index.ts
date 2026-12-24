@@ -485,6 +485,7 @@ export {
   computeMonthChart,
   computeYearChart,
   monthYuanOf,
+  monthYearOf,
   pillarYear,
   yearYuanOf,
   type MonthChart,

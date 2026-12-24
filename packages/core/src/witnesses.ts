@@ -162,6 +162,14 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '年家奇門定局', pinyin: 'niánjiāqíméndìngjú' },
   },
+  /**
+   * 月家奇門定局, the month's tables in the same leaves of 遁甲集成 第三冊, headed
+   * so at p. 1182. Attributed to nobody, as the year's are.
+   */
+  yuejiadingju: {
+    kind: 'transmitted',
+    name: { hanzi: '月家奇門定局', pinyin: 'yuèjiāqíméndìngjú' },
+  },
   /** 楊維德's 《遁甲符應經》, which works the lodging at 坤 in both dun and buries 丁 with 丙. */
   fuyingjing: {
     kind: 'transmitted',

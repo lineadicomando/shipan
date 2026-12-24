@@ -319,7 +319,9 @@ Each step names the engine parameter, or says "not modelled".
       as well as 寶鏡圖's practice. The 統宗's 又法日奇門起例 divides a
       different day board: sixty-day 局 of the hour board's stems and stars,
       陽 一七四 and 陰 九三六 (二 in the 統宗's prints), laid 「法亦同於年奇」,
-      which is recorded and not computed.
+      which is recorded and not computed. `dayRest: siqi` opens 休門 at a
+      palace for every four terms, 坎 兌 巽 · 離 震 乾, always forward: the
+      金函玉鏡's 大八門逐日出行訣, which places 休門 alone.
     - `nianjia` is built (2026-11-05): the 時家 procedure on the year
       pillar, 陰遁 always, `computeYearChart`. `yearYuan` takes the three 元
       on 一四七 (`yisiqi`, the 演義 and the 統宗) or 一七四 (`yiqisi`, 遁甲集成
@@ -332,9 +334,9 @@ Each step names the engine parameter, or says "not modelled".
       統宗's order (`ziwu`, 子午卯酉 一 · 寅申巳亥 四 · 辰戌丑未 七, with the
       法竅) or the 演義's (`yinshen`, 寅申巳亥 一 · 子午卯酉 七 · 辰戌丑未 四);
       the 統宗's rule by the month pillar (`yuejian`) names no 局 and is
-      refused. A third order, 子午卯酉 一 · 寅申巳亥 七 · 辰戌丑未 四, turning at
-      the 甲子 month and not at 立春, is laid in 遁甲集成 第三冊 (read
-      2026-12-24) and is recorded, not computed. Both holders **turn** the
+      refused. `yiqisi` is the third order, 子午卯酉 一 · 寅申巳亥 七 · 辰戌丑未
+      四, the 月家奇門定局's in 遁甲集成 第三冊, which also turns the five years
+      at the 甲子 month and not at 立春: `monthTurn: jiazi`, its own axis. Both holders **turn** the
       heaven plate on the year and the month (「逐年干轉」, 「即以天盤直符加之」,
       read on the plate 2026-11-05), so `plate` is separate from `system`. Of
       the families only the 日家 flies its stars.

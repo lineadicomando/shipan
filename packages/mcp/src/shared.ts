@@ -286,7 +286,7 @@ export const qimenSchema = {
     .enum(['shijia', 'rijia', 'yuejia', 'nianjia'])
     .optional()
     .describe(
-      'Which family of Qi Men board, and each is a board of its own. Default shijia, the board of the hour: a plate of stems, nine stars, eight gates and eight spirits, and everything else this tool describes. rijia is the board of the day: eight gates and nine stars of its own, the first of them taiyi, with no stems, no chief and no spirits. It is laid off the day pillar and the season alone, so every hour of one day has the same one; beside it come the twelve hours of that day, each with the god it treads and what the stem of the day puts on it — the Heavenly Noble, the road cut off, the hour that does not meet, the spirit of joy and its bearing — which are names from the almanac and order no hour above another. The board reads day_gates and day_dun and none of method, plate, spirits, spirit_seat, spirit_phase, centre_lodging, earth, earth_plate, centre_travel or centre_stem. nianjia is the board of the year: the board of the hour laid on the year pillar, always in the yin half, its ju taken from the sixty-year period the year stands in. It has the two plates of stems, nine stars, eight gates and eight spirits, and no strengths, no configurations, no post horses and no birth. It reads year_yuan and, of the hour board\'s, centre_lodging (kun, dun or dunni), centre_travel, centre_stem, spirits and spirit_phase. yuejia is the board of the month: the same procedure laid on the month pillar, cut at the solar terms that open the months, its ju taken from the five years, opened by a jia or ji year, that the month falls in. It carries what the board of the year carries and reads month_yuan where that reads year_yuan. The answer has a different shape under each.',
+      'Which family of Qi Men board, and each is a board of its own. Default shijia, the board of the hour: a plate of stems, nine stars, eight gates and eight spirits, and everything else this tool describes. rijia is the board of the day: eight gates and nine stars of its own, the first of them taiyi, with no stems, no chief and no spirits. It is laid off the day pillar and the season alone, so every hour of one day has the same one; beside it come the twelve hours of that day, each with the god it treads and what the stem of the day puts on it — the Heavenly Noble, the road cut off, the hour that does not meet, the spirit of joy and its bearing — which are names from the almanac and order no hour above another. The board reads day_gates, day_dun and day_rest and none of method, plate, spirits, spirit_seat, spirit_phase, centre_lodging, earth, earth_plate, centre_travel or centre_stem. nianjia is the board of the year: the board of the hour laid on the year pillar, always in the yin half, its ju taken from the sixty-year period the year stands in. It has the two plates of stems, nine stars, eight gates and eight spirits, and no strengths, no configurations, no post horses and no birth. It reads year_yuan and, of the hour board\'s, centre_lodging (kun, dun or dunni), centre_travel, centre_stem, spirits and spirit_phase. yuejia is the board of the month: the same procedure laid on the month pillar, cut at the solar terms that open the months, its ju taken from the five years, opened by a jia or ji year, that the month falls in. It carries what the board of the year carries and reads month_yuan and month_turn where that reads year_yuan. The answer has a different shape under each.',
     ),
   day_gates: z
     .enum(['fei', 'zhuan', 'shun'])
@@ -300,6 +300,12 @@ export const qimenSchema = {
     .describe(
       'Under system rijia only: where the year of a board of the day divides into its yang and yin halves. Default solstice: at the winter and summer solstices, and the yin half counts the stars (and the turned gates) the other way. yang: the year is not divided, and every day is laid with the yang count, one board to each day of the sixty all year, as the Qimen Dunjia Tongzong states and the Baojing Tu prints them.',
     ),
+  day_rest: z
+    .enum(['kan', 'siqi'])
+    .optional()
+    .describe(
+      'Under system rijia only: the palace the count of xiumen opens from on a jiazi day. Default kan: palace 1, all year under day_gates fei; under zhuan and shun the yin half opens it at palace 9 and runs back, unless day_dun is yang. siqi: a palace for every four solar terms, 1, 7 and 4 from the winter solstice and 9, 3 and 6 from the summer solstice, counted forward all year, as the six travel verses of the Jinhan Yujing Qimen Dunjia Miji Quanshu give it. The verses place xiumen alone, so the seven other gates follow it as day_gates says; the stars do not move with this.',
+    ),
   year_yuan: z
     .enum(['yisiqi', 'yiqisi'])
     .optional()
@@ -307,10 +313,16 @@ export const qimenSchema = {
       'Under system nianjia only: which ju each sixty-year period of a board of the year takes, the round of a hundred and eighty years opening an upper period in 1684. Default yisiqi: the upper, middle and lower periods on yin boards 1, 4 and 7, as the Dunjia Yanyi and the Qimen Dunjia Tongzong give them. yiqisi: on 1, 7 and 4, as the Nianjia Qimen Dingju tables bound in the Dunjia Jicheng give them and the Yuding Qimen Daquan works 1648 on.',
     ),
   month_yuan: z
-    .enum(['ziwu', 'yinshen'])
+    .enum(['ziwu', 'yinshen', 'yiqisi'])
     .optional()
     .describe(
-      'Under system yuejia only: which ju the five years a board of the month falls in take, by the branch of the jia or ji year that opens them. Default ziwu: five years opened on zi, wu, mao or you take yin board 1, on yin, shen, si or hai board 4, on chen, xu, chou or wei board 7, as the Qimen Dunjia Tongzong and the Qimen Faqiao give them. yinshen: those opened on yin, shen, si or hai take board 1, on zi, wu, mao or you board 7, on chen, xu, chou or wei board 4, as the Dunjia Yanyi gives them. The two never lay the same board of the month. A third rule in the Tongzong, taking the period from the month pillar in both halves of the year, names no ju and is refused.',
+      'Under system yuejia only: which ju the five years a board of the month falls in take, by the branch of the jia or ji year that opens them. Default ziwu: five years opened on zi, wu, mao or you take yin board 1, on yin, shen, si or hai board 4, on chen, xu, chou or wei board 7, as the Qimen Dunjia Tongzong and the Qimen Faqiao give them. yinshen: those opened on yin, shen, si or hai take board 1, on zi, wu, mao or you board 7, on chen, xu, chou or wei board 4, as the Dunjia Yanyi gives them. Those two never lay the same board of the month. yiqisi: five years opened on zi, wu, mao or you take board 1, on yin, shen, si or hai board 7, on chen, xu, chou or wei board 4, as the month tables in the third volume of the Dunjia Jicheng lay them. Another rule in the Tongzong, taking the period from the month pillar in both halves of the year, names no ju and is refused.',
+    ),
+  month_turn: z
+    .enum(['nianzhu', 'jiazi'])
+    .optional()
+    .describe(
+      'Under system yuejia only: where one period of five years gives way to the next. Default nianzhu: with the year pillar, at lichun unless year_boundary moves it. jiazi: at the jiazi month, the eleventh of the last of the five years, so that sixty months run whole from jiazi to guihai, as the month tables in the third volume of the Dunjia Jicheng lay them. The two part on two months in every sixty, jiazi and yichou.',
     ),
   centre_lodging: z
     .enum(['kun', 'dun', 'dunni', 'bajie', 'siyu'])
@@ -401,8 +413,10 @@ interface RawInput {
   system?: 'shijia' | 'rijia' | 'yuejia' | 'nianjia' | undefined;
   day_gates?: 'fei' | 'zhuan' | 'shun' | undefined;
   day_dun?: 'solstice' | 'yang' | undefined;
+  day_rest?: 'kan' | 'siqi' | undefined;
   year_yuan?: 'yisiqi' | 'yiqisi' | undefined;
-  month_yuan?: 'ziwu' | 'yinshen' | undefined;
+  month_yuan?: 'ziwu' | 'yinshen' | 'yiqisi' | undefined;
+  month_turn?: 'nianzhu' | 'jiazi' | undefined;
   centre_lodging?: 'kun' | 'dun' | 'dunni' | 'bajie' | 'siyu' | undefined;
   earth?: 'quarters' | 'eighteen' | undefined;
   earth_plate?: 'yuan' | 'xun' | undefined;
@@ -461,8 +475,10 @@ export function resolveInput(raw: RawInput, context: ToolContext): ResolvedInput
       system: raw.system,
       dayGates: raw.day_gates,
       dayDun: raw.day_dun,
+      dayRest: raw.day_rest,
       yearYuan: raw.year_yuan,
       monthYuan: raw.month_yuan,
+      monthTurn: raw.month_turn,
       centreLodging: raw.centre_lodging,
       earth: raw.earth,
       earthPlate: raw.earth_plate,
@@ -492,8 +508,10 @@ export function resolveInput(raw: RawInput, context: ToolContext): ResolvedInput
   if (raw.system) options.system = raw.system;
   if (raw.day_gates) options.dayGates = raw.day_gates;
   if (raw.day_dun) options.dayDun = raw.day_dun;
+  if (raw.day_rest) options.dayRest = raw.day_rest;
   if (raw.year_yuan) options.yearYuan = raw.year_yuan;
   if (raw.month_yuan) options.monthYuan = raw.month_yuan;
+  if (raw.month_turn) options.monthTurn = raw.month_turn;
   if (raw.centre_lodging) options.centreLodging = raw.centre_lodging;
   if (raw.earth) options.earth = raw.earth;
   if (raw.earth_plate) options.earthPlate = raw.earth_plate;

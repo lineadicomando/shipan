@@ -70,6 +70,34 @@ export function restPalace(dayIndex: number, yang: boolean): number {
 }
 
 /**
+ * Where 休門 opens at 甲子 under `dayRest: siqi`, by the term in force, 冬至
+ * first: four terms to a palace.
+ */
+const OPENS_BY_TERM: readonly { opens: number; terms: readonly string[] }[] = [
+  { opens: 1, terms: ['dongzhi', 'xiaohan', 'dahan', 'lichun'] },
+  { opens: 7, terms: ['yushui', 'jingzhe', 'chunfen', 'qingming'] },
+  { opens: 4, terms: ['guyu', 'lixia', 'xiaoman', 'mangzhong'] },
+  { opens: 9, terms: ['xiazhi', 'xiaoshu', 'dashu', 'liqiu'] },
+  { opens: 3, terms: ['chushu', 'bailu', 'qiufen', 'hanlu'] },
+  { opens: 6, terms: ['shuangjiang', 'lidong', 'xiaoxue', 'daxue'] },
+];
+
+/**
+ * The palace 休門 stands in on a day, opened by the term: `dayRest: siqi`.
+ *
+ * 大八門逐日出行訣 has six verses, one to every four terms, each naming the
+ * palace of the eight runs of three days. Every one goes forward through the
+ * eight palaces in the order of their numbers, in the yin half as in the yang,
+ * and only the palace it opens at moves.
+ */
+export function restPalaceByTerm(dayIndex: number, termId: string): number {
+  const season = OPENS_BY_TERM.find(({ terms }) => terms.includes(termId));
+  if (season === undefined) throw new Error(`no term ${termId}`);
+  const group = Math.floor(wrap(dayIndex, 60) / 3);
+  return OUTER[(OUTER.indexOf(season.opens) + group) % OUTER.length] as number;
+}
+
+/**
  * The eight gates of a day, flown: `dayGates: fei`.
  *
  * 八門三奇出行定局 has a row to each palace 休門 can stand in and every gate in
@@ -155,7 +183,7 @@ export interface DayChart {
    * The half of the year the day is counted in, by `dayDun`.
    *
    * It moves the stars under either reading of the gates and the gates under
-   * `dayGates: zhuan` alone.
+   * a turned reading alone, where `dayRest: kan` opens them.
    */
   yang: boolean;
   /** The term in force, which is what the half was read off. */
@@ -193,7 +221,7 @@ export function computeDayChart(moment: Moment, options: ChartOptions): DayChart
       implemented: 'rijia',
     });
   }
-  requireImplemented(CHART_PARAMETERS, options, 'dayGates', 'dayDun');
+  requireImplemented(CHART_PARAMETERS, options, 'dayGates', 'dayDun', 'dayRest');
 
   const day = moment.pillars.day.index;
   const term = moment.solarTerm.term;
@@ -204,7 +232,9 @@ export function computeDayChart(moment: Moment, options: ChartOptions): DayChart
   // The 定局 names no half of the year, so its count is the one count; the
   // turned readings are mirrored under yin, 休門 beginning at 離 and running back.
   const flown = options.dayGates === 'fei';
-  const rest = restPalace(day, flown ? true : yang);
+  const rest = options.dayRest === 'siqi'
+    ? restPalaceByTerm(day, term.id)
+    : restPalace(day, flown ? true : yang);
   const gates = flown
     ? flownDayGates(rest)
     : options.dayGates === 'shun'

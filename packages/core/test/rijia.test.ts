@@ -8,6 +8,7 @@ import {
   dayStars,
   flownDayGates,
   restPalace,
+  restPalaceByTerm,
   shunDayGates,
   taiyiPalace,
   turnedDayGates,
@@ -334,6 +335,41 @@ describe('the board of a day', () => {
     expect([jiazi.taiyi.number, yichou.taiyi.number]).toEqual([8, 9]);
     expect([jiazi.rest.number, yichou.rest.number]).toEqual([1, 1]);
     expect(lay('2024-08-31', '12:00', { dayDun: 'yang' }).rest.number).toBe(2);
+  });
+
+  it('opens 休門 by four terms under dayRest: siqi, as the six verses name its palaces', () => {
+    // 大八門逐日出行訣, 金函玉鏡 卷十八 pp. 372–373, and its copy in 遁甲集成
+    // 第三冊: the palaces of 甲子, 丁卯, 庚午, 癸酉, 丙子, 己卯, 壬午 and 乙酉.
+    const SEAT: Record<string, number> = { 坎: 1, 坤: 2, 震: 3, 巽: 4, 乾: 6, 兌: 7, 艮: 8, 離: 9 };
+    const VERSES: Record<string, string> = {
+      'dongzhi xiaohan dahan lichun': '坎坤震巽乾兌艮離',
+      'yushui jingzhe chunfen qingming': '兌艮離坎坤震巽乾',
+      'guyu lixia xiaoman mangzhong': '巽乾兌艮離坎坤震',
+      'xiazhi xiaoshu dashu liqiu': '離坎坤震巽乾兌艮',
+      'chushu bailu qiufen hanlu': '震巽乾兌艮離坎坤',
+      'shuangjiang lidong xiaoxue daxue': '乾兌艮離坎坤震巽',
+    };
+    for (const [terms, verse] of Object.entries(VERSES)) {
+      for (const term of terms.split(' ')) {
+        for (let day = 0; day < 60; day += 1) {
+          const named = SEAT[verse[Math.floor(day / 3) % 8] as string];
+          expect(restPalaceByTerm(day, term), `${term} ${day}`).toBe(named);
+        }
+      }
+    }
+  });
+
+  it('moves the gates alone under dayRest: siqi', () => {
+    // 2024-08-28 is a 甲子 under 處暑: 「甲戊壬子居震」.
+    const kan = lay('2024-08-28', '12:00');
+    const siqi = lay('2024-08-28', '12:00', { dayRest: 'siqi' });
+    expect(siqi.moment.solarTerm.term.id).toBe('chushu');
+    expect([kan.rest.number, siqi.rest.number]).toEqual([1, 3]);
+    expect(siqi.palaces.map((seat) => seat.star.id)).toEqual(kan.palaces.map((seat) => seat.star.id));
+    expect(siqi.palaces.find((seat) => seat.gate?.id === 'xiumen')?.palace.number).toBe(3);
+    // Forward in the yin half under a turned reading as well, and undivided stars do not move it.
+    expect(lay('2024-08-31', '12:00', { dayRest: 'siqi', dayGates: 'zhuan' }).rest.number).toBe(4);
+    expect(lay('2024-08-28', '12:00', { dayRest: 'siqi', dayDun: 'yang' }).rest.number).toBe(3);
   });
 
   it('is not what the hour board’s function answers, nor the other way about', () => {

@@ -815,7 +815,11 @@ const SHENSHA: readonly {
   // year's own 歲煞 read on the month — 「在嵗為嵗煞，在月為月煞，無二義也」 —
   // which is why this is the same [7, 4, 1, 10] the year god uses.
   { id: 'yuesha', hanzi: '月煞', pinyin: 'yuèshà', valence: 'xiong', holds: (m, d) => d.branch.index === ([7, 4, 1, 10][m.index % 4] as number) },
-  // 地囊, two whole day pillars to a month, enumerated outright.
+  // 地囊, two whole day pillars to a month, as 卷六's 按 states them. The list
+  // printed above it is the 歷例's, which the 按 calls corrupt in twenty-three
+  // characters of forty-eight and derives again from the 納甲 of the season's
+  // trigrams: 「今推其義而改正之」. `docs/sources.md` § "神煞 — the seven a day
+  // carries or does not".
   {
     id: 'dinang', hanzi: '地囊', pinyin: 'dìnáng', valence: 'xiong',
     // Two whole pillars to a month, so they are matched as pillars: a
@@ -824,9 +828,9 @@ const SHENSHA: readonly {
     holds: (m, d) =>
       (
         [
-          ['辛未', '辛酉'], ['乙酉', '乙未'], ['庚子', '庚午'], ['癸未', '癸丑'],
-          ['甲子', '甲寅'], ['己卯', '己丑'], ['戊辰', '戊午'], ['癸未', '癸巳'],
-          ['丙寅', '丙申'], ['丁卯', '丁巳'], ['戊辰', '戊子'], ['庚戌', '庚子'],
+          ['辛卯', '辛酉'], ['癸酉', '乙卯'], ['庚子', '庚午'], ['乙未', '癸丑'],
+          ['甲子', '壬午'], ['己卯', '己酉'], ['壬戌', '甲辰'], ['丙辰', '丙戌'],
+          ['丁巳', '丁亥'], ['丙寅', '丙申'], ['辛丑', '辛未'], ['戊寅', '戊申'],
         ][m.index] as readonly string[]
       ).includes(`${d.stem.hanzi}${d.branch.hanzi}`),
   },
@@ -837,10 +841,11 @@ const SHENSHA: readonly {
   // triad, which is the pair to 大時's 沐浴 and 遊禍's 臨官.
   { id: 'tianli', hanzi: '天吏', pinyin: 'tiānlì', valence: 'xiong', holds: (m, d) => d.branch.index === ([3, 0, 9, 6][m.index % 4] as number) },
   {
-    id: 'linri', hanzi: '臨日', pinyin: 'línrì', valence: 'xiong',
+    id: 'linri', hanzi: '臨日', pinyin: 'línrì', valence: 'ji',
     // 「陽建之月在三合前辰，隂建之月在三合後辰」, which the 按 names: 三合前辰
     // 為定日, 三合後辰為成日. So a yang month takes its 定 day and a yin month
-    // its 成 — and that reproduces all twelve of 歴例's own list.
+    // its 成 — and that reproduces all twelve of 歴例's own list. The 按 weighs
+    // it 吉, 「其義尤吉」, and calls the 《樞要歷》's 忌 a mistake.
     holds: (m, d) => d.branch.index === (m.index + (m.index % 2 === 0 ? 4 : 8)) % 12,
   },
 ];

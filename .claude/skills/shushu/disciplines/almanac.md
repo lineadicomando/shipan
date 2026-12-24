@@ -473,7 +473,7 @@ Each: what · why · what would settle it · on the shelf or not.
 - **A second runnable reference for the 神煞**: `lunisolar` (waterbeside,
   GPL-3.0, *web*) says its `theGods` plugin is built on the 協紀 卷九–十一.
   Unlike `lunar-javascript` it names its source. Worth running against the
-  residuals: 地囊 94.85 %, the 四德's unexplained misses, and 兵禁 · 四絕 · 四離,
+  residuals: the 四德's unexplained misses, and 兵禁 · 四絕 · 四離,
   which have no figure. Not on the shelf (`texts/README.md` § references).
 - **卷七's other hour entries**: 天官貴人, 福星貴人, 八祿, 日建/破/合/害/刑, 九醜,
   旬中空亡 are rules of the day's stem or branch, stated in a clause, on the
@@ -506,10 +506,8 @@ Each: what · why · what would settle it · on the shelf or not.
 
 ## 8. Leads against the register
 
-- **臨日's valence.** Shipped `xiong` (`almanac.ts`); the 協紀 overrules the
-  《樞要歷》 and calls it 吉 (華齡 OCR p. 160, memorial p. 13). And the
-  register's 神煞 row still says seven where thirty ship (`sources.tsv`). Both
-  are in `docs/open-errands.md` § "The review of 2026-10-23".
+- **The register's 神煞 row still says seven** where the layer ships more
+  (`sources.tsv`): `docs/open-errands.md` § "The review of 2026-10-23".
 - **楊公忌.** `docs/sources.md` § 二十八宿值日 records «a check the source
   suggests, which fails»: the 楊公忌 as «the days the count gives 室», laid against
   the engine's 室 days, 2 of 78. The 協紀 卷三十六 *(web transcription)* says the

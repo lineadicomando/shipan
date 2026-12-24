@@ -33,9 +33,12 @@ a work already held is not a witness.
 
 ## Held on the user's word
 
-**Every decision the shelf's readings raise waits until those readings are
-finished** (2026-12-24), and is then put again with a reasoned proposal. The
-readings go on meanwhile and record what they find.
+**The decisions the readings of 2026-12-24 raised and the user put off to
+another session** (the same day), each to be put again with a reasoned proposal:
+the three-month gate below; the 大限 opened at sixteen for everybody, 七政四餘;
+the 喜神 hour as every hour of 丙 or 丁; 太陰 as water among the eight spirits;
+a day board with a plate of stems. All but the fourth are in
+`docs/open-recorded.md`; the fourth is `docs/sources.md`, on `spiritPhase`.
 
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,

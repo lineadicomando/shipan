@@ -137,6 +137,10 @@ const READINGS: Readonly<Record<string, string>> = {
   下元: 'xiàyuán',
   // The series whose 第三冊 binds the tables `yearYuan: yiqisi` is named for.
   遁甲集成: 'dùnjiǎ jíchéng',
+  // The verses `dayRest: siqi` is read off, and the second of the two months
+  // `monthTurn` parts on. 年家奇門定局 and 月家奇門定局 stand in the witnesses.
+  大八門逐日出行訣: 'dàbāménzhúrìchūxíngjué',
+  乙丑: 'yǐchǒu',
   卜: 'bǔ',
   命: 'mìng',
   天: 'tiān',

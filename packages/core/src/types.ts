@@ -180,6 +180,19 @@ export interface ChartOptions {
   dayDun: 'solstice' | 'yang';
 
   /**
+   * Which palace a day board's count of 休門 opens from at 甲子. `system:
+   * rijia` alone. It moves the gates and never the stars.
+   *
+   * `kan` opens it at 坎, every work's 日家 but one verse's; under a turned
+   * reading of `dayGates` the yin half opens it at 離 and runs back. `siqi`
+   * opens it at a palace for every four terms, 坎 兌 巽 from 冬至 and 離 震 乾
+   * from 夏至, and runs it forward the whole year: the 大八門逐日出行訣 of the
+   * 金函玉鏡, 「冬至四氣…乃休門在坎也」. The verses place 休門 alone, so the
+   * seven behind it stand as `dayGates` says.
+   */
+  dayRest: 'kan' | 'siqi';
+
+  /**
    * Which 局 each 元 of a year board takes, in a round of a hundred and eighty
    * years. `system: nianjia` alone; always 陰遁.
    *
@@ -205,11 +218,26 @@ export interface ChartOptions {
    * the same twenty years of each. `yinshen` lays those on 寅申巳亥 on 一局,
    * 子午卯酉 on 七局 and 辰戌丑未 on 四局: 《遁甲演義》卷一, 「甲己遇四孟為上元。
    * 在一宮起甲子。甲己遇四仲為中元。在七宮起甲子。甲己遇四季為下元。在四宮起甲子」.
+   * `yiqisi` lays the 統宗's three groups on 一局, 七局 and 四局: 月家奇門定局,
+   * in 遁甲集成 第三冊, 「甲己臨仲上元…以陰遁一局」, 「甲己臨孟作中元…以陰遁七局」,
+   * 「臨季下元為定局…以陰遁四局」.
    * `yuejian` takes the 元 from the month pillar itself, 陽 after 冬至 and 陰
    * after 夏至: the 統宗's second rule, 「甲己加四仲月為上元，加四孟月為中元，加四季月
    * 為下元，亦冬至用陽遁，夏至用陰遁」, which names no 局 and is refused.
    */
-  monthYuan: 'ziwu' | 'yinshen' | 'yuejian';
+  monthYuan: 'ziwu' | 'yinshen' | 'yiqisi' | 'yuejian';
+
+  /**
+   * Where the five years of a month board turn into the next. `system: yuejia`
+   * alone.
+   *
+   * `nianzhu` turns them with the year pillar, at 立春 unless `yearBoundary`
+   * moves it. `jiazi` turns them at the 甲子 month, the eleventh of a 戊 or a
+   * 癸 year, so that sixty months run from 甲子 to 癸亥 whole: 月家奇門定局,
+   * 「康熙二十七年戊辰十一月甲子交二十八年己巳中元符頭」. The two part on two
+   * months in sixty, 甲子 and 乙丑.
+   */
+  monthTurn: 'nianzhu' | 'jiazi';
 
   /**
    * Where the centre lodges (寄宮).
@@ -510,8 +538,10 @@ export const DEFAULT_OPTIONS: ChartOptions = Object.freeze({
   system: 'shijia',
   dayGates: 'fei',
   dayDun: 'solstice',
+  dayRest: 'kan',
   yearYuan: 'yisiqi',
   monthYuan: 'ziwu',
+  monthTurn: 'nianzhu',
   centreLodging: 'kun',
   earthPlate: 'yuan',
   spirits: 'dun',

@@ -462,6 +462,9 @@ describe('建除十二神', () => {
       expect(carries(m, b, 'linri')).toBe(true);
     }
 
+    // The 按 weighs it 吉, 「其義尤吉」, against the 《樞要歷》's 忌.
+    expect(shenshaOf(branch('寅'), ganzhiOf(30)).find((g) => g.id === 'linri')?.valence.id).toBe('ji');
+
     // 六合:「正月在亥，逆行十二辰」, which 考原 gives as 「月建與月將相合」 —
     // the 六合 partner of the month's own branch.
     expect(carries('寅', '亥', 'liuhe')).toBe(true);
@@ -532,6 +535,23 @@ describe('建除十二神', () => {
       expect(carries(m, '申', 'wuli')).toBe(true);
       expect(carries(m, '酉', 'wuli')).toBe(true);
       expect(carries(m, '辰', 'wuhe')).toBe(false);
+    }
+  });
+
+  it('takes 地囊 from the 按 that corrects the 歷例, and not from the list it corrects', () => {
+    // 「今推其義而改正之」, 卷六: two pillars to a month, from the 納甲 of the
+    // season's trigrams. Every other day of the sixty is without it.
+    const CORRECTED: Record<string, [string, string]> = {
+      寅: ['庚子', '庚午'], 卯: ['乙未', '癸丑'], 辰: ['甲子', '壬午'],
+      巳: ['己卯', '己酉'], 午: ['壬戌', '甲辰'], 未: ['丙辰', '丙戌'],
+      申: ['丁巳', '丁亥'], 酉: ['丙寅', '丙申'], 戌: ['辛丑', '辛未'],
+      亥: ['戊寅', '戊申'], 子: ['辛卯', '辛酉'], 丑: ['癸酉', '乙卯'],
+    };
+    for (const [month, pair] of Object.entries(CORRECTED)) {
+      const days = Array.from({ length: 60 }, (_, i) => ganzhiOf(i))
+        .filter((day) => shenshaOf(branch(month), day).find((g) => g.id === 'dinang')?.onDay)
+        .map((day) => day.hanzi);
+      expect(days.sort(), month).toEqual([...pair].sort());
     }
   });
 

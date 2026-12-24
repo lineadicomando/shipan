@@ -148,8 +148,10 @@
         "system": "shijia",
         "dayGates": "fei",
         "dayDun": "solstice",
+        "dayRest": "kan",
         "yearYuan": "yisiqi",
         "monthYuan": "ziwu",
+        "monthTurn": "nianzhu",
         "centreLodging": "kun",
         "earthPlate": "yuan",
         "spirits": "dun",
@@ -1072,9 +1074,9 @@
             "hanzi": "臨日",
             "pinyin": "línrì",
             "valence": {
-              "id": "xiong",
-              "hanzi": "凶",
-              "pinyin": "xiōng"
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
             },
             "onDay": false
           },
@@ -2058,8 +2060,10 @@
       "system": "shijia",
       "dayGates": "fei",
       "dayDun": "solstice",
+      "dayRest": "kan",
       "yearYuan": "yisiqi",
       "monthYuan": "ziwu",
+      "monthTurn": "nianzhu",
       "centreLodging": "kun",
       "earthPlate": "yuan",
       "spirits": "dun",
@@ -2226,8 +2230,10 @@
         "system": "shijia",
         "dayGates": "fei",
         "dayDun": "solstice",
+        "dayRest": "kan",
         "yearYuan": "yisiqi",
         "monthYuan": "ziwu",
+        "monthTurn": "nianzhu",
         "centreLodging": "kun",
         "earthPlate": "yuan",
         "spirits": "dun",
@@ -3176,9 +3182,9 @@
             "hanzi": "臨日",
             "pinyin": "línrì",
             "valence": {
-              "id": "xiong",
-              "hanzi": "凶",
-              "pinyin": "xiōng"
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
             },
             "onDay": false
           },
@@ -4107,8 +4113,10 @@
       "system": "shijia",
       "dayGates": "fei",
       "dayDun": "solstice",
+      "dayRest": "kan",
       "yearYuan": "yisiqi",
       "monthYuan": "ziwu",
+      "monthTurn": "nianzhu",
       "centreLodging": "kun",
       "earthPlate": "yuan",
       "spirits": "dun",

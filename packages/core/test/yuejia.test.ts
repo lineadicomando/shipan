@@ -54,9 +54,18 @@ describe('the 元 of a month', () => {
     甲戌: ['xia', 4], 己丑: ['xia', 4], 甲辰: ['xia', 4], 己未: ['xia', 4],
   };
 
+  // 「甲己臨子午卯酉四仲年…上元　以陰遁一局」, 「甲己臨寅申巳亥四孟年…中元　以陰遁七局」,
+  // 「甲己臨辰戌丑未四季…下元　以陰遁四局」, 遁甲集成 第三冊 pp. 1182, 1190, 1198.
+  const DINGJU: Record<string, [string, number]> = {
+    甲子: ['shang', 1], 己卯: ['shang', 1], 甲午: ['shang', 1], 己酉: ['shang', 1],
+    己巳: ['zhong', 7], 甲申: ['zhong', 7], 己亥: ['zhong', 7], 甲寅: ['zhong', 7],
+    甲戌: ['xia', 4], 己丑: ['xia', 4], 甲辰: ['xia', 4], 己未: ['xia', 4],
+  };
+
   it.each([
     ['ziwu', TONGZONG],
     ['yinshen', YANYI],
+    ['yiqisi', DINGJU],
   ] as const)('gives every year of the sixty the 元 and the 局 of its five under %s', (rule, table) => {
     for (let index = 0; index < 60; index += 1) {
       const pillar = ganzhiOf(index);
@@ -111,6 +120,33 @@ describe('the board of a month', () => {
     expect(yinshen.yuan.id).toBe('zhong');
     expect(yinshen.ju.number).toBe(7);
     expect(yinshen.palaces).not.toEqual(ziwu.palaces);
+  });
+
+  it('turns the five at the 甲子 month under monthTurn: jiazi, and nowhere else', () => {
+    // 「康熙二十七年戊辰十一月甲子交二十八年己巳中元符頭」, p. 1187. December 1988
+    // is the same month of the same pillars, three hundred years on.
+    const turned = lay('1988-12-15', { monthYuan: 'yiqisi', monthTurn: 'jiazi' });
+    expect([turned.year.hanzi, turned.month.hanzi]).toEqual(['戊辰', '甲子']);
+    expect(turned.yuan).toMatchObject({ id: 'zhong', opened: 1989 });
+    expect(turned.yuan.opener.hanzi).toBe('己巳');
+    expect(turned.ju.number).toBe(7);
+    expect(lay('1988-12-15', { monthYuan: 'yiqisi' }).ju.number).toBe(1);
+
+    // Two months in sixty part: 甲子 and 乙丑, December 1988 and January 1989.
+    const parted: string[] = [];
+    for (let i = 0; i < 60; i += 1) {
+      const date = `${1986 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}-20`;
+      const held = lay(date);
+      if (lay(date, { monthTurn: 'jiazi' }).ju.number !== held.ju.number) parted.push(held.month.hanzi);
+    }
+    expect(parted).toEqual(['甲子', '乙丑']);
+  });
+
+  it('turns once and not twice where the year has already turned at 冬至', () => {
+    const after = { yearBoundary: 'dongzhi', monthTurn: 'jiazi' } as const;
+    expect(lay('1988-12-15', after).yuan.opened).toBe(1989);
+    expect(lay('1988-12-28', after).yuan.opened).toBe(1989);
+    expect(lay('1989-01-15', after).yuan.opened).toBe(1989);
   });
 
   it('refuses the 元 by the month, which names no 局, and a lodging by the term', () => {

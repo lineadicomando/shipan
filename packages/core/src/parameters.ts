@@ -556,6 +556,34 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
     ],
     default: 'solstice',
   },
+  dayRest: {
+    board: 'qimen',
+    family: 'rijia',
+    // Which palace 休門's count opens from at 甲子. One work holds both, the
+    // 定局 naming no term and the 大八門逐日出行訣 dividing the year in six.
+    label: 'form.qimen.dayRest',
+    values: [
+      {
+        id: 'kan',
+        name: { hanzi: '坎', pinyin: 'kǎn' },
+        says: 'form.qimen.dayRest.kan',
+        note: 'form.qimen.dayRest.note',
+        implemented: true,
+        // 「甲子日休門起坎一，三日順轉一宮，不入中五」.
+        heldBy: ['jinhan', 'tongzong', 'baojingtu', 'rijiaqimen'],
+      },
+      {
+        id: 'siqi',
+        name: { hanzi: '四氣', pinyin: 'sìqì' },
+        says: 'form.qimen.dayRest.siqi',
+        note: 'form.qimen.dayRest.note',
+        implemented: true,
+        // 大八門逐日出行訣, 卷十八 pp. 372–373: six verses, four terms to each.
+        heldBy: ['jinhan'],
+      },
+    ],
+    default: 'kan',
+  },
   yearYuan: {
     board: 'qimen',
     family: 'nianjia',
@@ -615,6 +643,16 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
         heldBy: ['yanyi'],
       },
       {
+        id: 'yiqisi',
+        name: { hanzi: '一七四', pinyin: 'yīqīsì' },
+        says: 'form.qimen.monthYuan.yiqisi',
+        note: 'form.qimen.monthYuan.note',
+        implemented: true,
+        // 「甲己臨子午卯酉四仲年…以陰遁一局」, 「寅申巳亥…以陰遁七局」,
+        // 「辰戌丑未…以陰遁四局」, and every entry laid so.
+        heldBy: ['yuejiadingju'],
+      },
+      {
         id: 'yuejian',
         name: { hanzi: '月建', pinyin: 'yuèjiàn' },
         // 「甲己加四仲月為上元…亦冬至用陽遁，夏至用陰遁」: no 局 is named.
@@ -623,6 +661,32 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
       },
     ],
     default: 'ziwu',
+  },
+  monthTurn: {
+    board: 'qimen',
+    family: 'yuejia',
+    // Where the five years a month board counts by turn. The 統宗 and the 演義
+    // enumerate years and say nothing of the two months between.
+    label: 'form.qimen.monthTurn',
+    values: [
+      {
+        id: 'nianzhu',
+        name: { hanzi: '年柱', pinyin: 'niánzhù' },
+        says: 'form.qimen.monthTurn.nianzhu',
+        note: 'form.qimen.monthTurn.note',
+        implemented: true,
+      },
+      {
+        id: 'jiazi',
+        name: { hanzi: '甲子月', pinyin: 'jiǎzǐyuè' },
+        says: 'form.qimen.monthTurn.jiazi',
+        note: 'form.qimen.monthTurn.note',
+        implemented: true,
+        // 「康熙二十七年戊辰十一月甲子交二十八年己巳中元符頭」.
+        heldBy: ['yuejiadingju'],
+      },
+    ],
+    default: 'nianzhu',
   },
   trueSolarTime: {
     board: 'pillars',
@@ -1264,6 +1328,9 @@ export const QIZHENG_PARAMETERS: ParameterSet<QizhengOptions> = {
         says: 'form.qizheng.luohou.ascending',
         note: 'form.qizheng.luohou.note',
         implemented: true,
+        // The memorials at its head, 1740, report the 《新法算書》 laying it so
+        // and undo it: 「《新法算書》以中交為羅睺…應俱依古改正」.
+        reportedBy: ['xieji'],
       },
     ],
     default: 'descending',

@@ -197,8 +197,9 @@ neither disputed.
   the first of them 太乙, and no plate of stems, no chief and no spirits. It is
   laid off the day pillar and the season, so every hour of one day has the
   same board. Under `qimen.dayDun=yang` the season drops out and each of the
-  sixty days has one board all year; `qimen.dayGates` says how the seven gates
-  follow 休門, and the board names both. Beside it stand the twelve hours of that day, each with the god
+  sixty days has one board all year, unless `qimen.dayRest=siqi` opens the count
+  of 休門 at a palace for every four terms; `qimen.dayGates` says how the seven
+  gates follow 休門, and the board names all three. Beside it stand the twelve hours of that day, each with the god
   it treads and what the day's stem puts on it: 天乙貴人, 截路空亡, 五不遇時,
   and 喜神 with its bearing. These are names an almanac prints beside an hour.
   五不遇時 alone carries a valence, because its own entry weighs it, and none
@@ -222,8 +223,9 @@ neither disputed.
   cut at the 節, where the year pillar stood, the year beside it, and the 局
   taken from the five years, opened by a 甲 or 己 year, that the month falls
   in. `monthYuan` says which 局 each branch of the opening year takes, by the
-  統宗 (`ziwu`, the default) or by the 演義 (`yinshen`), and the board names
-  it; the two never lay the same board. Every day of one month has the same
+  統宗 (`ziwu`, the default), by the 演義 (`yinshen`) or by the 月家奇門定局
+  (`yiqisi`), and `monthTurn` where one five gives way to the next, with the year
+  pillar or at the 甲子 month (`jiazi`); the board names both. Every day of one month has the same
   board, and it carries what the year's carries and no more.
 - **The eight spirits are named four ways and the board says which.** The ring
   is the same ring under all four — same star, same gate, same stem, same
@@ -544,8 +546,8 @@ Not uniformly, and the difference matters when you are asked to justify one.
   twenty-eight 神煞, **three have no runnable reference of any kind** — no
   implementation consulted carries 兵禁, 四絕 or 四離 — though the last two rest
   on solar terms this project verifies to the second, where 兵禁 rests on a
-  table nothing checks. 地囊 has the weakest real agreement at 94.9 %, because its list is one the
-  協紀 itself corrects, and 臨日 is carried as 凶 where that work has it 吉. All are in `docs/sources.md`; say so if you quote either. The **twenty-six 年神** are
+  table nothing checks. 地囊 follows the list the 協紀 corrects and not the older one it prints, and
+  臨日 is 吉 as that work has it, where others print 凶. Both are in `docs/sources.md`. The **twenty-six 年神** are
   the exception in this layer: they have no runnable reference at all, and rest
   on 《協紀辨方書》卷三 with the source's own worked lists reproduced in tests.
   Say so if you quote a bearing.

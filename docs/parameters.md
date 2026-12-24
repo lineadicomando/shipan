@@ -225,7 +225,9 @@ dunjia's.**
 | `system` | which family, each a board of its own: `shijia` (時家 shíjiā), `rijia` (日家 rìjiā), `yuejia` (月家 yuèjiā — the same procedure laid on the month pillar, always 陰遁), `nianjia` (年家 niánjiā — the hour board's procedure laid on the year pillar, always 陰遁) | `shijia` |
 | `dayGates` | how the seven other gates follow 休門 on a day board — under `system: rijia`: `fei` (飛 fēi — flown through the eight in the order of their numbers), `zhuan` (轉 zhuàn — turned round the eight, the way changing with the day's stem), `shun` (順 shùn — turned round the eight with the sun every day, as 《寶鏡圖》 lays them) | `fei` |
 | `dayDun` | where a day board's year divides — under `system: rijia`: `solstice` (二至 èrzhì), `yang` (陽遁 yángdùn — not at all, every day laid as yang, as 《奇門遁甲統宗》 states and 《寶鏡圖》 prints its sixty) | `solstice` |
-| `monthYuan` | which 局 a month board takes, by the branch of the 甲 or 己 year that opens the five years it falls in — under `system: yuejia`: `ziwu` (子午卯酉 zǐwǔmǎoyǒu — five years opened on 子午卯酉 on 一, on 寅申巳亥 on 四, on 辰戌丑未 on 七, as 《奇門遁甲統宗》 and 《奇門法竅》 give them), `yinshen` (寅申巳亥 yínshēnsìhài — 寅申巳亥 on 一, 子午卯酉 on 七, 辰戌丑未 on 四, as 《遁甲演義》 gives them), `yuejian` (月建 yuèjiàn — the 元 from the month pillar, 陽 after 冬至 and 陰 after 夏至, the 統宗's second rule; refused, naming no 局) | `ziwu` |
+| `dayRest` | which palace the count of 休門 opens from on a 甲子 day — under `system: rijia`: `kan` (坎 kǎn — 坎 all year, or 離 and back in the yin half where the other gates turn), `siqi` (四氣 sìqì — a palace for every four terms, 坎 兌 巽 from 冬至 and 離 震 乾 from 夏至, always forward, as the 大八門逐日出行訣 has it) | `kan` |
+| `monthTurn` | where the five years of a month board turn into the next — under `system: yuejia`: `nianzhu` (年柱 niánzhù — with the year pillar, at 立春 unless `yearBoundary` moves it), `jiazi` (甲子月 jiǎzǐyuè — at the 甲子 month before it, as the 月家奇門定局 of 遁甲集成 第三冊 lays it) | `nianzhu` |
+| `monthYuan` | which 局 a month board takes, by the branch of the 甲 or 己 year that opens the five years it falls in — under `system: yuejia`: `ziwu` (子午卯酉 zǐwǔmǎoyǒu — five years opened on 子午卯酉 on 一, on 寅申巳亥 on 四, on 辰戌丑未 on 七, as 《奇門遁甲統宗》 and 《奇門法竅》 give them), `yinshen` (寅申巳亥 yínshēnsìhài — 寅申巳亥 on 一, 子午卯酉 on 七, 辰戌丑未 on 四, as 《遁甲演義》 gives them), `yiqisi` (一七四 yīqīsì — 子午卯酉 on 一, 寅申巳亥 on 七, 辰戌丑未 on 四, as the 月家奇門定局 of 遁甲集成 第三冊 gives them), `yuejian` (月建 yuèjiàn — the 元 from the month pillar, 陽 after 冬至 and 陰 after 夏至, the 統宗's second rule; refused, naming no 局) | `ziwu` |
 | `yearYuan` | which 局 the three 元 of a year board take, sixty years each from a 上元 opened in 1684 — under `system: nianjia`: `yisiqi` (一四七 yīsìqī — 一, 四, 七, as 《遁甲演義》 and 《奇門遁甲統宗》 give them), `yiqisi` (一七四 yīqīsì — 一, 七, 四, the 年家奇門定局 of 遁甲集成 第三冊 and the 大全's 奇門古本) | `yisiqi` |
 | `spirits` | what names the middle pair: `dun` (陰陽異名 yīnyángyìmíng — the half of the year), `fixed` (the eight stand in both dun), `baihu` (白虎 báihǔ at the fifth seat), `huwu` (虎武 hǔwǔ — 白虎 fifth and 玄武 sixth in both dun, as 《御定奇門大全》's hour tables name them) | `dun` |
 | `spiritSeat` | where the first spirit is seated, which the other seven follow round: `tianpan` (天盤 tiānpán — where the heaven-plate 值符 lands, at every hour, as 《御定奇門大全》's hour tables lay it), `yinshi` (陰時 yīnshí — from the earth-plate 值符 at a 己 to 癸 hour, and whenever the 值符 lands in the centre, as the 奇門秘訣's commentary has it) | `tianpan` |
@@ -311,8 +313,8 @@ though it is still named. 太常 has no phase in either reading of
 **A family is a board and not a setting of the hour board.** `system: rijia`
 is answered by `computeDayChart` with a type of its own: eight gates, nine
 stars named from 太乙, no plate of stems, no 值符 and no spirits. It reads
-`dayGates` and `dayDun` and none of the hour board's parameters, and the hour
-board reads neither of those; `family` in the declaration says which is whose,
+`dayGates`, `dayDun` and `dayRest` and none of the hour board's parameters, and the hour
+board reads none of those; `family` in the declaration says which is whose,
 so that a board is never told of a choice it was not laid by. **A parameter of
 the other family is refused, never dropped**: `refuseOtherFamily` reads what a
 surface was given, not the options with their defaults filled in, and throws
@@ -322,7 +324,9 @@ both are the same pillars. `dayGates` has three values because three works lay
 the gates and part: the 金函玉鏡's 定局 flies them and names no half of the
 year, 《日家奇門》, which says it is drawn from that work, turns them and
 mirrors the count after 夏至, and 《寶鏡圖》 turns them with the sun every day
-on sixty boards that have no yin half, which is `dayDun: yang`. The twelve hours it hands over are no part of the family: they
+on sixty boards that have no yin half, which is `dayDun: yang`. `dayRest` is apart from both because its verses move
+the gates and say nothing of the stars, and place 休門 and say nothing of the
+seven behind it, which stand as `dayGates` says. The twelve hours it hands over are no part of the family: they
 are read off the day pillar under `shensha`, and stand on this board because
 every hour of the day shares it.
 
@@ -340,7 +344,10 @@ and `siyu` are refused there, both lodging the centre by a term a year has
 none of. It reads `yearYuan` of its own, and nothing that places a
 configuration, a strength or a seat by the hour. **The month board is the
 same procedure on the month pillar**, `computeMonthChart`, and reads what the
-year reads, with `monthYuan` in place of `yearYuan`.
+year reads, with `monthYuan` in place of `yearYuan`, and `monthTurn` beside
+it: two months in sixty are laid on the 局 that is closing or on the next.
+The default is what the engine laid before the parameter existed and has no
+text named for it, the 統宗 and the 演義 being silent on those two months.
 
 **年命 does not follow `earthPlate`, and that is a limit stated rather than a
 choice made.** A birth in a 甲 year is looked up under the 儀 its decade pins —
@@ -399,7 +406,7 @@ almanac takes none of these at all. Both are below.
 | 曆注 | `shensha` | `xieji` (what 《協紀辨方書》 xiéjìbiànfāngshū ratifies in its 卷三 to 卷七, cut to the day and the direction, and to the twelve hours where a board is a day's), later a named lineage | `xieji` |
 | 七政四餘 | `xiudu` | where the 宿 begin: `juxing` (at the 距星 jùxīng, placed at the instant), or a 曆's frame — `shixian` (時憲曆 shíxiànlì), `shoushi` (授時曆 shòushílì, carried from 1281 by that 曆's own method) | `juxing` |
 | 七政四餘 | `ziqi` | whether 紫氣 enters as a fourth 餘: `yinianyisu` (一年一宿 yīniányīxiù), which places it **to a palace and to no degree**, or `off` | `yinianyisu` |
-| 七政四餘 | `luohou` | which node is 羅睺: `descending` (the 星命 law), `ascending` (湯若望 and the 時憲曆) | `descending` |
+| 七政四餘 | `luohou` | which node is 羅睺: `descending` (the 星命 law), `ascending` (湯若望 and the 時憲曆, as the 協紀's memorials report it) | `descending` |
 | 七政四餘 | `minggong` | `yuejiang` (立命 by 加時, the hour laid on the palace of the 月將 yuèjiàng), `ascendant` (the true rising degree) | `yuejiang` |
 | 七政四餘 | `gong` | where the twelve 宮 are cut: `zhongqi` (太陽過宮 at the 中氣 zhōngqì, thirty degrees each), `ci` (the 次 cì, each opened at the lodge and degree of the 授時 宿度過宮 table that 《星學大成》 and 《張果星宗》 print, counted in whichever frame `xiudu` lays) | `zhongqi` |
 | 七政四餘 | `qixian` | how the age the 大限 dàxiàn open at is counted, ten years added and three to a year: `du` (度 dù — degrees from the 命度 mìngdù to the edge of the 相貌宮, a whole year, as 《張果星宗》 and 《御定五星精義》 state it), `ri` (日 rì — days from the 中氣 before the birth, a fraction of a year, as 《星度指南》 works it). Under `gong: ci`, `du` counts thirtieths of the 命宮, as 《張果星宗》 卷569's 量天尺 does, and `ri` is not counted | `du` |

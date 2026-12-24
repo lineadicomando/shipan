@@ -43,26 +43,11 @@ of [`docs/open.md`](open.md), and held to the code with it by
   - **Recorded and not computed**: the 演義's condition 「如遇本旬直符同臨其上，
     方可用之而吉也」; 宮迫 without 門迫 in 景祐秘纂 卷之二下 (the default's cells of
     `menpo` under the other value's name) and its 奇墓 giving 乙 both 二 and 六.
-  - **A third order of the month's 局**, 子午卯酉 一 · 寅申巳亥 七 · 辰戌丑未 四,
-    stated and laid in the tables of 遁甲集成 第三冊: a value of `monthYuan`,
-    attributed and transcribed. Waits on the user's word.
-  - **Where the month's five years turn**: `monthYuanOf` cuts them at 立春 with
-    the year, and the same tables at the 甲子 month before it, so the months 甲子
-    and 乙丑 of a 戊 or 癸 year take the next 局. An axis beside `monthYuan`, or
-    the way every value is read; the 統宗 and the 演義 do not say. Waits on the
-    user's word (`docs/sources.md` § "The year and month tables of 遁甲集成
-    第三冊, set against the engine").
   - **休門 three months to a palace**, a second layer of the 演義's 月家, beside
     the board `system: yuejia` lays: eight palaces from 坎 at a 甲子 month, in
     the 日家's order by 徐昂's 按. Waits on the user's word, and on a text saying
     whether the round restarts at each 甲子 month (`docs/sources.md` § "The gate
     of three months, which 徐昂 works out").
-  - **The day's 休門 started from six palaces**, one to each four terms, 坎 兌
-    巽 from 冬至 and 離 震 乾 from 夏至, always forward: the 大八門逐日出行訣,
-    whole in two copies of one text. It moves the gates and not the stars, so
-    it is no value of `dayDun`. Waits on the user's word (`docs/sources.md`
-    § "The 定局, read on the plate, and the table parting from its own
-    source").
   - **The board of a day** wants a prompt of its own, the scan and the 年命.
 - **六壬.** A general related to the day by its own phase, the 家's that
   《六壬大全》卷二 gives it, read on 2026-10-30: the same juan's 總論 takes the
@@ -91,9 +76,7 @@ of [`docs/open.md`](open.md), and held to the code with it by
   壬 and 癸 hour, 子 丑 戌 亥, which the engine marks; 寶鏡圖 gives 子 and 丑 on
   all twelve such leaves, read 2026-10-26. A parameter on the user's word;
   《星曆考原》卷五, reported to read 子 and 丑 too, would be a second holder and
-  is not held. **Two entries carry what the 協紀 corrects**, read 2026-12-24:
-  地囊 ships the 歷例's list, where 卷六's 按 states another; 臨日 ships as 凶,
-  where the 按 and the memorial have it 吉. Both change what an address answers.
+  is not held.
   The 喜神 hour as every hour of 丙 or 丁, the 神煞起例's rule.
   `docs/sources.md`, under each name.
 - **Not yet attributed.** The default of `earth`; who turns the year at

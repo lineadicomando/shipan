@@ -190,6 +190,7 @@ export function computeQimenChart(moment: Moment, options: ChartOptions): QimenC
     // is refused wherever it is asked, and never only where it would bite.
     'dayGates',
     'dayDun',
+    'dayRest',
   );
   // A family is a board of its own, and this one is the hour's: a day board
   // has no plate of stems for anything below to stand on. `computeDayChart`.

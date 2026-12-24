@@ -282,7 +282,7 @@ export interface MonthYuan {
  * The 元 and the 局 of each branch group, by `monthYuan`, in the order
  * 子午卯酉 · 寅申巳亥 · 辰戌丑未.
  */
-const MONTH_YUAN: Record<'ziwu' | 'yinshen', readonly { yuan: Yuan; ju: number }[]> = {
+const MONTH_YUAN: Record<'ziwu' | 'yinshen' | 'yiqisi', readonly { yuan: Yuan; ju: number }[]> = {
   ziwu: [
     { yuan: 'shang', ju: 1 },
     { yuan: 'zhong', ju: 4 },
@@ -291,6 +291,11 @@ const MONTH_YUAN: Record<'ziwu' | 'yinshen', readonly { yuan: Yuan; ju: number }
   yinshen: [
     { yuan: 'zhong', ju: 7 },
     { yuan: 'shang', ju: 1 },
+    { yuan: 'xia', ju: 4 },
+  ],
+  yiqisi: [
+    { yuan: 'shang', ju: 1 },
+    { yuan: 'zhong', ju: 7 },
     { yuan: 'xia', ju: 4 },
   ],
 };
@@ -307,7 +312,7 @@ export interface MonthChart {
   moment: Moment;
   /** The month pillar the board is laid on, cut at the 節. */
   month: Ganzhi;
-  /** The year pillar whose five years decide the 局. */
+  /** The year pillar. Its five years decide the 局, or the next five by `monthTurn`. */
   year: Ganzhi;
   /** The 元 of five years it stands in. */
   yuan: MonthYuan;
@@ -331,13 +336,32 @@ export interface MonthChart {
 export function monthYuanOf(
   year: number,
   pillar: Ganzhi,
-  rule: 'ziwu' | 'yinshen',
+  rule: 'ziwu' | 'yinshen' | 'yiqisi',
 ): MonthYuan & { ju: number } {
   const back = pillar.index % 5;
   const openerIndex = pillar.index - back;
   const opener = ganzhiOf(openerIndex);
   const { yuan, ju } = MONTH_YUAN[rule][branchGroup(opener.branch.index)] as { yuan: Yuan; ju: number };
   return { id: yuan, hanzi: YUAN_HANZI[yuan], pinyin: YUAN_PINYIN[yuan], opened: year - back, opener, ju };
+}
+
+/**
+ * The year a month's five are counted from, by `monthTurn`.
+ *
+ * Under `jiazi` the round of sixty months opens at its own 甲子, which falls in
+ * the last winter of a 戊 or a 癸 year: a month in the first twelve of the
+ * sixty, in a year that closes five, already belongs to the five that follow.
+ * Under `nianzhu` it is the year pillar's, untouched.
+ */
+export function monthYearOf(
+  year: number,
+  pillar: Ganzhi,
+  month: Ganzhi,
+  turn: ChartOptions['monthTurn'],
+): { year: number; pillar: Ganzhi } {
+  return turn === 'jiazi' && pillar.index % 5 === 4 && month.index < 12
+    ? { year: year + 1, pillar: ganzhiOf(pillar.index + 1) }
+    : { year, pillar };
 }
 
 /**
@@ -355,11 +379,13 @@ export function computeMonthChart(moment: Moment, options: ChartOptions): MonthC
     });
   }
   requireOnPillar(options, 'monthYuan');
+  requireImplemented(CHART_PARAMETERS, options, 'monthTurn');
   // `requireOnPillar` has refused `yuejian`, which names no 局.
-  const rule = options.monthYuan as 'ziwu' | 'yinshen';
+  const rule = options.monthYuan as 'ziwu' | 'yinshen' | 'yiqisi';
 
   const { month, year } = moment.pillars;
-  const { ju: number, ...yuan } = monthYuanOf(pillarYear(moment), year, rule);
+  const five = monthYearOf(pillarYear(moment), year, month, options.monthTurn);
+  const { ju: number, ...yuan } = monthYuanOf(five.year, five.pillar, rule);
   const { stem, ...board } = layOnPillar(month, number, options);
 
   return { moment, month, year, yuan, monthStem: stem, ...board, options };

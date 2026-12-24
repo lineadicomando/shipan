@@ -29,19 +29,17 @@ otherwise. Read a section of a file, not the file.
   code. Before ending, sweep `docs/sources.md`, `texts/README.md`, the
   open-question files and this file for sentences the session outlived.
 
-## Where it stands, 2026-11-10
+## Where it stands, 2026-12-24
 
-**0.54.0**, tagged `v0.54.0`, pushed and deployed: https://shipan.it reads
-`shipan 0.54.0 (alpha)`. Build, typecheck and every suite pass.
+**0.55.0** in the manifests, committed and **not tagged, pushed or deployed**:
+https://shipan.it still reads an earlier number. Build, typecheck and every
+suite pass.
 
 ## What to do next, in the user's order
 
 1. **What the year and month boards left**:
    - a canonical board of each in `packages/core/test/canonical/` (the
      fascicle holds the hour board only);
-   - what the 遁甲集成 第三冊's month tables brought, both the user's to
-     decide: a third order of `monthYuan`, and the 局 turning at the 甲子 month
-     (`docs/open-recorded.md`, 奇門; read 2026-12-24);
    - the 演義's month layer, 休門 three months to a palace: read on
      2026-12-24, not laid, and the user's to decide
      (`docs/open-recorded.md`, 奇門);
