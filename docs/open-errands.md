@@ -25,9 +25,7 @@ Each reading's errands, newest first; older ones are in the roadmaps under
 
 ## Small, inside works already read
 
-In the 符應經, the note in small characters under
-the title at 遁甲集成 第三冊 p. 1136, and 玉女守門 as two tables in two
-copies; in the 集成's 度數所在過宮圖, 井's 分 and 畢's 秒, at the limit of
+In the 符應經, 玉女守門 as two tables in two copies; in the 集成's 度數所在過宮圖, 井's 分 and 畢's 秒, at the limit of
 the scan. In the 《統宗》: the lunar
 constants of 卷二, one damaged, and its 朓朒 leaves pp. 22–27, seen and not
 read; the rest of 推四神太乙立成歷, p. 108, to collate; the reign printed
@@ -47,10 +45,10 @@ register 2026-10-31, 2026-11-05 and 2026-11-06.
 
 - 六壬: 無親, which the 精解 names, closed as unnamed; no row for the
   direction of the generals, the 遁干, or 無依, 自任, 自信, 虎視, 冬蛇掩目.
-- 曆注: 臨日 carried `xiong`, where the 協紀 overrules the 《樞要歷》 and
-  calls it 吉 (華齡 OCR pdf p. 160, memorial p. 13); 十二神 at rung 4 on a
+- 曆注: 臨日 and 地囊 against the 協紀's own 按, read and waiting
+  (`docs/open-recorded.md`); 十二神 at rung 4 on a
   7 300-day check; the 神煞 row still says seven; 宜忌 refused with no
-  entry in `docs/refusals.md`; a second 喜神 rule in 卷七 leaf 47.
+  entry in `docs/refusals.md`.
 - 八字: yin-stem 長生 is a school (任鐵樵) the prompt does not sign;
   `dongzhi` turns the 大運 for six weeks with no witness; no row for
   `dayBoundary: midnight`.
@@ -60,7 +58,8 @@ register 2026-10-31, 2026-11-05 and 2026-11-06.
   `docs/sources.md`'s table, which `plate: fei`, `gateSeats` and `spiritRing`
   now compute; the 十干克應 row (a second witness asked for, 70 for
   67).
-- 七政: `luohou: ascending` with no `heldBy` and no row; the 三辰通載
+- 七政: `luohou: ascending` with no row and no `heldBy`, the 協紀's memorials
+  a report of it since 2026-12-24; the 三辰通載
   described two ways; `minggong: yuejiang`'s 三命通會 lays on the month's
   palace and would part from the Sun's under `gong: ci`.
 - 太乙: no row for 陽宮/陰宮; 《齊書》 likely 《南齊書》; kintaiyi (MIT)

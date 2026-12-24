@@ -83,7 +83,11 @@ of [`docs/open.md`](open.md), and held to the code with it by
   壬 and 癸 hour, 子 丑 戌 亥, which the engine marks; 寶鏡圖 gives 子 and 丑 on
   all twelve such leaves, read 2026-10-26. A parameter on the user's word;
   《星曆考原》卷五, reported to read 子 and 丑 too, would be a second holder and
-  is not held.
+  is not held. **Two entries carry what the 協紀 corrects**, read 2026-12-24:
+  地囊 ships the 歷例's list, where 卷六's 按 states another; 臨日 ships as 凶,
+  where the 按 and the memorial have it 吉. Both change what an address answers.
+  The 喜神 hour as every hour of 丙 or 丁, the 神煞起例's rule.
+  `docs/sources.md`, under each name.
 - **Not yet attributed.** The default of `earth`; who turns the year at
   正月初一 and the day at the 子 hour (盧央 describes it and holds nothing); the 大運 to the minute; the years
   lived by turns; a second value of `shensha`; the noble of 庚 seated with

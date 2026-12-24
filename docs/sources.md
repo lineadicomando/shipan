@@ -2080,8 +2080,8 @@ with no parameter.
 **The volume attribution carried open above is closed, and both voices were
 right.** 《遁甲集成》第一冊 pp. 385–490 is the work in 三卷 under its own 目錄,
 as the series' 總目錄 says; 第三冊 p. 1136 is also headed 遁甲符應經 on the
-plate, with a note in small characters under the title this reading did not
-resolve, and it opens on the same three sections — 遁甲總序, 造式法, 九星所直 —
+plate, with a note in small characters under the title, 「此本式局其中用法自合
+超宮異所」, read 2026-12-24 at the limit of the scan and not construed, and it opens on the same three sections — 遁甲總序, 造式法, 九星所直 —
 before parting company at 八門, where 第三冊 goes to a 方位所屬五行歌 and a
 diagram and 第一冊 to 推八節以主卦為初直第五. **So 第三冊's leaves are the
 opening of the work set at the head of something else**, which is what the
@@ -7831,6 +7831,15 @@ rule on every one of 3 650 days, which settles it from outside the text.
 and the 成 day — two clauses of 建除, which this layer already computes. All
 twelve of 歴例's branches fall out.
 
+**Its valence is the one the 協紀 overrules.** The engine carries `xiong`,
+after the 《樞要歷》's 「其日忌臨民、訴訟」. The 按 under it, p. 124 of the 華齡
+typesetting, says 「其義尤吉」 and 「是宜為臨民受訟之吉占。乃《樞要歷》以為忌者，
+蓋誤也」; the memorial, p. 7, asks that it be made a 吉 day, the 《通書》 and
+《萬年書》 having it 凶 by mistake; and 卷四's 按 under 死氣 traces the mistake
+to a year's bearing read on a day. `lunar-javascript` lists it among the 吉神.
+Read 2026-12-24. The day it falls on is right and its weight is not; the
+change waits with 地囊's.
+
 **Most of these are stated twice, and the second statement is the check.** 六合
 is walked — 「正月在亥，逆行十二辰」 — and also named, 「月建與月將相合也」; 大時
 and 遊禍 are each walked round the 仲 or the 孟 and also given as a stage of the
@@ -7901,6 +7910,35 @@ as one string, so `辛未辛酉` matched `未辛` — a day the source never nam
 is fixed. What remains is 94.85 %, the weakest agreement in the layer, and it is
 a genuine divergence: the reference marks 地囊 on more days than the enumeration
 gives, which suggests a longer table than 卷六 prints. Recorded, not tuned.
+
+**What parts them is that the engine ships the table the 協紀 corrects.** Read
+2026-12-24 on the page of the 華齡 typesetting, 卷六 p. 143, and in the
+memorial at the head of the book, p. 7. 卷六 prints the 歷例's list first and
+then its own 按:
+
+> 今世傳《曆例》，二月乙未訛癸未，三月壬午訛甲寅，四月己酉訛己丑，五月訛戊午、戊辰……曹震圭不辨其誤，曲為之解而愈不能通。今推其義而改正之。蓋舊本傳寫謬誤，四十八字中誤二十三字
+
+The 按 derives each month from the 納甲 of the season's three trigrams, the
+first lines of the inner and the outer, or the 世 and 應 lines where a trigram
+serves twice, and states the result whole:
+
+| 寅 | 卯 | 辰 | 巳 | 午 | 未 |
+|---|---|---|---|---|---|
+| 庚子 庚午 | 乙未 癸丑 | 甲子 壬午 | 己卯 己酉 | 壬戌 甲辰 | 丙辰 丙戌 |
+
+| 申 | 酉 | 戌 | 亥 | 子 | 丑 |
+|---|---|---|---|---|---|
+| 丁巳 丁亥 | 丙寅 丙申 | 辛丑 辛未 | 戊寅 戊申 | 辛卯 辛酉 | 癸酉 乙卯 |
+
+The memorial gives the same list, with 戊寅 for 九月's 辛未, a slip its own
+「外卦初爻」 of 巽 corrects. Against `lunar-javascript` over 3 650 days from
+2000-01-01 this table agrees on **3 650**, where the shipped one agrees on
+3 459. So `shensha: xieji`, declared as what the 協紀 ratifies, carries here a
+list the 協紀 calls a corrupt copy. The fix moves what an address answers and
+waits with the other decisions (`docs/open.md` § "Held on the user's word").
+The commentary of 卷三–卷六 was swept through the OCR layer for 訛, 誤, 謬 and
+改正 the same day: of what ships, 臨日 is the only other entry it corrects.
+The sweep locates and is no negative.
 | 九空 · 五合 | 3 645 / 3 650 | 99.86 % |
 | 解神 | 3 637 / 3 650 | 99.64 % |
 | 五虛 | 3 635 / 3 650 | 99.59 % |
@@ -7994,6 +8032,17 @@ own 按 argues the name down, 「若以行路遇水為截，則方之舟之可�
 counted from 寅 by the month's rule and not from 子 by the hour's, and a day
 has one such hour where 五鼠遁 would give 乙 and 庚 two. Both travel: the
 bearing as a palace of the board, the hour as a mark on it.
+
+**A second rule for the hour stands in the same juan**, in the 按 on
+截路空亡, leaves 四十七 and 四十八, read on the 四庫 plate 2026-12-24:
+
+> 其說載於神煞起例，以五鼠遁取日干遁支，得甲乙則無吉無凶，得丙丁則為喜神，得戊己則為五鬼，得庚辛則為金神，得壬癸則為截路空亡。通書惟取截路空亡一種
+
+By it 喜神 is every hour whose stem is 丙 or 丁, two to four a day, and one
+name of a ring of five. The 協紀 reports it from the 神煞起例, says the
+《通書》 keep only the last of the five, and gives 喜神 its own entry by the
+other rule, which is the one computed. A second reading, recorded with no
+parameter.
 
 **五不遇時** is the hour board's `unmetHour`, and this entry is one more text
 for its rule: 「神煞起例：五不遇時，時干尅日干也」, leaf 三十七, with a 按 that sets the
@@ -9232,6 +9281,18 @@ at the descending node as 火餘 and 計都 at the ascending as 土餘. So `luoh
 defaults to `descending` — the art's convention, not the calendar office's —
 and `ascending` is implemented, since it is one call either way and a reader
 working from a Qing 曆 needs it.
+
+**From a Qing 曆 before 1740.** The memorials at the head of the 協紀 (華齡
+typesetting pp. 5 and 8, read 2026-12-24) say who laid it so and when it
+stopped. The bureau: 「《七政》、《時憲書》之羅睺，《新法算書》以中交為羅睺，星命家
+以為羅睺屬火，計都屬土，遂謂顛倒羅計……應俱依古改正」. The council, answering:
+「中法以天首屬羅，天尾屬計，自古而然。今以西法起算……遂以羅為尾、計為首。查羅、
+計止入《七政書》內，應如所奏，依古改正」. The first memorial is dated 乾隆五年
+六月十五日, 1740. So `ascending` is the 《新法算書》's, reported in print by
+officials undoing it, and the 星命家 are named as those who kept the other. The
+same answer asks that 紫氣, dropped as having nothing to be computed from, be
+put back to make the four. A report and not a holder: the 《新法算書》 is not
+held.
 
 月孛 is the lunar apogee, which is 計都's original definition inherited, and it
 is 水餘.
