@@ -10447,7 +10447,8 @@ too, by a sentence of 卷二.
 
 A 門盈差 of sixty on the year and a hundred and twenty on the day, for the
 gate alone, and not taken. The list that follows is the proof: 求歲計入門略例
-names the gate of twenty-five 甲子 and 甲午 years, from 宋太祖乾德二年甲子 on
+names the gate of twenty-five 甲子 and 甲午 years (1444 printed 正德九年 for
+正統九年), from 宋太祖乾德二年甲子 on
 開門 to 清康熙二十三年甲子 on 開門, one gate to thirty years without a break.
 乾德二年 is 964, two hundred and forty years after the 開元十二年 the 金鏡
 puts on 開門, so the list is the 金鏡's count carried on for seven centuries
@@ -10456,7 +10457,7 @@ years are in `test/taiyi.test.ts` and the row is on rung 2.
 
 **The 二百四十 of p. 29 is another sentence and is not a refusal.** The entry
 above left a character unread before 之於古; none is missing. The column ends
-on 者 or 考 — the file does not separate them — and the next opens on 之:
+on 者, where the sense wants 考, and the next opens on 之:
 「惟歲計與日計加盈差二百四十，其與五元六紀之數皆不相合，考之於古亦無所取，今
 循舊法而用之，使無後惑矣」. Where p. 31 ends 故不取焉, this ends 用之. For the
 year nothing is added: the three dated counts of the work each lay their 局
@@ -10507,7 +10508,7 @@ and `epoch: taojin` waits on the 歌 as before.
 > 為明年。故太乙歲月日時四計之數皆始于子，可無疑也。
 
 A note in small characters under the heading reads 「此書梁時所著故用子為
-正」, two of its characters unsure at this size. § "The parameter, and why it
+正」, read again at twice the size on 2026-12-24. § "The parameter, and why it
 has one value" says the text nowhere states where its counted year begins,
 and of the 金鏡 that stands; of the 統宗 it does not. The leaf says the 子
 month and not which instant opens it; 卷二 does, and is read in the section
@@ -10547,8 +10548,10 @@ p. 20; 求天正積月術 and 求天正冬至積日術, p. 21, each with the num
 cropped at 600 dpi; and p. 29 again for 求時計. The rest of the juan,
 pp. 22–27, is the lunar apparatus — 求天正經朔積日術, 求次朔術, the 立成 of
 the twenty-four 氣 with their 損益, 朓朒 and 日出分, 求朓朒定數術 and its
-立成 by the day of the 歷 — seen on a contact sheet and not read: nothing in
-it is headed for the year or for a 計.
+立成 by the day of the 歷 — read heading by heading on 2026-12-24, its
+numerals not collated: a 日法 of 10 500, a 朔策, a table of the twenty-four 氣
+and one of the twenty-eight days, and 初末定數 to close. All of it makes the
+true 朔 out of the mean, and nothing in it is headed for the year or for a 計.
 
 **The four counts run from one instant, and it is a winter solstice.** P. 19,
 closing 求太乙積年術:
@@ -10993,7 +10996,10 @@ trigger and a dated case, and every case was laid again here.
   挾 — 「挾主主敗，挾客客敗」 — and on 算長 and 和.
 - **釋提執, p. 70.** 「太乙與開生二門合曰提執，開生二門衝者提格」: 太乙 against
   two of the gates. **Its case breaks off**: 後梁太祖乾化二年 runs to the foot
-  of leaf 二十四 at 「壬子元二十」 and leaf 二十五 opens on the next heading.
+  of leaf 二十四 at 「壬子元二十」 and leaf 二十五 opens on the next heading. Under 二十 stand two small characters, 此年, where
+  the sentence on the board would begin; the leaf that carried it was not cut.
+  The count beside it is printed ten over, 八百三十九 for 二十九, which gives
+  局 21 of the 壬子元, and 壬辰 is 壬申.
 - **釋四郭固, p. 71.** 「經曰文昌囚太乙宮，主二將相關囚」, or the counts and the
   guest's two generals doing the same: 囚 and 關 on one board, with no gate in
   the sentence.
@@ -11180,7 +11186,13 @@ a hundred and eighty years being five rounds of thirty-six. Its first five
 rows were held to the rule: 地乙 and 值符 agree in every cell read, 四神 and
 天乙 from the third row on, and three cells of the first two rows do not —
 四神's 一五九 where the rule gives 一九五, 天乙's 六三絳 for 六二絳 and its
-second row. The rest of the table was not collated. So the sentence above
+second row. **The whole table was collated on 2026-12-24**
+(`texts/taiyi/errands/sishen.py`): eighty groups of three, one of them under a
+blot. 63 are the rule's, cell for cell. Of the sixteen that part, nine
+print the rule's own three palaces with two changed about, five have one digit
+cut for its neighbour, one has 七 for 五, and one is the group of the row before
+cut again.
+None states another rule. So the sentence above
 about a 上元 of 甲寅 stands for the 三基 and not for these four in this work,
 which counts them from 甲子. Not computed and not drawn; what building them
 would stand on is now two works, three dates and a table.
@@ -11210,8 +11222,10 @@ years.
 That is one coincidence in 188 if either numeral were misread, and it fails
 under 一百八十, which is what a 小周 of eighteen would make one expect: the
 大周 is the 188 printed. 124 years more gives 424 641, so the 1644 figure is
-十一 over, 五十二 for 四十一. What 甲寅 heads is not settled — no 甲寅 year
-stands at either count's origin.
+十一 over, 五十二 for 四十一. **甲寅 is not the origin of either figure**, read
+again 2026-12-24: 424 517 leaves 17 on sixty, and 庚辰 is the seventeenth from
+甲子, where a count opened on 甲寅 would leave 27. The clause stands in the 歌
+and the figures run from the 上元甲子 the prose above names.
 
 **And the engine draws either, the 金鏡's by default.** `dayouEye: jinjing`
 is the 金鏡's count, read on the plate the same day, 卷五 推大遊天目所在法
@@ -11256,7 +11270,7 @@ The 《統宗》 gives each a 大周 and, for four of them, a 小周 by number:
 
 | | 大周 · 小周 | walked |
 |---|---|---|
-| 天時 | 一百二十 · 一十二 | 「…申順行十二辰」, one character before 申 lost to the block's foot |
+| 天時 | 一百二十 · 一十二 | 「命起呂申順行十二辰」, 呂 damaged at the block's foot |
 | 太尊 | 四十 · 四 | 「命起地主、太簇、太威、高叢，八六二四四正之地」: 子, 酉, 午, 卯, against the order of the sixteen |
 | 飛鳥 | 九十 · unprinted | 「命起一宮陰德順行九宮」 |
 | 五行 | 五十 · unprinted | 「命起陰德、地主、和德、大炅、大武次第行之，此即一八三九七宮」 |
@@ -11273,18 +11287,19 @@ were reduced by the 小周 alone — and by 360 first, as 盧央 does, since eac
 Where the 小周 is unprinted the seats it walks give it: nine, five, nine,
 nine.
 
-**盧央 works all ten on one year, 1650, and nine of them come out where the
+**盧央 works all ten on one year, 1650, and all ten come out where the
 《統宗》's procedure puts them.** His figure is the 積年 reduced by 360, 327,
 which is what the 金鏡's count leaves; from it 太尊 three steps from 子
 backwards to 午, 飛鳥 to 三宮, 五行 to 八宮, 八風 from 二宮 to 四宮, 五風 to
 the centre, 三風 to 二宮, 太乙數 to 八宮 with the centre skipped — each the
 seat the table above gives for 327. His 三風 lists eight palaces and drops
 the 八, which his own 「宮周數 9」 beside it restores. **The tenth is 天時,
-and the two works part on its seat**: 盧央 「命起寅宮，順行十二宮」, three
-steps to 辰; the 《統宗》 「…申順行」, which for the same 327 is 戌. The
-character lost before 申 does not reconcile them, since the clause after it
-runs on from 申. Recorded and not weighed: nothing computes the 十精, and
-which text 盧央 followed for the 寅 he does not say.
+and the two works agree on its seat**: 盧央 has 「命起寅宮，順行十二宮」, three
+steps to 辰, and the 《統宗》 「命起呂申」. This section said until 2026-12-24
+that they part, reading the last character alone. What the foot of the column
+keeps above the frame is the remains of 呂, and 呂申 is the one god of the
+sixteen that ends in 申; it stands on 寅. So 盧央 follows the 《統宗》 here as
+in the other nine. Nothing computes the 十精.
 
 His table 5–3, 衰旺立成, gives the eight states for all eight 節 and not for
 立春 alone, on the 洛書's numbers, each column the ring 八三四九二七六一

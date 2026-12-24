@@ -26,14 +26,8 @@ Each reading's errands, newest first; older ones are in the roadmaps under
 ## Small, inside works already read
 
 In the 符應經, 玉女守門 as two tables in two copies; in the 集成's 度數所在過宮圖, 井's 分 and 畢's 秒, at the limit of
-the scan. In the 《統宗》: the lunar
-constants of 卷二, one damaged, and its 朓朒 leaves pp. 22–27, seen and not
-read; the rest of 推四神太乙立成歷, p. 108, to collate; the reign printed
-for 1444 in the list of gates; two characters of the note under the heading
-at p. 193; the case of 釋提執, which breaks off at the foot of p. 70, and
-the board under 釋擊, p. 68, which is another 局's; 者 or 考 closing a column at p. 29; the
-character lost before 天時's 申 at p. 395, and which text 盧央 followed for
-his 寅; what the 甲寅 heading the 天目's two figures at p. 110 is; and whether that work and the
+the scan. In the 《統宗》: one damaged constant of 卷二 for the moon; the board
+under 釋擊, p. 68, which is another 局's; and whether that work and the
 《太乙統宗寶鑑》 the engine names its witness for are one recension —
 `taiyitongzong` in `packages/core/src/witnesses.ts`, and the catalogs with
 it, carry the second title and the file on the shelf the first.
