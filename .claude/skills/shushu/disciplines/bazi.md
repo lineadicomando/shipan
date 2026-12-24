@@ -267,7 +267,8 @@ Each step names the witness for each reading and the engine parameter, or says
       separate 神煞. Not computed.
 12. **大運** (`bazi/luck.ts`).
     - **Direction.** 陽男陰女 run forward to the next 節; 陰男陽女 run back to
-      the 節 that opened the month. 《三命通會》 論大運:
+      the 節 that opened the month, by the year pillar's stem (《命理新論》 ★
+      第十三章). 《三命通會》 論大運:
       「陽男陰女，大運以生日後未來節氣日時為數，順而行之…」 (web
       transcription, consistent with the plate reading in the register).
     - **Start.** Three days are one year. One day is four months. One 時辰 is
@@ -576,12 +577,11 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
   day), seen only on web pages. Locate a manual holding it before naming a
   value.
 - **The month stem under `chunjie`.** The engine takes it from the 春節 year.
-  No witness states it. Same for the **大運 direction** under `chunjie` or
-  `dongzhi` (the year stem has moved). Ask 《命理新論》 ★ 第九章: does its
-  冬至 example run the decades from the new year stem?
-- **大運 rounding at 12 hours** (a third granularity) and **the change date
-  of a decade**. Both are web reports. Need a manual on the shelf; 《命理新論》
-  ★ is the first to ask.
+  No witness states it. Same for the **大運 direction** under `chunjie`. Under
+  `dongzhi` it follows the turned pillar, by the holder's own rule (《命理新論》 ★
+  第十三章, 「年柱天干為陽」; register).
+- **大運 rounding at 12 hours** (a third granularity), a web report. 《命理新論》 ★
+  does not round: a 時辰 over is ten days in each of its four births.
 - **Stem and branch inside a decade** (five plus five, whole, or branch-heavy).
   - It is not a computation but a reading parameter the prompt could state.
   - Holders: 《三命通會》 ★ (branch), 《滴天髓》 (whole), 子平真詮 ★.

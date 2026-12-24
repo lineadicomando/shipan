@@ -157,6 +157,30 @@ reading, held by this manual and worked by it, and it is declared and computed
 as `yearBoundary: dongzhi`: one pillar moved for the six weeks between the
 solstice and 立春, and nothing else. Laid again, the board is the book's.
 
+**And the 大運 turn with it, by the same manual's rule**, read on the plate
+2026-12-24. 第十三章 第一節 (sheets 76–78) takes the direction from the year
+pillar's own stem:
+
+> 凡是陽年（年柱天干為陽）生男命或陰年（年柱天干為陰）生女命，其大運的干支，係按
+> 四柱中月柱干支的順序照列
+
+and the year pillar is the one 第九章 turned at the solstice. So a man of the
+戊辰 case above, whose year pillar is 己巳, runs backward from 甲子 where
+`yearBoundary: lichun` runs him forward. The chapter works no birth between the
+solstice and 立春: the rule is stated for the pillar, and the composition is
+two statements of one author and not a drawn case. Nothing was found for
+`chunjie`.
+
+**Its four worked births count in whole 時辰**: 戊午 五月初三寅時, a man, to nine
+years and twenty days; 乙亥 七月十七卯時, a woman, to eight years, two months and
+twenty days; 癸丑 九月廿四亥時, a man, to four years, ten months and twenty days;
+甲子 五月十一午時, a woman, to two years and twenty days. The engine gives the
+four under `luckGranularity: shichen`, pillars, direction and first decades
+included. An hour over is ten days and nothing is rounded to a day. The
+change is dated from the 節 (「芒種後廿五日交大運」) and never from the
+lunar day. On a decade divided between its stem and its branch it prints both
+customs and says 「依理大運干支不可截然分開」.
+
 `yearBoundary: lichun`, the default, and `yearBoundary: chunjie` are not
 this manual's (洪丕謨 holds `lichun`, below). This manual says of the *seasons* that 「命理學向來…均是以立春為
 春首」 and then turns the year somewhere else, which is a caution about reading
@@ -195,6 +219,12 @@ palace a month; there it is the palace the Sun stands in, which changes at the
 中氣 in the middle of a month. The two agree for the first half of every month
 and part for the second. That is a divergence recorded with no parameter: it
 belongs to how the Sun's palace is found and not to 加時.
+
+Measured 2026-12-24 at noon of each day of 2015–2024, months cut at the 節: the
+month's palace is the Sun's on 1830 days of 3652 under `gong: zhongqi`, and on
+3281 under `gong: ci`, whose palaces are now entered within a week of the 節,
+on either side of it. So this work holds the 加時 and not the palace it is counted from, and a
+七政四餘 board is not what its chapter lays.
 
 **The year turned at 立春 and the day at the 子 hour, read on the plate
 2026-10-31.** Both defaults stood unattributed, and the two works that answer
@@ -4616,7 +4646,9 @@ page 12 — as well as off ctext:
 
 `STRIKE` is the six of them exactly, decade for decade and palace for palace,
 which is the first source in this file to state that table rather than have it
-inferred. The engine holds four tombs and the list holds three: 乙 in Kun is
+inferred. **Each cell is weighed by itself**, since two of them part and the
+others do not: the six strikes, 丙 in 乾, 丁 in 艮 and 乙 in 坤 have a row each
+in `docs/sources.tsv`. The engine holds four tombs and the list holds three: 乙 in Kun is
 the reading that parts from the twelve stages, and it is here in print, while
 戊 in Qian has no line of its own — 戊 is an instrument and not a 奇, so the
 heading it would have to stand under excludes it. That is where the fourth
@@ -12939,13 +12971,9 @@ three word for word.
 agreeing collate the text; they do not make a second transmission out of one, and
 what carries the phases is three passages of one juan, the 卷一 case worked
 between two stars in a seat, and the 斗數準繩 — one work, redundant about itself.
-**So this row's rung is contested by the rule stated below**: rung 2 says two
-transmitted sources agreeing and there are not two, where rung 4 says one text
-checking itself and there is exactly that. It is written down and left standing
-rather than moved in the commit that wrote the rule, because a colour on every
-one of these sheets is not a thing to restate in passing — and the reader this
-register is for is better served by a rung that says it is disputed than by one
-quietly corrected. See § "What a second copy of one text buys".
+**So the row stands on rung 4**, one text checking itself: rung 2 asks for two
+transmitted sources agreeing, and there are not two. See § "What a second copy
+of one text buys".
 
 **The stars have phases, and the book tabulates them.**
 「論諸星分屬南北斗化吉凶並分屬五行」 gives one to every star it places bar
@@ -13127,6 +13155,15 @@ and a program is not a witness; no text on the shelf states either.
   of the first is the common one, 「庚日武陰同」 and 「壬梁紫左武」, which is
   `sihua: zuofu`. Its leaves on placing the board, where they were read, state no
   rule for a leap month. Last checked 2026-12-24.
+- **李子陽's table prints `sihua: zuofu` whole**, read on the plate 2026-12-24.
+  《洛陽易源獨步四化紫微斗數飛星步天通會一四四訣》, the first of the four works of
+  《中國絕學》第五冊, sheet 14, p. 22, its preface dated 民國七十四年 (1985) and
+  naming 蔡明宏 as the teacher. Forty cells, and every one is this engine's under
+  that value (甲's 祿 is cut 「庚貞」, a slip for 廉貞, which 丙 has right): 壬
+  梁紫輔武, 庚 日武陰同, 戊 貪陰右機. Page 23 calls it 「本門正宗
+  四化」 and lists what 「其他門派」 have, naming none of them: 戊 太陽化科, 庚
+  天府化科, 庚 天同化科 太陰化忌, 庚 天相化科, 壬 天府化科. So it is a third
+  line for the cell and no holder for any other.
 
 **Declared and computed since 2026-10-07, as `sihua: tianxiang`.** 庚's 忌 to
 天相, which the 占驗派 material of 《中國絕學》第七冊 prints at its p. 252: a reading held by a named line, moving one cell,

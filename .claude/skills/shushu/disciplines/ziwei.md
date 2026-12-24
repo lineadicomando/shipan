@@ -96,8 +96,10 @@ Lineage claims below are mostly the schools' own accounts; a web survey
   《飛星紫微斗數：專論四化》 (2000) (web transcription). Reads the palace stems'
   四化 flying between palaces.
 - **欽天門 / 洛陽易源**: **蔡明宏 Cài Mínghóng**, 《華山欽天四化紫微斗數飛星秘儀》
-  (from 1985). ★ 《中國絕學》第五冊 carries two works of this line
-  (洛陽易源獨步四化紫微斗數飛星步天通會一四四訣; 欽天四化…河洛仙機一百問).
+  (from 1985). ★ 《中國絕學》第五冊 carries two works of this line, both by his
+  pupil **李子陽 Lǐ Zǐyáng**: 洛陽易源獨步四化紫微斗數飛星步天通會一四四訣
+  (sheets 1–188, preface 1985) and 紫微斗數祕儀河洛仙機一〇〇問 (sheets
+  189–238, 1986). His 四化 table is `sihua: zuofu` cell for cell.
 - **河洛派**: 方外人 Fāngwàirén (曾國雄), compiler of ★ 《中國絕學》 (1986);
   ★ 第一冊 carries 河洛紫微斗數歸元 and 四化斷訣.
 - **北派 běipài**: ★ 《紫微斗數 北派》, 恭鑑老人, in 《中國絕學》第七冊, with the
@@ -396,10 +398,9 @@ Refused or not done, and where it is argued:
   witness (a Qing block) where it now has two modern schools; if not, buy the
   集文書局 (1999) or 大元書局 (2012, 630 pp.) reprint. On the shelf, unread for
   this question.
-- **★ 第五冊 sheet 14** prints 洛陽易源's 「本門正宗四化」 as a table and lists
-  other schools' variants (戊 太陽化科, 庚 天府化科, 庚 天同化科 太陰化忌, 庚
-  天相化忌, …; OCR, finding aid). Read on the plate: it names the holders of each
-  cell. On the shelf.
+- **The other schools' 四化 cells** that ★ 第五冊 sheet 14 lists (戊 太陽化科, 庚
+  天府化科, 庚 天同化科 太陰化忌, 庚 天相化科, 壬 天府化科) are under 「其他門派」
+  with no name (plate, 2026-12-24). Each needs a holder from elsewhere.
 - **天傷 / 天使 swap** for 陰男陽女 (中州派). A divergence between practitioners
   that changes two seats; needs the 講義's text, then a parameter. Not on the
   shelf.
@@ -447,8 +448,7 @@ Refused or not done, and where it is argued:
 - ★ The shelf's 《全書》 recensions, 捷覽, 續道藏, 全集 and 中國絕學 volumes — via
   `docs/sources.md` and `texts/README.md`, which this file follows.
 - ★ 《中國絕學》第五冊, OCR extract `texts/ziwei/.txt/shiba-feixing-…-juexue05.txt`,
-  sheets 9 and 14 — 南派/北派 definition, 洛陽易源's other-schools list (finding
-  aid only).
+  sheet 9 — 南派/北派 definition (finding aid only); sheet 14 read on the plate.
 - 紫微斗數, zh.wikipedia, https://zh.wikipedia.org/zh-tw/紫微斗數 — dates
   (1550 preface, 1581, 1607), schools, 四化 by 全集 vs 全書.
 - 王亭之, zh.wikipedia, https://zh.wikipedia.org/wiki/王亭之 — dates,

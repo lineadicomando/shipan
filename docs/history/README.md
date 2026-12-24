@@ -154,6 +154,7 @@ phase.
 | 119 | [the arrivals read](119-the-arrivals-read.md) | done — the constants of the 《金鏡》 whole in a Ming manuscript, three days dated by it and the 《淘金歌》 on the 陽 table, the 《大六壬心鏡》 on day and night and on 涉害, an epoch for the 時憲 frame; nothing built |
 | 120 | [the day's half, and a third order](120-the-days-half-and-a-third-order.md) | done — `taiyi.dayTable`, `solstice` and `yang`; `shehai: depthDay` on 《大六壬心鏡》; 《壬學瑣記》 a holder of `yuejiang: zhongqi`; 0.60.0 |
 | 121 | [the two sections](121-the-two-sections.md) | done — the hours of 《太乙遁局》 found to be the 《統宗》's; the 楊公忌 a count of its own; the seven 元 of the 協紀 pin the lodge of the day; nothing built |
+| 122 | [what the review had left](122-what-the-review-had-left.md) | done — the 大運 under `yearBoundary: dongzhi` follow the turned pillar by the holder's own rule; the 入墓 row split by cell; the five phases of 紫微 to rung 4; three attributions put to the user; nothing built |
 
 ## The rest of the record
 

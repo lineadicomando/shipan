@@ -147,8 +147,8 @@ export const SIHUA: Record<StemId, readonly [ZiweiStarId, ZiweiStarId, ZiweiStar
  * them decidable on that reading alone: 左輔 is placed from the lunar month
  * and the example gives no day, so 天府 could not have been meant.
  *
- * **Named for the cell and not for either school**, because two of them hold
- * it and neither's ten stems are on this shelf. `futou` is the precedent — a
+ * **Named for the cell and not for a school**, because more than one line
+ * holds it: 李子陽's table of 1985 prints all ten stems so. `futou` is the precedent — a
  * value named for the rule that parts two schools of 拆補 rather than for one
  * of them. `docs/sources.md` argues it; `docs/parameters.md` § "What a school
  * value must show" is the standard it was declared under.

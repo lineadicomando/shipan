@@ -21,15 +21,17 @@ blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
 
 ## The review of 2026-10-23
 
-What is left of it, rechecked 2026-12-24. Each wants a plate, a run or the
-user's word.
+Read and measured 2026-12-24 (phase 122). What is left is three attributions,
+which alter what a surface prints and so want the user's word:
 
-- 八字: `dongzhi` turns the 大運 for six weeks with no witness.
-- 奇門: the 入墓 row (rung 4 since 2026-11-05) carrying two axes that each
-  part.
-- 七政: `minggong: yuejiang`'s 三命通會 lays on the month's palace and would
-  part from the Sun's under `gong: ci`.
-- 紫微: the five phases row's rung; 第五冊 of the 絕學 holds three works.
+- `minggong: yuejiang` names 《三命通會》 as a holder, and its chapter counts from
+  the month's palace and not the Sun's (`docs/sources.md`, 論坐命宮). Proposed:
+  drop it.
+- `sihua: zuofu` gains 李子陽, whose table is that value whole.
+- `luckGranularity: shichen` gains 《命理新論》, whose four births it gives.
+
+Open beside them: the direction of the 大運 under `yearBoundary: chunjie`, which
+no witness states.
 
 ## The lens elsewhere
 

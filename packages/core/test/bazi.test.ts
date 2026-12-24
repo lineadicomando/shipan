@@ -328,6 +328,40 @@ describe('annualPillars', () => {
   });
 });
 
+describe('the 大運 of 《命理新論》 第十三章', () => {
+  // The four births the chapter works, each with its pillars and the age its
+  // first decade opens at, read on the plate.
+  it.each([
+    ['1918-06-11', '04:00', 'male', '戊午 戊午 己丑 丙寅', [9, 0, 20], '己未 庚申 辛酉'],
+    ['1935-08-15', '06:00', 'female', '乙亥 甲申 癸亥 乙卯', [8, 2, 20], '乙酉 丙戌 丁亥'],
+    ['1913-10-23', '22:00', 'male', '癸丑 壬戌 丁丑 辛亥', [4, 10, 20], '辛酉 庚申 己未'],
+    ['1924-06-12', '12:00', 'female', '甲子 庚午 壬戌 丙午', [2, 0, 20], '己巳 戊辰 丁卯'],
+  ] as const)('opens the first decade of %s as the book does', (date, time, gender, pillars, start, run) => {
+    const bazi = chart(date, time, { gender });
+    expect(column(bazi, (pillar) => pillar.ganzhi.hanzi)).toBe(pillars);
+    const luck = bazi.luck!;
+    expect([luck.start.years, luck.start.months, luck.start.days]).toEqual(start);
+    expect(luck.cycles.slice(0, 3).map((cycle) => cycle.ganzhi.hanzi).join(' ')).toBe(run);
+  });
+
+  it('takes the direction from the year pillar, wherever the year was cut', () => {
+    // 「陽年（年柱天干為陽）生男命」, by the manual that turns the pillar at 冬至.
+    const run = (yearBoundary: ChartOptions['yearBoundary']) =>
+      computeBazi(
+        resolveMoment(
+          { date: '1928-12-31', time: '16:00', timezone: 'Asia/Shanghai' },
+          BEIJING,
+          { ...CLOCK, yearBoundary },
+          context,
+        ),
+        { gender: 'male' },
+        context,
+      ).luck!;
+    expect(run('lichun')).toMatchObject({ forward: true, cycles: { 0: { ganzhi: { hanzi: '乙丑' } } } });
+    expect(run('dongzhi')).toMatchObject({ forward: false, cycles: { 0: { ganzhi: { hanzi: '癸亥' } } } });
+  });
+});
+
 describe('the engine does not interpret', () => {
   it('reports relations, never judgements', () => {
     const bazi = chart('1968-03-12', '14:30', { gender: 'male' });
