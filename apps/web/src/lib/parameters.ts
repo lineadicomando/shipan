@@ -823,6 +823,22 @@ export const DIVERGENCES: readonly Divergence[] = [
     notes: { minute: 'form.bazi.luckGranularity.note' },
   },
   {
+    id: 'yinStages',
+    board: 'bazi',
+    values: ['yinni', 'tongsheng'],
+    implemented: ['yinni', 'tongsheng'],
+    fallback: 'yinni',
+    label: 'form.bazi.yinStages',
+    says: {
+      yinni: 'form.bazi.yinStages.yinni',
+      tongsheng: 'form.bazi.yinStages.tongsheng',
+    },
+    notes: {
+      yinni: 'form.bazi.yinStages.note',
+      tongsheng: 'form.bazi.yinStages.note',
+    },
+  },
+  {
     id: 'count',
     board: 'nianming',
     values: ['sui', 'turns'],

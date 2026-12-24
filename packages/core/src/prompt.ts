@@ -848,7 +848,8 @@ export function baziReadingPrompt(
     `- ${t('prompt.bazi.yongshen')}`,
     `- ${t('prompt.ming.time')}`,
     `- ${t('prompt.bazi.gods')}`,
-    `- ${t('prompt.bazi.stages')}`,
+    // One school to a prompt: the rule that counted these stages, and no other.
+    `- ${t('prompt.bazi.stages')} ${t(`prompt.bazi.stages.${bazi.options.yinStages}`)}`,
     // Only where a direction was given for the cycles, since without one they
     // are absent from the transcript and the rule would name nothing.
     ...(bazi.luck ? [`- ${t('prompt.bazi.luck')}`] : []),

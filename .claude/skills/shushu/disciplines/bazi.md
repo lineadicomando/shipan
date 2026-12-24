@@ -1,6 +1,6 @@
 # 八字 bāzì · 子平 zǐpíng · 年命 niánmìng
 
-Engine boards: `bazi` (its own option `luckGranularity`), `pillars` (the
+Engine boards: `bazi` (its own options `luckGranularity` and `yinStages`), `pillars` (the
 layer under every board: `trueSolarTime`, `yearBoundary`, `dayBoundary`),
 `nianming` (`count`). The rules that bind this file are in `CLAUDE.md`, the
 values and their holders in `docs/parameters.md` and
@@ -246,8 +246,8 @@ Each step names the witness for each reading and the engine parameter, or says
 10. **十二長生 shí'èr chángshēng** (`twelveStage`). The engine follows the
     doctrine that **yang stems run forward and yin stems backward** (陽生陰死),
     with **戊 born in 寅 like 丙** (火土同宮) and 己 born in 酉 like 丁.
-    Divergences, none modelled:
-    - 任鐵樵 rejects yin-stem 長生: 「古法只有四長生」, 陰陽同生同死 (《滴天髓闡微》卷一
+    Divergences, the first a value and the rest not modelled:
+    - `yinStages: tongsheng`: 任鐵樵 rejects yin-stem 長生: 「古法只有四長生」, 陰陽同生同死 (《滴天髓闡微》卷一
       干支總論, pp. 42–44, read on the plate 2026-12-24). 徐樂吾 agrees: 「生旺墓絕者，五行之生旺墓絕，非十干之旺墓絕也」
       (評註, shelf typesetting).
     - 沈孝瞻's own text keeps 陰長生 but weaker: 「陽長生有力，而陰長生不甚有力」.
@@ -514,7 +514,7 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
   - `distribution` (the 五行 count);
   - `luck` (`gender`, `forward`, `start{years,months,days}`, `startJD`,
     `cycles[{ganzhi,startAge,startJD}]`), only when a gender is given;
-  - `options.luckGranularity`.
+  - `options.luckGranularity` and `options.yinStages`.
 
   The pillars' own options travel on the moment, and the divergence block
   under every transcript names them. `annualPillars` exists without a
@@ -566,12 +566,7 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
   - Why: `rank` is exported and reads as doctrine.
   - Settle on any classical work naming 中氣/餘氣 per branch. 闡微 卷一 地支
     (★) is the first place to look.
-- **The yin-stem 長生** (陽生陰死 against 同生同死) and **土 at 寅 against
-  申**.
-  - The register and the prompt name the holders since 2026-12-24. A second
-    value would be a `bazi` parameter, on the user's word.
-  - Holders on the shelf: 《三命通會》 卷二 ★ (陽生陰死), 闡微 ★ (任鐵樵
-    against it), 《子平真詮》 ★ (沈 for; 徐樂吾 against).
+- **土 born at 寅 against 申** in the twelve stages: no holder read for a value.
 - **`dayBoundary: zishi` and `yearBoundary: lichun` are still unattributed.**
   - The corpus's 推年法 (中国古代算命术 p. 59, `CAL-03`, `W02243`) states 立春
     「必须严格」: read on the plate 2026-10-31, and the holder of `lichun`

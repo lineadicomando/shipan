@@ -327,6 +327,16 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '三命通會', pinyin: 'sānmìngtōnghuì' },
   },
+  /** 沈孝瞻's 《子平真詮》, whose 論陰陽生死 runs the yin stems backward. */
+  zhenquan: {
+    kind: 'transmitted',
+    name: { hanzi: '子平真詮', pinyin: 'zǐpíngzhēnquán' },
+  },
+  /** 任鐵樵's commentary on the 《滴天髓》, which gives a yin stem no birth of its own. */
+  chanwei: {
+    kind: 'transmitted',
+    name: { hanzi: '滴天髓闡微', pinyin: 'dītiānsuǐchǎnwēi' },
+  },
   /** 洪丕謨 and 姜玉珍's manual, whose 推年法 turns the year at 立春 with both directions worked. */
   suanmingshu: {
     kind: 'modern',

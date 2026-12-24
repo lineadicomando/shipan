@@ -602,7 +602,7 @@ prompt — it was in one once, and what a model did with it was recite it.
 |---|---|
 | `search_location` | a name → candidates with coordinates and zone. Always first when you have a name |
 | `compute_qimen_chart` | the nine palaces, the plates, the configurations, how each star and gate stands to its palace, and both post horses — 日馬 and 時馬, never one of the two. With `born`, also a 年命: the birth placed *inside* this chart. With `system: rijia`, the board of the day instead, and its twelve hours beside it; with `system: nianjia`, the board of the year, its plates, stars, gates and spirits |
-| `compute_bazi` | the four pillars, read out. `gender` only affects the luck cycles |
+| `compute_bazi` | the four pillars, read out. `gender` only affects the luck cycles, and `yin_stages` only a chart whose day master is a yin stem |
 | `compute_liuren` | the 大六壬 board — the other 式, laid on the same instant and answering the same shape of question. Lay it for the moment of the asking, never for a birth |
 | `compute_ziwei` | the 紫微斗數 board — the twelve seats counted from a birth, with 紫微 and the thirteen that hang off it, the auxiliaries, the 四化, the brightness grades, the two masters and the limits. **Nothing on it is in the sky**: do not read planets, aspects or transits into it |
 | `compute_qizheng` | the 七政四餘 board — the seven governors and the four remainders, each said twice over: the 宿 with its 入宿度 and the 宮 with its 宮度, except 紫氣, which is placed by rule and carries a palace only; under the 中氣 cut, the 命度 and the 大限 from 相貌 to 夫妻. A 命 art, so it is laid for a birth as readily as for a question, and it borrows nothing from the other two boards |

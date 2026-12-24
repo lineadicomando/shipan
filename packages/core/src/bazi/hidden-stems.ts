@@ -88,19 +88,35 @@ export const TWELVE_STAGES: readonly TwelveStage[] = [
 const BIRTH_BRANCH = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
 
 /**
+ * How a yin stem is counted through the twelve stages.
+ *
+ * `yinni` runs it backward from a birth of its own (陽順陰逆), `tongsheng`
+ * gives it the stages of the yang stem of its element (陰陽同生同死). A yang stem
+ * is counted alike under both.
+ */
+export type YinStages = 'yinni' | 'tongsheng';
+
+/**
  * Where a stem stands in the twelve stages, seen from a branch (十二長生).
  *
- * The cycle runs forwards for a yang stem and backwards for a yin one — the
- * two halves of a phase are held to rise and fall in opposite directions.
- * 《三命通會》 and 沈孝瞻 hold it; 任鐵樵 denies it (`docs/sources.md` § "The
- * twelve stages of a yin stem, and who denies them").
+ * A yang stem runs forward. A yin one runs backward by default, the two
+ * halves of a phase being held to rise and fall in opposite directions: that
+ * is 《三命通會》's and 沈孝瞻's. 任鐵樵 denies it, and `rule` lays his reading
+ * (`docs/sources.md` § "The twelve stages of a yin stem, and who denies them").
  *
  * Note that the stage `mu` (墓) and the element `mu` (木) are the same three
  * letters once the tones are dropped. They never meet in one field.
  */
-export function twelveStage(stem: Stem, branch: Branch): TwelveStage {
-  const birth = BIRTH_BRANCH[stem.index] as number;
-  const steps = stem.yang ? branch.index - birth : birth - branch.index;
+export function twelveStage(
+  stem: Stem,
+  branch: Branch,
+  rule: YinStages = 'yinni',
+): TwelveStage {
+  const forward = stem.yang || rule === 'tongsheng';
+  // The stems pair off by element, the yang one first: 甲 0 and 乙 1 are wood.
+  const counted = forward && !stem.yang ? stem.index - 1 : stem.index;
+  const birth = BIRTH_BRANCH[counted] as number;
+  const steps = forward ? branch.index - birth : birth - branch.index;
   const index = ((steps % 12) + 12) % 12;
   return TWELVE_STAGES[index] as TwelveStage;
 }

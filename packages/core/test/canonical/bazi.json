@@ -392,7 +392,8 @@
       "shui": 0
     },
     "options": {
-      "luckGranularity": "shichen"
+      "luckGranularity": "shichen",
+      "yinStages": "yinni"
     }
   },
   "2026-01-20, before 立春": {
@@ -806,7 +807,8 @@
       "shui": 0
     },
     "options": {
-      "luckGranularity": "shichen"
+      "luckGranularity": "shichen",
+      "yinStages": "yinni"
     }
   }
 }

@@ -2,7 +2,13 @@ import type { EphemerisContext } from '../ephemeris.js';
 import { decade, type Branch, type Ganzhi, type Stem } from '../ganzhi.js';
 import type { Moment } from '../pillars.js';
 import { elementCount, type ElementCount } from './distribution.js';
-import { hiddenStems, twelveStage, type HiddenStem, type TwelveStage } from './hidden-stems.js';
+import {
+  hiddenStems,
+  twelveStage,
+  type HiddenStem,
+  type TwelveStage,
+  type YinStages,
+} from './hidden-stems.js';
 import { luckCycles, type Gender, type LuckCycles, type LuckGranularity } from './luck.js';
 import { nayin, type Nayin } from './nayin.js';
 import { tenGod, type TenGod } from './relations.js';
@@ -39,17 +45,16 @@ export interface Bazi {
   /** Absent unless a gender was given: the direction depends on it. */
   luck?: LuckCycles;
   /**
-   * The divergence this board decides for itself, as it was decided.
+   * The divergences this board decides for itself, as they were decided.
    *
    * A chart is a pure function of its input **and of the options that produced
-   * it**, which it carries in its own output — and this board carried none,
-   * because the one option it has is read inside `luckCycles` and never came
-   * back out. A board that cannot say how its decades were placed is a board a
-   * surface cannot say it for either, which is what the block under every
+   * it**, which it carries in its own output. A board that cannot say how its
+   * decades were placed, or how its stages were counted, is a board a surface
+   * cannot say it for either, which is what the block under every
    * chart is for. The pillars' three are on the moment beside it, where every
    * board reads them.
    */
-  options: { luckGranularity: LuckGranularity };
+  options: { luckGranularity: LuckGranularity; yinStages: YinStages };
 }
 
 export interface BaziOptions {
@@ -66,6 +71,11 @@ export interface BaziOptions {
    * start of the run. Default `shichen`, the classical reading.
    */
   luckGranularity?: LuckGranularity;
+  /**
+   * How the twelve stages are counted when the day master is a yin stem.
+   * Default `yinni`, backward from a birth of its own.
+   */
+  yinStages?: YinStages;
 }
 
 /**
@@ -95,6 +105,7 @@ export function computeBazi(
     ['hour', moment.pillars.hour],
   ];
 
+  const yinStages = options.yinStages ?? 'yinni';
   const pillars = order.map(([position, ganzhi]): BaziPillar => ({
     position,
     ganzhi,
@@ -104,7 +115,7 @@ export function computeBazi(
       god: tenGod(dayMaster, stem.stem),
     })),
     nayin: nayin(ganzhi),
-    stage: twelveStage(dayMaster, ganzhi.branch),
+    stage: twelveStage(dayMaster, ganzhi.branch, yinStages),
     empty: emptySet.has(ganzhi.branch.index),
   }));
 
@@ -113,7 +124,7 @@ export function computeBazi(
     pillars,
     emptyBranches: empty,
     distribution: elementCount(order.map(([, ganzhi]) => ganzhi)),
-    options: { luckGranularity: options.luckGranularity ?? 'shichen' },
+    options: { luckGranularity: options.luckGranularity ?? 'shichen', yinStages },
   };
   if (options.gender) {
     bazi.luck = luckCycles(
@@ -128,7 +139,7 @@ export function computeBazi(
 }
 
 export { ELEMENTS, elementCount, type ElementCount } from './distribution.js';
-export { hiddenStems, twelveStage, type HiddenRank, type HiddenStem, type TwelveStage, type TwelveStageId } from './hidden-stems.js';
+export { hiddenStems, twelveStage, type HiddenRank, type HiddenStem, type TwelveStage, type TwelveStageId, type YinStages } from './hidden-stems.js';
 export {
   MAX_ANNUAL_YEARS,
   annualPillars,

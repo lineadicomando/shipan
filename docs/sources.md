@@ -4643,8 +4643,12 @@ sides with him against the text he annotates: 「生旺墓絕，僅分五行，�
 
 **What it moves.** The row is rung 2, on the 三命通會 and the 真詮, for the rule
 the engine follows. The prompt says which rule counted the stages and who
-rejects it. The other rule, a yin stem read at its yang partner's stages, has a
-holder and is not built: `docs/open-recorded.md`.
+rejects it. **His rule is a value since 2026-12-24, on the user's word**:
+`yinStages: tongsheng` counts a yin stem at the stages of the yang stem of its
+element, beside the default `yinStages: yinni`. It is rung 5: he argues it and
+works one chart by it, and 徐樂吾, who has read him, is no second witness.
+`test/bazi.test.ts` holds the ten births and deaths of the first and his own
+cases for the second.
 
 ---
 

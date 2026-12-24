@@ -1527,6 +1527,13 @@ export const it: Record<MessageKey, string> = {
   'form.bazi.luckGranularity.minute': 'fino al minuto',
   'form.bazi.luckGranularity.note':
     'Tre giorni di calendario rispondono a un anno vissuto, un giorno a quattro mesi, una doppia ora a dieci giorni. Le due letture partono da quella regola e si dividono su dove fermarsi, quindi divergono fino a dieci giorni su quando si apre il primo decennio, e quella classica dà giorni d’inizio in multipli di dieci perché è stata letta su un orologio che non aveva minuti.',
+  'form.bazi.yinStages': 'Con un padrone del giorno yin, i dodici stadi si contano',
+  'form.bazi.yinStages.yinni':
+    'all’indietro, da un ramo di partenza suo proprio, 陽順陰逆 yángshùnyīnnì',
+  'form.bazi.yinStages.tongsheng':
+    'in avanti, come per il tronco yang dello stesso elemento, 陰陽同生同死 yīnyángtóngshēngtóngsǐ',
+  'form.bazi.yinStages.note':
+    'I dodici stadi seguono il padrone del giorno dalla nascita al declino e di nuovo alla nascita, uno stadio per ogni ramo. Un padrone del giorno yang si conta sempre in avanti, quindi la sua carta è la stessa con entrambe le scelte. Le scelte differiscono quando il padrone del giorno è yin: 乙 yǐ, legno yin, è alla nascita in 午 wǔ con la prima scelta e in 亥 hài con la seconda.',
   'form.ziwei.sihua': 'Le quattro trasformazioni seguono',
   'form.ziwei.sihua.quanshu': 'il 《紫微斗數全書》 zǐwēidǒushùquánshū, che dà a 壬 rén il suo 科 kē a 天府 tiānfǔ',
   'form.ziwei.sihua.zuofu': 'la lettura che insegnano due scuole moderne, che sposta quel 科 kē a 左輔 zuǒfǔ',
@@ -2119,6 +2126,7 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.centreTravel': 'Dove si leggono il capo e la porta del capo quando cadono sul palazzo centrale.',
   'notes.parameter.centreStem': 'Dove sta il tronco del palazzo centrale quando i tronchi sopra i palazzi girano.',
   'notes.parameter.luckGranularity': 'Con quale finezza si conta la distanza dal termine.',
+  'notes.parameter.yinStages': 'Come si contano i dodici stadi per un padrone del giorno yin.',
   'notes.parameter.count': 'Come si contano gli anni vissuti.',
 
   'notes.answers.refusals':
@@ -2572,7 +2580,11 @@ export const it: Record<MessageKey, string> = {
   'prompt.bazi.gods':
     'I dieci dèi 十神 shíshén stampati accanto a ogni pilastro nominano una **relazione con il padrone del giorno**: 正官 zhèngguān è il tronco che lo domina in polarità opposta, 食神 shíshén quello che esso produce nella stessa. La tradizione legge anche ciascuno di essi verso le faccende di una vita, e quelle letture sono di una scuola e non di questa trascrizione: dove un tema poggia su uno di essi, porta il significato come un insegnamento che stai nominando (di’ di chi) e non come qualcosa di stampato qui.',
   'prompt.bazi.stages':
-    'Lo stadio 十二長生 shí’èrchángshēng accanto a ogni pilastro (長生 chángshēng, 帝旺 dìwàng, 死 sǐ, 墓 mù e gli altri) è una posizione in un ciclo di dodici, chiamata con le fasi di una vita perché è la metafora su cui il ciclo è stato costruito. Non è un’affermazione sulla vita della persona, sulla sua salute o sulla sua durata. 旺 wàng non è una buona notizia e 死 sǐ non è una cattiva notizia. Qui gli stadi si contano in avanti per un tronco yang e all’indietro per un tronco yin, secondo la regola del 三命通會 Sānmìng tōnghuì e di 沈孝瞻 Shěn Xiàozhān. 任鐵樵 Rén Tiěqiáo la respinge e dà a un tronco yin gli stadi del tronco yang del suo elemento. Quando un tema si appoggia sullo stadio di un signore del giorno yin, di’ secondo quale regola è stato contato.',
+    'Lo stadio 十二長生 shí’èrchángshēng accanto a ogni pilastro (長生 chángshēng, 帝旺 dìwàng, 死 sǐ, 墓 mù e gli altri) è una posizione in un ciclo di dodici, chiamata con le fasi di una vita perché è la metafora su cui il ciclo è stato costruito. Non è un’affermazione sulla vita della persona, sulla sua salute o sulla sua durata. 旺 wàng non è una buona notizia e 死 sǐ non è una cattiva notizia.',
+  'prompt.bazi.stages.yinni':
+    'Qui gli stadi si contano in avanti per un tronco yang e all’indietro per un tronco yin, secondo la regola del 三命通會 Sānmìng tōnghuì e di 沈孝瞻 Shěn Xiàozhān. 任鐵樵 Rén Tiěqiáo la respinge e dà a un tronco yin gli stadi del tronco yang del suo elemento. Quando un tema si appoggia sullo stadio di un padrone del giorno yin, di’ secondo quale regola è stato contato.',
+  'prompt.bazi.stages.tongsheng':
+    'Qui gli stadi si contano in avanti per ogni tronco, e un tronco yin prende gli stadi del tronco yang del suo elemento, secondo la regola di 任鐵樵 Rén Tiěqiáo. Il 三命通會 Sānmìng tōnghuì e 沈孝瞻 Shěn Xiàozhān contano un tronco yin all’indietro, a partire da una nascita sua propria. Quando un tema si appoggia sullo stadio di un padrone del giorno yin, di’ secondo quale regola è stato contato.',
   'prompt.bazi.luck':
     'I cicli decennali 大運 dàyùn sono la sequenza di pilastri in cui la vita entra e l’età a cui ciascuno comincia, calcolati dal pilastro del mese e dalla direzione in cui corre il conteggio. Sono una linea del tempo **di pilastri** e non una linea del tempo di eventi: leggili come direzione, cioè per quale elemento un decennio porta e per come sta rispetto a ciò che i pilastri già portano, come un movimento con cui lavorare e mai come un calendario. Non datarvi eventi (non una malattia, non un matrimonio, non una fortuna, non una perdita) e non promettere a nessuno un decennio come quello buono o quello cattivo.',
   'prompt.bazi.distribution':

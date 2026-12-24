@@ -1776,23 +1776,24 @@ export const ZIWEI_PARAMETERS: ParameterSet<Omit<ZiweiOptions, 'gender'>> = {
 };
 
 /**
- * 八字's, and the whole of it is one row.
+ * 八字's, in two rows.
  *
- * **The board with three divergences it shares and one of its own.** The
+ * **The board with three divergences it shares and two of its own.** The
  * pillars' `trueSolarTime`, `yearBoundary` and `dayBoundary` are declared with
  * `ChartOptions`, where they belong: they say how an instant is read into the
- * four, and every board built on them inherits the answer. What is here is the
- * one thing 八字 decides for itself, which is how the distance to the term is
- * measured when the run of decades is placed.
+ * four, and every board built on them inherits the answer. What is here is what
+ * 八字 decides for itself: how the distance to the term is measured when the
+ * run of decades is placed, and how the twelve stages are counted for a yin
+ * day master.
  *
- * It existed on `BaziOptions` before it existed here, with a declared default
+ * The first existed on `BaziOptions` before it existed here, with a declared default
  * and both readings computed, so no chart was ever cast without a caller being
  * able to say which produced it. What it was missing was the second half of
  * the rule — `docs/parameters.md` § "Three questions", the third of them: an
  * option can sit on an input type and still be absent from `PARAMETERS`, and
  * then the chart can say what produced it and nothing a surface builds can.
  */
-export const BAZI_PARAMETERS: ParameterSet<Pick<BaziOptions, 'luckGranularity'>> = {
+export const BAZI_PARAMETERS: ParameterSet<Pick<BaziOptions, 'luckGranularity' | 'yinStages'>> = {
   luckGranularity: {
     board: 'bazi',
     label: 'form.bazi.luckGranularity',
@@ -1813,6 +1814,32 @@ export const BAZI_PARAMETERS: ParameterSet<Pick<BaziOptions, 'luckGranularity'>>
       },
     ],
     default: 'shichen',
+  },
+  yinStages: {
+    board: 'bazi',
+    label: 'form.bazi.yinStages',
+    values: [
+      {
+        id: 'yinni',
+        name: { hanzi: '陽順陰逆', pinyin: 'yángshùnyīnnì' },
+        says: 'form.bazi.yinStages.yinni',
+        note: 'form.bazi.yinStages.note',
+        implemented: true,
+        // 《三命通會》卷二 論天干陰陽生死, stem by stem; 沈孝瞻's 論陰陽生死:
+        // 「陽之所生，即陰之所死」.
+        heldBy: ['santong', 'zhenquan'],
+      },
+      {
+        id: 'tongsheng',
+        name: { hanzi: '陰陽同生同死', pinyin: 'yīnyángtóngshēngtóngsǐ' },
+        says: 'form.bazi.yinStages.tongsheng',
+        note: 'form.bazi.yinStages.note',
+        implemented: true,
+        // 任鐵樵 on 干支總論: 「古法只有四長生，從無子午卯酉為陰長生之說」.
+        heldBy: ['chanwei'],
+      },
+    ],
+    default: 'yinni',
   },
 };
 

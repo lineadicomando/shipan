@@ -155,6 +155,68 @@ describe('the twelve stages', () => {
     expect(twelveStage(STEMS[1]!, BRANCHES[5]!).id).toBe('muyu');
   });
 
+  it('gives a yin stem the stages of its yang partner under `tongsheng`', () => {
+    for (let index = 0; index < 10; index += 2) {
+      for (const branch of BRANCHES) {
+        const yang = twelveStage(STEMS[index]!, branch);
+        expect(twelveStage(STEMS[index]!, branch, 'tongsheng')).toEqual(yang);
+        expect(twelveStage(STEMS[index + 1]!, branch, 'tongsheng')).toEqual(yang);
+      }
+    }
+  });
+
+  it('is born and dies where 《三命通會》卷二 says, stem by stem', () => {
+    // 論天干陰陽生死, 甲 to 癸: the branch of the birth, the branch of the death.
+    const born = '亥午寅酉寅酉巳子申卯';
+    const dead = '午亥酉寅酉寅子巳卯申';
+    STEMS.forEach((stem, n) => {
+      const at = (hanzi: string) => BRANCHES.find((branch) => branch.hanzi === hanzi)!;
+      expect(twelveStage(stem, at(born[n]!)).id).toBe('changsheng');
+      expect(twelveStage(stem, at(dead[n]!)).id).toBe('si');
+    });
+  });
+
+  it('reads 任鐵樵\'s own cases his way', () => {
+    // 「乙遇亥、癸遇申，以印論，俱不以死論」, and of the chart 丙子 己亥 乙亥 丙子
+    // 「今以亥子之水作生論」, where the other rule has 病 and 死 throughout.
+    const at = (stem: string, branch: string, rule: 'yinni' | 'tongsheng') =>
+      twelveStage(
+        STEMS.find((each) => each.hanzi === stem)!,
+        BRANCHES.find((each) => each.hanzi === branch)!,
+        rule,
+      ).id;
+    expect([at('乙', '亥', 'yinni'), at('癸', '申', 'yinni')]).toEqual(['si', 'si']);
+    expect([at('乙', '亥', 'tongsheng'), at('癸', '申', 'tongsheng')]).toEqual([
+      'changsheng',
+      'changsheng',
+    ]);
+    expect([at('乙', '子', 'yinni'), at('乙', '亥', 'yinni')]).toEqual(['bing', 'si']);
+    // 「乙遇午、己遇酉、辛遇子、癸遇卯…俱不以生論」.
+    for (const [stem, branch] of ['乙午', '己酉', '辛子', '癸卯'].map((pair) => [...pair])) {
+      expect(at(stem!, branch!, 'yinni')).toBe('changsheng');
+      expect(at(stem!, branch!, 'tongsheng')).toBe('si');
+    }
+  });
+
+  it('carries the rule in the chart and leaves a yang day master alone', () => {
+    const stages = (options: BaziOptions, date: string) =>
+      chart(date, '14:30', options).pillars.map((pillar) => pillar.stage.id);
+    let parted = 0;
+    for (let day = 1; day <= 10; day += 1) {
+      const date = `1968-03-${String(day).padStart(2, '0')}`;
+      const yang = chart(date, '14:30').dayMaster.yang;
+      const same =
+        stages({}, date).join() === stages({ yinStages: 'tongsheng' }, date).join();
+      if (yang) expect(same).toBe(true);
+      else if (!same) parted += 1;
+    }
+    expect(parted).toBe(5);
+    expect(chart('1968-03-12', '14:30').options.yinStages).toBe('yinni');
+    expect(chart('1968-03-12', '14:30', { yinStages: 'tongsheng' }).options.yinStages).toBe(
+      'tongsheng',
+    );
+  });
+
   it('visits all twelve for every stem', () => {
     for (const stem of STEMS) {
       const stages = new Set(BRANCHES.map((branch) => twelveStage(stem, branch).id));

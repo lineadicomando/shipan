@@ -387,6 +387,7 @@ export {
   type TenGodId,
   type TwelveStage,
   type TwelveStageId,
+  type YinStages,
 } from './bazi/index.js';
 
 export {

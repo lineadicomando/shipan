@@ -148,6 +148,7 @@ phase.
 | 113 | [the verdicts of the stems](113-the-verdicts-of-the-stems.md) | done — the prose of the 干論 read whole: thirty-three of seventy-seven cells state a fortune, three shared names carry one it does not give; nothing laid; 0.56.5 |
 | 114 | [the verdicts laid](114-the-verdicts-laid.md) | done — `stemPairs: xianji` carries the 干論's own fortunes at thirty-three cells, and drops the verse's from four shared names; 0.57.0 |
 | 115 | [the generals' direction, the hidden stem and the yin stages](115-generals-hidden-stems-yin-stages.md) | done — the direction of the twelve generals held by two texts and 117 printed boards; the 遁干 has two rules, named together, and the engine lays the 旬遁; the backward stages of a yin stem are the 三命通會's and 沈孝瞻's and 任鐵樵 denies them; three rows and a sentence of the prompt; 0.57.1 |
+| 116 | [the yin stages by 任鐵樵](116-the-yin-stages-by-ren-tieqiao.md) | done — `bazi.yinStages`: `yinni`, the default, and `tongsheng`, a yin stem at the twelve stages of its yang partner; 0.58.0 |
 
 ## The rest of the record
 

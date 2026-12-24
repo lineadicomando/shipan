@@ -1656,6 +1656,13 @@ export const en = {
   'form.bazi.luckGranularity.minute': 'down to the minute',
   'form.bazi.luckGranularity.note':
     'Three days of the calendar answer to one year lived, a day to four months, a double hour to ten days. The two readings start from that rule and part on where to stop, so they disagree by up to ten days on when the first decade opens — and the classical one yields starting days in multiples of ten because it was read off a clock that had no minutes.',
+  'form.bazi.yinStages': 'With a yin day master, the twelve stages are counted',
+  'form.bazi.yinStages.yinni':
+    'backward, from a starting branch of its own, 陽順陰逆 yángshùnyīnnì',
+  'form.bazi.yinStages.tongsheng':
+    'forward, like the yang stem of the same element, 陰陽同生同死 yīnyángtóngshēngtóngsǐ',
+  'form.bazi.yinStages.note':
+    'The twelve stages follow the day master from birth to decline and back to birth, one stage to each branch. A yang day master is always counted forward, so its chart is the same under both choices. The choices differ when the day master is yin: 乙 yǐ, yin wood, is at birth in 午 wǔ under the first choice and in 亥 hài under the second.',
   'form.ziwei.sihua': 'The four transformations follow',
   'form.ziwei.sihua.quanshu': '《紫微斗數全書》 zǐwēidǒushùquánshū, which gives 壬 rén its 科 kē to 天府 tiānfǔ',
   'form.ziwei.sihua.zuofu': 'the reading two modern schools teach, which moves that 科 kē to 左輔 zuǒfǔ',
@@ -2374,6 +2381,7 @@ export const en = {
   'notes.parameter.centreTravel': 'Where the chief and the chief gate are read when they fall on the central palace.',
   'notes.parameter.centreStem': 'Where the stem of the central palace stands when the stems above the palaces turn.',
   'notes.parameter.luckGranularity': 'How finely the distance to the term is counted.',
+  'notes.parameter.yinStages': 'How the twelve stages are counted for a yin day master.',
   'notes.parameter.count': 'How the years lived are counted.',
 
   'notes.answers.refusals':
@@ -2899,7 +2907,11 @@ export const en = {
   'prompt.bazi.gods':
     'The ten gods 十神 shíshén printed against each pillar name a **relation to the day master**: 正官 zhèngguān is the stem that controls it in the opposite polarity, 食神 shíshén the one it produces in the same. The tradition also reads each of them toward the matters of a life, and those readings are a school’s rather than this transcript’s: where a theme leans on one, bring the meaning as a teaching you are naming — say whose — and not as something printed here.',
   'prompt.bazi.stages':
-    'The stage 十二長生 shí’èrchángshēng against each pillar (長生 chángshēng, 帝旺 dìwàng, 死 sǐ, 墓 mù and the rest) is a position in a twelve-part cycle, named after the phases of a life because that is the metaphor the cycle was built on. It is not a statement about the person’s life, their health, or its length. 旺 wàng is not good news and 死 sǐ is not bad news. The stages here are counted forward for a yang stem and backward for a yin one, which is the rule of 三命通會 Sānmìng tōnghuì and of 沈孝瞻 Shěn Xiàozhān. 任鐵樵 Rén Tiěqiáo rejects it and gives a yin stem the stages of the yang stem of its element. Where a theme leans on the stage of a yin day master, say which rule it was counted by.',
+    'The stage 十二長生 shí’èrchángshēng against each pillar (長生 chángshēng, 帝旺 dìwàng, 死 sǐ, 墓 mù and the rest) is a position in a twelve-part cycle, named after the phases of a life because that is the metaphor the cycle was built on. It is not a statement about the person’s life, their health, or its length. 旺 wàng is not good news and 死 sǐ is not bad news.',
+  'prompt.bazi.stages.yinni':
+    'The stages here are counted forward for a yang stem and backward for a yin one, which is the rule of 三命通會 Sānmìng tōnghuì and of 沈孝瞻 Shěn Xiàozhān. 任鐵樵 Rén Tiěqiáo rejects it and gives a yin stem the stages of the yang stem of its element. Where a theme leans on the stage of a yin day master, say which rule it was counted by.',
+  'prompt.bazi.stages.tongsheng':
+    'The stages here are counted forward for every stem, and a yin stem takes the stages of the yang stem of its element, which is the rule of 任鐵樵 Rén Tiěqiáo. 三命通會 Sānmìng tōnghuì and 沈孝瞻 Shěn Xiàozhān count a yin stem backward from a birth of its own. Where a theme leans on the stage of a yin day master, say which rule it was counted by.',
   'prompt.bazi.luck':
     'The decade cycles 大運 dàyùn are the sequence of pillars the life walks into and the age each begins at, computed from the month pillar and the direction the count runs. They are a timeline **of pillars** and not a timeline of events: read them as direction — which element a decade brings and how it stands to what the pillars already carry, a movement to work with and never a timetable. Do not date events to them — not an illness, not a marriage, not a windfall, not a loss — and promise no decade to anybody as the good one or the bad one.',
   // The count is printed, so the one thing left to forbid is redoing it — and

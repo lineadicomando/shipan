@@ -284,6 +284,12 @@ export function registerComputeBazi(server: McpServer, context: ToolContext): vo
           .describe(
             'How finely the distance to the term is measured when the decades are placed. Three days of the calendar answer to one year lived, a day to four months, a double hour to ten days. Default shichen: whole days and whole double hours, dropping the remainder, which is the classical reading and yields starting days in multiples of ten because it was read off a clock with no minutes. minute carries the same rule further. The two disagree by up to ten days on when the first decade opens.',
           ),
+        yin_stages: z
+          .enum(['yinni', 'tongsheng'])
+          .optional()
+          .describe(
+            'How the twelve stages are counted when the day master is a yin stem. Default yinni: backward from a birth of its own, held by the Sanming Tonghui and by Shen Xiaozhan. tongsheng: forward, on the stages of the yang stem of its element, as Ren Tieqiao reads them in his commentary on the Ditiansui. A yang day master is counted alike under both.',
+          ),
         ...optionSchema,
         lang: langSchema,
       },
@@ -296,6 +302,7 @@ export function registerComputeBazi(server: McpServer, context: ToolContext): vo
         if (args.gender) options.gender = args.gender;
         if (args.cycles !== undefined) options.cycles = args.cycles;
         if (args.luck_granularity) options.luckGranularity = args.luck_granularity;
+        if (args.yin_stages) options.yinStages = args.yin_stages;
 
         const bazi = computeBazi(moment, options, ephemerisOf(context));
 
