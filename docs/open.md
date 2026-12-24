@@ -1,16 +1,14 @@
 # What stands open
 
 The questions a reading or a build would answer; a commit that settles a line
-removes it. The order is `TODO.md`; what is established is `docs/sources.md`;
-each file on the shelf is `texts/README.md`. `docs/open-recorded.md` holds the
+removes it. Read one section, not the page. `docs/open-recorded.md` holds the
 divergences the register carries with no parameter, `docs/open-errands.md` the
 small errands. `node texts/todo-check.mjs` holds the backticked names of all
 three to the code, after a build.
 
 ## What each refused value waits on
 
-The values are listed in `TODO.md` § 1, which a test holds to the engine. The
-row is the query to put to an arriving text; the argument is in
+The row is the query to put to an arriving text; the argument is in
 `docs/sources.md` § "Whose each value of a … board is", one section an art.
 What a value must show is attribution and transcription, and another copy of
 a work already held is not a witness.
@@ -23,8 +21,8 @@ a work already held is not a witness.
 | `zhouye: solar` | which limit parts 旦治 from 暮治, sunrise or dawn. 《景祐六壬神定經》 tabulates both by the term and does not say |
 | `xiudu: shixian` | a table with an epoch that can be cited |
 | `minggong: ascendant` | a holder. A second method and not a second reading |
-| `ji: yueji` | the user's word, «wait» (§ "Held on the user's word"); read as a procedure. A board that takes an instant |
-| `ji: shiji` | the user's word, «wait» (§ "Held on the user's word"). The hours run from the epoch and the 盈差 does not reach them; whether a day's hours open at 子初 or 子正 is asked first |
+| `ji: yueji` | the user's word, «wait» (below); read as a procedure |
+| `ji: shiji` | the user's word, «wait» (below). The hours run from the epoch and the 盈差 does not reach them; whether a day's hours open at 子初 or 子正 is asked first |
 | `yearBoundary: chunjie` | a holder. The default has none either |
 | `geChong: chong` | the rule as a sentence. 盧央's board for 940 shows it of 始擊; the 《統宗》卷七 states 格 by the facing palace alone, and on its 589 board adds a 格 of the 太歲, p. 69 |
 | `leapMonth: current`, `leapMonth: split` | a manual stating either. A program computes one |
@@ -66,11 +64,25 @@ a work already held is not a witness.
 
 ## The shelf
 
-A line here is a named section of a held file, never a sweep of a book. **Two
-stand today**: the 時記起例 of 《太乙遁局》, sheet 3, against the 《統宗》's hours;
-and the 楊公忌 in the 內府 協紀 (`texts/almanac/xieji-bianfang-neifu/`, held
-whole). `docs/sources.md` says what is read, `docs/provenance.tsv` what is held,
+A line here is a named section or question of a held file, never a sweep of a
+book. `docs/sources.md` says what is read, `docs/provenance.tsv` what is held,
 `texts/README.md` what each file is.
+
+**Two sections, located**: the 時記起例 of 《太乙遁局》, sheet 3, against the
+《統宗》's hours; and the 楊公忌 in the 內府 協紀
+(`texts/almanac/xieji-bianfang-neifu/`), which that work says is not the 值日
+count (`almanac.md` of the `shushu` skill).
+
+**Arrived 2026-12-24 and unread**, by the question to put to each:
+
+| File | Ask it |
+|---|---|
+| `texts/taiyi/taiyi-jinjing-shijing-mingchao.pdf`, a Ming copy of the 《金鏡式經》 | the broken constants of 卷一 for 月計, 日計 and 時計 (`docs/sources.md` § "The three registers whose constants the 金鏡 prints damaged"); 王希明's lists of 上和 · 次和 · 下和. It settles the text, never the doctrine |
+| `texts/liuren/liuren-xinjing.pdf`, `texts/liuren/renxue-suoji.pdf` | `zhouye: solar`: which limit parts day from night, 「用晝夜長短分旦暮」 being reported of the first by the second; `yuejiang: jieqi`; the order of 涉害, reported as depth only in the first |
+| `texts/ziwei/wangtingzhi-quanji/` | 王亭之's 四化 at 戊, 庚 and 壬; `leapMonth: current` and `split` |
+| `texts/lifa/yixiang-kaocheng-xubian/` | `xiudu: shixian`: a table of the lodges with an epoch |
+| `texts/taiyi/taiyi-jinian.pdf` | which 上元積年 it counts, to 1552 |
+| `texts/taiyi/taiyi-taojinge-dunbentang.pdf` past sheet 6 | whether the 大遊 walks 順 or 逆 |
 
 **Wanted and not held**:
 - the 《元史·曆志》;
@@ -83,11 +95,8 @@ On guoxueziyuan.com, judged worth having and not bought: 《宮藏奇門大全�
 《遁甲奇門秘傳要旨》, 《明抄奇門陰遁書》 and 《李衛公奇門心法》, the last with a Tang
 attribution. None of that platform's files states a provenance.
 
-**Leads that touch a standing question**, from the `shushu` skill, whose art
-files each end on «Leads against the register», none read on a plate:
-截路空亡 at two hours in 《星曆考原》卷五, beside 寶鏡圖's (not held); and the
-楊公忌, which the 協紀 says is not the 值日 count (`almanac.md`, in the 華齡
-協紀's 下 volume, not held, and now in the 內府 print above).
+**A lead, from the `shushu` skill** (its art files each end on «Leads against
+the register»): 截路空亡 at two hours in 《星曆考原》卷五, not held.
 
 A sentence stating 擊 of the 始擊 against 主目 or the host's generals, which the
 notes of the 《統宗》卷三十一 apply and no text read says: `docs/sources.md`, that

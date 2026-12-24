@@ -3,14 +3,14 @@
 What a session needs to resume, and nothing more. The open questions are
 [`docs/open.md`](docs/open.md), with
 [`docs/open-recorded.md`](docs/open-recorded.md) and
-[`docs/open-errands.md`](docs/open-errands.md). Each cut of these four is
-archived whole in `docs/history/`, the last as
-`docs/history/roadmap-2026-12-24-phase109.md`.
+[`docs/open-errands.md`](docs/open-errands.md); their earlier states are the
+`roadmap-*` files of `docs/history/`.
 
 ## Resuming cold
 
-**Nothing is in progress**, and no reading is owed a write-up. Start at item 1
-below unless the user says otherwise. Read a section of a file, not the file.
+**Nothing is in progress**, no reading is owed a write-up and no string awaits
+the user but two old lists (`docs/open-errands.md`). Start at item 1 below unless
+the user says otherwise. Read a section of a file, not the file.
 
 - **A build**: the `new-feature` skill; surface work starts from
   `docs/architecture.md` § "A board the page can point into". Put a new
@@ -24,7 +24,7 @@ below unless the user says otherwise. Read a section of a file, not the file.
 - **Checks, version, release**: `docs/architecture.md` § "Running the checks",
   § "Which term moves" and § "Releasing". Tag, push and deploy only on the
   user's word.
-- **Do not open** `docs/sources.md` or `texts/README.md` whole,
+- **Do not open whole** `docs/sources.md`, `texts/README.md`,
   `docs/sources.tsv` (grep a row through `cut -c1-300`, edit in place),
   `docs/history/`, `texts/rules/`, `texts/crosswalk.tsv`,
   `texts/manifest.json`.
@@ -34,17 +34,15 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-24
 
-**0.59.0** (phase 118) is on `main`, tagged `v0.59.0`, and is what
-https://shipan.it reads.
+**0.59.0** (phase 118) is tagged `v0.59.0` and is what https://shipan.it reads.
+`main` is ahead of the tag by documentation alone.
 
 ## What to do next, in the user's order
 
-1. **The rest of the review**: `docs/open-errands.md`. kintaiyi has been run
-   against the 太乙 board (`docs/sources.md` § "kintaiyi, run against the
-   engine").
-2. **The shelf** names no section today, and wants files it does not hold:
-   `docs/open.md` § "The shelf", then `docs/open-errands.md` § "Left open by
-   the readings".
+1. **The shelf**: works bought on 2026-12-24 and not read, each with the
+   question it may answer, and two located sections: `docs/open.md` § "The
+   shelf".
+2. **The rest of the review**: `docs/open-errands.md`.
 3. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
    user wants it.
 

@@ -95,11 +95,12 @@ plate and moves no rung.
 
 **Other works, with their status.**
 
-- ☆ **《太乙淘金歌》**, a verse 歌訣. The 國家圖書館 holds a late-Qing or
+- ★ **《太乙淘金歌》**, a verse 歌訣. The 國家圖書館 holds a late-Qing or
   Republican manuscript in 2 冊, catalogued 「（唐）王希明輯 （明）丘濬重編」
   (guoxuedashi holding record). It was appended to a 寶鑑 manuscript by 錢曾's
-  time, and the 上海大成書局 《太乙神數》 (1922) reprints it. A copy lettered 敦本堂 is ★, its first
-  leaves read 2026-12-24: it holds `epoch: jinjing`. A web transcription is summarised in § 4 and § 8.
+  time, and the 上海大成書局 《太乙神數》 (1922) reprints it. The
+  copy held is lettered 敦本堂; its first leaves, read 2026-12-24, hold
+  `epoch: jinjing`. A web transcription is summarised in § 4 and § 8.
 - **《武經總要》後集 卷十九–二十**, 太乙定主客勝負陽局立成 / 陰局立成, 1044, on
   Wikisource. **Not on the shelf, and not in `docs/open.md`.** It is a third 立成
   of all 144 局, three centuries older than the 統宗 and outside the 大典
@@ -486,9 +487,8 @@ the shelf.
   record and perhaps a parameter. Settle it on the 四庫 plate and the 統宗 卷五
   (絕陰絕陽, 九宮所主). **On the shelf.**
 - **大遊 順 or 逆.** The 淘金歌 *(web)* walks 七六四三二一九八. The 金鏡 and the
-  統宗 walk 順. Settled by the 淘金歌 itself. ☆ **Not held.**
-- **The 淘金歌 past its first leaves.** The 敦本堂 copy is ★ and was read for its
-  上元 alone; the 大遊 above is a question it answers.
+  統宗 walk 順. Settled by the 淘金歌 itself ★, whose
+  敦本堂 copy was read for its 上元 alone (sheets 1–6).
 - **The 寶鑑 in twenty juan** (謝路軍/李德潤 facsimile, or the 基本古籍庫 Ming
   manuscript). It answers "one recension?" and gives a second copy of the
   統宗's damaged cells (lunar constants, 天時's seat, 釋提執's broken case).
@@ -508,10 +508,8 @@ the shelf.
 
 ## 8. Leads against the register
 
-- **《太乙淘金歌》 and 《太乙遁局》 are held since 2026-12-24** and read in part:
-  the 歌's 上元 opens at 1324 and is congruent with the 金鏡's; the 遁局 dates a
-  day's 局. Any ☆ or «not held» above on the 歌 is superseded.
-  `docs/sources.md` § "《太乙淘金歌》 and 《太乙遁局》".
+- **《太乙遁局》** ★ dates a day's 局, and a Ming copy of the 《金鏡式經》 and the
+  《太乙積年》 are ★ and unread: `docs/open.md` § "The shelf".
 
 None of these is a correction. Each says where a reading would look.
 

@@ -10553,7 +10553,7 @@ tradition saying something 卷三 does not.
 
 **What it does not do is settle a numeral.** It is not a witness to 《金鏡》's
 text — it quotes the same 四庫 lineage — so the five broken constants of 卷一
-stay broken and the three registers stay refused. What it does say about them
+stay broken and nothing is laid on them. What it does say about them
 is the route: 「只要將歲積算改成月積算或日積算」, the 月計 and 日計 being the
 same placements over a different counter, and the 時計 adding the 陰陽二局
 (冬至 to 夏至 順行, 夏至 to 冬至 逆行) that `taiyiJu`'s yin branch already
@@ -10790,17 +10790,15 @@ compiler's own note closes the four, p. 29: 「所在歲月日時四計之數，
 old texts supports it, and the old method is followed. One character before
 之於古 was not read.
 
-**So the three registers are no longer waiting on this work being read; they
-are waiting on being built.** `ji: yueji`, `riji` and `shiji` have, in a work
+**So the three registers have**, in a work
 with a title and a date, a counter apiece, and 求四計太乙所在宮次術 on the
 same leaf lays 太乙 from any of the four by the one rule — 「置所求入局積數，
-以太乙小周法二百四十去之，不盡以太乙行宮率三約之」. They stay refused by this
-entry, for reasons that are about the engine and the reading and not about
-the shelf:
+以太乙小周法二百四十去之，不盡以太乙行宮率三約之」. The day is built since
+2026-12-24 (§ "《太乙淘金歌》 and 《太乙遁局》"); the month and the hour stay refused
+on the user's word, and what these leaves leave to settle is:
 
-- a 太乙 board is a function of a year and takes no instant; a month's, a
-  day's or an hour's board takes one, which is a second input type and every
-  surface with it;
+- a month's or an hour's board takes an instant, which is an input type this
+  board has not, and every surface with it;
 - 「所日減一」 reads as the days from the solstice less one, and was not held
   to a worked board. 卷六 and 卷九 of the 金鏡 lay 日計 and 時計 boards, and
   a case in either work is what would fix whether the count is inclusive;
@@ -10809,8 +10807,6 @@ the shelf:
   out without it;
 - 下元大紀 and 上元第一紀 say the day's count runs in three 元, which the 局
   does not need and a board printing its 元 would.
-
-**`riji` is built since 2026-12-24**: § "《太乙淘金歌》 and 《太乙遁局》".
 
 Last checked 2026-10-08. **Read since**: no board of either work is
 dated, the 門盈差 of the gate is named to be refused, nothing is missing
@@ -10921,7 +10917,7 @@ beside 主算 and 客算 and the 金鏡 has no name for; the 統宗's drawn boar
 為值符」 — nine stars, ten years each. 10 155 551, the work's own count for
 1634 with the year counted in, leaves 41 after ninety, and so does the
 金鏡's. So the one figure the 統宗 gives under that name is its own count's,
-and `epoch: taojin` waits on the 歌 as before.
+and the 歌's own 上元 is read in § "《太乙淘金歌》 and 《太乙遁局》".
 
 **The year is turned at 子, and the 統宗 says so in a section of its own.**
 卷二十 明太乙歲本論建子為正術, pp. 193–194:

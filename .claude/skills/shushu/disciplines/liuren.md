@@ -54,8 +54,8 @@ Marks: ★ on this project's shelf (`texts/README.md` § liuren and around it);
 |---|---|---|
 | 《黃帝龍首經》, 《黃帝金匱玉衡經》 ☆ | 道藏; pre-Tang | Oldest procedure. 金匱玉衡經 counts 涉害 on a worked board, counts the 寄干, and splits 晝/夜 nobles; 龍首經 does not split them (via 盧央 ★) |
 | 《六壬元女經》 (玄女經) ☆ | Sui, per 程樹勳 | Oldest stated 貴人 table (旦/夕), identical to `guiren: chou` |
-| 《六壬心鏡》 ☆ | Tang, 徐道符 | Verse canon. The 1814 鄭天民 collation (with 程偉堂's 輯本 and 郇應清's notes) survives; its `涉害第三` reads depth only, ties to 日上/辰上 (web transcription). Its 「天將順逆」 and 「月將起例」 verses are flagged by the collator as possibly not 徐's |
-| 《景祐六壬神定經》 ☆ | Song, 楊惟德 等; 2 juan survive of 10 (四庫 子部) | 月將 by the Sun's 宿度 per 崇天曆, a sunrise/sunset table, the twelve generals with 家 and phase, and the whole 九宗 procedure quoted from 《金匱經》 (web transcription, simplelits) |
+| 《六壬心鏡》 ★ (unread) | Tang, 徐道符 | Verse canon. The 1814 鄭天民 collation (with 程偉堂's 輯本 and 郇應清's notes) survives; its `涉害第三` reads depth only, ties to 日上/辰上 (web transcription). Its 「天將順逆」 and 「月將起例」 verses are flagged by the collator as possibly not 徐's |
+| 《景祐六壬神定經》 ★ | Song, 楊惟德 等; a manuscript of ten 卷, where the 四庫 has two | 月將 by the Sun's 宿度 per 崇天曆, a sunrise/sunset table, the twelve generals with 家 and phase, and the whole 九宗 procedure quoted from 《金匱經》 (web transcription, simplelits) |
 | 《夢溪筆談》 卷七 | 沈括, 1088 | The 合神 / 太陽過宮 split of the 月將, and an argument for the Sun. Generals as five fore (木火), five aft (金水), and 天空 as no general (web transcription; via 盧央 ★ in LR-01) |
 | 《畢法賦》 | Southern Song, 凌福之 | The hundred 法 of judgement. In 《六壬大全》 卷十一–十二 ★ and 《課經集》 卷一 ★ |
 | 《六壬斷案》 ☆ | Southern Song, 邵彥和 | Worked cases. The model of 占驗 for later authors |
@@ -70,7 +70,7 @@ Marks: ★ on this project's shelf (`texts/README.md` § liuren and around it);
 | 《御定星曆考原》 卷五 ☆ (only 卷一 ★) | 1713 | 天乙貴人: quotes 曹震圭 and the 通書, then rules for the 先天/後天 derivation (`wei`). Wikisource 四庫本 |
 | 《協紀辨方書》 卷七 ★ | 1740 | The same twenty seats, derived from the 干德 and its 合 |
 | 《易學象數論》 卷六 | 黃宗羲 | Critiques 沈括 and 周述學 on 月將 and precession (web transcription) |
-| 《壬學瑣記》 ☆ | 程樹勳, 1881 | Practitioner's notes: the 月將 against 平氣/定氣, the 貴人 derivations, 旦暮 by sunrise, 銀河棹 criticised, a lineage of teachers (web transcription) |
+| 《壬學瑣記》 ★ (unread) | 程樹勳, 1881 | Practitioner's notes: the 月將 against 平氣/定氣, the 貴人 derivations, 旦暮 by sunrise, 銀河棹 criticised, a lineage of teachers (web transcription) |
 | 《六壬視斯》, 《大六壬易簡》, 《六壬銀河棹》 ☆ | Qing | Reached through 精解 and 程樹勳 only. 銀河棹 (張松源 注) has a 月將 and 貴人 起例 of its own |
 
 **Modern (Chinese).** 《大六壬精解》 ★, 曹福倞・張月明 1995: a punctuated
@@ -554,8 +554,7 @@ shelf.
     the 旬遁 and not against it; recorded, on the user's word
     (`docs/open-recorded.md`).
 13. **Works to acquire** ☆:
-    - 《六壬心鏡》 (嘉慶 鄭天民 校本).
-    - 《壬學瑣記》 and its companion 《畢法集覽》.
+    - 《畢法集覽》, 程樹勳.
     - 《黃帝金匱玉衡經》 and 《龍首經》 (道藏).
     - 《六壬斷案》 (邵彥和).
     - 《六壬視斯》.
@@ -564,10 +563,6 @@ shelf.
     - Ho Peng Yoke 2003 ch. 5; Kalinowski BEFEO 1983.
 
 ## 8. Leads against the register
-
-- **《景祐六壬神定經》, 《大六壬心鏡》 and 《壬學瑣記》 are held since 2026-12-24**, any ☆
-  above notwithstanding; the first is read for the 月將 by 日躔 and for 日出沒.
-  `docs/sources.md` § "《景祐六壬神定經》".
 
 1. *(read on the page on 2026-10-30: § 3.7, and `docs/sources.md` § "The phases
    of the twelve generals, read in 《六壬大全》卷二".)*

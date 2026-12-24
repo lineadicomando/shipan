@@ -11,7 +11,7 @@ a correct-looking fix from being wrong. Grep a heading and read that section;
 
 | | |
 |---|---|
-| [`TODO.md`](TODO.md) | read first: how to resume and what to do next; open questions are [`docs/open.md`](docs/open.md) |
+| [`TODO.md`](TODO.md) | read first: how to resume, what is next, where the open questions are |
 | [`docs/`](docs/README.md) | the project as it is now |
 | [`docs/history/`](docs/history/README.md) | how it got here. Never normative, never rewritten to match the present |
 | [`README.md`](README.md), [`design/logo/`](design/logo/README.md) | for somebody arriving; the name and the marks |
@@ -224,8 +224,7 @@ Domain identifiers are toneless pinyin where the domain is Chinese (`ganzhi`,
 
 - **One fact, one home.** `docs/` owns the subject; this file carries the
   imperative and a pointer.
-- **`docs/` is the present, `docs/history/` the past.** A later phase says it
-  revises an earlier one, and the earlier file stands.
+- **A later phase says it revises an earlier one**, and the earlier file stands.
 - **Do not write counts by hand.** `apps/web/test/docs.test.ts` asserts the ones
   that exist.
 - **Say what holds, not what changed.** «It used to be X» belongs in a phase

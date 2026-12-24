@@ -73,7 +73,7 @@ export interface TaiyiOptions {
    * 卷一 prints the procedures of all three lower registers with constants that
    * fail the check the text supplies, one character wide each; 《統宗》 states
    * them on its own calendar. See `docs/sources.md` § "The three registers
-   * this engine does not compute" and § "《太乙淘金歌》 and 《太乙遁局》".
+   * whose constants the 金鏡 prints damaged" and § "《太乙淘金歌》 and 《太乙遁局》".
    */
   ji: 'nianji' | 'yueji' | 'riji' | 'shiji';
 

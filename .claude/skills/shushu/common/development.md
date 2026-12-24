@@ -51,6 +51,12 @@ to read and what not to open; every standing question is `docs/open.md`. Do not 
    otherwise (sections 3, 6, 7, 8); a phase in `docs/history/` with its line in
    that README; one commit on `main`.
 
+**A file that arrives** is checked (`pdfinfo`, a page seen), shelved under its
+art, given its row in `texts/README.md` and its line in `docs/provenance.tsv`
+with the hash as shelved and as delivered. A colour scan far past what it
+resolves goes through `texts/recompress.py <in> <out>`, half size at JPEG 60;
+the original stays with the user.
+
 ## Tools on the shelf, by the shape of what is read
 
 All of it is in `texts/`, local and gitignored; each directory named here has
