@@ -568,6 +568,10 @@ shelf.
 
 ## 8. Leads against the register
 
+- **《景祐六壬神定經》, 《大六壬心鏡》 and 《壬學瑣記》 are held since 2026-12-24**, any ☆
+  above notwithstanding; the first is read for the 月將 by 日躔 and for 日出沒.
+  `docs/sources.md` § "《景祐六壬神定經》".
+
 1. *(read on the page on 2026-10-30: § 3.7, and `docs/sources.md` § "The phases
    of the twelve generals, read in 《六壬大全》卷二".)*
 2. *(settled on the page on 2026-12-24: 無親 is a second name of the 井欄射 and

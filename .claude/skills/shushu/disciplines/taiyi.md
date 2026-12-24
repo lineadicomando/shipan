@@ -508,6 +508,11 @@ the shelf.
 
 ## 8. Leads against the register
 
+- **《太乙淘金歌》 and 《太乙遁局》 are held since 2026-12-24** and read in part:
+  the 歌's 上元 opens at 1324 and is congruent with the 金鏡's; the 遁局 dates a
+  day's 局. Any ☆ or «not held» above on the 歌 is superseded.
+  `docs/sources.md` § "《太乙淘金歌》 and 《太乙遁局》".
+
 None of these is a correction. Each says where a reading would look.
 
 1. *(settled 2026-12-24: the register cites 《南齊書》卷一, and says 盧央 prints

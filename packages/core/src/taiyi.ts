@@ -47,11 +47,10 @@ export interface TaiyiOptions {
    * differs by an exact multiple of 360 and of 24 and therefore lays the
    * identical board: a second witness rather than a second value.
    *
-   * `taojin` is 《太乙淘金歌》's, and it is the one count known to be
-   * incongruent — it puts 太乙 in 九宮 where the annal has 四宮, a different
-   * palace for the same year. It is declared and refused: what discards it is 《南齊書》卷一's
-   * eleven dated positions, which agree with this one, and a value is declared
-   * when the engine can refuse it by name rather than when it can compute it.
+   * `taojin` is 《太乙淘金歌》's. 盧央 reports it as incongruent, putting 太乙 in
+   * 九宮 where 《南齊書》卷一 has 四宮; the one manuscript read opens its 上元 at
+   * 1324 and is congruent. Declared and refused until that is decided:
+   * `docs/sources.md` § "《太乙淘金歌》 and 《太乙遁局》".
    */
   epoch: 'jinjing' | 'taojin';
 

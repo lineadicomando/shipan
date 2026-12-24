@@ -19,13 +19,14 @@ a work already held is not a witness.
 |---|---|
 | `monthYuan: yuejian` | the 局 of each 元 under the 統宗's second month rule, 「甲己加四仲月為上元…亦冬至用陽遁，夏至用陰遁」, which names none; a text working a month board by it |
 | `strengths: star` | which of two arrangements from the star it is — 《金鏡寶鑑》卷之四's, or the 《三元經》's that the 符應經, 紀大奎 and the 探索錄 carry — and whether it reaches past the nine stars |
-| `yuejiang: jieqi`, `yuejiang: true` | a text stating either as its own. None found, on the plate or in the extracts |
-| `zhouye: solar` | which rising, and how. One sentence of 《大六壬精解》 and the 協紀's 日出入, neither with a procedure |
+| `yuejiang: jieqi` | a text stating it as its own. None found, on the plate or in the extracts |
+| `yuejiang: true` | the user's word: 《景祐六壬神定經》 states it and works a case, by a 三統 table of 宿度 that is not the one `gong: ci` computes. `docs/sources.md`, that work's section |
+| `zhouye: solar` | which limit parts 旦治 from 暮治, sunrise or dawn. 《景祐六壬神定經》 tabulates both by the term and does not say |
 | `xiudu: shixian` | a table with an epoch that can be cited |
 | `minggong: ascendant` | a holder. A second method and not a second reading |
-| `epoch: taojin` | 《太乙淘金歌》, not held; known through 盧央, who sets evidence against it |
+| `epoch: taojin` | the user's word: read in one manuscript, it is congruent with `jinjing` and would lay the same board, so it is a value to withdraw or a second holder of the default. `docs/sources.md` § "《太乙淘金歌》 and 《太乙遁局》" |
 | `ji: yueji` | the user's word, «wait» (§ "Held on the user's word"); read as a procedure. A board that takes an instant |
-| `ji: riji` | which anchor: the 《統宗》's count puts 25 February 1510 on 局 25 and its dated note on 局 1, a 盈差 of 120 or 240 apart. A dated 日計 board, in any work. `docs/sources.md` § "《太乙數統宗大全》卷二 again" |
+| `ji: riji` | the user's word, «wait» (§ "Held on the user's word"). Its anchor is settled: 《太乙遁局》 dates 局 1 to a 甲子 of 1561, a whole number of 360 days from the 《統宗》's dated note |
 | `ji: shiji` | the user's word, «wait» (§ "Held on the user's word"). The hours run from the epoch and the 盈差 does not reach them; whether a day's hours open at 子初 or 子正 is asked first |
 | `yearBoundary: chunjie` | a holder. The default has none either |
 | `geChong: chong` | the rule as a sentence. 盧央's board for 940 shows it of 始擊; the 《統宗》卷七 states 格 by the facing palace alone, and on its 589 board adds a 格 of the 太歲, p. 69 |
@@ -66,16 +67,17 @@ a work already held is not a witness.
 
 ## The shelf
 
-A line here is a named section of a held file, never a sweep of a book. **None
-stands today.** `docs/sources.md` says what is read, `docs/provenance.tsv` what
+A line here is a named section of a held file, never a sweep of a book. **Two
+stand today**: the 時記起例 of 《太乙遁局》, sheet 3, against the 《統宗》's hours;
+and the 楊公忌 in the 內府 協紀 (`texts/almanac/xieji-bianfang-neifu/`, which
+lacks 卷二十 to 二十二 and 二十九 to 三十一, two files delivered empty). `docs/sources.md` says what is read, `docs/provenance.tsv` what
 is held, `texts/README.md` what each file is.
 
 **Wanted and not held**:
-- the 《元史·曆志》, and 《太乙淘金歌》;
+- the 《元史·曆志》;
 - the Ming manuscript 《三垣列舍入宿去極集》 in the 《天文匯鈔》, 北京圖書館, which
   潘鼐 reports opens on the 授時曆經's 黃道十二次宿度: a third copy of the table
   `gong: ci` stands on, which would settle cells and move no rung;
-- 沈義方's 《星平大成》, a lead for the day turned at midnight;
 - a second dated chart with 炁 on it.
 
 On guoxueziyuan.com, judged worth having and not bought: 《宮藏奇門大全》,
@@ -86,7 +88,7 @@ attribution. None of that platform's files states a provenance.
 files each end on «Leads against the register», none read on a plate:
 截路空亡 at two hours in 《星曆考原》卷五, beside 寶鏡圖's (not held); and the
 楊公忌, which the 協紀 says is not the 值日 count (`almanac.md`, in the 華齡
-協紀's 下 volume, not held).
+協紀's 下 volume, not held, and now in the 內府 print above).
 
 A sentence stating 擊 of the 始擊 against 主目 or the host's generals, which the
 notes of the 《統宗》卷三十一 apply and no text read says: `docs/sources.md`, that

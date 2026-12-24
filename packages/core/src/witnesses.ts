@@ -96,7 +96,7 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '太乙統宗寶鑑', pinyin: 'tàiyǐtǒngzōngbǎojiàn' },
   },
-  /** 《太乙淘金歌》, known to this register through 盧央's study and not on the shelf. */
+  /** 《太乙淘金歌》, read in one manuscript, and before it through 盧央's study. */
   taojin: {
     kind: 'transmitted',
     name: { hanzi: '太乙淘金歌', pinyin: 'tàiyǐtáojīngē' },

@@ -597,6 +597,9 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
 
 ## 8. Leads against the register
 
+- **《星平大成》 is held since 2026-12-24** and read for 子正夜子時辯: it holds
+  `dayBoundary: midnight`. Any ☆ above on it is superseded.
+
 - **The register's 八字 sections name no witness for the hidden-stem table**,
   and `hidden-stems.ts` calls its list «the common 人元司令 one». Two works on
   the shelf print **人元司令 tables that differ from it**:

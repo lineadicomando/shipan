@@ -162,9 +162,20 @@ this manual's (洪丕謨 holds `lichun`, below). This manual says of the *season
 春首」 and then turns the year somewhere else, which is a caution about reading
 a sentence on spring as a sentence on the year.
 
-**A lead for the day turned at midnight, older than this manual.** Its 第四節
-quotes 沈義方's 《星平大成》: 「余初不明一夜字，詢諸監中友人始知…夜子者，今日之
-夜，非今日之早也」. That work is not on the shelf.
+**The day turned at midnight, in a print older than this manual.** Its 第四節
+quotes 沈義方's 《星平大成》, and the 懷德堂 print of the 康熙 years arrived on
+2026-12-24 (`xingping-dacheng-huaidetang.pdf`, 例 leaves 五–六, sheets 18–19,
+read on the plate). The heading is 子正夜子時辯:
+
+> 初不明一夜字，詢諸監中一友，方知之。子正者，今日之蚤，昨日之晚也；夜子者，今日之
+> 夜，非今日之蚤也…如康熙辛未十二月十七夜子時立春，十七亥時末刻尚未立春，若不知竟
+> 差了一年。
+
+差 is cut in a variant form. So the 子 hour is cut at
+its middle, the late half staying with the day that ends, which is
+`dayBoundary: midnight`; and he dates a case on it. What he does not say here is
+which stem the late half's hour takes, which 《命理新論》 does. He is a second
+holder and not a second copy.
 
 **Asked of the 三命通會 and not answered there.** Its 論年月日時, the chapter
 before, says nothing of where the year turns or where the day does: it ends on
@@ -7248,6 +7259,39 @@ list closes on 「已災凶兆返無疑　一百」, so that juan is accounted f
 negative for 卷三 and 卷四, which print no 目錄 of their own, rests on the
 sampling and not on a list.
 
+### 《景祐六壬神定經》: the general by the Sun's lodge, and a table of its rising
+
+楊惟德 and others, by order of 仁宗, in the 景祐 years; read on 2026-12-24 in a
+manuscript of ten 卷 (`liuren-shending-jing-shijuan.pdf`, PDF pp. 39–50), of
+which the reseller's own notes to another edition say the 上海圖書館 holds the only
+complete copy. No library is named on the file.
+
+**`yuejiang: true` has a holder with a procedure.** 釋歷度第二十四 gives each of
+the twelve generals a run of 宿度, 「今依三統歷入次度與現行歷書所定並同」 —
+大吉 from 南斗十二度 to 女宿七度, 功曹 from 尾宿十度 to 斗宿十一度, and so round,
+all twelve. 釋日度第二十五 gives the Sun's lodge and 度 at each of the
+twenty-four terms by the 崇天歷, 「起自景祐甲戌歲…次以定月將」, and works it:
+
+> 假令十一月十五日冬至，日在南斗六度，至二十一日在南斗十二度，於辰在丑方，用大吉為
+> 月將。若二十日以前用式占事，猶用功曹為月將，餘皆倣此。
+
+Six days after the 中氣, then, and by the Sun entering the 次. That is neither
+`zhongqi`, which would turn on the fifteenth, nor `jieqi`. Two things a build
+would have to settle: the table is the 三統's and not the 授時 wheel `gong: ci`
+computes; and it is fixed to lodges, so precession moves it, further from the
+中氣 each century. 釋月將 before it still names the generals by the month, from the
+《金匱經》.
+
+**`zhouye: solar` has a table, and not yet the sentence that uses it.**
+釋日出沒第二十六 gives sunrise and sunset at each term by the 崇天歷, in 刻 and
+分, from 日出卯正五刻 · 晝四十刻 at 冬至 to 日出寅正二刻三十分 · 晝六十刻 at 夏至,
+with 五十刻 at both equinoxes; dawn is two and a half 刻 before the one and dusk
+as much after the other. 釋天乙第二十八 then seats the noble by 旦治 and 暮治 and
+does not say which of the two limits, rising or dawn, parts them. The 晝夜 刻
+in small characters do not all close to a hundred and were not collated.
+
+Last checked 2026-12-24.
+
 ### Whose each value of a 六壬 board is
 
 Written 2026-10-07, under § "The standard, stated once". It attributes what
@@ -11310,6 +11354,59 @@ The comparison is `texts/taiyi/kintaiyi/`, local like the shelf.
 
 Last checked 2026-12-24.
 
+### 《太乙淘金歌》 and 《太乙遁局》: the 歌's own 上元, and a day count that is dated
+
+Both arrived on 2026-12-24 and were read on the plate the same day, the leaves
+named here and no others.
+
+**The 歌 lays this engine's board.** A manuscript on ruled leaves lettered
+敦本堂 (`taiyi-taojinge-dunbentang.pdf`; the six files of a second listing are
+the same manuscript). Its first leaf ascribes it to 丘濬 working over 王希明.
+Sheet 3, closing on sheet 4:
+
+> 每一上元三百六十年，自燧人上元至泰定一十三元，共七十八甲子，今截自泰定元年至明
+> 正統九年又二甲子，通前八十甲子，共四千八百年矣。
+
+So an 上元 opens at 泰定元年甲子, 1324, and every 360 years. The years after it
+are counted from 太乙 in 一宮, three to a palace, 五 not entered. 1324 leaves 1
+after 360 on the 金鏡's count, which is the same 局 1; and 正統九年, 1444, is the
+甲子 120 years on. **In this copy the epoch of the 歌 is congruent with
+`epoch: jinjing`**, and the 九宮 盧央 charges it with is not reached from this
+leaf. Either his copy counts otherwise or he set the sexagenary 元 wrong; his
+copy is not named. The value stays declared and refused, and what it waits on
+is no longer a text: as this copy has it, it would compute the default.
+
+**《太乙遁局》 dates a day.** A Ming manuscript, 862 sheets, stamped 國立中央圖書館,
+opening on a reckoning to 嘉靖三十九年. Sheet 2:
+
+> 三十九年十月終得四十一萬五千二百五十九日，周法除餘五十九，該壬戌。十一月初一是癸
+> 亥。接筭至四十年五月初五日甲子，用陽一局；至三十日己丑，用陽二十六局；閏五月初一
+> 日庚寅，接用陰二十七局。每一日用一局順去，至冬至後復接用陽局，周而復始。
+
+**Every date in it is this engine's calendar's**: 壬戌 closing the tenth month
+of 1560, 癸亥 opening the eleventh, 甲子 on the fifth of the fifth month of
+1561, 己丑 on the thirtieth, and 庚寅 on the first of an intercalary fifth.
+己丑 is also the day of that summer solstice, so the 遁 turns on the day after it
+and the count of 局 does not break.
+
+**And it is the 《統宗》's dated anchor.** From 正德庚午正月初七日甲子, which the
+note of the 《統宗》 calls 上元第一紀, to this 甲子 is 18 720 days: fifty-two
+times 360. Two works put 局 1 on one phase, and it is the phase of the note and
+not of the count 卷二 states, which puts the first of them on 局 25. The
+work's own long count agrees: its 七萬零七百八十八萬六千八百九十九日 leaves 179
+after 360 and 59 after 60, and 壬戌 of the tenth month's end is the 179th day of
+that phase. The remainder the leaf prints there is 三百五十六, which that
+division does not give, and the day it names beside it, 己未, is the 356th of
+the same phase: 23 May 1561, five days before the 甲子. Why the two are run
+together is open; both sit on the one phase.
+
+So the anchor `ji: riji` waited on is settled. The value stays refused on the
+user's word, § "Held on the user's word" in `docs/open.md`. Sheet 3 opens a 時記
+起例 that starts the hours at a 甲子 day's 子 hour after each solstice, which is
+not the 《統宗》's count from the epoch; it was located and not worked.
+
+Last checked 2026-12-24.
+
 ### Whose each value of a 太乙 board is
 
 Written 2026-10-07, under § "The standard, stated once". It attributes what
@@ -11330,7 +11427,7 @@ cast by the 統宗. Its readings reach this register through 盧央's
 | Value | Held by | What the attribution rests on |
 |---|---|---|
 | `epoch: jinjing` | 《太乙金鏡式經》, the 《統宗》 | the anchor checked four ways in the first; the second's count differs by a multiple of both cycles and lays the same board |
-| `epoch: taojin` | 《太乙淘金歌》 | named by 盧央 as one of three 上元積年 in circulation; not on the shelf, its figure and procedure unstated here. 盧央 sets it against eleven dated positions of 《南齊書》卷一, where it gives 九宮 for the annal's 四宮 |
+| `epoch: taojin` | 《太乙淘金歌》 | named by 盧央 as one of three 上元積年 in circulation. **Read 2026-12-24 in one manuscript, it opens an 上元 at 1324 and lays the `jinjing` board** (§ "《太乙淘金歌》 and 《太乙遁局》"). 盧央 sets it against eleven dated positions of 《南齊書》卷一, where it gives 九宮 for the annal's 四宮 |
 | `ji: nianji` | both works | 歲計 in each |
 | `dayouEye: jinjing` | 《太乙金鏡式經》 | 卷五 推大遊天目所在法: the 大遊's 積年 by the 天目元法 of seventy-two, then by eighteen, walked from 天道 |
 | `dayouEye: tongzong` | the 《統宗》 | 卷十一 明大遊天目所主術, p. 110: the 積年 with a 盈差 of 216, by 188, then by eighteen, from the same seat; its printed count for 1520 holds the constants |

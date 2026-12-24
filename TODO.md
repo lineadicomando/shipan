@@ -40,6 +40,9 @@ versions between went out untagged.
 
 ## What to do next, in the user's order
 
+0. **What phase 117 read, put to the user**: `yuejiang: true` can be built,
+   `epoch: taojin` lays the default's board, `dayBoundary: midnight` has a
+   second holder, `ji: riji` has its anchor. `docs/open.md`.
 1. **The rest of the review**: `docs/open-errands.md`. kintaiyi has been run
    against the 太乙 board (`docs/sources.md` § "kintaiyi, run against the
    engine").
