@@ -16,9 +16,10 @@ import {
 /**
  * 太乙 is checked against the text that states it, and now against more.
  *
- * There is no `lunar-javascript` here. One open program computes this board,
- * kintaiyi, and it has not been run against this; the closed ones disagree
- * with each other. So the reference is
+ * There is no `lunar-javascript` here. One open program lays this board,
+ * kintaiyi; it was run against this on 2026-12-24 and types in the tables this
+ * computes (`docs/sources.md` § "kintaiyi, run against the engine"). The closed
+ * ones disagree with each other. So the reference is
  * 《太乙金鏡式經》 itself, which happens to be unusually well equipped to be
  * one. 卷三 prints a 立成 of seventy-two rows twice over, 卷一, 卷六 and 卷九
  * work individual boards, and 卷二 lists twenty-six datable 甲子 years against

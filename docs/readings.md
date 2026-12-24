@@ -250,7 +250,8 @@ could follow confidently and wrongly.** A general account of how this engine
 knows things fails that test and stays where it was.
 
 The one exception in the other direction is 太乙's evidence line — that the
-board is checked against the text that states it and against nothing that runs.
+board is checked against the text that states it, and the one program run against
+it types most of that text's tables in.
 It rides inside the fence because a transcript travels to where no notes page
 follows it.
 

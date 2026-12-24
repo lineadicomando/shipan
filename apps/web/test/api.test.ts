@@ -121,7 +121,7 @@ describe('GET /api/taiyi', () => {
   it('says on its own face that its palaces are not a chart’s', async () => {
     const { text } = await call(taiyiText, 'year=2026&lang=en');
     expect(text).toContain('one seat from the Luoshu');
-    expect(text).toContain('no independent implementation');
+    expect(text).toContain('kintaiyi');
   });
 
   /**

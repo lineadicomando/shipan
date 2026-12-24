@@ -30,10 +30,9 @@ user's word.
   part.
 - 七政: `minggong: yuejiang`'s 三命通會 lays on the month's palace and would
   part from the Sun's under `gong: ci`.
-- 太乙: kintaiyi (MIT), the one open program that computes the board, has not
-  been run against the engine. Run it on the 金鏡's base of its four, and mind
-  that it reads the lunar year: `disciplines/taiyi.md` of the `shushu` skill,
-  § 8.
+- 太乙: nine notes of the 《統宗》卷三十一 give a 迫 or a 擊 a side or a distance
+  the engine does not (陽局 16, 24, 28; 陰局 2, 9, 25, 37, 46, 52). Read them on
+  the plate; `texts/taiyi/kintaiyi/cmp5.py` lists them.
 - 紫微: the five phases row's rung; 第五冊 of the 絕學 holds three works.
 
 ## The lens elsewhere

@@ -3249,7 +3249,7 @@ export const en = {
   'cli.value.taiyiPalaces':
     'the palaces are numbered as 太乙 tàiyǐ numbers them, one seat from the Luoshu: 一宮 yīgōng is the north-west here and the north in a Qi Men chart',
   'cli.value.taiyiEvidence':
-    'checked against the tables and worked boards of 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng itself, and against eleven dated positions a dynastic annal records; no independent implementation of this board exists to check it against',
+    'checked against the tables and worked boards of 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng itself, and against eleven dated positions a dynastic annal records; the one open program that lays this board, kintaiyi, agrees on nearly every cell of those tables, but it copies most of them instead of computing them',
 
   'cli.heading.scan': 'Charts from {from} to {to}',
   'cli.heading.criteria': 'Asked for',

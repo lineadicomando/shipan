@@ -208,7 +208,7 @@ describe('taiyi', () => {
     expect(await run(['taiyi', '--year', '2026', '--lang', 'en'])).toBe(0);
 
     expect(out).toContain('one seat from the Luoshu');
-    expect(out).toContain('no independent implementation');
+    expect(out).toContain('kintaiyi');
   });
 
   it('never says which party is host and which is guest', async () => {

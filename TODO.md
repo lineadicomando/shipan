@@ -35,13 +35,15 @@ below unless the user says otherwise. Read a section of a file, not the file.
 ## Where it stands, 2026-12-24
 
 **0.56.1** (phase 109) is on `main` and is what https://shipan.it reads. It is
-**not tagged**: the last tag is `v0.56.0`.
+**not tagged**: the last tag is `v0.56.0`. **0.56.2** (phase 110) is not
+deployed.
 
 ## What to do next, in the user's order
 
 1. **Tag `v0.56.1`** on the commit that carries phase 109, on the user's word.
-2. **Run kintaiyi against the 太乙 board**, the first independent check it would
-   have, then the rest of the review: `docs/open-errands.md`.
+2. **The rest of the review**: `docs/open-errands.md`. kintaiyi has been run
+   against the 太乙 board (`docs/sources.md` § "kintaiyi, run against the
+   engine").
 3. **The shelf** names no section today, and wants files it does not hold:
    `docs/open.md` § "The shelf", then `docs/open-errands.md` § "Left open by
    the readings".

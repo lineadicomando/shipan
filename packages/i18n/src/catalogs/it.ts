@@ -2848,7 +2848,7 @@ export const it: Record<MessageKey, string> = {
   'cli.value.taiyiPalaces':
     'i palazzi sono numerati come li numera 太乙 tàiyǐ, a un seggio dal 洛書 luòshū: qui 一宮 yīgōng è il nord-ovest, in una carta di Qi Men il nord',
   'cli.value.taiyiEvidence':
-    'verificata sulle tavole e sulle carte svolte del 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng stesso e su undici posizioni datate che una storia dinastica registra; di questa tavola non esiste alcuna implementazione indipendente su cui controllarla',
+    'verificata sulle tavole e sulle carte svolte del 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng stesso e su undici posizioni datate che una storia dinastica registra; l’unico programma aperto che stende questa tavola, kintaiyi, concorda su quasi tutte le celle di quelle tavole, ma in gran parte le ricopia invece di calcolarle',
 
   'cli.heading.scan': 'Carte dal {from} al {to}',
   'cli.heading.criteria': 'Richiesto',

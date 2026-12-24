@@ -667,8 +667,9 @@ export function registerComputeTaiyi(server: McpServer): void {
         'and the north there, and every number is one seat off the 洛書. **It never says who ' +
         'is 主 and who is 客** — identifying host and guest is the first interpretive act the ' +
         'system asks for, and it is the reader’s, exactly as choosing a 用神 is. **It is ' +
-        'checked against texts and not against any independent implementation**, because ' +
-        'none has been run against it, though one open program computes the board: 卷三 prints a 立成 of seventy-two rows twice over and 卷一, 卷六 and ' +
+        'checked against texts and not against a fully independent implementation**: the one ' +
+        'open program that lays the board, kintaiyi, agrees on nearly every cell of the tables ' +
+        'but copies most of them instead of computing them. 卷三 prints a 立成 of seventy-two rows twice over and 卷一, 卷六 and ' +
         '卷九 work individual boards, which is the tradition auditing itself and is weaker ' +
         'evidence than a second program would be. Four things on it are also checked from ' +
         'outside the manuals — the palace 太乙 stands in against the eleven dated positions ' +

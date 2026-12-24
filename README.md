@@ -342,7 +342,8 @@ published astronomy, checked against an almanac over 1 926 dates; the Qi Men
 layout is consistent with two independent implementations of a contested
 tradition, checked over 160 charts and over 266; the configurations come from
 Chinese-language sources with no runnable reference at all; the 太乙 board is
-checked against the text that states it and against nothing that runs.
+checked against the text that states it, and the one open program that lays it
+copies most of that text's tables instead of computing them.
 
 **[`docs/sources.md`](docs/sources.md) holds the whole register**: every source
 by name, what each was checked against, the licences, and — where two sources

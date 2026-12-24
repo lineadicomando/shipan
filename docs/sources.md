@@ -10224,10 +10224,11 @@ than 關.
 
 ### The verification, and what it is worth
 
-There is no `lunar-javascript` here. One open program computes this board,
-kintaiyi (kentang2017, MIT, since 2020), and it has not been run against this
-engine; the closed programs disagree with each other. So the reference is the
-text, which is unusually well equipped to be one. **What follows is that
+There is no `lunar-javascript` here. One open program lays this board,
+kintaiyi (kentang2017, MIT, since 2020), and it carries the tables typed in
+where this engine computes them, so what it was worth is a section of its own:
+§ "kintaiyi, run against the engine". The closed programs disagree with each
+other. So the reference is the text, which is unusually well equipped to be one. **What follows is that
 reference; the section after it is the evidence that does not come from the
 tradition's manuals at all**, and the two are kept apart because they answer
 different questions. 卷三 prints a **立成 of
@@ -11048,6 +11049,70 @@ and the generals in `docs/sources.tsv` are on rung 2 on the evidence they
 cite, and the 定算 has a row of its own.
 
 Last checked 2026-10-15.
+
+### kintaiyi, run against the engine
+
+Run 2026-12-24, on commit `cc3cdfc` of github.com/kentang2017/kintaiyi, at its
+年計 (`ji_style` 0) and the 金鏡's base (`taiyi_acumyear` 1). It is a program
+and not a witness. **And it is less independent than it looks**: its 天目, 始擊,
+主算 and 客算 are typed in as rows of seventy-two and not computed, so there it
+is one more copy of a 立成. What it computes is the 積年, the 局, 太乙's palace,
+計神, 合神, 定目, the bases and the long circuits.
+
+**The count of years is the same count.** Its 1 936 557 plus the year is this
+engine's 積年 in each of 7 200 years. It takes the lunar year where this engine
+turns the year at 立春, so the two part between the one date and the other;
+laid on 1 July of 1660 to 2099 the 積年, the 局 and the 太歲 are one.
+
+**The six columns of the 立成 agree in 856 cells of 864**, the fourteen the
+金鏡 misprints included. In the other eight its cell stands alone: the 金鏡
+prints the engine's value, and the 《統宗》卷三十一 is not among those that part
+from it.
+
+| | kintaiyi | computed, and printed |
+|---|---|---|
+| 陽局 31, 陰局 31 始擊 | 酉 | 戌 |
+| 陽局 67, 陰局 67 始擊 | 乾 | 戌 |
+| 陽局 44 主算 | 23 | 33 |
+| 陰局 39 主算 | 27 | 37 |
+| 陰局 10 客算 | 24 | 34 |
+| 陰局 61 客算 | 22 | 12 |
+
+Its own 客算 in the four 始擊 rows is the count from 戌.
+
+**A count of whole tens seats its 大將 otherwise.** There kintaiyi writes 一 for
+the host whatever the tens, and for the guest 五, or 一 beside a 主算 of 25. So
+三十 and 四十 part from this engine, and so does the guest's 十 where it is 五. 盧央's board for 124 settles it: 「客算得
+40，客大將居四宮」.
+
+**The long circuits agree once a remainder is counted inclusively**, which is
+how the texts count. Its code divides without that, so 五福, the 八門直使 and
+the 紀 turn a year early, and 君基, past its first fief, stands one behind for
+twenty-nine years of thirty. With the remainder inclusive, its constants give this engine's 君基,
+五福 and 直使 in all 7 200 years; 臣基 and 民基 agree as they stand. Two of the
+constants belong to one base each, because 1 936 557 and 10 153 917 agree on 360
+and on 240 and not on 225 or on 288: its 五福 盈差 of 250 lands here from the
+金鏡's base, and its 大遊 盈差 of 34 from the 統宗's, where it gives this engine's
+大遊 in every year. From the other base each stands elsewhere all the time.
+
+**迫 and 擊 are where the two really part, and the texts are on this side.**
+kintaiyi takes the palace beside 太乙's to be the next in the order 太乙 walks,
+乾 離 艮 震, and not the next on the compass; and it gives each palace two seats
+of the sixteen, so that an eye on a seat between two palaces is 掩 or 囚 where
+this engine has it 擊 or 迫. On the 陽局 the two lists differ in 67 局 of 72.
+With those two readings changed in its code and nothing else, they differ in
+four, each traced to a cell or a 大將 above. The dated cases decide the first:
+210 BCE and 213 (§ "《太乙數統宗大全》 mapped by its juan", 釋迫 and 釋提挾)
+name the palaces beside 太乙 on the compass. **The notes of the 統宗's 卷三十一
+decide both**: of the 132 read without doubt that give a 迫 or a 擊 its side and
+its distance, the engine meets 123 and kintaiyi 21. The nine left over are one
+transcription's and not weighed here.
+
+**No rung moves.** The rows on rung 2 stand on the texts, and a program that
+types their tables in adds no witness; what runs agrees where it computes.
+The comparison is `texts/taiyi/kintaiyi/`, local like the shelf.
+
+Last checked 2026-12-24.
 
 ### Whose each value of a 太乙 board is
 

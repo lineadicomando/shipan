@@ -522,10 +522,11 @@ None of these is a correction. Each says where a reading would look.
    count against the palace, with the 厄 falling on that party. The register
    read 卷六 leaves 1–6 for the seven 術 boards. This passage (術 15) is
    later in the juan and was apparently not put to the question.
-4. **kintaiyi has not been run against the engine** (GitHub kentang2017/kintaiyi,
+4. **kintaiyi**, *run against the engine 2026-12-24*: register § "kintaiyi, run
+   against the engine" (GitHub kentang2017/kintaiyi,
    MIT, since 2020). It offers four bases: 統宗 10 153 917, 金鏡 1 936 557,
-   淘金歌 10 154 193 and 太乙局. It is not a witness. It is the one independent
-   implementation there is.
+   淘金歌 10 154 193 and 太乙局. It is not a witness, and it types in most of the 立成. Its 迫 and 擊
+   go against the printed cases.
 5. **`epoch: taojin` and 盧央's 元**, *settled 2026-10-23*: the register gives
    the 元 to 盧央, not to the 元法 of 72. Both web figures for the 淘金歌
    (10 154 193 and 10 153 977) differ from the 統宗's by 276 and 60, each

@@ -556,9 +556,11 @@ Not uniformly, and the difference matters when you are asked to justify one.
   Say so if you quote a bearing.
 
 - **The 太乙 board** — the weakest evidence in the engine, and the only kind
-  available: **no independent implementation has been run against it**. One open
-  program computes the board, kintaiyi, and the closed ones disagree with each
-  other. So it is checked against 《太乙金鏡式經》 itself
+  available: **no fully independent implementation exists**. The one open
+  program that lays the board, kintaiyi, agrees with this one on the count of
+  years and on 856 of the 864 cells of the tables, but it carries most of those
+  tables typed in, and it reads 迫 and 擊 otherwise, against the printed cases.
+  The closed programs disagree with each other. So it is checked against 《太乙金鏡式經》 itself
   — the 立成 of seventy-two rows that 卷三 prints twice over, the boards 卷一,
   卷六 and 卷九 work out in words, and the twenty-six datable 甲子 years 卷二
   lists against the 紀 each enters. That is the tradition auditing itself, not

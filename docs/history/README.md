@@ -142,6 +142,7 @@ phase.
 | 107 | [six decisions of the shelf](107-six-decisions-of-the-shelf.md) | done — 地囊 by the 協紀's own correction and 臨日 `ji`; `monthYuan: yiqisi`, `monthTurn`, `dayRest`; `luohou: ascending` reported by the 協紀; 0.55.0 |
 | 108 | [three of the five](108-three-of-the-five.md) | done — `qixian: ming`, `xishenHour`, `spiritPhase: taiyinshui` as an exception; the stems day board and the gate of three months held on their shape; 0.56.0 |
 | 109 | [the review taken up](109-the-review-taken-up.md) | done — the rows the register lacked, 十二神 to rung 1, 無親 and 「辨生尅制化」 given back to their texts, the 《南齊書》 named; the two 奇門 boards wait for a text; 0.56.1 |
+| 110 | [kintaiyi run](110-kintaiyi-run.md) | done — the one open program on the 太乙 board: 856 of 864 cells, the long circuits, and 迫 and 擊 read otherwise against the printed cases; no board and no rung moves; 0.56.2 |
 
 ## The rest of the record
 
