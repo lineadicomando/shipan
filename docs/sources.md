@@ -7830,16 +7830,32 @@ Against `lunar-javascript`, over the same span as the officer:
 |---|---|---|
 | lodge **and** its 七政 | 14 600 / 14 600 | **100 %** |
 
-**A check the source suggests, which fails and is worth recording anyway.**
-卷三十六 says the 楊公忌 are the days the count gives 室 —
-「二十八宿次序順數值室宿之日即為楊公忌，不論月之大小，二十八日一週，每月遞退
-二日」 — with the received list running 正月十三, 二月十一 and so on. Laying
-this engine's 室 days against that list over six years gives **2 of 78**. The
-disagreement is the 協紀's own point and the reason the passage sits in 辨訛:
-「不論月之大小」 is the complaint, not the rule. A list of fixed lunar dates
-cannot track a count of days once the months differ in length, so the folk rule
-and the cycle it claims to come from have come apart. The numbers here say by
-how much.
+**The book that declines the count also pins it.** 卷三十六 辨訛, leaves 36 to 39
+of the 內府 print, read on the plate on 2026-12-24 under 伏斷日 · 密日 · 裁衣日:
+「一元甲子日起虛，二元甲子日起奎，三元甲子日起畢，四元甲子日起鬼，五元甲子日起翼，六元
+甲子日起氐，七元甲子日起箕，七元既盡而甲子日又起虛」, four hundred and twenty days to
+the round. A 甲子 day can therefore stand on those seven lodges and no others,
+which fixes the count modulo four; and 「密日者乃房虛星昴四宿七政屬日」, the
+Sunday of the week, fixes it modulo seven. Together they are the epoch, and no
+program is in it. **The engine's 甲子 days fall on the seven, in that order**, and
+its lodges meet the branch the 伏斷日立成 gives each. Which of the seven a given
+甲子 opens is what the week decides; the leaf dates none.
+
+**The 楊公忌 is another count.** The same 卷, leaves 48 and 49:
+
+> 其術元旦起角宿，依二十八宿次序順數，值室宿之日即為楊公忌，不論月之大小，二十八日一
+> 週，每月遞退二日，故正月十三、二月十一，以至七月初一、二十九，而終于十二月十九，凡十三
+> 日。
+
+It opens at 角 on every New Year's day and takes every month at thirty days:
+the thirteen dates of the 立成 are that and nothing else. So it was never the
+室 of the day's lodge, and laying the two together, which gives 2 of 78 over six
+years, measures chance. The 協紀 rejects it for both reasons, 「今並非值日之宿，而强
+以角宿起元旦，每年另起，不能輪轉」, and works the second: after a first month of
+twenty-nine days the eleventh of the second is 危, and after two the ninth of the
+third is 虛. Of the count itself the same entry is milder: 「夫以宿值日，亦如用甲子
+紀日…每日一宿，自然順序，不用安排，以論趨避猶可說也」. Not computed: the book that
+reports it disowns it. Last checked 2026-12-24.
 
 ### 十二神 — the block where the source does its own work
 
@@ -8456,8 +8472,10 @@ recorded rather than worked around: what 辨訛 refuses is the **宜忌**, the
 lodges as grounds for choosing a day, and this engine ships no 宜忌 of any
 kind. What may still travel is the **count**, which every printed almanac
 carries and which the 協紀 describes accurately while declining to follow it —
-but it will travel with the refusal beside it, and its epoch takes its warrant
-from the implementations and from the weekday lock, **never from this book**.
+but it will travel with the refusal beside it. **Its epoch has a warrant in this
+book too**, since 2026-12-24: the seven 甲子 of the same 辨訛, with the weekday
+lock, fix it without an implementation (§ "二十八宿值日 — the count, shipped without
+the doctrine").
 
 ### Whose each value of the almanac's page is
 
@@ -11105,10 +11123,10 @@ hour's 紀, 元 and 局 are one — a 甲子 hour on a 甲子 or a 甲午 day op
 eight boards of the section above are laid by it, the 統宗's three in the
 紀 they print. One character of 積〔日〕時 is unsure and moves nothing.
 
-`ji: shiji` therefore waits on being built, with 陰局 from the 夏至 on. Not
-read for it: whether the day of an hour turns at 子初 or at 子正, the leaf
-naming 子正 and the 干支 of a 子 hour being the question the pillars carry
-as `dayBoundary`.
+`ji: shiji` therefore waits on being built, with 陰局 from the 夏至 on. Whether
+the day of an hour turns at 子初 or at 子正 is the question the pillars carry as
+`dayBoundary`: this leaf names 子正, and 卷二十 gives the 子 hour of a night to the
+day after, 「今夜子時為明日」.
 
 **Asked of three more places for a dated 日計 board, and none has one.** Read
 on the plate the same day: 卷三十六 to 明時計以占諸事術, series pp. 387–392;
@@ -11506,9 +11524,23 @@ what is computed. The first is
 `dayTable: yang`, and two other works lay dated days by it: § "《太乙金鏡式經》 in a
 second copy: its constants whole, and three days dated by two works".
 
-Sheet 3 opens a 時記
-起例 that starts the hours at a 甲子 day's 子 hour after each solstice, which is
-not the 《統宗》's count from the epoch; it was located and not worked.
+**The hours of the 遁局 are the 《統宗》's.** Sheet 3, 時記起例, read on 2026-12-24:
+
+> 時計者二遁各有法。太乙陽遁，冬至後起一宮順行；陰遁，夏至後起九宮逆行。皆二至後求甲
+> 子日夜半子時為起例。時計：甲子甲午日子時起甲子元，庚子庚午日子時起丙子元，丙子丙午日
+> 子時起戊子元，壬子壬午日子時起庚子元，戊子戊午日子時起壬子元是也。
+
+It looks for a 甲子 day after the solstice, where the 《統宗》 counts from the
+epoch, and the two are one count: 360 hours are thirty days, so every 甲子 and
+every 甲午 day opens a round and the ten days listed are the ten the epoch gives.
+The hour the 金鏡 works in 卷一, 庚申日 寅時, stands by it in the sixth 紀, the 壬子
+元 and 局 27, as printed there. **Three works count the hour alike**, and none of
+the three dates one.
+
+One thing is left between them. 「皆二至後求甲子日」 can be read as putting the turn
+of the table off to the first 甲子 day after the solstice, where the 《統宗》 has
+「夏至後用陰局」 and no wait; the leaf works no hour in the interval. The day opens
+at the 子 hour in both, 「夜半子時」 here and 「今夜子時為明日」 in the 《統宗》卷二十.
 
 Last checked 2026-12-24.
 

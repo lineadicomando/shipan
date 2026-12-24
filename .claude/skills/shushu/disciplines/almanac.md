@@ -462,12 +462,8 @@ Each: what · why · what would settle it · on the shelf or not.
   rule tied to the solstices (「旦晝於冬至後用之……暮夜於夏至後用之」 *(web)*),
   beside 卯酉 and 日出入. It bears on `liuren.zhouye` and on the hour marks.
   Settle: the 考原 卷五 on a plate ☆.
-- **A textual check on the lodge epoch.** The 考原's 七元 (甲子 days only on 虛
-  奎 畢 鬼 翼 氐 箕) plus its 七曜 names pin the count modulo 4 against the
-  sexagenary day and modulo 7 against the weekday — modulo 28 together, with no
-  implementation. Checked by hand on 2026-10-23: the engine's 甲子 days fall on
-  exactly those seven. A test asserting it would move the lodge's warrant off
-  `lunar-javascript`. Settle: the 考原 卷五 leaf ☆ before citing it.
+- *(settled 2026-12-24: the 七元 pin the lodge epoch, read in 協紀 卷三十六 and
+  held by a test.)*
 - **A second runnable reference for the 神煞**: `lunisolar` (waterbeside,
   GPL-3.0, *web*) says its `theGods` plugin is built on the 協紀 卷九–十一.
   Unlike `lunar-javascript` it names its source. Worth running against the
@@ -504,20 +500,9 @@ Each: what · why · what would settle it · on the shelf or not.
 
 ## 8. Leads against the register
 
-- **楊公忌.** `docs/sources.md` § 二十八宿值日 records «a check the source
-  suggests, which fails»: the 楊公忌 as «the days the count gives 室», laid against
-  the engine's 室 days, 2 of 78. The 協紀 卷三十六 *(web transcription)* says the
-  folk rule is **not** the 值日 count: 「其術元旦起角宿，依二十八宿次序順數，值室
-  宿之日即為楊公忌」 and then 「今並非值日之宿，而强以角宿起元旦，每年另起，不能輪
-  轉，固不通矣」. 2 of 78 is what that predicts; the comparison measures a claim the
-  source did not make. Worth re-reading on a print before the paragraph stands: 卷三十六 is in the
-  華齡 (下), which is not held (the shelf has the (上), 卷一~八).
-- **The 協紀 on the lodge count is softer than «It does not [stand behind
-  it]».** The same 楊公忌 entry: 「夫以宿值日，亦如用甲子紀日，雖未必始於大撓，
-  而其來已久，每日一宿，自然順序，不用安排，以論趨避猶可說也」 *(web)*. What
-  卷三十六 rejects as 「來自西域」 is filed under 伏斷日 · 密日 · 裁衣日. The
-  engine's position (the count travels, its 宜忌 does not) is unaffected; the
-  register's characterisation of the source may be.
+- *(settled on the plate 2026-12-24: the 楊公忌 is a count of its own from each New
+  Year's day, and the 協紀 is mild on the lodge of the day and hard on choosing by
+  it. `docs/sources.md` § 二十八宿值日.)*
 - **截路空亡 in the 考原.** The register presents the 考原 as stating «the rule
   the list is an enumeration of», through the 協紀's quotation. In the 考原's own
   卷五 *(web)* the list beside that rule reads 「戊癸日子丑時」 — two hours, not

@@ -494,7 +494,8 @@ the shelf.
   manuscript). It answers "one recension?" and gives a second copy of the
   統宗's damaged cells (lunar constants, 天時's seat, 釋提執's broken case).
   **Not on the shelf.**
-- **The 時計.** kintaiyi has open code for it and for the 日計 on four bases. It is
+- **The 時計.** The 統宗, 《太乙遁局》 and the 金鏡 count the hours alike, a 甲子 or
+  甲午 day opening the round of 360. kintaiyi has open code for it and for the 日計 on four bases. It is
   not a witness, but it is an independent implementation to diff against once
   `ji: shiji` is built, as `lunar-javascript` is for the pillars.
 - **《景祐太乙福應經》** (Song, court): a third lineage for the epoch and the

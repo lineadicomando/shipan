@@ -157,6 +157,27 @@ describe('建除十二神', () => {
     }
   });
 
+  it('opens the seven 元 on the lodges 協紀 卷三十六 names, in its order', () => {
+    // 「一元甲子日起虛，二元甲子日起奎…七元甲子日起箕，七元既盡而甲子日又起虛」. With
+    // the weekday above, this fixes the epoch and asks no other program.
+    // 2027-02-14 is a 甲子 day on 虛; the pair is (dayNumber + 49) % 60.
+    const first = 2461451;
+    expect(ganzhiOf((first + 49) % 60).hanzi).toBe('甲子');
+    const heads = Array.from({ length: 8 }, (_, yuan) => lodgeOn(first + 60 * yuan).hanzi).join('');
+    expect(heads).toBe('虛奎畢鬼翼氐箕虛');
+  });
+
+  it('meets each branch on the lodge the 伏斷日立成 gives it', () => {
+    const table = { 子: '虛', 丑: '斗', 寅: '室', 卯: '女', 辰: '箕', 巳: '房', 午: '角', 未: '張', 申: '鬼', 酉: '觜', 戌: '胃', 亥: '壁' };
+    const met = new Map(Object.keys(table).map((branch) => [branch, 0]));
+    // A lodge and a branch meet once in 84 days or never.
+    for (let dayNumber = 2461451; dayNumber < 2461451 + 420; dayNumber += 1) {
+      const branch = ganzhiOf((dayNumber + 49) % 60).branch.hanzi as keyof typeof table;
+      if (lodgeOn(dayNumber).hanzi === table[branch]) met.set(branch, (met.get(branch) ?? 0) + 1);
+    }
+    expect([...met.values()]).toEqual(Array(12).fill(5));
+  });
+
   it('holds the lodge across a 節, where the officer doubles', () => {
     const before = almanacAt(noonAt(2026, 8, 6), { shensha: 'xieji' }, context());
     const onTheJie = almanacAt(noonAt(2026, 8, 7), { shensha: 'xieji' }, context());

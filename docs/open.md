@@ -22,7 +22,7 @@ a work already held is not a witness.
 | `xiudu: shixian` | the user's word, «wait» (below). 《欽定儀象考成續編》 dates its stars to 1844 and has to be transcribed; whether a catalogue of 1844 may carry the name is asked with it |
 | `minggong: ascendant` | a holder. A second method and not a second reading |
 | `ji: yueji` | the user's word, «wait» (below); read as a procedure |
-| `ji: shiji` | the user's word, «wait» (below). The hours run from the epoch and the 盈差 does not reach them; whether a day's hours open at 子初 or 子正 is asked first |
+| `ji: shiji` | the user's word, «wait» (below). Three works count the hours alike, a 甲子 or a 甲午 day opening the round. Asked first: whether the day opens at 子初 or 子正, and whether the 陰 table waits for the first 甲子 day after the solstice, as 《太乙遁局》 can be read |
 | `yearBoundary: chunjie` | a holder. The default has none either |
 | `geChong: chong` | the rule as a sentence. 盧央's board for 940 shows it of 始擊; the 《統宗》卷七 states 格 by the facing palace alone, and on its 589 board adds a 格 of the 太歲, p. 69 |
 | `leapMonth: current`, `leapMonth: split` | a manual stating either. A program computes one |
@@ -69,10 +69,7 @@ A line here is a named section or question of a held file, never a sweep of a
 book. `docs/sources.md` says what is read, `docs/provenance.tsv` what is held,
 `texts/README.md` what each file is.
 
-**Two sections, located**: the 時記起例 of 《太乙遁局》, sheet 3, against the
-《統宗》's hours; and the 楊公忌 in the 內府 協紀
-(`texts/almanac/xieji-bianfang-neifu/`), which that work says is not the 值日
-count (`almanac.md` of the `shushu` skill).
+Nothing held is owed a reading.
 
 **Wanted and not held**:
 - the 《元史·曆志》;

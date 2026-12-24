@@ -35,12 +35,12 @@ the user says otherwise. Read a section of a file, not the file.
 ## Where it stands, 2026-12-24
 
 **0.60.0** (phase 120) is tagged `v0.60.0` and is what https://shipan.it reads.
+`main` is ahead of the tag by documentation and a test.
 
 ## What to do next, in the user's order
 
-1. **The shelf**: two located sections are left, `docs/open.md` § "The shelf".
-2. **The rest of the review**: `docs/open-errands.md`.
-3. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
+1. **The rest of the review**: `docs/open-errands.md`.
+2. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
    user wants it.
 
 ## 1. Parameters that are declared and refused
