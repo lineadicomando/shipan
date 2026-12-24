@@ -42,8 +42,9 @@ otherwise. Read a section of a file, not the file.
    - the 遁甲集成 第三冊's 年家 and 月家 tables, pp. 1160–1216, set against
      `yearYuan: yiqisi` and `monthYuan` cell by cell (a bench, as
      `texts/qimen/daquan-juan05-10-hours/` did for the hours);
-   - the 演義's month layer, 「三箇月一移」, a gate three months to a palace,
-     not laid: a reading, then a question for the user;
+   - the 演義's month layer, 休門 three months to a palace: read on
+     2026-12-24, not laid, and the user's to decide
+     (`docs/open-recorded.md`, 奇門);
    - the month laid flown, as 《奇門法竅》's 論月奇法 lays it, only if `plate`
      is ever offered on a board on a pillar.
 2. **The scan form's silent criteria**: `docs/open.md` § "Surfaces and code",

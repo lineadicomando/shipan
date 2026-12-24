@@ -5744,7 +5744,8 @@ enumeration as the month's; it is this one's.
 「自嘉靖四十二年十一月甲子起休門在坎三箇月一移至萬歷四十一年十一月甲子起休門在
 坎」. Its two dates fall in different 元, so they do not test the 三元 board. They
 fit a gate moved three months to a palace, which is a second month layer beside
-the board, as the 日家 has one of 休門 three days to a palace. The year's clause
+the board, as the 日家 has one of 休門 three days to a palace: § "The
+gate of three months, which 徐昂 works out". The year's clause
 does test the board: 1564 opens a 中元 on 陰遁四局, 甲子戊 stands at 巽四, and
 杜門 is the 直使; in 1594 the 旬首 is 甲午辛, at 坎一, and the 直使 is 休門.
 「十年一移」 is the 旬首 changing.
@@ -5780,6 +5781,50 @@ and 乙丑 of the year on the months 甲子 and 乙丑 of 1988–89, in the five
 opened, and holds the sixty years to both enumerations. The 遁甲集成 第三冊's
 月家 tables, beside the 年家 ones at pp. 1160–1216, are not yet set against
 either value.
+
+#### The gate of three months, which 徐昂 works out
+
+The 演義's month clause gives 休門 at 坎 in the 十一月 甲子 of 1563 and of 1613,
+and 「三箇月一移」 between them. It names neither the order of the palaces nor
+whether the centre is one. **The two dates settle the second by themselves**:
+fifty years are 600 months and 200 moves, which close on eight palaces and
+leave two over on nine.
+
+**The order is in 《遁甲釋要》**, 卷一 p. 11, in 徐昂's 按 under the same clause,
+read on the plate at 300 dpi 2026-12-24:
+
+> 三箇月一移者。十一月甲子。十二月乙丑。正月丙寅。此三箇月皆值一宮坎位甲子休門。
+> 二月丁卯。三月戊辰。四月己巳。此三箇月即移在二宮坤位。逐次依八卦順序推排。
+> 周而復始。二宮坤位所寄之五宮不計
+
+So the months are counted in threes from a 甲子 month, by their pillars and not
+by the seasons, and 休門 goes 坎 · 坤 · 震 · 巽 · 乾 · 兌 · 艮 · 離. It is the
+日家's round with a month for a day, and he says so on the same page:
+「月家三月一推。日家即三日一推」. His 卷四, which he cites for the month, was
+looked through on tiles and holds the eighteen hour boards and general tables,
+and none of a month.
+
+**This is one text and its commentator, and not two witnesses.** The 演義 states
+the layer, 徐昂 reads it, and the arithmetic agrees with him on the eight
+palaces. The order rests on him and on the 日家's parallel. The 統宗's run of
+month methods, read in its transcription, has no such layer.
+
+**Three things are not stated:**
+
+- **Whether the round restarts at each 甲子 month.** Sixty months are twenty
+  moves, which do not close on eight. Restarted, 休門 is at 坎 in every 甲子
+  month; running on, only in every second one, and the 十一月 of 1568 has it at
+  乾. The two dates are ten 甲子 cycles apart and fit both. The 日家's text does
+  restart, 「甲子乙丑丙寅又復自坎宮起」; 徐昂's gloss on the month's 甲子, 「非六十年
+  之周甲……乃三箇月一移八卦周轉所值之甲子」, reads more easily of a round running
+  on, and does not say it.
+- **How the seven other gates follow**, which the 日家 gives as 「一順輪去」 and
+  the month's clause does not mention.
+- **What the layer is for beside the board**, whose own 直使 puts 休門 elsewhere:
+  the clause follows 「看方向，得奇門到，大利」 and does not say which of the two
+  is looked at.
+
+Nothing is computed from it. `docs/open-recorded.md` carries it.
 
 #### The same text in four places, and what that does to the count
 

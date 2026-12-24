@@ -42,6 +42,11 @@ of [`docs/open.md`](open.md), and held to the code with it by
   - **Recorded and not computed**: the 演義's condition 「如遇本旬直符同臨其上，
     方可用之而吉也」; 宮迫 without 門迫 in 景祐秘纂 卷之二下 (the default's cells of
     `menpo` under the other value's name) and its 奇墓 giving 乙 both 二 and 六.
+  - **休門 three months to a palace**, a second layer of the 演義's 月家, beside
+    the board `system: yuejia` lays: eight palaces from 坎 at a 甲子 month, in
+    the 日家's order by 徐昂's 按. Waits on the user's word, and on a text saying
+    whether the round restarts at each 甲子 month (`docs/sources.md` § "The gate
+    of three months, which 徐昂 works out").
   - **The board of a day** wants a prompt of its own, the scan and the 年命.
 - **六壬.** A general related to the day by its own phase, the 家's that
   《六壬大全》卷二 gives it, read on 2026-10-30: the same juan's 總論 takes the
