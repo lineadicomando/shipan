@@ -8779,9 +8779,12 @@ file's resolution and read. **So what is said of those four leaves is read,
 and what is said of everything else is where it is.**
 
 **What the juan hold**, which corrects the guess the section above closes on:
-卷四 to 卷六 are the 琴堂's 五星總斷 and a commentary on a 賦; 卷七 is a
-耶律's 星命秘訣; 卷八 to 卷十三 are named collections — 碧玉真經, 鄧史喬宮詞,
-望斗真經, 壁奧經, 洞微限 and the 百六限 among them; **卷十四 to 卷二十二 are
+卷四 and 卷五 are the 琴堂's 五星總斷 and a commentary on a 賦; 卷六 is the
+安命論 and the twelve palaces; 卷七 is the limits, 總論諸限, opening on the
+洞微百六限; 卷八 and 卷九 are the 琴堂's 虛實五星 and 指金虛實五星; 卷十 is a
+耶律's 星命秘訣; 卷十一 and 卷十二 set the 命 in each of the twelve palaces;
+卷十三 is the 望斗經 (these seven juan corrected on 2026-12-24, § "《星學大成》's
+limits in words"); **卷十四 to 卷二十二 are
 headed 三辰通載, a body to a juan or two**; 卷二十三 and 卷二十四 are the
 總龜紫府珍藏; 卷二十五 to 卷三十 are 賦, 論 and verse by star and by
 combination, closing on a 起太陽法. The first seven 曜 run from 卷十四, 木星,
@@ -8880,7 +8883,8 @@ gives the same eleven and eight (`QZ-07` on the shelf). Under that table the
 case's ages would be 23, 34, 49, 57, 64, 75. The print has 三十三 and
 四十八, read twice at full resolution, and every other age matches. So the case
 is either two numerals miscopied or a table nobody else on the shelf states.
-One copy cannot tell the two apart. **Its thirteen is not reproduced
+One copy cannot tell the two apart; the same work's 卷七 does, and they are
+miscopied (§ "《星學大成》's limits in words"). **Its thirteen is not reproduced
 either.** Taking 翼十 in 巳 to the same fraction of 丑 puts the 命 eleven or
 twelve degrees into its palace, which makes fourteen. The table that decides
 is the 量天尺, located below and transcribed on 2026-11-08, in § "The 量天尺 of
@@ -9124,9 +9128,8 @@ and the case stays recorded and not followed.
 **What it moves.** The question the shelf held open for `gong: ci` is
 answered by a text, and the answer is a rule the engine can compute. One
 table in two copies on one page is one witness. It is the 《張果星宗》's, and
-the 集成's heading 欽天監校正 says only who corrected the print. 《星學大成》's
-洞微限 and 百六限 remain the place a second work might state the rule in
-words.
+the 集成's heading 欽天監校正 says only who corrected the print. A second work
+states part of it in words: § "《星學大成》's limits in words".
 
 **What the engine computes, since 2026-11-08, on the user's word.** Under
 `gong: ci` the board carries the 命度 and, under `qixian: du`, the 大限. The
@@ -9144,6 +9147,73 @@ columns and ages, at the table's epoch under `xiudu: shoushi`, for every
 hour.
 
 Last checked 2026-11-08.
+
+### 《星學大成》's limits in words, and its verse of the lodges
+
+Read on 2026-12-24 in the 四庫 volume (`W02223`). 卷六 to 卷十三, djvu
+pp. 400–559, were paged on tiles where a heading reads; the leaves quoted
+were read at the file's resolution, except the 小限 and 童限 leaves, read at
+half of it. The limits are in 卷七 and not in 卷八 to 卷十三, where this
+register had placed them.
+
+**卷七 opens on the rule, 洞微百六限起例** (leaf 1, djvu p. 421): 「洞微大限一
+百年零六箇月故曰百六」, then
+
+> 命宮十五貌宮十，福德妻宮十一詳，官祿十五最高位，遷移止有八年粮，疾厄七兮共
+> 六六，財帛兄弟五年強，田宅子孫并奴僕，四年之半定毫芒。
+
+It is the verse the 《張果星宗》 heads 年分訣, and it construes the 「共六六」
+left open there: 15 + 10 + 11 + 15 + 8 + 7 are sixty-six, and the gloss of
+疾厄 has it 「六十交入，六十六交出」. All twelve make 100½, the 百六.
+
+**The leaves after it walk the palaces with their ages** (leaves 2–6, djvu
+pp. 422–424): 相貌 is entered at sixteen and 「通前二十五年期」, 福德 at
+twenty-six, 官祿 「三十七歲入五十一歲出」, 遷移 「五十二歲入五十九歲出」, 疾厄 at
+sixty, 妻妾 at sixty-seven, and 奴僕 at seventy-eight. Past it the verse gives
+男女 eighty-one and 田宅 eighty-four, which is not four and a half years each,
+as its own heading 「共十三歲半」 asks. The engine lays nothing past 妻妾.
+
+**So 卷三 起大限's case is miscopied.** Its 福德 10 and 遷移 9 are against
+the eleven and the eight its own work states in verse, in headings and in
+ages, and 卷九's gloss on a 賦 counts by the same (leaves 22–23, djvu p. 469:
+福德 at twenty-six or seven, 官祿 at thirty-six or seven, 「五十二歲入遷移，
+六十歲入疾厄」). The two numerals are slips. Its opening at thirteen, where the
+rule gives fourteen, is still not explained.
+
+**The opening age is another matter, and here the 洞微 has a rule of its
+own.** Every age above has the 命宮 hold its fifteen years whole, so 相貌
+opens at sixteen for everybody and no degree is asked for. `qixian: du` and
+`ri` open it between eleven and twenty by the 命度 or by days. 卷三 states
+the degrees in the same work and heads them 「琴堂洞微皆同」, so the work prints
+both and does not reconcile them. The 《張果星宗》 knows the fifteen as 古之法.
+The engine declares no value for it, and whether it should is the user's word.
+
+**A palace shared equally over its years is stated in a second work.** 卷八
+leaf 20 (djvu p. 455), glossing 「洞微限主有生意」: 「如命宮十五年，一年行二度；相貌
+宮十年，一年行三度」. Those are 定行限度法's rates, thirty degrees to a palace. It
+gives the rate and not the ages that open the limits, and it says nothing of
+a palace wider or narrower than thirty.
+
+**And 卷六 gives a 對度 of its own** (leaf 1, djvu p. 402): 「余命太陽在斗十九，
+對度是張一，當以張一度立命是也」. On the 授時 palaces of `SHOUSHI_CI_ENTRY` 斗十九
+is 0.531 to 0.566 of the way through 丑, and 張一 is 0.536 to 0.568 through 午:
+the same fraction. Counted by whole degrees from the palace's opening, 斗十九
+faces 張初, and from its far end mostly 張二. It is one case at a degree's
+resolution, from a second work, and it is what `gong: ci` computes.
+
+**The verse 約二十八宿過宮度數歌** (卷一 leaves 15–16, djvu p. 301) gives 氐一,
+尾三, 斗三, 女一, 危十二, 奎一, 胃三, 畢六, 井八, 柳三, 張十四 and 軫九. It
+shares 女一 and 張十四 with the work's own wheel, so those two are not the
+wheel's slips alone; it has the 井八 of the 《張果星宗》 where the wheel has
+井九; and its 軫九 is nobody else's. It closes by calling its figures an
+outline, 「其詳具於三辰通載」. The cells the engine follows stand on the closure
+of the facing palaces and on the other copy, and 卷三 counts 子 from 女二.
+
+**Two minor limits are stated in 卷七, and nothing here lays them.** The 小限
+(leaves 20–21, djvu p. 431) goes 「從命宮起逆行，一年移一宮，遇生日即交也，不論男女
+皆同」, which agrees with 卷三's 起小限. The 童限 (leaf 37, djvu p. 439) is
+「一命二財三疾厄，四妻五福順行流，六歲却從官祿起」. The 飛限, with its table of ages
+(djvu pp. 431–433), and the 竹羅三限 (from djvu p. 433) are located and not read.
 
 ### 觜 and 參, which is the finding
 

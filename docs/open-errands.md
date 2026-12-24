@@ -16,12 +16,10 @@ Each reading's errands, newest first; older ones are in the roadmaps under
   report that the Ming 《三垣列舍入宿去極集》 opens on the 授時曆經's
   黃道十二次宿度, in a manuscript not held.
 
-- **Phases 98–100**, inside 《星學大成》 and the 集成's 《張果星宗》:
-  whether 《星學大成》卷三 起大限's case (福德 10, 遷移 9, opening at 13) is two
-  numerals miscopied or another table, which its 洞微限 and 百六限 (卷八–十三)
-  may settle; 《星學大成》's verse 約二十八宿過宮度數歌, reported as 「張十四巳」,
-  against its own wheel's miscopy, on the plate; 定限度法's 「以量天尺九難」 as
-  printed; the 張果星宗's 年分訣 「共六六」, not construed.
+- **Phases 98–100**: 定限度法's 「以量天尺九難」 in the 集成's 《張果星宗》, as
+  printed; the thirteen at which 《星學大成》卷三 起大限's case opens, where the
+  rule gives fourteen; and in the same work's 卷七 the 飛限 and the 竹羅三限,
+  located and not read.
 
 ## Small, inside works already read
 

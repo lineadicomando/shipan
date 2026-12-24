@@ -306,7 +306,11 @@ board through the pillars. Not modelled.
   拘執」 (張果星宗). 洞微限, 竹羅三限 and 百六 variants: 卷七.
   **Read on the plate 2026-11-06**: 星學大成 卷三 起大限 (「交三度起一歲」 from
   女二 for a 命 in 子) and its case, whose ages give 福德 10 and 遷移 9 where
-  張果星宗 卷567 年分訣 and 卷569 定行限度法 give 11 and 8. The latter casts
+  張果星宗 卷567 年分訣 and 卷569 定行限度法 give 11 and 8; 星學大成's own
+  卷七 洞微百六限起例 gives 11 and 8 too (**plate, 2026-12-24**), so the case is
+  miscopied. 卷七 has the 命宮 hold fifteen years whole, 相貌 opening at sixteen
+  for everybody: a third way to open the limits, not declared by the engine.
+  The 張果星宗's 定行限度法 casts
   every palace as thirty degrees crossed at a fixed rate, 相貌 3° a year,
   官祿 2°, 福德 and 妻妾 2.727°… The 量天尺 is 卷569's 授時過宮度 table, at
   集成 第468冊 djvu p. 45, **transcribed 2026-11-08**: a palace walked from

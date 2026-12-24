@@ -66,7 +66,9 @@ of [`docs/open.md`](open.md), and held to the code with it by
   `gong: ci` with `qixian: ri`, which no text counts across the 次; the 大限 past 夫妻, where 《張果星宗》 gives 奴僕, 男女 and 田宅
   four and a half years each in words and in its calendar, and five and four
   for the first two in its table of ages, and 《御定五星精義》 five, four and
-  four; the 小限, 月限 and 童限; the 距星 of 觜 and 參. Which node 羅睺 is:
+  four; the 大限 opened at sixteen for everybody, the 命宮 holding its fifteen
+  years whole, as 《星學大成》卷七 states for the 洞微百六限; the 小限, 月限 and
+  童限; the 距星 of 觜 and 參. Which node 羅睺 is:
   《星學大成》 names 天首 and 天尾 and does not say.
 - **太乙.** Two of the three tests of 陰陽和不和: 太乙's palace against a
   count, where no count is named, and 王希明's lists, which three prints give
