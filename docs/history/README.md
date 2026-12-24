@@ -143,6 +143,7 @@ phase.
 | 108 | [three of the five](108-three-of-the-five.md) | done — `qixian: ming`, `xishenHour`, `spiritPhase: taiyinshui` as an exception; the stems day board and the gate of three months held on their shape; 0.56.0 |
 | 109 | [the review taken up](109-the-review-taken-up.md) | done — the rows the register lacked, 十二神 to rung 1, 無親 and 「辨生尅制化」 given back to their texts, the 《南齊書》 named; the two 奇門 boards wait for a text; 0.56.1 |
 | 110 | [kintaiyi run](110-kintaiyi-run.md) | done — the one open program on the 太乙 board: 856 of 864 cells, the long circuits, and 迫 and 擊 read otherwise against the printed cases; no board and no rung moves; 0.56.2 |
+| 111 | [the notes that parted](111-the-notes-that-parted.md) | done — ten notes of the 《統宗》卷三十一 on 迫 and 擊 read on the plate, all the print's slips; phase 110's count corrected to 121 of 131; 擊 on the host's bodies found in the table and in no sentence; 0.56.3 |
 
 ## The rest of the record
 

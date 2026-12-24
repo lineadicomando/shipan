@@ -10976,12 +10976,41 @@ sentence, and a rule induced from 221 of them would be this register's; the
 labels are a witness to the third test and the transcription is a finding
 aid, `texts/taiyi/tongzong-juan31-notes/`.
 
+**The notes give 迫 and 擊 a side and a distance, and the table is held to the
+engine by them.** 內 is behind 太乙 and 外 ahead; 宮 is the next palace, two
+seats off, and 一 the next seat, which the 金鏡 calls 辰. Of the 131 read without
+doubt that say both of a body beside 太乙, 121 are the engine's. The other ten
+were read again on the plate on 2026-12-24 and are printed as transcribed.
+**None of them stands against the engine**: nine are contradicted by the table's
+own rows on the same seat with 太乙 in the same palace, and the tenth is
+accounted for in its own row.
+
+| | printed | computed | what settles it |
+|---|---|---|---|
+| 陽局 12 客參將 三, 太乙 in 震 | 內一迫 | 內宮 | 陽局 10 and 陰局 37, 三 內宮迫 |
+| 陽局 16 and 陰局 9 始擊 太蔟, 太乙 in 坤 | 內宮擊, 內宮迫 | 外宮 | nine rows, 六 外宮迫, 陽局 18 the first |
+| 陽局 28 主大將 四, 太乙 in 離 | 內宮迫 | neither | seven rows, 絕氣 alone, 陰局 19 among them |
+| 陰局 2 主大將 四, 太乙 in 巽 | 外宮迫 | 內宮 | the same row's 天目 高叢, 內宮迫, and 陽局 47 |
+| 陰局 25 天目 大威, 太乙 in 巽 | 內宮迫 | 外宮 | 陰局 50, 大威 外宮迫 |
+| 陰局 37 天目 呂申, 太乙 in 震 | 內宮迫 | 內一 | 陽局 12, 呂申 內一擊 |
+| 陰局 52 主大將 三, 太乙 in 坎 | 內一迫 | 外宮 | 陽局 44, 陰局 5 and 53, 三 外宮迫 |
+| 陰局 53 天目 和德, 太乙 in 坎 | 外一迫 | 外宮 | 陽局 45 and 陰局 54, 和德 外宮迫 |
+| 陰局 46 始擊, 太乙 in 乾 | 內一擊, then 陰德掩太乙 | 掩 | the 始擊 is misprinted 大武: 內一擊 fits that seat, one behind the 天目 武德, and 陰德掩 the right one |
+
+**And 擊 is written of the 始擊 beside the host's bodies too, which no sentence
+read states.** Thirteen notes read without doubt say that the 始擊 strikes 主目,
+主大將 or 主參將 — 陽局 24 陰主, 「外一擊主大將」 — and in twelve it stands one or
+two seats from the body named; 陽局 27 names 主大將 where the 主參將 stands. The
+note is not set every time it could be. 卷三 of the 金鏡 and 釋擊 of the 統宗's
+卷七 speak of 太乙 alone, so this is a practice of the table, like its labels,
+and the engine marks no such condition.
+
 No rung moves. Rows 54 and 55 of `docs/sources.tsv` stand on rung 2 on the
 evidence written there; this table adds a second work's 144 rows to what
 they are checked against, and the shared errors are why it is not called an
 independent one.
 
-Last checked 2026-10-15.
+Last checked 2026-12-24.
 
 ### 《太乙數統宗大全》卷三十二 to 卷三十五: the drawn boards, and the 定算 they lay
 
@@ -11104,9 +11133,9 @@ With those two readings changed in its code and nothing else, they differ in
 four, each traced to a cell or a 大將 above. The dated cases decide the first:
 210 BCE and 213 (§ "《太乙數統宗大全》 mapped by its juan", 釋迫 and 釋提挾)
 name the palaces beside 太乙 on the compass. **The notes of the 統宗's 卷三十一
-decide both**: of the 132 read without doubt that give a 迫 or a 擊 its side and
-its distance, the engine meets 123 and kintaiyi 21. The nine left over are one
-transcription's and not weighed here.
+decide both**: of the 131 read without doubt that give a body beside 太乙 its side
+and its distance, the engine meets 121 and kintaiyi 19, and the ten left over
+are the print's: § "《太乙數統宗大全》卷三十一: the second 立成".
 
 **No rung moves.** The rows on rung 2 stand on the texts, and a program that
 types their tables in adds no witness; what runs agrees where it computes.

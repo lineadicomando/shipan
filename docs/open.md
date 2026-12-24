@@ -88,6 +88,10 @@ files each end on «Leads against the register», none read on a plate:
 楊公忌, which the 協紀 says is not the 值日 count (`almanac.md`, in the 華齡
 協紀's 下 volume).
 
+A sentence stating 擊 of the 始擊 against 主目 or the host's generals, which the
+notes of the 《統宗》卷三十一 apply and no text read says: `docs/sources.md`, that
+juan's section.
+
 ## Surfaces and code
 
 - **Not on the drawing**, though the transcript prints them: 奇門's `lodged` and
