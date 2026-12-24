@@ -509,8 +509,8 @@ export interface ChartOptions {
    * 十干克應訣 whole, bar the one cell that would collide with the board's own
    * 伏吟, with that text's fortune where it gives one outright. `xianji` lays
    * 奇門仙機's 干論, a line that names each cell by an image of the stem above:
-   * seventy-seven cells, the four its print leaves unnamed left out, and no
-   * fortune of its own. It moves marks and no plate.
+   * seventy-seven cells, the four its print leaves unnamed left out, with its
+   * fortune where it states one that nothing after it changes. It moves marks and no plate.
    */
   stemPairs: 'shared' | 'jinhan' | 'xianji';
 

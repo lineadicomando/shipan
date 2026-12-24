@@ -318,9 +318,10 @@ const CONFIGURATIONS: Record<PatternId, { hanzi: string; pinyin: string; valence
   fujiantengshe: { hanzi: '復見螣蛇', pinyin: 'fùjiànténgshé' },
   tianwangsizhang: { hanzi: '天網四張', pinyin: 'tiānwǎngsìzhāng' },
   // 《奇門仙機》's 干論, as `stemPairs: xianji` lays it, every name read on
-  // the plate of 《御定奇門大全》卷十四 and 卷十六. None carries a fortune: the
-  // 干論's prose was not read cell by cell for one, and where it was read it
-  // hands the verdict to the gate and the palace — 「再詳門宮生剋以分主客」.
+  // the plate of 《御定奇門大全》卷十四 and 卷十六. A fortune stands where the
+  // entry states one for matters at large and no clause after it changes it;
+  // the rest leave it to the gate, mix the two or except an errand. See
+  // `docs/sources.md` § "The 干論's verdicts, read cell by cell".
   // 青龍入雲格 is the default's as well, named alike by 《元靈經》 and with no
   // fortune there either.
   qinglongruyunge: { hanzi: '青龍入雲格', pinyin: 'qīnglóngrùyúngé' },
@@ -345,51 +346,51 @@ const CONFIGURATIONS: Record<PatternId, { hanzi: string; pinyin: string; valence
   gengrutaibai: { hanzi: '庚入太白', pinyin: 'gēngrùtàibái' },
   qishenshengtai: { hanzi: '奇神生台', pinyin: 'qíshénshēngtái' },
   shenqiyouhai: { hanzi: '神奇遊海', pinyin: 'shénqíyóuhǎi' },
-  qifenghuagai: { hanzi: '奇逢華蓋', pinyin: 'qífénghuágài' },
-  qishenheming: { hanzi: '奇神合明', pinyin: 'qíshénhémíng' },
+  qifenghuagai: { hanzi: '奇逢華蓋', pinyin: 'qífénghuágài', valence: 'ji' },
+  qishenheming: { hanzi: '奇神合明', pinyin: 'qíshénhémíng', valence: 'ji' },
   qishenxiangjiao: { hanzi: '奇神相敎', pinyin: 'qíshénxiāngjiào' },
-  yunvchenglong: { hanzi: '玉女乘龍', pinyin: 'yùnǚchénglóng' },
-  yunvshien: { hanzi: '玉女施恩', pinyin: 'yùnǚshīēn' },
+  yunvchenglong: { hanzi: '玉女乘龍', pinyin: 'yùnǚchénglóng', valence: 'ji' },
+  yunvshien: { hanzi: '玉女施恩', pinyin: 'yùnǚshīēn', valence: 'ji' },
   yunvxingsha: { hanzi: '玉女刑殺', pinyin: 'yùnǚxíngshā' },
-  yunvfuhu: { hanzi: '玉女伏虎', pinyin: 'yùnǚfúhǔ' },
-  yunvchenglongyouhai: { hanzi: '玉女乘龍遊海', pinyin: 'yùnǚchénglóngyóuhǎi' },
-  rirudihu: { hanzi: '日入地戶', pinyin: 'rìrùdìhù' },
+  yunvfuhu: { hanzi: '玉女伏虎', pinyin: 'yùnǚfúhǔ', valence: 'xiong' },
+  yunvchenglongyouhai: { hanzi: '玉女乘龍遊海', pinyin: 'yùnǚchénglóngyóuhǎi', valence: 'ji' },
+  rirudihu: { hanzi: '日入地戶', pinyin: 'rìrùdìhù', valence: 'xiong' },
   dihuliguang: { hanzi: '地戶理光', pinyin: 'dìhùlǐguāng' },
   mingtangtansheng: { hanzi: '明堂貪生', pinyin: 'míngtángtānshēng' },
-  mingtangconglu: { hanzi: '明堂從祿', pinyin: 'míngtángcónglù' },
+  mingtangconglu: { hanzi: '明堂從祿', pinyin: 'míngtángcónglù', valence: 'ji' },
   mingtangchongfeng: { hanzi: '明堂重逢', pinyin: 'míngtángchóngféng' },
-  mingtangfusha: { hanzi: '明堂伏殺', pinyin: 'míngtángfúshā' },
-  tiantingdeshi: { hanzi: '天庭得勢', pinyin: 'tiāntíngdéshì' },
-  mingtangbeixing: { hanzi: '明堂被刑', pinyin: 'míngtángbèixíng' },
-  mingtanghehuagai: { hanzi: '明堂合華蓋', pinyin: 'míngtánghéhuágài' },
-  taibaitanhe: { hanzi: '太白貪合', pinyin: 'tàibáitānhé' },
+  mingtangfusha: { hanzi: '明堂伏殺', pinyin: 'míngtángfúshā', valence: 'ji' },
+  tiantingdeshi: { hanzi: '天庭得勢', pinyin: 'tiāntíngdéshì', valence: 'ji' },
+  mingtangbeixing: { hanzi: '明堂被刑', pinyin: 'míngtángbèixíng', valence: 'xiong' },
+  mingtanghehuagai: { hanzi: '明堂合華蓋', pinyin: 'míngtánghéhuágài', valence: 'xiong' },
+  taibaitanhe: { hanzi: '太白貪合', pinyin: 'tàibáitānhé', valence: 'ji' },
   taibaiyouen: { hanzi: '太白遊恩', pinyin: 'tàibáiyóuēn' },
-  taibaidaxing: { hanzi: '太白大刑', pinyin: 'tàibáidàxíng' },
+  taibaidaxing: { hanzi: '太白大刑', pinyin: 'tàibáidàxíng', valence: 'xiong' },
   taibaichongxing: { hanzi: '太白重刑', pinyin: 'tàibáichóngxíng' },
   taibaituiwei: { hanzi: '太白退位', pinyin: 'tàibáituìwèi' },
-  taibaixingrong: { hanzi: '太白刑融', pinyin: 'tàibáixíngróng' },
-  tiantingdeming: { hanzi: '天庭得明', pinyin: 'tiāntíngdémíng' },
+  taibaixingrong: { hanzi: '太白刑融', pinyin: 'tàibáixíngróng', valence: 'xiong' },
+  tiantingdeming: { hanzi: '天庭得明', pinyin: 'tiāntíngdémíng', valence: 'ji' },
   baihushoushang: { hanzi: '白虎受傷', pinyin: 'báihǔshòushāng' },
-  longhuzhengqiang: { hanzi: '龍虎爭强', pinyin: 'lónghǔzhēngqiáng' },
+  longhuzhengqiang: { hanzi: '龍虎爭强', pinyin: 'lónghǔzhēngqiáng', valence: 'xiong' },
   huzuomingtang: { hanzi: '虎坐明堂', pinyin: 'hǔzuòmíngtáng' },
-  hufengtaibai: { hanzi: '虎逢太白', pinyin: 'hǔféngtàibái' },
-  tiantingzili: { hanzi: '天庭自利', pinyin: 'tiāntíngzìlì' },
-  tiantingfengyu: { hanzi: '天庭逢獄', pinyin: 'tiāntíngféngyù' },
+  hufengtaibai: { hanzi: '虎逢太白', pinyin: 'hǔféngtàibái', valence: 'xiong' },
+  tiantingzili: { hanzi: '天庭自利', pinyin: 'tiāntíngzìlì', valence: 'xiong' },
+  tiantingfengyu: { hanzi: '天庭逢獄', pinyin: 'tiāntíngféngyù', valence: 'xiong' },
   hutouluowang: { hanzi: '虎投羅網', pinyin: 'hǔtóuluówǎng' },
-  tianlaofuqi: { hanzi: '天牢伏奇', pinyin: 'tiānláofúqí' },
-  taiyinpoyu: { hanzi: '太陰破獄', pinyin: 'tàiyīnpòyù' },
+  tianlaofuqi: { hanzi: '天牢伏奇', pinyin: 'tiānláofúqí', valence: 'xiong' },
+  taiyinpoyu: { hanzi: '太陰破獄', pinyin: 'tàiyīnpòyù', valence: 'xiong' },
   qinglongruyu: { hanzi: '青龍入獄', pinyin: 'qīnglóngrùyù' },
-  tiandixingchong: { hanzi: '天地刑冲', pinyin: 'tiāndìxíngchōng' },
-  tianlaoyishi: { hanzi: '天牢依勢', pinyin: 'tiānláoyīshì' },
-  baihufanyu: { hanzi: '白虎犯獄', pinyin: 'báihǔfànyù' },
-  tianlaozixing: { hanzi: '天牢自刑', pinyin: 'tiānláozìxíng' },
-  yinyangchongdi: { hanzi: '陰陽重地', pinyin: 'yīnyángchóngdì' },
+  tiandixingchong: { hanzi: '天地刑冲', pinyin: 'tiāndìxíngchōng', valence: 'xiong' },
+  tianlaoyishi: { hanzi: '天牢依勢', pinyin: 'tiānláoyīshì', valence: 'xiong' },
+  baihufanyu: { hanzi: '白虎犯獄', pinyin: 'báihǔfànyù', valence: 'xiong' },
+  tianlaozixing: { hanzi: '天牢自刑', pinyin: 'tiānláozìxíng', valence: 'xiong' },
+  yinyangchongdi: { hanzi: '陰陽重地', pinyin: 'yīnyángchóngdì', valence: 'xiong' },
   ruchenjiudi: { hanzi: '入沉九地', pinyin: 'rùchénjiǔdì' },
-  mingtangfanbei: { hanzi: '明堂犯悖', pinyin: 'míngtángfànbèi' },
+  mingtangfanbei: { hanzi: '明堂犯悖', pinyin: 'míngtángfànbèi', valence: 'xiong' },
   huagairumingtang: { hanzi: '華蓋入明堂', pinyin: 'huágàirùmíngtáng' },
-  huagaishouen: { hanzi: '華蓋受恩', pinyin: 'huágàishòuēn' },
+  huagaishouen: { hanzi: '華蓋受恩', pinyin: 'huágàishòuēn', valence: 'xiong' },
   tianwangchongfan: { hanzi: '天網冲犯', pinyin: 'tiānwǎngchōngfàn' },
-  tianwangyiyu: { hanzi: '天網役獄', pinyin: 'tiānwǎngyìyù' },
+  tianwangyiyu: { hanzi: '天網役獄', pinyin: 'tiānwǎngyìyù', valence: 'xiong' },
   tianwangchongzhang: { hanzi: '天網重張', pinyin: 'tiānwǎngchóngzhāng' },
 };
 
@@ -412,9 +413,16 @@ export const VALENCE_IDS: readonly ValenceId[] = Object.keys(VALENCE) as Valence
  * configurations as criteria has the same problem: 青龍返首 is rare enough
  * that reading the fortune off an occurrence means reading it off a chart
  * that may not have one.
+ *
+ * `table` is the value of `stemPairs` in force, for the four names 《奇門仙機》
+ * shares with the verse and does not weigh.
  */
-export function valenceOf(id: PatternId): Valence | undefined {
-  const valence = CONFIGURATIONS[id].valence;
+export function valenceOf(
+  id: PatternId,
+  table: ChartOptions['stemPairs'] = 'shared',
+): Valence | undefined {
+  const valence =
+    table === 'xianji' && XIANJI_UNWEIGHED.has(id) ? undefined : CONFIGURATIONS[id].valence;
   return valence === undefined ? undefined : VALENCE[valence];
 }
 
@@ -460,9 +468,11 @@ export interface Pattern {
 function mark(
   id: PatternId,
   rest: Omit<Pattern, 'id' | 'hanzi' | 'pinyin' | 'valence'> = {},
+  table?: ChartOptions['stemPairs'],
 ): Pattern {
-  const { hanzi, pinyin, valence } = CONFIGURATIONS[id];
-  return { id, hanzi, pinyin, ...(valence === undefined ? {} : { valence: VALENCE[valence] }), ...rest };
+  const { hanzi, pinyin } = CONFIGURATIONS[id];
+  const valence = valenceOf(id, table);
+  return { id, hanzi, pinyin, ...(valence === undefined ? {} : { valence }), ...rest };
 }
 
 /** The palace facing another across the board. The centre faces nothing. */
@@ -879,8 +889,9 @@ const JINHAN_PAIRS: readonly { above: string; below: string; id: PatternId }[] =
  * 天網. Read on the plate of the woodblock, sheets 359–414, and laid as
  * printed: 青龍相合 stands at two cells, and so do 青龍入地 and 日入地戶. The
  * six names it shares with the verse are the engine's own ids — 龍逃走,
- * 白虎猖狂, 朱雀投江, 螣蛇妖嬌, 太白入熒, 青龍燿明 — and carry the fortune
- * those lines give them.
+ * 白虎猖狂, 朱雀投江, 螣蛇妖嬌, 太白入熒, 青龍燿明. The fortune here is the
+ * 干論's: it states the verse's for 朱雀投江 and 螣蛇妖嬌, and none for the
+ * other four, `XIANJI_UNWEIGHED`.
  *
  * **Seventy-seven cells, and four are not laid**, because the print names
  * nothing there that can be read without guessing: 乙 over 戊 has no entry;
@@ -975,6 +986,18 @@ const XIANJI_PAIRS: readonly { above: string; below: string; id: PatternId }[] =
   { above: 'gui', below: 'gui', id: 'tianwangchongzhang' }, // 癸加癸 天網重張, 414R
 ];
 
+/**
+ * The names the 干論 shares with the verse and gives no fortune outright:
+ * 青龍燿明 and 龍逃走 turn on the gate, 白虎猖狂 on the season of the two
+ * stems (「若辛乘旺而乙逢生反可得財」), and 太白入熒 is 「雖吉費力方成」.
+ */
+const XIANJI_UNWEIGHED: ReadonlySet<PatternId> = new Set<PatternId>([
+  'qinglongyaoming',
+  'qinglongtaozou',
+  'baihuchangkuang',
+  'taibairuying',
+]);
+
 /** The cells each table lays, keyed by the value of `stemPairs` that lays it. */
 const STEM_PAIR_TABLES: Record<
   ChartOptions['stemPairs'],
@@ -1015,7 +1038,7 @@ function stemPairs(
     const below = earth[number] as Stem;
     for (const pair of pairs) {
       if (above.id === pair.above && below.id === pair.below) {
-        found.push(mark(pair.id, { palace: number }));
+        found.push(mark(pair.id, { palace: number }, table));
       }
     }
   }

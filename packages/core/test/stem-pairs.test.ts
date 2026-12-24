@@ -443,11 +443,36 @@ describe('the 干論 of 《奇門仙機》, under stemPairs: xianji', { timeout:
     expect(found.size).toBe(77);
   });
 
-  it('gives a fortune only to the six names it shares with the default', () => {
-    const weighed = [...new Set(XIANJI.map(([, id]) => id))].filter((id) => valenceOf(id as never));
-    expect(weighed.sort()).toEqual([
-      'baihuchangkuang', 'qinglongtaozou', 'qinglongyaoming', 'taibairuying', 'tengsheyaojiao', 'zhuquetoujiang',
-    ]);
+  it('weighs the thirty-three cells whose entry states a fortune, and no other', () => {
+    // `texts/qimen/daquan-juan14-16-stems/xianji/verdicts.tsv`, clause by clause.
+    const JI = '丙癸 丁丙 丁戊 丁己 丁壬 己戊 己庚 己辛 庚乙 辛丙';
+    const XIONG =
+      '丁辛 丁癸 己乙 己壬 己癸 庚己 庚癸 辛戊 辛庚 辛辛 辛壬 壬乙 壬丙 壬丁 壬己 壬庚 壬辛 壬壬 壬癸 癸丙 癸丁 癸庚 癸壬';
+    const weighed = (v: string) =>
+      XIANJI.filter(([, id]) => valenceOf(id as never, 'xianji')?.id === v).map(([pair]) => pair).sort();
+    expect(weighed('ji')).toEqual(JI.split(' ').sort());
+    expect(weighed('xiong')).toEqual(XIONG.split(' ').sort());
+  });
+
+  it('drops on the board the fortune of the four names the verse weighs and it does not', () => {
+    const FOUR = ['qinglongyaoming', 'qinglongtaozou', 'baihuchangkuang', 'taibairuying'];
+    const seen = { shared: new Set<string>(), xianji: new Set<string>() };
+    for (const stemPairs of ['shared', 'xianji'] as const) {
+      const options: ChartOptions = { ...CLOCK, stemPairs };
+      for (let day = 1; day <= 28; day += 1) {
+        for (const time of ['01:00', '07:00', '13:00', '19:00']) {
+          const date = `2024-03-${String(day).padStart(2, '0')}`;
+          const moment = resolveMoment({ date, time, timezone: 'Asia/Shanghai' }, BEIJING, options, context);
+          for (const pattern of computeQimenChart(moment, options).patterns) {
+            if (!FOUR.includes(pattern.id)) continue;
+            seen[stemPairs].add(pattern.id);
+            expect(pattern.valence !== undefined, `${stemPairs} ${pattern.id}`).toBe(stemPairs === 'shared');
+          }
+        }
+      }
+    }
+    expect([...seen.shared].sort()).toEqual([...FOUR].sort());
+    expect([...seen.xianji].sort()).toEqual([...FOUR].sort());
   });
 });
 

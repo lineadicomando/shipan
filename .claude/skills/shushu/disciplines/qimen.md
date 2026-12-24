@@ -448,7 +448,9 @@ marked ●.
   and 青龍華蓋 戊+癸, with no fortune; `jinhan` adds the rest of 《金函玉鏡》's
   table. Under `xianji` the 干論's own names stand in its cells instead, and six
   of them are the verse's ids (龍逃走, 白虎猖狂, 朱雀投江, 螣蛇妖嬌, 太白入熒,
-  青龍燿明), so 青龍返首, 飛鳥跌穴, 大格, 刑格 and 上格 are not marked there.
+  青龍燿明), of which only 朱雀投江 and 螣蛇妖嬌 keep a fortune there; the 干論
+  states its own at thirty-three cells. 青龍返首, 飛鳥跌穴, 大格, 刑格 and 上格
+  are not among the six, and are not marked there.
 - 玉女守門 (「三奇遊六儀」, the 值使 over 丁). 天遁, 地遁 and 人遁, and the
   other six 遁 of the manuals. 天三門 and 地四戶. 天網四張: 「六癸」 for the 統宗,
   癸 over the hour stem for 吉凶格解. 伏干, 飛干, 天乙伏宮 and 飛宮. 悖格: 丙

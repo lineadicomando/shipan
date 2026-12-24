@@ -5276,10 +5276,10 @@ shape 天網四張 has in other tables, printed and not a slip anyone can show.
 work of its own on the 版心 inside the 大全. The four it does not lay are 乙
 over 戊, 庚 over 辛, 庚 over 丁 and 丁 over 乙. Entries conditioned on a gate
 or a palace are not cells, and 乙加己's 三奇得使 is the mark `deshi` already
-makes. **It is laid with no fortune of its own**, though its
-prose states some: § "The 干論's verdicts, read cell by cell" below. The six names it shares with the
+makes. **Its fortunes are its own** since
+2026-12-24: § "The 干論's verdicts, read cell by cell" below. The six names it shares with the
 default's table — 龍逃走, 白虎猖狂, 朱雀投江, 螣蛇妖嬌, 太白入熒, 青龍燿明 —
-are those configurations, and keep the fortune they carry there. Two names
+are those configurations. Two names
 are laid as printed against a likely slip: 庚入太白 at 丙 over 庚, 庚 where the
 verse has 熒, and 地戶理光, 理 where 埋 may be meant.
 
@@ -5333,14 +5333,16 @@ The rule is this register's and the lines are not all sharp. Some of the
 thirty-three say 吉 or 不利 outright; others say it in other words, as 百事無成 at
 己 over 壬 and 凡事喜悅 at 己 over 辛.
 
-**Three of the six shared names carry a fortune here that this prose does not
-give.** They keep the verse's: 龍逃走 is inauspicious there, and here 「宮門相生為
-主大吉」; 青龍燿明 is auspicious there and turns on the gate here; 太白入熒 is
-inauspicious there and 「雖吉費力方成」 here. 白虎猖狂 agrees but for one
-exception, 「若辛乘旺而乙逢生反可得財」. 朱雀投江 and 螣蛇妖嬌 agree.
+**Four of the six names shared with the verse have no fortune in this prose.** 龍逃走
+is inauspicious in the verse, and here 「宮門相生為主大吉」; 青龍燿明 is auspicious
+there and turns on the gate here; 太白入熒 is inauspicious there and 「雖吉費力方成」
+here; and 白虎猖狂 takes back its loss, 「若辛乘旺而乙逢生反可得財」, as 丁庚 does.
+朱雀投江 and 螣蛇妖嬌 agree with the verse.
 
-**What it moves.** No rung: the fortunes are one line's. Laying the thirty-three,
-and dropping the three, is a change to the marks and waits on the user's word.
+**The engine lays these since 2026-12-24, on the user's word**: the thirty-three
+fortunes under `stemPairs: xianji`, and none for the four, which keep the
+verse's under the other two values. `test/stem-pairs.test.ts` holds each cell.
+No rung moves: the fortunes are one line's.
 
 ### What is deliberately not imported
 
