@@ -18,8 +18,8 @@ a work already held is not a witness.
 | `monthYuan: yuejian` | the 局 of each 元 under the 統宗's second month rule, 「甲己加四仲月為上元…亦冬至用陽遁，夏至用陰遁」, which names none; a text working a month board by it |
 | `strengths: star` | which of two arrangements from the star it is — 《金鏡寶鑑》卷之四's, or the 《三元經》's that the 符應經, 紀大奎 and the 探索錄 carry — and whether it reaches past the nine stars |
 | `yuejiang: jieqi` | a text stating it as its own. None found, on the plate or in the extracts |
-| `zhouye: solar` | which limit parts 旦治 from 暮治, sunrise or dawn. 《景祐六壬神定經》 tabulates both by the term and does not say |
-| `xiudu: shixian` | a table with an epoch that can be cited |
+| `zhouye: solar` | a text stating sunrise as its own. The 《大六壬心鏡》 states the stars' setting and rising, which is another value (below); 程樹勳 reports sunrise |
+| `xiudu: shixian` | the user's word. 《欽定儀象考成續編》 dates its stars to 1844 and has to be transcribed; whether a catalogue of 1844 may carry the name is asked with it |
 | `minggong: ascendant` | a holder. A second method and not a second reading |
 | `ji: yueji` | the user's word, «wait» (below); read as a procedure |
 | `ji: shiji` | the user's word, «wait» (below). The hours run from the epoch and the 盈差 does not reach them; whether a day's hours open at 子初 or 子正 is asked first |
@@ -33,8 +33,6 @@ a work already held is not a witness.
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,
   being 7 of the 19 seats `liurenLens` presses.
 - **太乙's 月計 and 時計: wait** (2026-10-11). The 日計 was lifted on 2026-12-24.
-- **A 日計 kept on the 陽 table all year: recorded, no value** (2026-12-24). One
-  sentence of the 《統宗》, 卷三 p. 30, with no worked case.
 - **囚 and 格 on the dated boards of 卷七: rung 5** (2026-10-14).
 - **The test of a count by its digits: not built** (2026-10-15).
 - **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26).
@@ -44,6 +42,17 @@ a work already held is not a witness.
 - **奇門's 休門 three months to a palace: wait for a text** (2026-12-24) saying
   whether the round restarts at each 甲子 month. Both boards are lines of
   `docs/open-recorded.md`.
+
+**To be put to the user, each with a text read on 2026-12-24**:
+- **A 日計 kept on the 陽 table all year.** It was left recorded for want of a
+  worked case (2026-12-24, before the reading); there are three, in the 《金鏡》
+  and the 《淘金歌》, with a sentence in each and in the 《統宗》卷三. A parameter for
+  the day's half, two values, and which is the default.
+- **`zhouye` by the stars**, on the 《大六壬心鏡》; the depth of the Sun is not
+  stated there.
+- **A third order of 涉害**, depth and then 日上 or 辰上, on the 《心鏡》 too.
+- **`xiudu: shixian`** on the catalogue of 1844.
+- **程樹勳 as a further holder of `yuejiang: zhongqi`.**
 
 **Answered once, and applied rather than asked again**:
 - Worked cases unanimous on a question make a holder; a study describing a
@@ -73,23 +82,15 @@ book. `docs/sources.md` says what is read, `docs/provenance.tsv` what is held,
 (`texts/almanac/xieji-bianfang-neifu/`), which that work says is not the 值日
 count (`almanac.md` of the `shushu` skill).
 
-**Arrived 2026-12-24 and unread**, by the question to put to each:
-
-| File | Ask it |
-|---|---|
-| `texts/taiyi/taiyi-jinjing-shijing-mingchao.pdf`, a Ming copy of the 《金鏡式經》 | the broken constants of 卷一 for 月計, 日計 and 時計 (`docs/sources.md` § "The three registers whose constants the 金鏡 prints damaged"); 王希明's lists of 上和 · 次和 · 下和. It settles the text, never the doctrine |
-| `texts/liuren/liuren-xinjing.pdf`, `texts/liuren/renxue-suoji.pdf` | `zhouye: solar`: which limit parts day from night, 「用晝夜長短分旦暮」 being reported of the first by the second; `yuejiang: jieqi`; the order of 涉害, reported as depth only in the first |
-| `texts/ziwei/wangtingzhi-quanji/` | 王亭之's 四化 at 戊, 庚 and 壬; `leapMonth: current` and `split` |
-| `texts/lifa/yixiang-kaocheng-xubian/` | `xiudu: shixian`: a table of the lodges with an epoch |
-| `texts/taiyi/taiyi-jinian.pdf` | which 上元積年 it counts, to 1552 |
-| `texts/taiyi/taiyi-taojinge-dunbentang.pdf` past sheet 6 | whether the 大遊 walks 順 or 逆 |
-
 **Wanted and not held**:
 - the 《元史·曆志》;
 - the Ming manuscript 《三垣列舍入宿去極集》 in the 《天文匯鈔》, 北京圖書館, which
   潘鼐 reports opens on the 授時曆經's 黃道十二次宿度: a third copy of the table
   `gong: ci` stands on, which would settle cells and move no rung;
-- a second dated chart with 炁 on it.
+- a second dated chart with 炁 on it;
+- a 中州派 講義 or 王亭之's own 《安星法及推斷實例》, for his 四化 and for `leapMonth:
+  split`; the six volumes sold as his are not his;
+- a 《太乙淘金歌》 with its 大遊 section, for 順 or 逆.
 
 On guoxueziyuan.com, judged worth having and not bought: 《宮藏奇門大全》,
 《遁甲奇門秘傳要旨》, 《明抄奇門陰遁書》 and 《李衛公奇門心法》, the last with a Tang

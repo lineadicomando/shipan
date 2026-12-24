@@ -39,9 +39,9 @@ the user says otherwise. Read a section of a file, not the file.
 
 ## What to do next, in the user's order
 
-1. **The shelf**: works bought on 2026-12-24 and not read, each with the
-   question it may answer, and two located sections: `docs/open.md` § "The
-   shelf".
+1. **The shelf**: the arrivals of 2026-12-24 are read, and what they could build
+   waits on the user's word: `docs/open.md` § "Held on the user's word", «To be
+   put to the user». Two located sections are left: § "The shelf".
 2. **The rest of the review**: `docs/open-errands.md`.
 3. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
    user wants it.

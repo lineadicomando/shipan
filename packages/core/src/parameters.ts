@@ -1609,8 +1609,10 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
         says: 'form.taiyi.ji.riji',
         note: 'form.taiyi.ji.note',
         implemented: true,
-        // The 金鏡 states a 日計 too, on constants that fail its own check;
-        // what is laid is the count these two date alike.
+        // The 金鏡 and the 淘金歌 date days on this same count and lay them on
+        // the 陽 table past the summer solstice, where these two turn to the
+        // 陰: they hold the phase and not this value. See `docs/sources.md`
+        // § "《太乙金鏡式經》 in a second copy".
         heldBy: ['taiyitongzong', 'dunju'],
       },
       {

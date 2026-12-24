@@ -62,17 +62,19 @@ of [`docs/open.md`](open.md), and held to the code with it by
   of the same 卷; the 距星 of 觜 and 參. Which node 羅睺 is: 《星學大成》 names 天首 and 天尾
   and does not say.
 - **太乙.** Two of the three tests of 陰陽和不和: 太乙's palace against a count, where
-  no count is named, and 王希明's lists, which three prints give three ways. The
+  no count is named, and 王希明's lists, which a Ming manuscript gives clean and the 淘金歌 gives
+  otherwise. The
   eye's test is computed. The 太歲 as a body of 格, on the 《統宗》's 589 board. A
   fortune or a sentence for 杜, which is computed since 2026-10-15 on the word
   of the 立成 of 卷三十一 and carries neither. Whether the 計大將 of the 定算 is read off
   the tens, as 卷四's one case reads 三十二, or off the units, as 133 of the 144
   boards draw it: the engine follows the boards. 陰局 after 夏至 as the hour's
   alone or the day's as well: the 《統宗》 prints both, 卷三 p. 30 and 卷三十六
-  p. 386. `ji: riji` turns the day too, as 《太乙遁局》 dates it.
+  p. 386. `ji: riji` turns the day too, as 《太乙遁局》 dates it; the 《金鏡》 and the
+  《淘金歌》 date three days that do not turn (`docs/open.md` § "Held on the user's word").
 - **紫微斗數.** The stars 卷二 does not place, 解神 off the month among them; 王亭之's
-  table at 戊, 庚 and 壬, named by a manual here and printed in none read; six
-  volumes sold as his are held and unread (`docs/open.md` § "The shelf").
+  table at 戊, 庚 and 壬, named by a manual here and printed in none read; the
+  six volumes sold as his are not his.
 - **曆注.** 截路空亡 on a 戊 or 癸 day: the 歷例 the 協紀 quotes gives every 壬 and 癸 hour,
   子 丑 戌 亥, which the engine marks; 寶鏡圖 gives 子 and 丑 on all twelve such leaves,
   read 2026-10-26. A parameter on the user's word; 《星曆考原》卷五, reported to read 子
@@ -85,10 +87,9 @@ of [`docs/open.md`](open.md), and held to the code with it by
 **Asked and not found, so not asked of the same works again**: a
 時計 board with a date on it, of 《太乙金鏡式經》卷六 and 卷九 and of the
 《統宗》卷四, 卷十八, 卷三十六 and the 144 boards of 卷三十二–三十五, whose only
-part left unread, the 命法 of 卷三十七–四十, takes a birth; the lists of 上和 ·
-次和 · 下和 and the count read against 太乙's palace, of 金鏡 卷二, 《統宗》卷六
-and 卷三十一 and 盧央 pp. 477–479, which want a 金鏡 not the 四庫's, now held and
-unread, or a work quoting 王希明's lists; a 起例 variant, of 《御定奇門大全》卷一–六十四, which
+part left unread, the 命法 of 卷三十七–四十, takes a birth; the count read
+against 太乙's palace, of 金鏡 卷二, 《統宗》卷六 and 卷三十一 and 盧央
+pp. 477–479; a 起例 variant, of 《御定奇門大全》卷一–六十四, which
 found `spiritSeat: yinshi`; the holders of
 the day and year boundaries, of 《三命通會》卷二 and 《命理新論》, of
 《淵海子平》卷一's 起例, and the day's of 洪丕謨's 第三章; the five phases

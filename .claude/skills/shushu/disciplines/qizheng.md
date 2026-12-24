@@ -475,7 +475,8 @@ Western ones — the art's own 宮主 and 照 are fair to use, attributed.
   明史 天文志 (not held), 張果星宗一 度數所在過宮圖 (★ 卷567).
 - **`xiudu: shixian` has an epoch in print.** 明史 卷25: 崇禎元年 黃道宿度 and
   交宮宿度. That is the 新法's, not the 時憲's own 1645 table, and is a
-  candidate value if a line holds it. Not held.
+  candidate value if a line holds it. Not held. 《欽定儀象考成續編》 ★ dates its
+  star tables to 1844 and gives each 距星 by ecliptic palace (卷四–十五).
 - **A second 紫氣 anchor.** (a) 鄭氏星案 in 張果星宗十八ff. (集成 卷584ff.,
   ★ 第469–470冊): worked boards with 「炁」 placed and dates given by 流年
   (「今歲丙辰」) and ages — a Yuan/Ming anchor, centuries from 1886, as

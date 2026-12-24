@@ -380,7 +380,8 @@ Refused or not done, and where it is argued:
 - **王亭之's table** (戊 科 太陽, 庚 科 天府 · 忌 天同, 壬 科 天府; 輔弼 never
   transform). The web says it agrees with `quanshu` at 壬, which turns «named
   and unread» into one value moving 戊 and 庚. Settles: his 《安星法及推斷實例》
-  (1986) or 中州派 初級講義. ☆ not on the shelf.
+  (1986) or 中州派 初級講義. ☆ not on the shelf. The six volumes ★ sold as his
+  《紫微斗數全集》 are not his and carry the common verse.
 - **`leapMonth: split`**. 王亭之 and a 中州派 講義 hold it (web). Settles: the
   same 講義 — the one text that could lift a refused value in `TODO.md` § 1. Not
   on the shelf.

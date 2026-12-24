@@ -54,7 +54,7 @@ Marks: ★ on this project's shelf (`texts/README.md` § liuren and around it);
 |---|---|---|
 | 《黃帝龍首經》, 《黃帝金匱玉衡經》 ☆ | 道藏; pre-Tang | Oldest procedure. 金匱玉衡經 counts 涉害 on a worked board, counts the 寄干, and splits 晝/夜 nobles; 龍首經 does not split them (via 盧央 ★) |
 | 《六壬元女經》 (玄女經) ☆ | Sui, per 程樹勳 | Oldest stated 貴人 table (旦/夕), identical to `guiren: chou` |
-| 《六壬心鏡》 ★ (unread) | Tang, 徐道符 | Verse canon. The 1814 鄭天民 collation (with 程偉堂's 輯本 and 郇應清's notes) survives; its `涉害第三` reads depth only, ties to 日上/辰上 (web transcription). Its 「天將順逆」 and 「月將起例」 verses are flagged by the collator as possibly not 徐's |
+| 《六壬心鏡》 ★ (pp. 41, 119–120 read) | Tang, 徐道符 | Verse canon. The 1814 鄭天民 collation (with 程偉堂's 輯本 and 郇應清's notes) survives; its `涉害第三` reads depth only, ties to 日上/辰上 (on the plate); day opens at 星沒 and closes at 星出. Its 「天將順逆」 and 「月將起例」 verses are flagged by the collator as possibly not 徐's |
 | 《景祐六壬神定經》 ★ | Song, 楊惟德 等; a manuscript of ten 卷, where the 四庫 has two | 月將 by the Sun's 宿度 per 崇天曆, a sunrise/sunset table, the twelve generals with 家 and phase, and the whole 九宗 procedure quoted from 《金匱經》 (web transcription, simplelits) |
 | 《夢溪筆談》 卷七 | 沈括, 1088 | The 合神 / 太陽過宮 split of the 月將, and an argument for the Sun. Generals as five fore (木火), five aft (金水), and 天空 as no general (web transcription; via 盧央 ★ in LR-01) |
 | 《畢法賦》 | Southern Song, 凌福之 | The hundred 法 of judgement. In 《六壬大全》 卷十一–十二 ★ and 《課經集》 卷一 ★ |
@@ -70,7 +70,7 @@ Marks: ★ on this project's shelf (`texts/README.md` § liuren and around it);
 | 《御定星曆考原》 卷五 ☆ (only 卷一 ★) | 1713 | 天乙貴人: quotes 曹震圭 and the 通書, then rules for the 先天/後天 derivation (`wei`). Wikisource 四庫本 |
 | 《協紀辨方書》 卷七 ★ | 1740 | The same twenty seats, derived from the 干德 and its 合 |
 | 《易學象數論》 卷六 | 黃宗羲 | Critiques 沈括 and 周述學 on 月將 and precession (web transcription) |
-| 《壬學瑣記》 ★ (unread) | 程樹勳, 1881 | Practitioner's notes: the 月將 against 平氣/定氣, the 貴人 derivations, 旦暮 by sunrise, 銀河棹 criticised, a lineage of teachers (web transcription) |
+| 《壬學瑣記》 ★ (sheets 5–7 read) | 程樹勳, 1881 | Practitioner's notes: the 月將 against 平氣/定氣, the 貴人 derivations, 旦暮 by sunrise, 銀河棹 criticised, a lineage of teachers (web transcription) |
 | 《六壬視斯》, 《大六壬易簡》, 《六壬銀河棹》 ☆ | Qing | Reached through 精解 and 程樹勳 only. 銀河棹 (張松源 注) has a 月將 and 貴人 起例 of its own |
 
 **Modern (Chinese).** 《大六壬精解》 ★, 曹福倞・張月明 1995: a punctuated
@@ -279,7 +279,8 @@ the general's own phase only as the image it lends (陳公獻's 「六合屬震�
   read 10 of 31 nights by the day seat, nine of them between 小滿 and 秋分.
 - **`solar`** (refused): 精解 「古來亦有…准星之出沒或日之出沒而分晝夜者」. 程樹勳:
   「貴人治旦暮，或以日出為旦，用陽貴；日入為暮，用陰貴。或以卯至申…」, quoting
-  《六壬心鏡注》 「用晝夜長短分旦暮」. 神定經 釋日出沒 tabulates sunrise and
+  《六壬心鏡注》 「用晝夜長短分旦暮」. The note itself ★ goes on 「每以星沒為旦，星出為
+  暮」: dawn and dusk, not sunrise. 神定經 釋日出沒 tabulates sunrise and
   sunset per term on the 崇天曆, in a 六壬 book.
 - The 通書, as quoted in 星曆考原 卷五, attaches the 陽貴 to 「旦晝於冬至後」
   and the 陰貴 to 「暮夜於夏至後」. That may be a seasonal divider. Unclear; § 7.
@@ -523,7 +524,8 @@ shelf.
 3. **`zhouye: solar` — a procedure.**
    - 神定經 釋日出沒 (a 崇天曆 sunrise/sunset table by term).
    - 程樹勳 quoting 《六壬心鏡注》.
-   - Both ☆. Decide 日出入 against 「星之出沒」 (精解).
+   - All ★ and read. The 心鏡 has the stars' limit; no text states sunrise as
+     its own. The user decides.
 4. **Order of 涉害, and its count.** Built on 2026-10-30 as `shehai` and
    `shehaiFrom`. See § 3, item 3.
 5. *(merged into 4.)*

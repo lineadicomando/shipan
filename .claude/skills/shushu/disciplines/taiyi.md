@@ -59,7 +59,8 @@ plate and moves no rung.
 - ★ **《太乙金鏡式經》**, 唐 王希明, c. 730, 十卷. The 四庫 copy is
   `taiyi/taiyi-jinjing-shijing-skqs.pdf`, a cut of 四庫 vol. 810 pp. 860–925.
   The 卷二 Wikisource wikitext sits beside it. It is a manuscript hand
-  reconstituted from 《永樂大典》, so the large constants are corrupt. It has
+  reconstituted from 《永樂大典》, so the large constants are corrupt; the Ming
+  manuscript ★ (`taiyi-jinjing-shijing-mingchao.pdf`) has them whole. It has
   one Song interpolation (景祐元年, 1034). Its juan:
   - 一 counts and the four registers;
   - 二 太乙, the 五將, the nine palaces, the gates, the sixteen gods, 運式,
@@ -436,8 +437,8 @@ same shape per 局 *(web)*:
   context)`, under `ji: riji`: no gate, 三基, 五福 or 大遊, and no prompt. It also exposes `taiyiJu(ju, dun, options)` for the 立成 rows.
 - **Refuses:**
   - `ji: yueji / shiji`. These wait by the user's decision of 2026-10-11. The
-    金鏡's constants are corrupt, and a board of an instant is an input type
-    this art has not.
+    金鏡's constants are sound in the Ming manuscript; a board of an instant is
+    an input type this art has not.
   - `geChong: chong`, `yearBoundary: chunjie`.
   - The dynastic and per-palace readings, and the 主/客 assignment
     (`docs/refusals.md`: § "The received readings of 太乙", § "Who is 主 and
@@ -487,8 +488,8 @@ the shelf.
   record and perhaps a parameter. Settle it on the 四庫 plate and the 統宗 卷五
   (絕陰絕陽, 九宮所主). **On the shelf.**
 - **大遊 順 or 逆.** The 淘金歌 *(web)* walks 七六四三二一九八. The 金鏡 and the
-  統宗 walk 順. Settled by the 淘金歌 itself ★, whose
-  敦本堂 copy was read for its 上元 alone (sheets 1–6).
+  統宗 walk 順. The 敦本堂 copy ★, read to its end, has no 大遊 section:
+  another copy is wanted.
 - **The 寶鑑 in twenty juan** (謝路軍/李德潤 facsimile, or the 基本古籍庫 Ming
   manuscript). It answers "one recension?" and gives a second copy of the
   統宗's damaged cells (lunar constants, 天時's seat, 釋提執's broken case).
@@ -508,8 +509,9 @@ the shelf.
 
 ## 8. Leads against the register
 
-- **《太乙遁局》** ★ dates a day's 局, and a Ming copy of the 《金鏡式經》 and the
-  《太乙積年》 are ★ and unread: `docs/open.md` § "The shelf".
+- **The day's half.** The 金鏡 卷一 and the 淘金歌 date three days on the 陽 table
+  where `ji: riji`, after 《太乙遁局》, lays the 陰. Say so of a day between the
+  solstices: `docs/sources.md` § "《太乙金鏡式經》 in a second copy".
 
 None of these is a correction. Each says where a reading would look.
 

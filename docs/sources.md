@@ -7308,6 +7308,8 @@ with 五十刻 at both equinoxes; dawn is two and a half 刻 before the one and 
 as much after the other. 釋天乙第二十八 then seats the noble by 旦治 and 暮治 and
 does not say which of the two limits, rising or dawn, parts them. The 晝夜 刻
 in small characters do not all close to a hundred and were not collated.
+《大六壬心鏡》, read the same day, states a limit, and it is the stars': § "Where day
+parts from night, and 涉害 by depth alone: 《大六壬心鏡》 and 《壬學瑣記》".
 
 Last checked 2026-12-24.
 
@@ -7383,13 +7385,46 @@ the five phases of the 十二天將 registers them; 《六壬大全》卷二 doe
 
 **Two refused values have no holder.** `yuejiang: jieqi`: the 精解 prints the
 節 beside the 氣 for every month and does not endorse it. `zhouye: solar`: the
-精解 names an older practice in one sentence, gives no procedure and joins two
-different risings in it, which is not enough to reconstruct a reading from.
+精解 names an older practice in one sentence and joins two different risings in
+it; 程樹勳 reports the Sun's as a practice; the 《大六壬心鏡》 states the stars',
+which is a rule with an author and not the one this value names.
 
 **Recorded, with no parameter.**
 
 - **The 末傳 of a 伏吟 taken by 冲** where the punishment returns to the
   opening, which the section above marks as the engine's own clause.
+
+### Where day parts from night, and 涉害 by depth alone: 《大六壬心鏡》 and 《壬學瑣記》
+
+Read on the plate on 2026-12-24: the leaves named here and no others.
+
+**《大六壬心鏡》** (`liuren-xinjing.pdf`, 徐道符 of the Tang, collated by 鄭天民 in
+1814, 程樹勳's copy) states the limit. Pp. 119–120, the original note under 貴人旦暮:
+
+> 用晝夜長短分旦暮。甲戊庚日旦用大吉…暮用小吉…每以星沒為旦，星出為暮，看貴人落地
+> 盤宮位，順逆行之。
+
+**The day opens when the stars set and closes when they come out**: dawn and
+dusk, and not the Sun's rising and setting. That is the 星之出沒 the 精解 named
+beside 日之出沒, with a text and an author. **《壬學瑣記》**
+(`renxue-suoji.pdf`, 程樹勳, preface of 1881), sheet 5 to 7, reports two practices,
+「或以日出為旦用陽貴，日入為暮用陰貴；或以卯至申時用陽貴，酉至寅時用陰貴」, and takes the
+心鏡's note for the first, 「則以太陽出入為準可知矣」. He quotes its opening clause
+and not the sentence on the stars. So what `zhouye: solar` names, sunrise, still
+has only a report, and the attributed rule is another one: how far under the
+horizon the Sun stands when the stars go is not said, and 《景祐六壬神定經》's two
+and a half 刻 is the one figure held.
+
+**The 心鏡 orders 涉害 by depth and then by the day**, p. 41:
+「涉害最深為用始。有時涉害比相似，剛看日上柔支起」, and its note, 「涉害復等，剛日以日上，
+柔日以辰上為用」. There is no step of 孟, 仲 and 季, which `depth` takes before that
+tie. It is a third order, recorded with no value.
+
+**程樹勳 turns the general at the 中氣**, sheet 5: the older books part by days
+「然總在中氣之後」, having used mean terms, and 「太陽即於交中氣日時過宮，便換月將，此正合天
+之妙」. That is `yuejiang: zhongqi`, and against `jieqi`, which no text read holds.
+
+Last checked 2026-12-24.
 
 ### The order of 涉害 and what it counts, read on the plate
 
@@ -8539,6 +8574,16 @@ than the numbers:
 So the numbers exist and the refusal stands, on firmer ground than before: not
 «the table has not been found» but «the table is an inheritance of a
 conversion, and nobody has said as of when».
+
+**The 時憲 line has an epoch in print, since 2026-12-24.** 《欽定儀象考成續編》
+(`texts/lifa/yixiang-kaocheng-xubian/`, thirty-two 卷) dates its stars to
+道光二十四年甲辰, 1844, and moves them 五十二秒 a year. 卷四 to 卷十五 give each star by
+its ecliptic palace, in 度, 分 and 秒, with its equatorial place and the yearly
+change of it; 亢宿一 stands at 卯 2° 20′ there. So the longitudes of the
+twenty-eight 距星 can be read off it, and the widths taken as their differences:
+it prints no table of widths on the leaves looked at. **What is left of the
+refusal is the transcription and a doubt of name**: this is a catalogue of
+1844, and the 時憲曆 was cast from 1645 on earlier ones. Last checked 2026-12-24.
 
 **A primary has since answered the third objection and unsettled the first.**
 《授時曆故》, 黃宗羲, carries the complete 黃道宿次 for all twenty-eight lodges
@@ -10294,6 +10339,13 @@ covers: a collation of a witness with itself settles no numeral, and the five
 stay where they were. What it does settle is where that plate came from, which
 until then was recorded nowhere. Last checked 2026-08-31.
 
+**A second copy has been read since, 2026-12-24, and it settles all five
+numerals.** The Ming manuscript writes what the last column above only proposed,
+and the 時計 pair is 2682 with 1341: § "《太乙金鏡式經》 in a second copy: its
+constants whole, and three days dated by two works". What stands above is the
+reason as it stood. `ji: yueji` and `ji: shiji` wait on the user's word and no
+longer on a text.
+
 ### The nine palaces, which are not the nine palaces
 
 **The largest thing a reader can get wrong, and the output will never say so.**
@@ -10553,7 +10605,8 @@ tradition saying something 卷三 does not.
 
 **What it does not do is settle a numeral.** It is not a witness to 《金鏡》's
 text — it quotes the same 四庫 lineage — so the five broken constants of 卷一
-stay broken and nothing is laid on them. What it does say about them
+stay broken in it and nothing is laid on them (the Ming manuscript read on
+2026-12-24 has them whole). What it does say about them
 is the route: 「只要將歲積算改成月積算或日積算」, the 月計 and 日計 being the
 same placements over a different counter, and the 時計 adding the 陰陽二局
 (冬至 to 夏至 順行, 夏至 to 冬至 逆行) that `taiyiJu`'s yin branch already
@@ -10808,8 +10861,8 @@ on the user's word, and what these leaves leave to settle is:
 - 下元大紀 and 上元第一紀 say the day's count runs in three 元, which the 局
   does not need and a board printing its 元 would.
 
-Last checked 2026-10-08. **Read since**: no board of either work is
-dated, the 門盈差 of the gate is named to be refused, nothing is missing
+Last checked 2026-10-08. **Read since**: no hour board of either work is
+dated, and one day of the 金鏡 is, in 卷一; the 門盈差 of the gate is named to be refused, nothing is missing
 before 之於古, and the print is after 1684 — the section below. And the
 note's 甲子 is not where 卷二's own count puts it: the section after that.
 
@@ -11440,11 +11493,95 @@ gives them for the four 計 alike.
 **The 《統宗》 parts from itself on the half of the year.** 卷三, p. 30: 「歲月日時
 四計皆同，惟時計夏至後用陰局」, the day staying on the 陽 table the whole year;
 卷三十六, p. 386, turns the day after the 夏至 as well, which is the 遁局's and is
-what is computed. Recorded, with no parameter.
+what is computed. Recorded, with no parameter. Two other works lay dated days
+by the first: § "《太乙金鏡式經》 in a second copy: its constants whole, and three
+days dated by two works".
 
 Sheet 3 opens a 時記
 起例 that starts the hours at a 甲子 day's 子 hour after each solstice, which is
 not the 《統宗》's count from the epoch; it was located and not worked.
+
+Last checked 2026-12-24.
+
+### 《太乙金鏡式經》 in a second copy: its constants whole, and three days dated by two works
+
+Read on the plate on 2026-12-24. The Ming manuscript
+(`taiyi-jinjing-shijing-mingchao.pdf`, stamped 國立中央圖書館, after 1504 by the
+last 甲子 it lists) is a second copy of the text the 四庫 prints. It settles
+numerals and moves no rung.
+
+**It writes sound every numeral the 四庫 damages in 卷一**, sheets 7 to 13:
+
+| | 四庫 | Ming manuscript |
+|---|---|---|
+| the last 上元甲子 | 唐開元十五年甲子 | 開元**十二**年甲子, which is 724 and a 甲子 |
+| 月計, 章月 | 八千七百二十六 | 八千**一**百二十六 |
+| 日計, 月法 | 二千四百四十七 | **一**千四百四十七 |
+| 日計, 小餘 | 三十六 | **二**十六 |
+| 時計, 全數 | 二十六萬〔闕〕千八百四十三 | 一十六萬八千八百四十二 |
+| 時計, 氣法 | 三萬三千… | 三萬**二**千一百九十三 |
+| 時計, 辰法 | 三千六百八十二 | **二**千六百八十二 |
+
+**The set closes on itself, so no astronomy chooses it.** 657 × 49 is 32 193,
+the 氣法 out of the 章歲 and the 日法; a twelfth of that is 2682¾ and half of
+that 1341⅜, the 辰法 and the 半辰法 with the small parts printed beside them;
+and 5 × 32 193 + 7877 is 168 842, the 全數. The pair the 四庫 leaves undecided
+is 2682 and 1341.
+
+**卷一 dates a day, in both copies.** 梁天監三年甲申六月八日甲申, sheets 11 and 12
+of the manuscript and p. 862 of 四庫 vol. 810: 積日 七億七百五十萬一千六十一, which
+leaves 261 after 360, the twenty-first of the fifth 紀; 「太乙在八宮，和德為天目，
+外宮迫」. The day is 6 July 504, and **the engine's anchor, a 甲子 of 1510, puts it
+at 261 too**, 局 45. The manuscript's constants reach the printed 積日 to within a
+day; the 四庫's miss it by millions.
+
+**《太乙淘金歌》 dates two more**, sheets 26 and 27, and each stands where the
+anchor puts it:
+
+| Day | The work's 局 and board | 局 here |
+|---|---|---|
+| 庚戌, the winter solstice of 景泰元年, 13 December 1450 | 壬子元 五十九局: 太乙 四宮, 文昌 陰德, 主算 12, 始擊 武德, 客算 19 | 59 |
+| 甲寅, opening the eleventh month before 天禧四年, 30 November 1019 | 庚子元 十五局: 太乙 六宮, 文昌 大威, 主算 9, 始擊 大武, 客算 7 | 15 |
+
+Its count for the second starts from a 甲子 opening the eleventh month of 423,
+which the anchor makes a 局 1. Four works therefore date the day's count and
+agree on its phase: these two, the 《統宗》 and 《太乙遁局》.
+
+**All three days are laid on the 陽 table, and the engine lays all three on the
+陰.** 504 is sixteen days after the summer solstice; 1019 is a fortnight before
+the winter one; 1450 is the winter solstice itself, where the engine turns the
+day after. 局 45 陰 would be 太乙 二宮 with 大武, and not 八宮 with 和德. The rule is
+beside the cases. The 金鏡's 日計 states no 陰 step where its 時計 states both
+halves; the 歌, sheet 13, says 「惟時計陰遁太乙行宮相反」 and gives the 陰遁 under
+the 時計 alone; the 《統宗》卷三 p. 30 says 「惟時計夏至後用陰局」. Against them stand
+《太乙遁局》, which dates the turn, and the 《統宗》卷三十六. **So the day's half is two
+readings, each with a rule and a dated case**, and `ji: riji` computes the
+second. Whether the first becomes a value is the user's: `docs/open.md` § "Held on
+the user's word".
+
+**An hour of 卷一 is met whole.** Sheet 24, 十月五日庚申時加寅, 陰遁 局 27:
+`taiyiJu(27, 'yin')` agrees on 太乙, the two eyes, 計神 and both counts with
+their generals. The year is not given, so it dates no hour.
+
+**The 歌 dates a month, and counts it by the 節.** Sheet 25, the fifth month of
+景泰元年 from the 甲子 year 1444: twelve months a year, two for the 天正 and the
+地正, 79 less 72, 局 7, 太乙 三宮, 文昌 地主, 主算 8, 始擊 大神, 客算 25, which is 陽 局 7
+here. It refuses to count intercalary months, 「皆取月節斷」. The 金鏡 states
+both a 積月 by the 章月 and sixty months to five years by the 節氣. `ji: yueji`
+stays on the user's word.
+
+**The lists of 陰陽和不和 are one list**, sheets 38 and 39: 三九寅辰 純陽, 四八巳丑
+雜陽, 二六未亥 純陰, 一七申戌 雜陰; 上和 14 18; 次和 23 29 32; 下和 12 16 27 34 38.
+The 四庫's 三十三 among the 上和 and its 二八巳丑 are that copy's slips. The 歌
+parts from it, sheet 16: 上和 14 18 23, 次和 29 32 36.
+
+**Whether the 大遊 walks 順 or 逆 is not in this copy of the 歌**, read to its
+last leaf, sheet 35. It has no 大遊 section, and it ends without a colophon.
+
+**《太乙積年》 is a notebook under another title.** `taiyi-jinian.pdf`, National
+Library of Korea, is lettered 安鼎福日記 on its cover, and only its opening
+leaves are on this art. Their 積年 to 嘉靖三十一年壬子 is 10 155 469, the
+《統宗》's series to the digit, and so `epoch: jinjing` again.
 
 Last checked 2026-12-24.
 
@@ -11471,8 +11608,8 @@ cast by the 統宗. Its readings reach this register through 盧央's
 | `ji: nianji` | both works | 歲計 in each |
 | `dayouEye: jinjing` | 《太乙金鏡式經》 | 卷五 推大遊天目所在法: the 大遊's 積年 by the 天目元法 of seventy-two, then by eighteen, walked from 天道 |
 | `dayouEye: tongzong` | the 《統宗》 | 卷十一 明大遊天目所主術, p. 110: the 積年 with a 盈差 of 216, by 188, then by eighteen, from the same seat; its printed count for 1520 holds the constants |
-| `ji: riji` | the 《統宗》, 《太乙遁局》 | 局 1 on a 甲子 of 1510 in the notes of 卷二 and 卷三, and on one of 1561, 52 × 360 days on, with one 局 a day; six drawn pages held to the board; added 2026-12-24 |
-| `ji: yueji`, `shiji` | both works, with different constants | the 金鏡 prints the procedures entire and its constants fail the check it supplies; the 統宗's are another system's, read on 2026-10-08: months from the 十一月 before the year, hours from the epoch |
+| `ji: riji` | the 《統宗》, 《太乙遁局》 | 局 1 on a 甲子 of 1510 in the notes of 卷二 and 卷三, and on one of 1561, 52 × 360 days on, with one 局 a day; six drawn pages held to the board; added 2026-12-24. The phase is also the 金鏡's and the 淘金歌's, by three dated days, and they keep those on the 陽 table where this value lays the 陰: they hold the count and not the value |
+| `ji: yueji`, `shiji` | both works, with different constants | the 金鏡 prints the procedures entire, its constants damaged in the 四庫 and sound in the Ming manuscript; the 統宗's are another system's, read on 2026-10-08: months from the 十一月 before the year, hours from the epoch |
 
 **`yearBoundary` is not attributed, in any of its three values.** The text
 nowhere says where its counted year begins; 立春 is the default because the
@@ -11698,6 +11835,10 @@ with 三十三 a 重陽 two columns before it is an 上和. Three prints of the
 three lists, the 金鏡's, the 統宗's and 盧央's quotation, and no two agree.
 What all three carry: 14 and 18 in the first, 23 in the second, 12, 16, 27,
 34 and 38 in the last.
+
+**The Ming manuscript of the 金鏡, read 2026-12-24, gives the lists clean**, and
+they are what the three prints share with 29 and 32 beside 23: § "《太乙金鏡
+式經》 in a second copy: its constants whole, and three days dated by two works".
 
 **The eye's test travels, since 2026-10-11, and the other two do not.**
 `host.accord` and `guest.accord` carry 和, 重陽 or 重陰: the count against
@@ -12936,7 +13077,13 @@ and a program is not a witness; no text on the shelf states either.
   天官, 天福, 咸池, 孤辰, 寡宿, 華蓋, 破碎, 天才, 天壽, 天廚, the year-branch
   大耗 and a 地空 distinct from this book's 天空. Recorded until a manual
   states their placement.
-- **王亭之's table at 戊, 庚 and 壬**, named by the 中州派 manual and unread.
+- **王亭之's table at 戊, 庚 and 壬**, named by the 中州派 manual and unread. The six
+  volumes sold as his 《紫微斗數全集》 (`texts/ziwei/wangtingzhi-quanji/`) are no
+  witness of it: the preface of the first is by an unnamed practitioner who
+  names other teachers, the third calls itself 北派, and the verse at pp. 47–48
+  of the first is the common one, 「庚日武陰同」 and 「壬梁紫左武」, which is
+  `sihua: zuofu`. Its leaves on placing the board, where they were read, state no
+  rule for a leap month. Last checked 2026-12-24.
 
 **Declared and computed since 2026-10-07, as `sihua: tianxiang`.** 庚's 忌 to
 天相, which the 占驗派 material of 《中國絕學》第七冊 prints at its p. 252: a reading held by a named line, moving one cell,
@@ -13028,13 +13175,13 @@ reopened, never quietly rewritten.
 | 日家 · 月家 · 年家 | **No longer refused: computed**, `system: rijia` since 2026-10-07, `nianjia` since 2026-11-05 and `yuejia` since 2026-11-08. What follows is the reason as it stood. 《遁甲演義》卷一 states all three entire, and they are 飛盤 where the 時家 is 轉盤, so the two parameters move together. The second witness has since arrived — 《遁甲集成》第三冊 — and it puts the 年家's three 元 on palaces 一, 七 and 四 where 遁甲演義 puts them on 一, 四 and 七. Two witnesses disagreeing is neither of the two things the standard accepts, so this is refused on a reading and no longer for want of one. **A third has since arrived and it does not settle it either.** 《御定奇門寶鑑》卷二 states all three families with a worked example and puts the 年家's three 元 on 一, 四 and 七 — two to one for 遁甲演義 — and then prints three competing day methods and two 又一本 variants beside them, and its compiler writes 「諸說紛紜，全無定見。恐是後人附會穿鑿，於理皆有未通，於法皆有不順。姑錄之以俟選擇之用，非奇門所急也」. What blocks the value is now a plural transmission that its own best witness disowns, not a single contradicting table. **The third witness has since turned out to be the second's text**: that juan is 《奇門遁甲統宗》卷二, on this shelf four times, so the count is two works and not three. Against it, 《遁甲釋要》 (徐昂, 1939) reads the older recension arithmetically and prints 一四七 as a phrase — 「分值一四七諸局」 — while naming the 月家's 一七四 as 陽遁 局, which is the polarity's second witness. And the day family carries a divergence of its own: 遁甲釋要 restarts its series from 坎 at 癸亥 where 《奇門探索錄》 anchors the direction on the solstices. See the 年命 section. **The 月家's polarity has since been read on the base text and it goes the other way.** 《遁甲演義》卷一 prints 「俱逆布六儀。順布三奇」 on the 四庫 facsimile, as does the 遁甲釋要's own base text and the 維基文庫 copy; 徐昂's 「昂按順逆二字誤倒」 is conjecture on a premise the text does not give, and 統宗卷二 「用陰遁一局」 and 張志春 both make the month 陰遁. So the 陽遁 reading is a lone parenthesis and not the second witness this file once counted. **And the day family is two boards**: 《日家奇門》 (鮮紅草, 1998) gives all sixty 干支 in both 遁, gates three days to a palace without the centre and the 太乙 nine one palace a day through it — 120 charts, a bench rather than a lineage, so the value stays refused and its tables stop being out of reach. **And the work that table names as its source has been read on the plate**: 《金函玉鏡》下冊 卷十八 p. 372 prints the 九星 訣 with six decade anchors that check its motion, and 卷二十 p. 413 states the anchor in verse — 「冬至艮宮夏坤地，命起甲子順逆行」 — which is a third witness for the solstices against 遁甲釋要's 癸亥. Read 2026-09-09 **And the 一七四 reading has a second copy, older than the first.** 《御定奇門大全》卷二十九, 奇門古本's 論三元甲子, prints the 集成's epoch chain under the same three numbers and works 順治五年 on it, which the hour board's 起例 reproduces: one line in two copies and not two lines, so nothing moves. See § "《御定奇門大全》卷二十八–三十二". Read 2026-10-17 |
 | 寄宮 `dun` | **No longer refused: computed since 2026-10-07**, as one of five readings of where the centre lodges, each declared for what its text says — see § "The 折衷 on the plate, chapter by chapter". What follows is the reading as it stood, left as it was written. the parameter exists and the second value is refused rather than guessed. The first witness searched for it does not know it: 《圖解奇門遁甲大全》 states the lodging with no condition on it — 「中宮無位：無論是奇門遁甲圓盤還是方盤，中五宮都無位，所以在中五宮的星和門都寄於坤二宮」 — and then applies it inside 陰遁, in a passage it quotes rather than writes: 「假令陰七局，甲己之日丙寅時 … 值使在五宮寄二宮西南」. A witness that lodges the 值使 in 坤二 in a yin board is evidence for `kun` and none at all for the divergence, which still has no text. Read on the plate 2026-08-27. **A transmitted text has since said the same thing, which is what that row was missing.** 《遁甲符應經》, in 《遁甲集成》第三冊 at its p. 1137 — a volume attribution the series' own 總目錄 contests, see the 奇門 section — derives the lodging from the 洛書 in one clause — 「以靈龜出洛，戴九履一，左三右七，二四為肩，六八為足，五在中央者，土火之子、金之母，**所寄理於西南坤之位也**」 — with no condition on the 遁 and no second position named anywhere near it. So `kun` no longer stands on a divulgation alone, and `dun` is still what nobody states. Read on the plate at 400 dpi 2026-08-28. **And a yin board has since been read with 坤's gate printed in it**: 《奇門遁甲金鏡寶鑑》's 陰遁一局起門訣 names the 直使 of all six decades and gives the centre's — 甲寅癸 — 「死門 甲寅五」, where `dun` would give it 艮八's 生門. That is the first witness for `kun` that is a board rather than a rule, and it is a yin one, which is the half `dun` would change. Read on the plate at 600 dpi 2026-08-28. **And `dun` is no longer what nobody states.** 《御定奇門寶鑑》卷二 起例 prints 「陽遁陰遁俱寄坤宮。一本陰遁寄艮」 — the shipped reading for both dun without a condition, and the refused one named beside it. It does not move the value: 一本 flags a variant copy, and `CLAUDE.md` settles a recension in the register rather than naming a parameter value for it. What it settles is that the 艮 reading is transmitted and that an imperial compiler chose against it. The same juan lodges the centre a second time inside the laying — 「甲辰在中宮，寄於坤二，天禽為本旬直符，死門為本旬直使」 — which is also the counter-witness to 《金鏡寶鑑》's palace 5. Read on the plate at 600 dpi 2026-08-28. **And the same work argues both readings at length, in a section nobody had opened.** 釋虛中合宮, in the 釋義四十四則 of 卷一 — 御定 series p. 7, 遁甲集成 第四冊 series pp. 1733–1734 — derives 坤二 from the 五行 turning left through the five directions, then gives the variant with a derivation of its own: 「一本：陽局中五寄於二，陰局中五合於八。先天巽以一陰生於西南，震以一陽生於東北。冬至一陽生於陰之極，故用陽局而以中五寄坤以始其陰氣；夏至一陰生於陽之極，故用陰局而以中五寄震以復其陽氣」 — 震 being 先天's occupant of the 東北 seat 卷二's note calls 艮. Then the compiler decides: 「其說於理尤為周備，但本多從前說，故遵之」. He judges the two-board lodging the sounder and keeps 坤 for both because the **copies** mostly read that way, which is why the value does not move: 本 is an edition and not a lineage, and an edition can only be preferred. Read on both plates at 600 dpi 2026-08-31 **And a named author argues it down.** 《奇門遁甲折衷》, quoting 《三才發秘》, prints both values in one sentence with their derivations — 「有獨寄於坤宮者，以取坤位為土位之義；有分陰陽而寄於坤艮兩宮者，以艮為陽土，陽遁寄之，又取火土長生在寅之義；坤為陰土，陰遁寄之，又取水土長生在申之義」 — and rejects the pair of them for a lodging that walks all eight palaces three terms at a time. So `dun` is stated a second time and held by nobody, which is what this row has been short of; and 折衷 names 顧陵岡池本理 for `kun`, which is the first attribution the shipped value has. Read on the plate 2026-09-10 |
 | 六壬 `yuejiang` `jieqi` · `true` | the 四庫 verse's own table turns the general at the 中氣, both references read it so, and two further transmitted witnesses say it in words — 陳公獻's 增注 to the 《心印賦》 and 《六壬視斯》's 「中氣後過宮」. **The first of those has since been read on the plate and it says it entire**, not in passing: 「以月將加占時之上。月將即日宿太陽也」, and then twelve months enumerated — 正月雨水後日躔娵訾之次入亥宮乃登明將, 二月春分入戌乃河魁, 三月穀雨入酉乃從魁, 四月小滿入申乃傳送, 五月夏至入未乃小吉, 六月大暑入午乃勝光, 七月處暑入巳乃太乙, 八月秋分入辰乃天罡, 九月霜降入卯乃太衝, 十月小雪入寅乃功曹, 十一月冬至入丑乃大吉, 十二月大寒入子乃神后. Twelve 中氣 and not one 節氣, with the 次, the palace and the general's name beside each, which is an enumeration that checks itself against its own order. It is the same witness rather than a new one — the same man, in his own 增注 — and what changed is that it is now a complete procedure on this shelf instead of a phrase cited from elsewhere. Read on the plate 2026-08-27. 《大六壬精解》 prints the 節 and the 氣 of every month side by side, which pins what `jieqi` would be without endorsing it. Nothing yet states it. **`true` is no longer refused: computed since 2026-12-24** on 《景祐六壬神定經》. See the 六壬 section |
-| 六壬 `zhouye` `solar` | the divergence is transmitted and the rule is not: 《大六壬精解》 p. 26 gives the branch division with a worked example and then says 「古來亦有更嚴格地准星之出沒或日之出沒而分晝夜者」. That names no text, works no example, and bundles 星之出沒 with 日之出沒 as one option, which they are not. Refused for want of a procedure rather than for want of a school. `OPTION_NOT_IMPLEMENTED` |
+| 六壬 `zhouye` `solar` | the divergence is transmitted and the rule is not: 《大六壬精解》 p. 26 gives the branch division with a worked example and then says 「古來亦有更嚴格地准星之出沒或日之出沒而分晝夜者」. That names no text, works no example, and bundles 星之出沒 with 日之出沒 as one option, which they are not. Refused for want of a procedure rather than for want of a school. **《大六壬心鏡》 gives one for the stars**, 「每以星沒為旦，星出為暮」, read 2026-12-24, which is not sunrise. `OPTION_NOT_IMPLEMENTED` |
 | the 涉害 復等 clause | implemented, measured, and dropped: it moves none of the 8 640 boards under any of three readings, because the order of the courses already gives what it asks for. See the 六壬 section |
 | 二十八宿值日's 宜忌 | 《協紀辨方書》卷三十六 辨訛 rejects the lodge-day selection outright as an import: 來自西域, 並不可從. The count may still travel; the doctrine attached to it may not, and the epoch takes its warrant elsewhere |
 | the 宜忌 of the twelve officers | the largest thing in the 協紀 and the clearest refusal here: 宜 and 忌 are advice — ordering days, dating an act — which is `purposes.ts`'s line in a second place |
 | the verse's clause order in 涉害 | **No longer refused: a parameter since 2026-10-30**, `shehai: palace` or `depth`, each held by a named work — see § "The order of 涉害 and what it counts, read on the plate". What follows is the reason as it stood, left as it was written. 「孟深仲淺季當休」 read as evaluation order scores 98.19 % where the grouping this engine uses scores 99.58 %. Both references take the deeper 季; the divergence is recorded rather than resolved by preference |
 | 紫氣's degree | the body itself is placed, by default, under `ziqi: yinianyisu`; what nothing supplies is a position finer than a palace. **Each half of that placement is one witness.** 《張果星宗》 and the 三辰通載 section the register used to count beside it are one work, read on the plate 2026-09-01, and that work's 總論 gives twenty-nine years where its 算法 gives twenty-eight; the anchor is 《星度指南》's single 1886 chart, good to a palace. Nothing weighs 紫氣's own constant, its two checkable siblings in the same table erring by 0.01 % and 0.11 %. Both halves are rung 5, which is a grade written down rather than a body withheld — the refusal is the degree alone, and the type carries it: 紫氣 arrives as a `PalacePlacement`. See the 四餘 section |
-| 七政四餘 `xiudu` `shixian` · `shoushi` | the boundaries are taken from the 距星 themselves, so no epoch is chosen. The two 曆 tables are declared and refused until one arrives with an epoch that can be cited, and 《曆法通志》's complete eight-曆 table does not. **《授時曆故》 does**: 至元辛巳, said by the work, with the whole 黃道宿次 in its 卷二 and the text's own rule for carrying it — 「依赤道及冬至歲差所在算定 … 各得當時宿度」. So `shoushi` is refused now for a different reason, and a narrower one: **the table checks itself** — the four quadrant sums close against their entries, and against each other on 365.2575, the 曆's own 周天分 — so what is left is transcribing the remaining cells at a resolution that settles them, and giving the option an epoch as well as a table, because the source makes its numbers a function of a moment. `shixian` is where it was. See the frame section |
+| 七政四餘 `xiudu` `shixian` · `shoushi` | the boundaries are taken from the 距星 themselves, so no epoch is chosen. The two 曆 tables are declared and refused until one arrives with an epoch that can be cited, and 《曆法通志》's complete eight-曆 table does not. **《授時曆故》 does**: 至元辛巳, said by the work, with the whole 黃道宿次 in its 卷二 and the text's own rule for carrying it — 「依赤道及冬至歲差所在算定 … 各得當時宿度」. So `shoushi` is refused now for a different reason, and a narrower one: **the table checks itself** — the four quadrant sums close against their entries, and against each other on 365.2575, the 曆's own 周天分 — so what is left is transcribing the remaining cells at a resolution that settles them, and giving the option an epoch as well as a table, because the source makes its numbers a function of a moment. `shixian` has an epoch in print since 2026-12-24, 1844, in a catalogue not yet transcribed. See the frame section |
 | 七政四餘 `minggong` `ascendant` | 立命 by 加時 is what the texts state and gives a palace. The rising degree is a second method, not a sharper reading of the first. `OPTION_NOT_IMPLEMENTED` |
 | 七政四餘 `gong` `ci` | **No longer refused: computed since 2026-11-06**, on the second copy of the 授時 宿度過宮 wheel, the 《張果星宗》's 度數所在過宮圖, and on the user's word. Each palace opens at the table's lodge and degree, counted in whichever frame `xiudu` lays. See § "《星學大成》卷三 起大限's figures, and the 張果星宗's tables of the limits and the 量天尺". What follows is the reason as it stood, left as it was written: the table is on the shelf since 2026-10-08, 《星學大成》卷一's 宿度過宮之圖 in the 授時 frame, with three of its twelve cells miscopied and bounded by the table's own symmetry. Refused still, for those three and for the work's 起例 being unread |
 | 留 | a station is a threshold on the daily motion and no source consulted states one. The speed travels in the output instead |
