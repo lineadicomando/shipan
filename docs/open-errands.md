@@ -47,14 +47,6 @@ the one work here printing an element by a day star, prints its gate's:
 
 ## Catalog strings owed a look by the user
 
-Read by nobody but their writer, in both catalogs, none blocking, each with its
-values and note:
-
-- 0.56.0: `form.qimen.xishenHour`, `form.qizheng.qixian.ming`,
-  `form.qimen.spiritPhase.taiyinshui`;
-- 0.55.0: `form.qimen.dayRest`, `form.qimen.monthTurn`,
-  `form.qimen.monthYuan.yiqisi`, `form.qimen.dayDun.note`,
-  `label.shensha.linri`.
-
-Those of phases 102 and 104 are in
-`docs/history/roadmap-2026-12-24-phase107.md`.
+Those of phases 102 and 104, listed in
+`docs/history/roadmap-2026-12-24-phase107.md`. The user approved those of
+0.55.0 and 0.56.0 on 2026-12-24.
