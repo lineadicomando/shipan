@@ -40,4 +40,5 @@ the one work here printing an element by a day star, prints its gate's:
 
 Those of phases 102 and 104, listed in
 `docs/history/roadmap-2026-12-24-phase107.md`. The user approved those of
-0.55.0 to 0.60.0 on 2026-12-24.
+0.55.0 to 0.60.0 on 2026-12-24. Those of 0.60.1, the `sihua` strings that say
+«alcune scuole moderne» and name 李子陽, were described to the user and not read.
