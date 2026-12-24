@@ -332,7 +332,9 @@ Each step names the engine parameter, or says "not modelled".
       統宗's order (`ziwu`, 子午卯酉 一 · 寅申巳亥 四 · 辰戌丑未 七, with the
       法竅) or the 演義's (`yinshen`, 寅申巳亥 一 · 子午卯酉 七 · 辰戌丑未 四);
       the 統宗's rule by the month pillar (`yuejian`) names no 局 and is
-      refused. Both holders **turn** the
+      refused. A third order, 子午卯酉 一 · 寅申巳亥 七 · 辰戌丑未 四, turning at
+      the 甲子 month and not at 立春, is laid in 遁甲集成 第三冊 (read
+      2026-12-24) and is recorded, not computed. Both holders **turn** the
       heaven plate on the year and the month (「逐年干轉」, 「即以天盤直符加之」,
       read on the plate 2026-11-05), so `plate` is separate from `system`. Of
       the families only the 日家 flies its stars.

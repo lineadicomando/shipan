@@ -13,7 +13,8 @@ of [`docs/open.md`](open.md), and held to the code with it by
   - **A day board laid with a plate of stems**, sixty days to a 局, 陽遁 一 · 七
     · 四 and 陰遁 九 · 三 · 六, 「法亦同於年奇」: the 統宗's 又法日奇門起例 (each 局
     on a 甲子, 超接 and a leap past thirty-odd days) against the 大全's 奇門古本
-    (a 甲 or 己 day by the terms). 《奇門法竅》's 論日奇法 is a third statement,
+    (a 甲 or 己 day by the terms), which the day tables of 遁甲集成 第三冊, pp.
+    1205–1217, lay with four days worked. 《奇門法竅》's 論日奇法 is another,
     flown, 「或超或接，或拆或補」, with two days worked, and puts its gates in a
     《選擇金鏡》 not held. A family of its own; waits on the user's wish
     and on where the 統宗's leap goes (`docs/sources.md` § "The 統宗's sixty-day
@@ -42,6 +43,15 @@ of [`docs/open.md`](open.md), and held to the code with it by
   - **Recorded and not computed**: the 演義's condition 「如遇本旬直符同臨其上，
     方可用之而吉也」; 宮迫 without 門迫 in 景祐秘纂 卷之二下 (the default's cells of
     `menpo` under the other value's name) and its 奇墓 giving 乙 both 二 and 六.
+  - **A third order of the month's 局**, 子午卯酉 一 · 寅申巳亥 七 · 辰戌丑未 四,
+    stated and laid in the tables of 遁甲集成 第三冊: a value of `monthYuan`,
+    attributed and transcribed. Waits on the user's word.
+  - **Where the month's five years turn**: `monthYuanOf` cuts them at 立春 with
+    the year, and the same tables at the 甲子 month before it, so the months 甲子
+    and 乙丑 of a 戊 or 癸 year take the next 局. An axis beside `monthYuan`, or
+    the way every value is read; the 統宗 and the 演義 do not say. Waits on the
+    user's word (`docs/sources.md` § "The year and month tables of 遁甲集成
+    第三冊, set against the engine").
   - **休門 three months to a palace**, a second layer of the 演義's 月家, beside
     the board `system: yuejia` lays: eight palaces from 坎 at a 甲子 month, in
     the 日家's order by 徐昂's 按. Waits on the user's word, and on a text saying

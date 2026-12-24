@@ -39,9 +39,9 @@ otherwise. Read a section of a file, not the file.
 1. **What the year and month boards left**:
    - a canonical board of each in `packages/core/test/canonical/` (the
      fascicle holds the hour board only);
-   - the 遁甲集成 第三冊's 年家 and 月家 tables, pp. 1160–1216, set against
-     `yearYuan: yiqisi` and `monthYuan` cell by cell (a bench, as
-     `texts/qimen/daquan-juan05-10-hours/` did for the hours);
+   - what the 遁甲集成 第三冊's month tables brought, both the user's to
+     decide: a third order of `monthYuan`, and the 局 turning at the 甲子 month
+     (`docs/open-recorded.md`, 奇門; read 2026-12-24);
    - the 演義's month layer, 休門 three months to a palace: read on
      2026-12-24, not laid, and the user's to decide
      (`docs/open-recorded.md`, 奇門);

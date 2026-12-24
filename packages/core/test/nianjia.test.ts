@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { computeYearChart, pillarYear, yearYuanOf } from '../src/dunjia/nianjia.js';
+import { computeYearChart, layOnPillar, pillarYear, yearYuanOf } from '../src/dunjia/nianjia.js';
+import { ganzhiOf } from '../src/ganzhi.js';
 import {
   DEFAULT_OPTIONS,
   computeQimenChart,
@@ -94,6 +95,28 @@ describe('the board of a year', () => {
     expect(wanli.year.hanzi).toBe('甲午');
     expect(wanli.chiefGate.gate.id).toBe('xiumen');
     expect(wanli.chiefGate.palace.number).toBe(1);
+  });
+
+  it('lays the three tables of places of 遁甲集成 第三冊, pp. 1160, 1168 and 1174', () => {
+    // 「奇儀星門所在之宮定位」: the 直符's palace and the 直使's, a row a stem, a
+    // column a decade from 甲子. 一局's 癸卯 is printed 54, a slip in a row that
+    // descends by one; the month's copy of the table, p. 1180, has the 57 below.
+    const tables: Record<number, string> = {
+      1: `11 99 88 77 66 55  29 28 27 26 25 24  38 37 36 35 34 33  47 46 45 44 43 42  16 15 14 13 12 11
+          95 94 93 92 91 99  84 83 82 81 89 88  73 72 71 79 78 77  62 61 69 68 67 66  51 59 58 57 56 55`,
+      7: `77 66 55 44 33 22  86 85 84 83 82 81  95 94 93 92 91 99  14 13 12 11 19 18  73 72 71 79 78 77
+          62 61 69 68 67 66  51 59 58 57 56 55  49 48 47 46 45 44  38 37 36 35 34 33  27 26 25 24 23 22`,
+      4: `44 33 22 11 99 88  53 52 51 59 58 57  62 61 69 68 67 66  71 79 78 77 76 75  49 48 47 46 45 44
+          38 37 36 35 34 33  27 26 25 24 23 22  16 15 14 13 12 11  95 94 93 92 91 99  84 83 82 81 89 88`,
+    };
+    const options: ChartOptions = { ...YEAR, centreTravel: 'travel' };
+    for (const [ju, table] of Object.entries(tables)) {
+      const laid = table.trim().split(/\s+/).map((_, cell) => {
+        const board = layOnPillar(ganzhiOf((cell % 6) * 10 + Math.floor(cell / 6)), Number(ju), options);
+        return `${board.chief.palace.number}${board.chiefGate.palace.number}`;
+      });
+      expect(laid, `${ju}局`).toEqual(table.trim().split(/\s+/));
+    }
   });
 
   it('lays the 奇門古本’s 順治五年 under yearYuan: yiqisi', () => {

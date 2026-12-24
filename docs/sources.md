@@ -1812,7 +1812,7 @@ under the naming of the spirits alone.
 | `spirits: baihu` | 《奇門遁甲全局》 | three yang plates with 白虎 fifth and 勾陳 sixth |
 | `method: zhirun`, `leap: solstice` | 《御定奇門大全》, beside the 統宗 | its 遁甲通明鈐 states 置閏 with the block before the solstices, refuses the leap month as what places it, and works 淳祐六年 through a 閏芒種 block for block; added 2026-10-16, on the user's word |
 | `spirits: huwu`, `centreStem: host` | 《御定奇門大全》 | its 卷五–十 lay the eighteen 局 hour by hour, naming 白虎 and 玄武 on yang boards and setting the centre's stem where 坤's goes; added 2026-10-16, with the same tables beside the 統宗 for `plate: zhuan`, `centreLodging: kun` and `earthPlate: yuan` |
-| `centreStem: host` | 《遁甲演義》, beside the 大全 | 卷二's 刑格 and 飛干格, each worked on a board that lays only with the centre's stem carried off with 坤's: 「即得天禽為六庚下臨六己於四宮」, 「即得日干六甲下臨六庚於七宮」, read on the 四庫 plate, pp. 950–951; the 大全's 景祐秘纂 卷二 copies both cases; added 2026-10-24 |
+| `centreStem: host` | 《遁甲演義》, beside the 大全 | 卷二's 刑格 and 飛干格, each worked on a board that lays only with the centre's stem carried off with 坤's: 「即得天禽為六庚下臨六己於四宮」, 「即得日干六甲下臨六庚於七宮」, read on the 四庫 plate, pp. 950–951; the 大全's 景祐秘纂 卷二 copies both cases; added 2026-10-24. On the year and the month, the tables of 遁甲集成 第三冊, whose 四局 prints 乙奇 with 坤's stem; read 2026-12-24 |
 | `centreTravel: stay` | 《御定奇門寶鑑》, 《奇門遁甲統宗》 | the 值符 and 值使 read at 坤; the second in 「甲辰在中宮，寄於坤二，天禽為符，死門為使」 |
 | `centreTravel: travel` | 《奇門遁甲金鏡寶鑑》 | 「符使不必寄於二」 |
 | `centreLodging: kun`, `centreTravel: stay` | 《遁甲符應經》, beside the 統宗 | 「六戊在五宮，寄坤二」 on a yang board and 「直使在五宮，寄坤二西南」 on a yin one, each worked |
@@ -1841,7 +1841,7 @@ under the naming of the spirits alone.
 | `plate: fei`, `centreLodging: dunni` | 《奇門法竅》 | the earth plate carried whole and the gates carried over the eight, stated in 卷二 and 卷五, drawn on 36 boards and tabulated over 1080 hours, every printed board lodging 「中五寄艮」 under 陽 and 「中五寄坤」 under 陰; § "《奇門法竅》: the hour board flown whole, stated, drawn and tabulated"; added 2026-11-05 |
 | `gateSeats: eight`, `spiritRing: eight` | 《奇門法竅》 | 「陽遁休死傷杜開驚生景，順飛八宮，不入中五」 and 「八神不用飛宮」, 卷二 論直使 and 論八神, on every drawing of 卷五; added 2026-11-06 |
 | `gateSeats: nine`, `spiritRing: nine` | 《奇門遁甲鳴法》, 《奇門旨歸》 | the 鳴法's 「八門休死傷與杜，五開驚生景俱足」, 「直使為五人罕知」 and 「九神…陽遁順飛，陰遁逆飛」, worked on two drawn hours; the 旨歸's 1080 drawn boards, 中 the ninth gate and 太常 the sixth spirit; § "《奇門旨歸》: the 鳴法's board, drawn for all 1080 hours"; added 2026-11-06 |
-| `yearYuan: yiqisi` | 《年家奇門定局》, 《御定奇門大全》 | the tables of 遁甲集成 第三冊, 「以一七四為法」, pp. 1160–1216; the 大全's 奇門古本, 卷二十九 sheet 682, working 順治五年 on it; added 2026-11-05 |
+| `yearYuan: yiqisi` | 《年家奇門定局》, 《御定奇門大全》 | the tables of 遁甲集成 第三冊, 「以一七四為法」, pp. 1160–1179, which the engine lays (2026-12-24); the 大全's 奇門古本, 卷二十九 sheet 682, working 順治五年 on it; added 2026-11-05 |
 
 **`centreLodging: dun` is reported, not held, and the two reports do not
 describe one reading.** This paragraph said on 2026-10-07 that they agree on
@@ -5779,8 +5779,82 @@ refused for want of one. Neither holder works a month board through. The
 統宗's sentence closes 「與年奇門同」, so `test/yuejia.test.ts` lays its 甲子
 and 乙丑 of the year on the months 甲子 and 乙丑 of 1988–89, in the five 甲子
 opened, and holds the sixty years to both enumerations. The 遁甲集成 第三冊's
-月家 tables, beside the 年家 ones at pp. 1160–1216, are not yet set against
-either value.
+月家 tables carry a third order of the three 局: § "The year and month tables
+of 遁甲集成 第三冊, set against the engine".
+
+#### The year and month tables of 遁甲集成 第三冊, set against the engine
+
+Series pp. 1160–1203, PDF 73–94, transcribed on the plate at 200 dpi before the
+engine was asked, and compared 2026-12-24. Each 元 has a table of places
+(定位: the 直符's palace and the 直使's, sixty pillars to a 局), a drawn wheel,
+and an entry a year or a month: the palaces of 九天 and 九地, and each of 開, 休
+and 生 that meets one of the three 奇, with the palace.
+
+**The board is the engine's.** The year's three tables of places give 180
+cells and 179 are `layOnPillar`'s; the other is 癸卯 in 一局, printed 五四 in a
+row that runs 一 九 八 · 六 五 and wants 七, which the month's copy of the table
+prints. The gates over the 奇 agree whole, none missing and none added, in 331
+of the 348 entries that could be read, under `centreLodging: kun` and
+`centreStem: host`. The other seventeen are entries that leave a pair out or
+print another palace, and no reading of the board collects them.
+
+**The tables hold `centreStem: host`.** 四局 has 乙 in the centre, and the
+entries print 乙奇 at a gate wherever 坤's stem has gone: 「休乙乾生丁坎」 for
+乙丑. Left in the fifth palace, as the default leaves it, it meets no gate, and
+302 entries agree instead of 331. It is a holder of its own beside the 演義 and
+the 大全, on 四局's years and months. They also say where the centre lodges on a
+board of the year or of the month, which neither the 演義 nor the 統宗 does: in
+坤, in both, with 死門 for its gate. Lodged in 艮 fewer than two thirds agree.
+
+**The month's three 局 are a third order.** It is stated in prose before each 元
+and laid in the entries under it:
+
+> 甲己臨子午卯酉四仲年　書云甲己臨仲上元　天是為上元　以陰遁一局　(p. 1182)
+> 甲己臨寅申巳亥四孟年　書云甲臨孟作中元　是為中元　以陰遁七局　(p. 1190)
+> 甲己臨辰戌丑未四季　書云臨季下元為定局　是為下元　以陰遁四局　(p. 1198)
+
+| | 子午卯酉 | 寅申巳亥 | 辰戌丑未 |
+|---|---|---|---|
+| 統宗, 法竅 (`ziwu`) | 一 | 四 | 七 |
+| 演義 (`yinshen`) | 七 | 一 | 四 |
+| 集成 第三冊 | 一 | 七 | 四 |
+
+It opens on the 統宗's branches and runs in the 演義's 一七四, 「陰遁亦以一七四為
+法」 in the table's own heading. The entries hold it: they lay on that 局 and on
+no other. One work, attributed to nobody, and checking itself.
+
+**And its 元 turns at the 甲子 month, not with the year.** A 戊 or 癸 year closes
+five, and its last two months are 甲子 and 乙丑. Under all three 元 those two are
+laid on the *next* 局, six entries of six by 九天, 九地 and the gates. Two
+colophons say it: 「康熙二十七年戊辰十一月甲子交二十八年己巳中元符頭」, p. 1187,
+and 「癸酉年十一月甲子交甲戌年下元符頭」, p. 1195. So sixty months run from 甲子 to
+癸亥 whole. `monthYuanOf` takes the 元 from the year pillar, cut at 立春, and
+lays those two months on the 局 that is closing: two months in sixty, under
+either value. The 統宗 enumerates years and does not say where the first month
+of a five stands; the 演義's dated clause opens on a 十一月 甲子. Nothing was
+changed on this reading.
+
+**九天 and 九地 are counted from two places in one work.** The month's entries
+and 上元's years count them from the palace the 直符 lands in, as the engine
+does. 下元's years count them from the 直使's (55 of 60), and 中元's from the
+直使's in the decades of 甲子 and 甲辰 and from the 直符's in the four others. No
+sentence states either. A compiler reading the wrong digit of his own pair in
+the table of places would print exactly this, and it is recorded and not taken
+for a school.
+
+**The day tables after them, pp. 1205–1217, are a third statement of the day
+board with a plate of stems**: 陽遁 一 · 七 · 四 and 陰遁 九 · 三 · 六, four terms
+and sixty days to each, entered at a 符頭 「前後」 the first of the four, which
+is the 奇門古本's reading and not the 統宗's leap. Four days are worked. 壬申
+under 陽四局 and 丁卯 under 陰三局 lay as printed, the second by
+`centreStem: host`; 丁酉 under 陽七局 and 陰六局, 「甲午第四日」, lay on 丁卯, the
+fourth day from 甲子, so the head is misnamed in both. **Pp. 1206–1207 and
+1212–1213 are not in the file**: PDF 97 and 100 print the sheets before them a
+second time, so 陽一局 and 陰九局 were not seen. The wheel of p. 1205 states
+both.
+
+No gate of three months stands anywhere in these leaves. The transcription and
+the comparisons are `texts/qimen/jicheng3-nianyue/`.
 
 #### The gate of three months, which 徐昂 works out
 
@@ -6291,7 +6365,7 @@ the stems board (sheet 682, § "《御定奇門大全》卷二十八–三十二
 same 陽遁 一 · 七 · 四 and 陰遁 九 · 三 · 六, but begins each 局 on a 甲 or 己
 day and keys it to four solar terms, with no leap. So the stems day board has
 two readings, the 統宗's 甲子 with 超接 and 置閏 and the 古本's 甲己 by the
-terms. 《奇門遁甲高級班筆記》第七講 tabulates 日家 冬至 1·7·4 and 夏至 9·3·6
+terms, which the day tables of 遁甲集成 第三冊 also lay (read 2026-12-24). 《奇門遁甲高級班筆記》第七講 tabulates 日家 冬至 1·7·4 and 夏至 9·3·6
 (an extract, so a lead and not a witness).
 
 **二 and 三 is a disagreement between witnesses to one text.** The 寶鑑's 卷二 is

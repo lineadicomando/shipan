@@ -40,6 +40,8 @@ a work already held is not a witness.
 - **囚 and 格 on the dated boards of 卷七: rung 5** (2026-10-14).
 - **The test of a count by its digits: not built** (2026-10-15).
 - **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26).
+- **奇門's 休門 three months to a palace: wait until the readings are done**
+  (2026-12-24), then ask again: `docs/open-recorded.md`, 奇門.
 
 **Answered once, and applied rather than asked again**:
 - A run of worked cases unanimous on a question makes a holder (2026-10-30);
