@@ -9,12 +9,13 @@ blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
 - Where a 日家 count running at a solstice ends, finished at its 癸亥 or dropped
   on the solstice day as `dayDun: solstice` drops it: the 金函玉鏡's 卷二十 p. 413
   states the anchor and not the boundary, and no other held text is named for it.
-- 定限度法's 「以量天尺九難」 in the 集成's 《張果星宗》, as printed; and the thirteen
-  at which 《星學大成》卷三 起大限's case opens, where the rule gives fourteen.
+- 定限度法's 「以量天尺九難」 in the 集成's 《張果星宗》, likely 尤難, which a second
+  copy would settle; and the thirteen at which 《星學大成》卷三 起大限's case opens, where the rule gives fourteen.
 - In the 符應經, 玉女守門 as two tables in two copies; in the 集成's
   度數所在過宮圖, 井's 分 and 畢's 秒, at the limit of the scan.
-- In the 《統宗》: one damaged constant of 卷二 for the moon; the board under 釋擊,
-  p. 68, which is another 局's; and whether that work and the 《太乙統宗寶鑑》 are
+- In the 《統宗》: the digit left blank in 卷二's 朔盈差, zero or three, which a
+  second copy would settle; the board under 釋擊, p. 68, which is another 局's;
+  and whether that work and the 《太乙統宗寶鑑》 are
   one recension, `taiyitongzong` in `packages/core/src/witnesses.ts` and the
   catalogs carrying the second title and the file on the shelf the first.
 

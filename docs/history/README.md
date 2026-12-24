@@ -144,6 +144,7 @@ phase.
 | 109 | [the review taken up](109-the-review-taken-up.md) | done — the rows the register lacked, 十二神 to rung 1, 無親 and 「辨生尅制化」 given back to their texts, the 《南齊書》 named; the two 奇門 boards wait for a text; 0.56.1 |
 | 110 | [kintaiyi run](110-kintaiyi-run.md) | done — the one open program on the 太乙 board: 856 of 864 cells, the long circuits, and 迫 and 擊 read otherwise against the printed cases; no board and no rung moves; 0.56.2 |
 | 111 | [the notes that parted](111-the-notes-that-parted.md) | done — ten notes of the 《統宗》卷三十一 on 迫 and 擊 read on the plate, all the print's slips; phase 110's count corrected to 121 of 131; 擊 on the host's bodies found in the table and in no sentence; 0.56.3 |
+| 112 | [the small readings](112-the-small-readings.md) | done — two yin cases of the 折衷 found and met by `plate: xingfei`; the 干論 states its verdicts before the gate; the moon of 《統宗》卷二, 朔實 settled and 朔盈差 left at zero or three; 0.56.4 |
 
 ## The rest of the record
 

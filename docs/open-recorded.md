@@ -19,10 +19,6 @@ of [`docs/open.md`](open.md), and held to the code with it by
     its own; waits, on the user's word of 2026-12-24, for a text saying which
     符頭 opens a 局, or where the 統宗's leap goes (`docs/sources.md` § "The 統宗's
     sixty-day 局, read on the plate, which lays another board").
-  - **The yin flight of `xingfei`**: `flownPlates` reverses the stars under 陰,
-    and the 法竅 draws them carried as one, as do the 鳴法's 陰遁二局 丙午 and the 旨歸's
-    540 yin boards (「八門九星無分陰陽皆要須順去」); the 折衷 works no yin hour, so its sheet 67
-    「陰遁逆飛」 wants re-reading, or a yin hour worked in a text of its line.
   - **擊刑 by the clock** stands on one witness, the 符應經's case at 遁甲集成 第一冊 p.
     430; a second text striking by the hour moves the row.
   - **十干克應 beyond the sixteen**: 火入勾陳, 朱雀入獄, 人遁 and 奇入太陰, named alike by J and
@@ -30,7 +26,9 @@ of [`docs/open.md`](open.md), and held to the code with it by
     heading; 奇儀順遂 and 日奇被刑, a word or a character apart, on a third line
     (`texts/qimen/daquan-juan14-16-stems/compare.tsv`). 日奇入霧 is 奇入墓 in J's own
     line as the 仙機 versifies it.
-  - **The 干論 under `xianji`**: its fortunes, unread cell by cell; 庚 over 丁 and
+  - **The 干論 under `xianji`**: its fortunes. Most entries from 丁 to 癸 open on a
+    verdict; the seventy-seven are to be read on the plate (卷十四 and 卷十六, sheets
+    359–367 and 393–416), and laying them is the user's word. 庚 over 丁 and
     丁 over 乙, which a second copy could name; 庚入太白 and 地戶理光, as printed.
   - **The 置閏 pin at ten days**: the 大全's 遁甲通明鈐 卷十二 states 「凡過超十日則閏」 and works
     a case (1265–66) letting nine pass, where its 卷十三, 奇門秘訣 卷四十六 and
@@ -69,7 +67,7 @@ of [`docs/open.md`](open.md), and held to the code with it by
   boards draw it: the engine follows the boards. 陰局 after 夏至 as the hour's
   alone or the day's as well: the 《統宗》 prints both.
 - **紫微斗數.** The stars 卷二 does not place, 解神 off the month among them; 王亭之's
-  table at 戊, 庚 and 壬, named and unread.
+  table at 戊, 庚 and 壬, named by a manual here and printed in none held.
 - **曆注.** 截路空亡 on a 戊 or 癸 day: the 歷例 the 協紀 quotes gives every 壬 and 癸 hour,
   子 丑 戌 亥, which the engine marks; 寶鏡圖 gives 子 and 丑 on all twelve such leaves,
   read 2026-10-26. A parameter on the user's word; 《星曆考原》卷五, reported to read 子

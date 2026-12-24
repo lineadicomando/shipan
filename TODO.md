@@ -35,8 +35,8 @@ below unless the user says otherwise. Read a section of a file, not the file.
 ## Where it stands, 2026-12-24
 
 **0.56.1** (phase 109) is on `main` and is what https://shipan.it reads. It is
-**not tagged**: the last tag is `v0.56.0`. **0.56.2** (phase 110) and
-**0.56.3** (phase 111) are not deployed.
+**not tagged**: the last tag is `v0.56.0`. **0.56.2** (phase 110),
+**0.56.3** (phase 111) and **0.56.4** (phase 112) are not deployed.
 
 ## What to do next, in the user's order
 
@@ -44,8 +44,9 @@ below unless the user says otherwise. Read a section of a file, not the file.
 2. **The rest of the review**: `docs/open-errands.md`. kintaiyi has been run
    against the 太乙 board (`docs/sources.md` § "kintaiyi, run against the
    engine").
-3. **The shelf** names no section today, and wants files it does not hold:
-   `docs/open.md` § "The shelf", then `docs/open-errands.md` § "Left open by
+3. **The 干論's fortunes**, seventy-seven cells to read on the plate:
+   `docs/open-recorded.md`, 奇門. Beyond that the shelf names no section and
+   wants files it does not hold: `docs/open.md` § "The shelf", then `docs/open-errands.md` § "Left open by
    the readings".
 4. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
    user wants it.

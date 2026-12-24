@@ -2033,10 +2033,29 @@ hours — 天蓬 on 艮八 with 戊 over 丙 and 青龍返首 named; 丁 over �
 that tells the arrangements apart: a turning plate has no 丁 over that palace
 at that hour.
 
+**The yin flight, read again on 2026-12-24.** Two yin cases stand in the work,
+and this section had said there was none.
+
+- **Sheet 28 flies the stars back because the 遁 is yin.** The case of 彭蠡 is
+  「秋分上局為陰遁，主將逆飛」, and its star is set in the centre and flown:
+  「以震三移入中宮逆飛，三加五、四加四、五加三、六加二、七加一，尋得原主將艮八
+  白臨離九宮」. `flownPlates` lays those six under yin. The earth plate carried
+  whole, which is `plate: fei`, lays 四加六 and 五加七.
+- **Sheet 37 works the 直使 of a yin hour**: 陰遁九局 丙午, 甲辰 in 中五 lodged in
+  坤二, 「故以死門為直使，遁得丙午時落在震三宮」. The engine puts 死門 on 震三.
+- **Sheets 67 and 68 say what decides it**: 「陽遁主順飛而儀順奇逆…陰遁主逆飛而儀
+  逆奇順」, against those who turn the flight by the star's own yin or yang. The
+  plate has that view as 「蓬任沖輔四陽星為直符，在陽遁中固順飛，在陰遁中亦順飛也」;
+  the transcription sold with the facsimile prints 亦逆飛 there, and is wrong.
+
+`test/lodging.test.ts` holds both cases. So the drawings of the 《奇門法竅》,
+which carry the plate whole under yin, are another line's board and no longer a
+lead against this one.
+
 **What the sheets do not give, stated so that it is not read as given.** No
-hour of a yin board is worked. The yin flight is the direction of sheet 67 put
-to the backward count of sheet 24, which is a count of the same nine stars for
-another purpose. And the spirits are not flown by anything read: the rosters
+yin hour is worked with its stars: sheet 28 flies them for the 將星, where the
+guest's flight goes the other way in the same case, and sheet 37 gives the gate
+alone. The rung stays. And the spirits are not flown by anything read: the rosters
 the work prints are of eight, so they are laid round the ring from where the
 值符 lands, and from the centre's lodging when it lands on the centre. Nothing
 that runs lays this board, so the agreement is with the text and with nothing
@@ -2490,9 +2509,9 @@ list, palace by palace, exactly that ring.
   乙丑 put every star one palace on with its own stem — 陰五局: 英癸 坎, 蓬壬 坤,
   芮辛 震, 冲庚 巽, 輔己 中, 禽戊 乾, 心乙 兌, 柱丙 艮, 任丁 離. Under 陽 that is
   what `plate: xingfei` lays; under 陰 it is not, because `flownPlates` reads
-  the 折衷's 「陰遁逆飛」 as the order of the stars reversed. The 折衷 works no
-  yin hour, so the two works are not shown to disagree: this is a lead
-  against that reading, filed in `docs/open-recorded.md`.
+  the 折衷's 「陰遁逆飛」 as the order of the stars reversed. The 折衷 flies
+  them so itself, in a yin case on its sheet 28, read 2026-12-24: the two
+  works part, and each has its value.
 - **The 直使 does not enter the centre: it waits.** It is counted from the
   旬首's palace one palace an hour through the nine Luoshu numbers, 陽 forward
   and 陰 back, and the hour it would land on 五 it stays on the palace before.
@@ -5257,9 +5276,16 @@ shape 天網四張 has in other tables, printed and not a slip anyone can show.
 work of its own on the 版心 inside the 大全. The four it does not lay are 乙
 over 戊, 庚 over 辛, 庚 over 丁 and 丁 over 乙. Entries conditioned on a gate
 or a palace are not cells, and 乙加己's 三奇得使 is the mark `deshi` already
-makes. **It carries no fortune of its own**: the 干論's prose was not read
-cell by cell for one, and the entries read here hand the verdict to the gate
-and the palace, 「再詳門宮生剋以分主客」. The six names it shares with the
+makes. **It is laid with no fortune of its own**: the 干論's prose was not
+read cell by cell for one. **That prose does give verdicts**, which this
+paragraph denied until 2026-12-24. On sheets 400 and 406 of the woodblock the
+verdict opens the entry and the gate comes after it, to part host from guest:
+「凡事大吉所為皆順，再詳庚乙所臨生旺之時、門宮迫制，以分主客之利」 at 庚 over 乙,
+「大事大吉…須詳門宮迫制以分主客」 at 丁 over 甲. The first clauses as transcribed
+run the same way over most of the rows of 丁 to 癸 — 萬事大吉, 百事無成, 萬事不利
+— while the rows of 甲戊, 乙 and 丙 mostly give an image. Some are mixed, as
+「凡事雖吉費力方成」 at 庚 over 丙. The transcription is a finding aid: the
+seventy-seven are to be read on the plate before a fortune is laid. The six names it shares with the
 default's table — 龍逃走, 白虎猖狂, 朱雀投江, 螣蛇妖嬌, 太白入熒, 青龍燿明 —
 are those configurations, and keep the fortune they carry there. Two names
 are laid as printed against a likely slip: 庚入太白 at 丙 over 庚, 庚 where the
@@ -8963,8 +8989,10 @@ hand's truncations of those, and the 分 of the last reads 六十 where the
 quotient gives 六十六. 卷567's 定限度法 casts on the same scale:
 「以命度在某宮第幾行，則知某歲行限也。如命躔星五度，在星盤中午宮第五行上，
 則是十五歲行限…如命躔張十一十二十三度，則是二十歲行限矣。大抵行限早以十一歲起，
-行限遲即二十歲止。以星盤度數上起限更便，以量天尺九難」. That passage closes on
-九難 as printed. Laid on the 授時 boundaries, 星五 falls in 午's fifth three
+行限遲即二十歲止。以星盤度數上起限更便，以量天尺九難」. The plate prints 九難, looked at again on
+2026-12-24, and it is most likely a slip for 尤難: casting off the star plate
+is handier, and by the ruler harder still. No second copy of the passage has
+been read, and nothing computed turns on it. Laid on the 授時 boundaries, 星五 falls in 午's fifth three
 degrees and 張十一 to 十三 in its tenth, as the passage says.
 
 **The 量天尺 is a table, and this compilation prints it.** Immediately after
@@ -10519,11 +10547,37 @@ the print after 1451.
 **The apparatus is the 授時's year on a day of 10 500 parts.** P. 20: 日法
 一萬五百分, 歲實 三百八十三萬五千零四十六分二十五秒 — which is 365.2425 days,
 the 授時曆's 歲實 — with 元法 七萬二, 紀法 六萬, 辰法 八百七十五 and 刻法
-一百零五 beside it. The lunar constants on the same leaf were not collated:
-one of them is damaged where a digit stands. This is what the entry of
+一百零五 beside it. The lunar constants are § "The 統宗's constants for the moon", below. This is what the entry of
 2026-09-03 called another system's constants, and it is: nothing here is a
 second look at the five numerals 卷一 of the 金鏡 prints, and 推時計差法's 闕
 is not answered, the 統宗 reaching its 時計 by no constant at all.
+
+**The 統宗's constants for the moon.** Read on 2026-12-24, pp. 20–22. Two of
+them have a blank where a digit stands, and the blank is the cutter's and not
+damage: p. 21 leaves the same blank in the 歲實, 「五千　四十六分」, where p. 20
+prints 零.
+
+- **朔實 is 310 071.195, and settled.** P. 20 prints 「三十一萬零　　百七十一分一十九
+  秒半」 and p. 22 「三十一萬　千　百七十一分」. With zeroes in the blanks it is
+  29.53059 days. Any other digit in the hundreds makes a month of 29.54 days or
+  more. The count runs over ten million years, so half a 秒 more or less moves
+  the Moon three quarters of a day.
+- **朔盈差, 「三十三萬　千九百二十一分四十八秒」, is not settled.** Zero is what
+  the print's habit gives. Three also has a case. Run from the count of the
+  year without the 減一, as below, the solstices of 1280 and 1509 fall 0.55 of a
+  day before the 授時's, 55.06 in the sexagenary day of 1280. Under a three the
+  mean new moon falls early by the same amount, against the modern mean
+  conjunction; under a zero it is early by 0.28. One candidate in ten would come
+  that near by chance often enough, so this is a lead. Under any digit the new
+  moon of the eleventh month of 1509 falls within a day and a half of the 己未
+  that a 甲子 on 初六 asks for.
+- **朔策 is misprinted.** 「二十九萬五千三百八十四分三十七秒半」 is 28.13 days of
+  this 日法. Its tail is that of the 氣策 beside it, 「一十五萬二千一百八十四分三十七
+  秒半」, which is itself a term of 15.2184 days counted at 10 000 parts and not
+  at 10 500.
+
+Nothing here is computed by the engine. The arithmetic is in
+`texts/taiyi/tongzong-errands/`.
 
 **月計, 日計 and 時計 are each stated as a procedure, pp. 28–29.**
 
@@ -11310,7 +11364,8 @@ case, each checking the others. A digit of these read alone is a digit unread.
 241 BCE is, by this work's own count — and the board under the heading is 太乙
 in 八宮, 文昌 on 午, 主算 16, 始擊 on 和德, 客算 32. That is 局 69, the board
 釋四郭杜 lays for 384, body for body; 局 21 has 文昌 on 陰主 and 始擊 on 太神,
-with no 擊 on it. A heading and a board forty-eight 局 apart: recorded as a
+with no 擊 on it. 太乙 cannot tell the two apart: it goes round in twenty-four
+局, and forty-eight is two rounds. A heading and a board forty-eight 局 apart: recorded as a
 case that does not lay, and not as a reading of 擊.
 
 **What this moves.** No rung. 掩, 擊, 迫 and 關 were on rung 2 by 盧央's boards

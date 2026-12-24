@@ -86,7 +86,7 @@ attribution. None of that platform's files states a provenance.
 files each end on «Leads against the register», none read on a plate:
 截路空亡 at two hours in 《星曆考原》卷五, beside 寶鏡圖's (not held); and the
 楊公忌, which the 協紀 says is not the 值日 count (`almanac.md`, in the 華齡
-協紀's 下 volume).
+協紀's 下 volume, not held).
 
 A sentence stating 擊 of the 始擊 against 主目 or the host's generals, which the
 notes of the 《統宗》卷三十一 apply and no text read says: `docs/sources.md`, that

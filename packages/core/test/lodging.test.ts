@@ -11,6 +11,14 @@ import {
   type Place,
   type QimenChart,
 } from '../src/index.js';
+import {
+  chiefGate,
+  chiefGatePalace,
+  decadeInstrument,
+  earthPlate,
+  flownPlates,
+} from '../src/dunjia/plates.js';
+import { ganzhiOf } from '../src/ganzhi.js';
 
 const context = initEphemeris();
 const BEIJING: Place = { latitude: 39.9075, longitude: 116.3972, timezone: 'Asia/Shanghai' };
@@ -251,6 +259,24 @@ describe('the plate flown, as the 折衷 lays it', () => {
     expect(yin.ju.yang).toBe(false);
     expect(step(yang)).toBe(1);
     expect(step(yin)).toBe(8);
+  });
+
+  it('flies a star back through the centre under yin, as sheet 28 does', () => {
+    // 「以震三移入中宮逆飛，三加五、四加四、五加三、六加二、七加一，尋得原主將艮八白臨離九宮」.
+    const earth = earthPlate(false, 7);
+    const { stars } = flownPlates(earth, earth[3]!, earth[5]!, false);
+    const landing = (home: number) => Number(Object.keys(stars).find((n) => stars[Number(n)]!.home === home));
+    expect([3, 4, 5, 6, 7, 8].map(landing)).toEqual([5, 4, 3, 2, 1, 9]);
+  });
+
+  it('puts 死門 on 震三 at 丙午 of 陰遁九局, as sheet 37 does', () => {
+    // 「以甲辰為符頭，遁在中五宮…故以死門為直使，遁得丙午時落在震三宮」.
+    const hour = ganzhiOf(42);
+    expect(hour.hanzi).toBe('丙午');
+    const earth = earthPlate(false, 9);
+    const instrument = decadeInstrument(hour);
+    expect(chiefGate(earth, instrument, 2).hanzi).toBe('死門');
+    expect(chiefGatePalace(earth, instrument, hour, false)).toBe(3);
   });
 
   it('leaves the earth plate and the gates as the turning plate has them', () => {
