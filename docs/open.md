@@ -68,9 +68,9 @@ a work already held is not a witness.
 
 A line here is a named section of a held file, never a sweep of a book. **Two
 stand today**: the 時記起例 of 《太乙遁局》, sheet 3, against the 《統宗》's hours;
-and the 楊公忌 in the 內府 協紀 (`texts/almanac/xieji-bianfang-neifu/`, which
-lacks 卷二十 to 二十二 and 二十九 to 三十一, two files delivered empty). `docs/sources.md` says what is read, `docs/provenance.tsv` what
-is held, `texts/README.md` what each file is.
+and the 楊公忌 in the 內府 協紀 (`texts/almanac/xieji-bianfang-neifu/`, held
+whole). `docs/sources.md` says what is read, `docs/provenance.tsv` what is held,
+`texts/README.md` what each file is.
 
 **Wanted and not held**:
 - the 《元史·曆志》;
