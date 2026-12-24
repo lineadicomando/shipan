@@ -47,7 +47,16 @@ of [`docs/open.md`](open.md), and held to the code with it by
 - **六壬.** A general related to the day by its own phase, the 家's that 《六壬大全》卷二
   gives it, read on 2026-10-30: the same juan's 總論 takes the 生剋 from the branch
   a general rides, which the lens computes, and no text read relates by the
-  general's own. A text doing so names a value beside it.
+  general's own. A text doing so names a value beside it. **五子元遁**, the stem
+  a branch takes from the count of the hours, which the 畢法賦's rule 42 and the
+  《六壬類聚》 name beside the 旬遁 the engine lays: a second stem and no rival, on
+  the user's word, and a text saying when the count runs on past 亥
+  (`docs/sources.md` § "Which way the generals run, and the stem hidden under a
+  transmission").
+- **八字.** 陰陽同生同死, a yin stem read at the twelve stages of its yang partner:
+  任鐵樵's, in 《滴天髓闡微》卷一, with 徐樂吾. It has a holder and could be a value;
+  on the user's word (`docs/sources.md` § "The twelve stages of a yin stem, and
+  who denies them").
 - **七政四餘.** The 身 as the Moon or as the degree facing the 命; the 大限 under
   `gong: ci` with `qixian: ri`, which no text counts across the 次; the 大限 past
   夫妻, where 《張果星宗》 gives 奴僕, 男女 and 田宅 four and a half years each in words and

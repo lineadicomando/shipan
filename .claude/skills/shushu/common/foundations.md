@@ -306,8 +306,8 @@ strength» is one of these, and a consultant should say which.
 divergence is how they run for the **yin stems**. 《三命通會》 卷二 論天干陰陽生死
 argues 「陽生陰死，陽死陰生，迴環逆順」, so a yin stem runs backward from its
 own birth branch. The engine does this (`bazi/hidden-stems.ts`). The other
-reading, 陰陽同生同死, gives a yin stem its yang partner's stages. The register
-does not model it and no witness on the shelf is attributed to it (§ 6).
+reading, 陰陽同生同死, gives a yin stem its yang partner's stages. It is
+任鐵樵's (《滴天髓闡微》卷一), registered and not computed.
 `synonyms.json` `dodici-fasi` lists four names for the cycle.
 
 ### 2.4 八卦 bāguà — 先天 xiāntiān and 後天 hòutiān
@@ -520,7 +520,7 @@ and whether that source is on the shelf.
 - **Pre-1929 meridian.** The 1645–1928 almanacs were reckoned at Beijing (116°25′E). For new moons within about 15 minutes of midnight, the engine's 120°E month start differs by a day. Candidate: a listing of affected months from 1645 to 1928, checked against 鄭鶴聲 or 張培瑜 (not held) or the paper 萬年曆 ★ (on the shelf; its coverage before 1929 is unread).
 - **Julian-calendar dates.** `toJulianDay` is proleptic Gregorian. A pre-1582 date written in the Julian calendar is ten days off. Say so in documentation where 太乙's historical boards are discussed. Not a parameter.
 - **2033.** The engine gives 閏十一月, which is the GB/T reading. Worth a test in `packages/core/test/`, if none exists, since this is the case almanacs famously got wrong.
-- **十二長生 for yin stems.** 陰陽同生 against 陽生陰死: if a 子平 lineage holds 同生 and two practitioners would draw different stages, the three-question test admits a parameter. A witness is needed first, perhaps 任鐵樵's commentary in 《滴天髓闡微》 ★ (on the shelf, unread for this).
+- **十二長生 for yin stems.** 陰陽同生 against 陽生陰死: if a 子平 lineage holds 同生 and two practitioners would draw different stages, the three-question test admits a parameter. The witness is 任鐵樵, 《滴天髓闡微》卷一 干支總論, read 2026-12-24; building it waits on the user's word.
 - **八卦休王, eight states.** Recorded in 《五行大義》, and `CAL-08` notes it. No board reads it. Not a TODO unless a 奇門 text uses it on a palace.
 - **土's season in 《五行大義》 itself** gives both 季夏 and 季十八日. If a board's `earth` ever wants a third value (`jixia`, 季夏 only), the witness is there. 《五行大義》 is not on the shelf; a 四庫 or 知不足齋 copy would be wanted.
 

@@ -36,7 +36,8 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 **0.57.0** (phase 114) is on `main`, tagged `v0.57.0`, and is what
 https://shipan.it reads. `v0.56.1` is tagged too; 0.56.2 to 0.56.5 (phases
-110 to 113) carry no tag and went out with 0.57.0.
+110 to 113) carry no tag and went out with 0.57.0. **0.57.1** (phase 115) is not
+deployed.
 
 ## What to do next, in the user's order
 

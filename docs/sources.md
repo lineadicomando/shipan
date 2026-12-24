@@ -4614,6 +4614,38 @@ second work parts on**, and it is a parameter: `dingTomb`, with 艮 here and 乾
 in 《遁甲符應經》, kept apart from `TOMB` in `DING_TOMB`. → § "《遁甲符應經》
 from 三甲 to its 後序: the rest of 卷上, 卷中 and 卷下".
 
+### The twelve stages of a yin stem, and who denies them
+
+Read on the page 2026-12-24. The engine counts the 十二長生 of a yang stem
+forward and of a yin stem backward, and the register had a runnable reference
+for that and no holder.
+
+**《三命通會》卷二, 論天干陰陽生死, holds it stem by stem**: 「陽生陰死，陽死陰生，
+迴環逆順，變化見矣」, and then a paragraph to each of the ten, 乙 「生於午」 and
+「死於亥」 through 癸 「生於卯而死於申」. Its ten births and ten deaths are the
+engine's, 戊 with 丙 and 己 with 丁. The file is a modern typesetting. **沈孝瞻's
+《子平真詮》卷一, 論陰陽生死, holds the rule** in its own words, in the print of
+1923 (leaves 四 to 六): 「陽主聚，以進為進，故主順；陰主散，以退為退，故主逆…陽之
+所生，即陰之所死」, worked on 甲 and 乙; and it weighs the two unequally,
+「陽長生有力，而陰長生不甚有力，然亦不弱」.
+
+**任鐵樵 denies it.** 《滴天髓闡微》卷一, 干支總論, pp. 42–44 of the edition of
+1947, on a verse that keeps the doctrine and warns against leaning on it,
+「陰陽順逆之說…其理信有之也，其法不可執一」:
+
+> 古法只有四長生，從無子午卯酉為陰長生之說。…古人取格，丁遇酉以財論，乙遇午、己
+> 遇酉、辛遇子、癸遇卯，以食神洩氣論，俱不以生論；乙遇亥、癸遇申，以印論，俱不以死
+> 論。…由此觀之，陰陽同生同死可知也。
+
+He works it on a chart, 丙子 己亥 乙亥 丙子, whose 乙 the other rule sets
+at 病 or 死 in all four branches: 「今以亥子之水作生論」. 徐樂吾, annotating the 真詮,
+sides with him against the text he annotates: 「生旺墓絕，僅分五行，不必分陰陽」.
+
+**What it moves.** The row is rung 2, on the 三命通會 and the 真詮, for the rule
+the engine follows. The prompt says which rule counted the stages and who
+rejects it. The other rule, a yin stem read at its yang partner's stages, has a
+holder and is not built: `docs/open-recorded.md`.
+
 ---
 
 ## The transliteration
@@ -7541,6 +7573,53 @@ stands for.
 rung «—» for rung 4: eight of the twelve stand on two independent texts and
 four on the 大全's own 家, and the row takes the weaker. Nothing in the code
 moves.
+
+### Which way the generals run, and the stem hidden under a transmission
+
+Read on the plate 2026-12-24. The engine computed both and no row named either.
+
+**The direction is stated alike by two texts that do not cite each other.**
+《御定六壬直指》卷上, leaf 七 (series p. 8): 「貴人加於亥子丑寅卯辰六位則順行，加
+於巳午未申酉戌則逆行」. 《六壬經緯》卷之一, leaf 九 (series p. 10): 「若貴在亥子丑
+寅卯辰六位者，餘神依次左傳加臨；若貴在戌酉申未午巳六位者，餘神依次右傳加臨」, and
+leaf 十 draws the two. The palace is the earth plate's. 《六壬大全》卷二's 天將總論
+says the same by the two gates, 「地盤定順逆之序：順布者，則背天門；逆布者，則向
+地戶」, 亥 and 巳, and 《大六壬精解》 p. 27 teaches the rule with a case each way.
+
+**陳公獻's cases hold it without an exception.** His 125 boards print their
+generals, and 117 of them fix the seat of the noble and the direction by
+themselves, with no rule assumed: the 47 whose noble stands over 亥 to 辰 all
+run forward, the 70 over 巳 to 戌 all run backward, and every one of the twelve
+palaces is met, five times at the least. Of the other eight, seven print
+generals that fit no single ring and one fits either way. The row is rung 2.
+
+**The hidden stem, 遁干, has two rules, and the same texts name both.**
+《六壬類聚》卷二, 論遁干 (series p. 301): 「課傳皆支神出見，而遁干之為吉凶伏藏，最宜
+兼看。然遁法有二，有旬遁，有五子元遁」. The 畢法賦's rule 42, 尊崇傳內遇三奇, read
+in the 《大六壬課經集》's woodblock (series p. 407) and in the 大全's 精校本 (pdf
+252), which are two copies of one text: 「其法亦有二，有遁旬中之干者，有遁五子元建
+之法者」, with cases of each.
+
+| | Day | Transmissions as printed | The rule that gives them |
+|---|---|---|---|
+| 旬 | 己卯 | 丁丑 丙子 乙亥 | the day's decade |
+| 旬 | 己巳 | 丁卯 丙寅 乙丑 | either |
+| 旬 | 壬申 | 乙丑 丙寅 丁卯 | the day's decade |
+| 旬 | 戊辰 | 丁卯 丙寅 乙丑 | the day's decade |
+| 五子元 | 辛巳 | 甲午 庚寅 戊戌 | the count of the hours, from the day's stem |
+| 五子元 | 己酉 | 乙亥 丙子 丁丑 | the same, run on past 亥 |
+
+The engine opens all six boards, and prints the decade's stem on each: it
+computes **旬遁** and only that. Two further places of the 畢法賦 use the decade,
+丙申日's 末傳 寅 「遁壬水」 under rule 34, and the
+格 明暗二鬼, 「支上神遁旬干作日干暗鬼」. 《大六壬精解》 p. 28 teaches the decade
+alone. The row for 旬遁 is rung 2, the 類聚 and the 畢法賦.
+
+**五子元遁 is recorded and not laid** (`docs/open-recorded.md`). It is no rival
+school, since both texts hold the two together and rule 42 counts a board found
+by either; it would be a second stem beside the first. One of its two cases
+runs the count on past 亥 to 丙子 and 丁丑, where a day of its own opens at 甲子
+and 乙丑, and no text read says when.
 
 ---
 

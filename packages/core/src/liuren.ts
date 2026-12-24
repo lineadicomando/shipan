@@ -261,7 +261,7 @@ export interface Transmission {
   branch: Branch;
   general: General;
   /**
-   * The stem covering the branch in the day's decade (遁干).
+   * The stem covering the branch in the day's decade (遁干, by the 旬遁).
    *
    * Absent when the branch is one of the two the decade leaves out, which is
    * the same fact as `empty`.

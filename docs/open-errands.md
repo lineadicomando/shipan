@@ -24,9 +24,7 @@ blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
 What is left of it, rechecked 2026-12-24. Each wants a plate, a run or the
 user's word.
 
-- 六壬: no row for the direction of the generals or the 遁干.
-- 八字: yin-stem 長生 is a school (任鐵樵) the prompt does not sign;
-  `dongzhi` turns the 大運 for six weeks with no witness.
+- 八字: `dongzhi` turns the 大運 for six weeks with no witness.
 - 奇門: the 入墓 row (rung 4 since 2026-11-05) carrying two axes that each
   part.
 - 七政: `minggong: yuejiang`'s 三命通會 lays on the month's palace and would

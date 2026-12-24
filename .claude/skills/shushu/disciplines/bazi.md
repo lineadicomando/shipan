@@ -247,8 +247,8 @@ Each step names the witness for each reading and the engine parameter, or says
     doctrine that **yang stems run forward and yin stems backward** (陽生陰死),
     with **戊 born in 寅 like 丙** (火土同宮) and 己 born in 酉 like 丁.
     Divergences, none modelled:
-    - 任鐵樵 rejects yin-stem 長生: 「古法只有四長生」, 陰陽同生同死 (BZ-05,
-      via 中国古代算命术 pp. 46–47). 徐樂吾 agrees: 「生旺墓絕者，五行之生旺墓絕，非十干之旺墓絕也」
+    - 任鐵樵 rejects yin-stem 長生: 「古法只有四長生」, 陰陽同生同死 (《滴天髓闡微》卷一
+      干支總論, pp. 42–44, read on the plate 2026-12-24). 徐樂吾 agrees: 「生旺墓絕者，五行之生旺墓絕，非十干之旺墓絕也」
       (評註, shelf typesetting).
     - 沈孝瞻's own text keeps 陰長生 but weaker: 「陽長生有力，而陰長生不甚有力」.
     - 《三命通會》 卷二 論天干陰陽生死 argues 陽生陰死 at length.
@@ -568,8 +568,8 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
     (★) is the first place to look.
 - **The yin-stem 長生** (陽生陰死 against 同生同死) and **土 at 寅 against
   申**.
-  - Why: `stage` is computed under one doctrine without saying so. It would
-    be a `bazi` parameter.
+  - The register and the prompt name the holders since 2026-12-24. A second
+    value would be a `bazi` parameter, on the user's word.
   - Holders on the shelf: 《三命通會》 卷二 ★ (陽生陰死), 闡微 ★ (任鐵樵
     against it), 《子平真詮》 ★ (沈 for; 徐樂吾 against).
 - **`dayBoundary: zishi` and `yearBoundary: lichun` are still unattributed.**

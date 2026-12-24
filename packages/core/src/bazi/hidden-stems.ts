@@ -92,6 +92,8 @@ const BIRTH_BRANCH = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
  *
  * The cycle runs forwards for a yang stem and backwards for a yin one — the
  * two halves of a phase are held to rise and fall in opposite directions.
+ * 《三命通會》 and 沈孝瞻 hold it; 任鐵樵 denies it (`docs/sources.md` § "The
+ * twelve stages of a yin stem, and who denies them").
  *
  * Note that the stage `mu` (墓) and the element `mu` (木) are the same three
  * letters once the tones are dropped. They never meet in one field.

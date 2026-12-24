@@ -297,7 +297,9 @@ The seat tables already avoid 辰 and 戌.
 - Engine: the stem covering each transmission in the day's 旬, and the two
   void branches of that 旬.
 - Variants, *not modelled*:
-  - A 五子遁 from the day stem, used in 大全's weather 占 and in 金口訣's 人元.
+  - A 五子元遁 from the day stem: named beside the 旬遁 by 《六壬類聚》卷二 and by
+    the 畢法賦's rule 42 (三奇), which works two boards by it; also in 大全's
+    weather 占 and in 金口訣's 人元.
   - 銀河棹's 天/地/人 遁 (程樹勳: 「節外生枝」).
 - Only the transmissions carry 遁干; the courses do not.
 
@@ -550,8 +552,9 @@ shelf.
 11. **占時: 正時 against 活時.** Probably out of scope (the engine is an
     instant); say so in `docs/refusals.md` if a surface ever offers a drawn
     branch.
-12. **遁干: 旬遁 against 五子遁.** No 六壬 witness for 五子遁 on the 三傳 yet,
-    beyond 大全's weather use ★. Low priority.
+12. **五子元遁 as a second stem** on the transmissions. Held by two texts beside
+    the 旬遁 and not against it; recorded, on the user's word
+    (`docs/open-recorded.md`).
 13. **Works to acquire** ☆:
     - 《景祐六壬神定經》 (四庫).
     - 《六壬心鏡》 (嘉慶 鄭天民 校本).
