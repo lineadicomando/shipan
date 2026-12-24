@@ -5276,16 +5276,8 @@ shape 天網四張 has in other tables, printed and not a slip anyone can show.
 work of its own on the 版心 inside the 大全. The four it does not lay are 乙
 over 戊, 庚 over 辛, 庚 over 丁 and 丁 over 乙. Entries conditioned on a gate
 or a palace are not cells, and 乙加己's 三奇得使 is the mark `deshi` already
-makes. **It is laid with no fortune of its own**: the 干論's prose was not
-read cell by cell for one. **That prose does give verdicts**, which this
-paragraph denied until 2026-12-24. On sheets 400 and 406 of the woodblock the
-verdict opens the entry and the gate comes after it, to part host from guest:
-「凡事大吉所為皆順，再詳庚乙所臨生旺之時、門宮迫制，以分主客之利」 at 庚 over 乙,
-「大事大吉…須詳門宮迫制以分主客」 at 丁 over 甲. The first clauses as transcribed
-run the same way over most of the rows of 丁 to 癸 — 萬事大吉, 百事無成, 萬事不利
-— while the rows of 甲戊, 乙 and 丙 mostly give an image. Some are mixed, as
-「凡事雖吉費力方成」 at 庚 over 丙. The transcription is a finding aid: the
-seventy-seven are to be read on the plate before a fortune is laid. The six names it shares with the
+makes. **It is laid with no fortune of its own**, though its
+prose states some: § "The 干論's verdicts, read cell by cell" below. The six names it shares with the
 default's table — 龍逃走, 白虎猖狂, 朱雀投江, 螣蛇妖嬌, 太白入熒, 青龍燿明 —
 are those configurations, and keep the fortune they carry there. Two names
 are laid as printed against a likely slip: 庚入太白 at 丙 over 庚, 庚 where the
@@ -5313,6 +5305,42 @@ as J does in its third block** — 火入勾陳, 朱雀入獄, 人遁, 奇入太
 for the reason § "Y's third block is the 丁 row" gives: the transcription on
 the shelf, `texts/qimen/qimen-dunjia-yuanlingjing.txt`, heads that block 丙
 as the mirror did, and no print of the work is held.
+
+### The 干論's verdicts, read cell by cell
+
+Read on 2026-12-24 on the woodblock, sheets 359–366, 395–402 and 404–414, the
+whole prose of the seventy-seven cells `stemPairs: xianji` lays. The clause each
+stands on is in `texts/qimen/daquan-juan14-16-stems/xianji/verdicts.tsv`.
+
+**The table changes manner between its two juan.** For 戊 and 乙, in 卷十四, and
+for most of 丙, the fortune is the gate's: 「門宮相生諸事大吉…門宮相尅諸事反復」 at
+戊 over 丁. From 丁 on the entry opens on its verdict and the gate, where it is
+named, only parts host from guest: 「凡事大吉所為皆順，再詳庚乙所臨生旺之時、門宮
+迫制，以分主客之利」 at 庚 over 乙.
+
+A cell is counted as stating a fortune when the entry gives one for matters at
+large and no clause after it changes it. By that rule, on 2026-12-24:
+
+| | cells |
+|---|---|
+| auspicious, ten | 丙癸 · 丁丙 · 丁戊 · 丁己 · 丁壬 · 己戊 · 己庚 · 己辛 · 庚乙 · 辛丙 |
+| inauspicious, twenty-three | 丁辛 · 丁癸 · 己乙 · 己壬 · 己癸 · 庚己 · 庚癸 · 辛戊 · 辛庚 · 辛辛 · 辛壬 · 壬 over all but 戊 · 癸丙 · 癸丁 · 癸庚 · 癸壬 |
+| turning on the gate, the palace or the season, twenty-three | 戊 entire · 乙丙 · 乙丁 · 乙己 · 乙庚 · 乙辛 · 乙癸 · 丙 over 乙 丙 丁 戊 庚 辛 · 丁庚 · 辛乙 |
+| good and bad together, or an errand excepted, nineteen | 「凡事雖吉費力方成」 at 庚 over 丙 and its like |
+| an image and no verdict, two | 乙壬 · 庚庚 |
+
+The rule is this register's and the lines are not all sharp. Some of the
+thirty-three say 吉 or 不利 outright; others say it in other words, as 百事無成 at
+己 over 壬 and 凡事喜悅 at 己 over 辛.
+
+**Three of the six shared names carry a fortune here that this prose does not
+give.** They keep the verse's: 龍逃走 is inauspicious there, and here 「宮門相生為
+主大吉」; 青龍燿明 is auspicious there and turns on the gate here; 太白入熒 is
+inauspicious there and 「雖吉費力方成」 here. 白虎猖狂 agrees but for one
+exception, 「若辛乘旺而乙逢生反可得財」. 朱雀投江 and 螣蛇妖嬌 agree.
+
+**What it moves.** No rung: the fortunes are one line's. Laying the thirty-three,
+and dropping the three, is a change to the marks and waits on the user's word.
 
 ### What is deliberately not imported
 

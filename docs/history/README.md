@@ -145,6 +145,7 @@ phase.
 | 110 | [kintaiyi run](110-kintaiyi-run.md) | done — the one open program on the 太乙 board: 856 of 864 cells, the long circuits, and 迫 and 擊 read otherwise against the printed cases; no board and no rung moves; 0.56.2 |
 | 111 | [the notes that parted](111-the-notes-that-parted.md) | done — ten notes of the 《統宗》卷三十一 on 迫 and 擊 read on the plate, all the print's slips; phase 110's count corrected to 121 of 131; 擊 on the host's bodies found in the table and in no sentence; 0.56.3 |
 | 112 | [the small readings](112-the-small-readings.md) | done — two yin cases of the 折衷 found and met by `plate: xingfei`; the 干論 states its verdicts before the gate; the moon of 《統宗》卷二, 朔實 settled and 朔盈差 left at zero or three; 0.56.4 |
+| 113 | [the verdicts of the stems](113-the-verdicts-of-the-stems.md) | done — the prose of the 干論 read whole: thirty-three of seventy-seven cells state a fortune, three shared names carry one it does not give; nothing laid; 0.56.5 |
 
 ## The rest of the record
 

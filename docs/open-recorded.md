@@ -26,9 +26,11 @@ of [`docs/open.md`](open.md), and held to the code with it by
     heading; 奇儀順遂 and 日奇被刑, a word or a character apart, on a third line
     (`texts/qimen/daquan-juan14-16-stems/compare.tsv`). 日奇入霧 is 奇入墓 in J's own
     line as the 仙機 versifies it.
-  - **The 干論 under `xianji`**: its fortunes. Most entries from 丁 to 癸 open on a
-    verdict; the seventy-seven are to be read on the plate (卷十四 and 卷十六, sheets
-    359–367 and 393–416), and laying them is the user's word. 庚 over 丁 and
+  - **The 干論 under `xianji`**: its fortunes, read whole on 2026-12-24. It states
+    one at thirty-three cells, and does not give the one that 龍逃走, 青龍燿明 and
+    太白入熒 carry there from the verse. Laying the first and dropping the second
+    waits on the user's word (`docs/sources.md` § "The 干論's verdicts, read cell by
+    cell"). 庚 over 丁 and
     丁 over 乙, which a second copy could name; 庚入太白 and 地戶理光, as printed.
   - **The 置閏 pin at ten days**: the 大全's 遁甲通明鈐 卷十二 states 「凡過超十日則閏」 and works
     a case (1265–66) letting nine pass, where its 卷十三, 奇門秘訣 卷四十六 and
