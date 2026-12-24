@@ -17,9 +17,8 @@ Each reading's errands, newest first; older ones are in the roadmaps under
   黃道十二次宿度, in a manuscript not held.
 
 - **Phases 98–100**: 定限度法's 「以量天尺九難」 in the 集成's 《張果星宗》, as
-  printed; the thirteen at which 《星學大成》卷三 起大限's case opens, where the
-  rule gives fourteen; and in the same work's 卷七 the 飛限 and the 竹羅三限,
-  located and not read.
+  printed; and the thirteen at which 《星學大成》卷三 起大限's case opens, where the
+  rule gives fourteen.
 
 ## Small, inside works already read
 

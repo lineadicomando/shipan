@@ -9242,8 +9242,57 @@ of the facing palaces and on the other copy, and 卷三 counts 子 from 女二.
 **Two minor limits are stated in 卷七, and nothing here lays them.** The 小限
 (leaves 20–21, djvu p. 431) goes 「從命宮起逆行，一年移一宮，遇生日即交也，不論男女
 皆同」, which agrees with 卷三's 起小限. The 童限 (leaf 37, djvu p. 439) is
-「一命二財三疾厄，四妻五福順行流，六歲却從官祿起」. The 飛限, with its table of ages
-(djvu pp. 431–433), and the 竹羅三限 (from djvu p. 433) are located and not read.
+「一命二財三疾厄，四妻五福順行流，六歲却從官祿起」.
+
+**The 飛限 moves the year inside the great limit** (卷七 leaves 21–24, djvu
+pp. 431–433, read 2026-12-24; nothing here lays it):
+
+> 一二本限裏，三四對照衝，三合五六載，其年見吉凶。陽宮逆取順行去，陰宮順取逆行同。
+> 三合各一歲，本宮兩歲從。若能用此法，端的是飛宮。
+
+Two years in the limit's own palace, two in the facing one, one in each of the
+other two of its triad; the round of six begins again and is cut where the
+palace's years end. The work then lists it age by age from one to a hundred.
+The list has 命 to fifteen, 相貌 16–25, 福德 26–36, 官祿 37–51, 遷移 52–59, 疾厄
+60–66 and 妻妾 67–77, a further statement of the 命宮 held whole; past it 奴僕 runs
+78–82, 男女 83–86, 田宅 87–91, 兄弟 92–96 and 財帛 97–100.
+
+**Which of the triad comes first is not settled inside the work.** Its diagram
+(leaf 22, 命宮 in 子) is headed 陽前 over 申子辰 and 寅午戌 and 陰後 over 亥卯未
+and 巳酉丑: forward from a yang palace, backward from a yin one. The cells
+legible for the ages to fifty-one keep to that, with five and eleven in 辰 and
+six and twelve in 申. The list has five in 男女 and six in 遷移, which with 命
+in 子 is 申 first, and it leaves the heading's order again in 疾厄, 妻妾 and
+奴僕. The gloss says that practitioners differ over 陽前陰後. Some cells past
+fifty-one could not be read with confidence.
+
+**The 竹羅三限 are three limits ruled by the lords of a triad** (leaves 24–28,
+djvu pp. 433–435; nothing here lays them). The lords, first, middle and last,
+by a birth between sunrise and sunset or outside it:
+
+| 命宮 in | by day | by night |
+|---|---|---|
+| 寅午戌 | 日 木 土 | 木 日 土 |
+| 亥卯未 | 金 火 月 | 火 金 月 |
+| 申子辰 | 土 水 木 | 水 土 木 |
+| 巳酉丑 | 金 月 火 | 月 金 火 |
+
+The list on leaf 24 prints 水 for the 木 of 寅午戌; the verse on leaf 26 has 木.
+Each star has a number, 水 1, 火 2, 木 3, 金 4 and 土 5, with 太陽 taking 火's
+and 太陰 水's. That age stands in the palace where the star is; every ten years
+go back to the third palace, counting inclusively, and the odd years go forward
+one by one. The work's case is 土 in 巳: 「便從巳上起五歲，大數十五在卯二十五丑
+二十六却回寅」. Its wheel (leaf 27) does the same from 太陰 in 戌, one in 戌,
+eleven in 申, twenty-one in 午 and twenty-seven in 子, where the middle limit
+takes over at twenty-eight. How long each limit lasts is given by a separate
+list of years to a planet, 水 24, 木 30, 土 26, 金 26 and 火 28, and the wheel's
+change at twenty-eight was not derived from it.
+
+The work quotes 安慶信齋 for using the two together, the 竹羅 first and the 飛限
+second, and for three ways the 竹羅 goes wrong: the hour of birth, the star's
+crossing of a palace, and the change of limit. The 日限, 月限, 木限, 火限, 土限,
+金限, 水限 and 總限 that follow (leaves 28–32) are verses of judgement, seen on
+tiles and not transcribed.
 
 ### 觜 and 參, which is the finding
 

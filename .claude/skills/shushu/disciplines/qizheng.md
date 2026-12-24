@@ -304,6 +304,12 @@ board through the pillars. Not modelled.
   age set by the 命度's place in its palace — 11 to 20 (張果星宗一 定限度法;
   星學大成 「交三度起一歲」, 「九歲以前在童限」). 「命宮十五年者乃古之法，則不可
   拘執」 (張果星宗). 洞微限, 竹羅三限 and 百六 variants: 卷七.
+  **飛限 and 竹羅三限, 卷七 leaves 21–28 (plate, 2026-12-24)**, neither laid by
+  the engine: the 飛限 walks each great limit in rounds of six years, two in
+  its palace, two facing, one in each other palace of the triad, and the
+  work's list and diagram part over which of those two is first; the 竹羅 has
+  three lords by triad and by day or night. 安慶信齋, quoted there, uses the
+  竹羅 first and the 飛限 second. Both rules: `docs/sources.md`.
   **Read on the plate 2026-11-06**: 星學大成 卷三 起大限 (「交三度起一歲」 from
   女二 for a 命 in 子) and its case, whose ages give 福德 10 and 遷移 9 where
   張果星宗 卷567 年分訣 and 卷569 定行限度法 give 11 and 8; 星學大成's own
