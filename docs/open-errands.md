@@ -56,8 +56,7 @@ register 2026-10-31, 2026-11-05 and 2026-11-06.
   `dayBoundary: midnight`.
 - 奇門: no row for `spirits: fixed`, `spirits: baihu`,
   `centreTravel: travel`; the 入墓 row (rung 4 since 2026-11-05) carrying
-  two axes that each part; the 統宗's and the 秘笈大全 卷一's copies of the
-  入墓 歌 on the plate; the 日家 refusal row, and the 飛盤 one in
+  two axes that each part; the 日家 refusal row, and the 飛盤 one in
   `docs/sources.md`'s table, which `plate: fei`, `gateSeats` and `spiritRing`
   now compute; the 十干克應 row (a second witness asked for, 70 for
   67).
@@ -81,10 +80,7 @@ transcription 木鄉); a pair on 太乙's palaces, in 太乙's numbering; 六壬
 六沖 and 六合, a general by its own phase (`docs/open-recorded.md`), the
 日家's nine stars and the 紫微 四化 flights, each once it has its row (寶鏡圖,
 the one work here printing an element by a day star, prints its gate's:
-`docs/sources.md` § "《御定奇門大全》卷六十–六十四"); a phase
-for 太常, which `spiritRing: nine` lays and a phased lens leaves out —
-《奇門旨歸》卷一's 九神五行 (PDF 18) gives one to each of the nine, not read
-for this.
+`docs/sources.md` § "《御定奇門大全》卷六十–六十四").
 
 ## Catalog strings owed a look by the user
 

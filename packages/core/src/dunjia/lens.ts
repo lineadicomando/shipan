@@ -37,8 +37,7 @@ export const QIMEN_LAYERS: readonly QimenLayer[] = ['heaven', 'earth', 'palace',
 /**
  * The layers whose things always have a phase. The eight spirits are not
  * among them: whether they have one, and which, is `spiritPhase`, and under
- * its default they have none — a lens keeps them by their kind and relates
- * them to nothing. The drawing leaves them uncoloured under every value: what
+ * `none` a lens keeps them by their kind and relates them to nothing. The drawing leaves them uncoloured under every value: what
  * the parameter gives is a relation to read, not a fact about the board.
  */
 export type LensLayer = Exclude<QimenLayer, 'spirit'>;
@@ -57,8 +56,9 @@ const LENS_LAYERS_WITH_SPIRITS: readonly QimenLayer[] = ['heaven', 'earth', 'pal
  * trigram it is identified with, 勾陳 and 朱雀 from its edition's note;
  * `huaqi` is the 秘笈大全's 九神主論章, which parts from it at 值符 and 螣蛇.
  */
-// 太常, the ninth spirit of `spiritRing: nine`, has no phase in either text, and
-// a lens that phases the spirits leaves it out rather than give it one.
+// 太常, the ninth spirit of `spiritRing: nine`, has no phase of its own: the
+// 秘笈大全 gives it 「五行之化氣」, the phase of what it meets, and the 奇門秘訣
+// does not name it. A lens that phases the spirits leaves it out rather than give it one.
 export const SPIRIT_PHASES: Record<'branch' | 'huaqi', Record<Exclude<SpiritId, 'taichang'>, Element>> = {
   branch: {
     zhifu: 'tu',

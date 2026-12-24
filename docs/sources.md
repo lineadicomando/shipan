@@ -2277,6 +2277,25 @@ The simplified transcription on the shelf has one more paragraph,
 「乙木到坤、丙丁火到乾，皆為入墓」 followed by 丁 in 艮; it was not found on the
 leaves of 卷十一 read for this, so it stays a location and not a reading.
 
+**The 歌's own line on the tombs has three recensions, and they part on the
+palaces.** Read on the plate 2026-12-24
+(`texts/qimen/tongzong-ge/`, `texts/qimen/miji-juan1/`):
+
+| Printed in | The line | 乙 | 丙 | 丁 |
+|---|---|---|---|---|
+| 《統宗》卷一 奇門秘訣總賦, 故宮 series p. 8 and 遁甲集成 第六冊 p. 2816 | 「乙日那堪見未時，丙丁入火火墓戌…更嫌六乙來臨二，丙丁臨六亦如之」 | 二 | 六 | 六 |
+| 《秘笈大全》卷一 煙波釣叟歌, 省思堂 p. 33 | 「甲日那堪見未宮，丙奇屬火火墓戌…更兼乙奇來臨六，丁奇臨八亦同論」 | 六 | 戌 | 八 |
+| 奇門總括, 《御定奇門大全》's 景祐秘纂, sheets 53–55, transcribed 2026-10-24 | 「甲日那堪見未宮，丙奇屬火火墓戌…更兼天乙来臨二，月奇臨六亦同論」 | 二, printed 天乙 | 六 | not named |
+
+So the 統宗 divides on 丁 inside 卷一, 乾 in the 歌 and 艮 in the 四十格, as
+its 卷十一 divides on 乙; and the 秘笈大全 has 乙 in 乾 and 丁 in 艮 in 卷一
+as in the verse of 卷十五. Two of the three put 甲 and not 乙 at 未 in the
+half-line before, which is wood's tomb said of the day. The 統宗 stays the holder of `dingTomb: gen` and `yiTomb: kun` by
+the 四十格, which is a table stating the cells and not a verse in passing, and
+is not named for the other values. **No rung moves**: a verse that three
+prints alter at this very line is one text in three states, and what it
+shows is that the cell was already in dispute among its editors.
+
 **六儀擊刑 is the six of `STRIKE`, stated by the hour and by the palace at
 once.** P. 429, with its glosses in small characters: 「洪曰：六儀擊刑者，謂
 甲子直符時加卯，甲戌直符時加未，甲申直符時加寅，甲午直符時加午，甲辰直符時
@@ -2804,7 +2823,9 @@ sixty boards four to a block, 陽一 to 陽九 in 卷十四–二十二 and 陰�
 卷二十三–三十一. Each board is drawn south up. A palace gives the heaven
 stem, star and spirit on one line, the gate in large type, a 使 beside the
 直使, and the earth plate under it. The gates are nine, 「中」 among them: 卷一's
-八門五行 lists 「休死傷杜中開驚生景」, the 中 「寄 陽死 陰生」. The spirits are
+八門五行 lists 「休死傷杜中開驚生景」, the 中 「寄 陽死 陰生」: 坤's gate under
+yang and 艮's under yin, the division `centreLodging: dun` makes, said of a
+gate's phase in a work whose boards lodge nothing. The spirits are
 nine, 值符 騰蛇 太陰 六合 勾陳 太常 朱雀 九地 九天, and 卷一 notes that 白虎 and
 元武 stand for 勾陳 and 朱雀 「夏至後陰遁逆佈」. Every 陰 board prints 白 and 元
 in those two seats, and no 陽 board does.
@@ -4502,8 +4523,8 @@ woodblock, pp. 104–106 of `qimen-dunjia-miji-daquan-shengsitang.pdf` at
 It parts from `branch` at two spirits and agrees on eight: 值符 is fire, not
 earth, and 螣蛇 earth, not fire. The ninth, 太常, 「五行之化氣也…遇火則從火，
 遇金則從金」, takes the phase of whatever it meets; it belongs to the nine
-spirits of the flying line, which this engine does not lay, so nothing here
-reads it. The simplified transcription on the shelf
+spirits of the flying line, which `spiritRing: nine` lays, and a lens that
+phases the spirits leaves it out, having no phase to give it. The simplified transcription on the shelf
 (`qimen-dunjia-miji-daquan-jianti.txt`) orders the chapter differently and
 agrees on every phase.
 
@@ -4514,7 +4535,25 @@ otherwise; 《奇門遁甲統宗》 says of 螣蛇 only 「禀南方之火」, a
 《神奇之門》 gives 值符 earth and 螣蛇 fire in prose. None of the three moves a
 rung until it is read on the plate.
 
-Last checked 2026-10-25.
+**太常 has no phase of its own in the table either, and the table is one text
+in two prints.** Read on the plate 2026-12-24. The 秘笈大全 gives the nine
+phases a second time, in 卷一, leaf 十二 (省思堂 p. 43, `texts/qimen/miji-juan1/`),
+under 「九神」:
+
+> 值符火　螣蛇土　太陰金　六合木　勾陳土　太常五行化煞　朱雀火　九地土　九天金陽遁順行
+> 值螣陰六白虎金常元武水地天陰遁逆布
+
+That is `huaqi` spirit for spirit, so the work's list and its chapter agree.
+《奇門旨歸》卷一, leaf 五 (PDF 18, series p. 520), prints the same list under
+「九神五行」, second line and abbreviations included, 「値螣陰六白虎金常元武水
+地天」, and departs from it in one phase: 太陰 is 水, clear on the plate, where
+the 秘笈大全 has 金 in both its places. Both give 太常 no phase: 「五行化煞」 in
+the one, 「五行化炁」 in the other, which is the reading the chapter's 「五行之
+化氣」 supports. **The 旨歸 is a second copy of the list and not a second
+witness**: it settles 炁 and moves no rung. Its 水 stands alone against the
+work it copies, so it is recorded here and is neither a value nor a holder.
+
+Last checked 2026-12-24.
 
 ### Transmitted, not derived
 

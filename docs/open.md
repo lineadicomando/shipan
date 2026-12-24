@@ -33,6 +33,10 @@ a work already held is not a witness.
 
 ## Held on the user's word
 
+**Every decision the shelf's readings raise waits until those readings are
+finished** (2026-12-24), and is then put again with a reasoned proposal. The
+readings go on meanwhile and record what they find.
+
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,
   being 7 of the 19 seats `liurenLens` presses.
