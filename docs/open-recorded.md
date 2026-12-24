@@ -57,6 +57,12 @@ of [`docs/open.md`](open.md), and held to the code with it by
     the 日家's order by 徐昂's 按. Waits on the user's word, and on a text saying
     whether the round restarts at each 甲子 month (`docs/sources.md` § "The gate
     of three months, which 徐昂 works out").
+  - **The day's 休門 started from six palaces**, one to each four terms, 坎 兌
+    巽 from 冬至 and 離 震 乾 from 夏至, always forward: the 大八門逐日出行訣,
+    whole in two copies of one text. It moves the gates and not the stars, so
+    it is no value of `dayDun`. Waits on the user's word (`docs/sources.md`
+    § "The 定局, read on the plate, and the table parting from its own
+    source").
   - **The board of a day** wants a prompt of its own, the scan and the 年命.
 - **六壬.** A general related to the day by its own phase, the 家's that
   《六壬大全》卷二 gives it, read on 2026-10-30: the same juan's 總論 takes the

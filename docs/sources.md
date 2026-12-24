@@ -6308,15 +6308,35 @@ all year under it and runs only the stars back. The same work's next piece
 does divide the year, and differently from everybody:
 
 **大八門逐日出行訣, pp. 372–373, recorded and not computed.** Six verses, one to
-each four terms from 冬至, each naming the palace of the eight groups of days:
-冬至 from 坎, 雨水 from 兌, 穀雨 from 巽, 夏至 from 離, 處暑 from 震, 霜降 from
-乾. Its own note works two of them — 「冬至四氣，首云戊壬子居坎，乃休門在坎也…
-三日換一門，五日換一奇」 and 「夏至四氣，甲子乙丑丙寅…仍是休門在離」 — and the
-夏至 verse then goes on 「丁辛乙卯北居，戊庚甲馬在坤期」, 離 · 坎 · 坤 · 震,
-which is forward from 離 where the table runs back from it. A third reading of
-the gates' year, in the work the first comes from. It would be a third value
-of `dayDun`, or a parameter of its own, once all six verses are read character
-by character; they were read for their starts.
+each four terms, each naming the palace 休門 stands in on eight groups of days.
+Read whole on 2026-12-24 in two copies: here, in the typeset edition, and as
+八門總訣逐日出行用 in the 《遁甲集成》 第三冊, series pp. 1218–1221 (PDF 102–103),
+a hand copy headed 「三日換一門，五日換一奇，以休門為主，其開生在其中」. The eight
+groups are the three-day runs of the sixty, 甲子, 丁卯, 庚午 and on, taken up
+again at 戊子 and 壬子.
+
+| from | 甲子 | 丁卯 | 庚午 | 癸酉 | 丙子 | 己卯 | 壬午 | 乙酉 |
+|---|---|---|---|---|---|---|---|---|
+| 冬至 | 坎 | 坤 | 震 | 巽 | 乾 | 兌 | 艮 | 離 |
+| 雨水 | 兌 | 艮 | 離 | 坎 | 坤 | 震 | 巽 | 乾 |
+| 穀雨 | 巽 | 乾 | 兌 | 艮 | 離 | 坎 | 坤 | 震 |
+| 夏至 | 離 | 坎 | 坤 | 震 | 巽 | 乾 | 兌 | 艮 |
+| 處暑 | 震 | 巽 | 乾 | 兌 | 艮 | 離 | 坎 | 坤 |
+| 霜降 | 乾 | 兌 | 艮 | 離 | 坎 | 坤 | 震 | 巽 |
+
+**All six run forward through the eight palaces, in both halves of the
+year**, and only the palace they start from moves: 1, 7, 4 from 冬至 and 9, 3,
+6 from 夏至, the last three marked 陰遁 in the hand copy and still counted
+forward. The copies part on one palace: the hand copy ends 穀雨 on 兌, which
+its verse has already used, and the typeset one on 震, which the series asks.
+Both work the same two cases, 休門 at 坎 after 冬至 and at 離 after 夏至.
+
+So the first row is the 定局's, and the other five are a rule of their own:
+neither `dayDun` as declared, which turns or keeps the direction and starts
+from two palaces at most, nor anything the table does. The verses place 休門
+and say nothing of how the seven behind it stand. Two copies settle the text
+and make one witness. Whether it becomes a value is the user's word, and it
+would be the start of the gates alone, since no verse speaks of the stars.
 
 **每日出行八門捷訣, p. 374**, is a fourth piece — 「甲乾丙辰戊子風，庚震壬坎起
 休門…此是居處真休門，每宮三日順排輪」 — keyed to stems rather than to the
