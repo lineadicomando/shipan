@@ -150,6 +150,7 @@ phase.
 | 115 | [the generals' direction, the hidden stem and the yin stages](115-generals-hidden-stems-yin-stages.md) | done — the direction of the twelve generals held by two texts and 117 printed boards; the 遁干 has two rules, named together, and the engine lays the 旬遁; the backward stages of a yin stem are the 三命通會's and 沈孝瞻's and 任鐵樵 denies them; three rows and a sentence of the prompt; 0.57.1 |
 | 116 | [the yin stages by 任鐵樵](116-the-yin-stages-by-ren-tieqiao.md) | done — `bazi.yinStages`: `yinni`, the default, and `tongsheng`, a yin stem at the twelve stages of its yang partner; 0.58.0 |
 | 117 | [the texts that were missing](117-the-texts-that-were-missing.md) | done — the bought works shelved, four read: 《太乙淘金歌》 lays the default's board, 《太乙遁局》 settles the anchor of the day count, 《景祐六壬神定經》 holds the general by the Sun's lodge, 《星平大成》 the day at midnight |
+| 118 | [the Sun by its lodge, and the board of a day](118-the-sun-by-its-lodge-and-the-board-of-a-day.md) | done — `yuejiang: true` on 《景祐六壬神定經》, `ji: riji` on 《太乙遁局》 and the 《統宗》, `epoch: taojin` withdrawn, a second holder for `dayBoundary: midnight`; 0.59.0 |
 
 ## The rest of the record
 

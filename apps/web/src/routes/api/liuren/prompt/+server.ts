@@ -1,9 +1,11 @@
 import {
   liurenBoard,
+  liurenRequest,
   liurenReadingPrompt,
 } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import {
+  ephemerisContext,
   laidAt,
   momentIsFixed,
   pageAddress,
@@ -42,10 +44,7 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
 
     const options = readLiurenOptions(url.searchParams);
 
-    const board = liurenBoard(
-      { term: moment.solarTerm.term, day: moment.pillars.day, hour: moment.hourBranch },
-      options,
-    );
+    const board = liurenBoard(liurenRequest(moment, options, ephemerisContext()), options);
 
     setHeaders({
       'cache-control': momentIsFixed(url.searchParams) ? 'private, max-age=86400' : 'no-store',

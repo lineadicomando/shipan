@@ -98,6 +98,35 @@ describe('GET /api/taiyi', () => {
     expect(answer.taiyi.guest.count).toBe(25);
   });
 
+  it('lays the board of a day under its own register, and keeps it private', async () => {
+    const { status, body, headers } = await call(taiyi, 'taiyi.ji=riji&date=1561-06-23');
+    expect(status).toBe(200);
+    expect(body).toMatchObject({
+      taiyi: { date: '1561-06-23', day: { hanzi: '庚寅' }, dun: 'yin', ju: 27, host: { count: 29 } },
+    });
+    // It holds nobody's place, and a date is still what a birth is.
+    expect(headers['cache-control']).toBe('private, max-age=86400');
+    for (const surface of [taiyiText, taiyiPlate]) {
+      const answer = await call(surface, 'taiyi.ji=riji&date=1561-06-23&lang=en');
+      expect(answer.headers['cache-control']).toBe('private, max-age=86400');
+      expect(answer.text).toContain('1561-06-23');
+    }
+    const { headers: ofToday } = await call(taiyi, 'taiyi.ji=riji');
+    expect(ofToday['cache-control']).toBe('no-store');
+  });
+
+  it('refuses a year for the board of a day, and a prompt for it', async () => {
+    expect(await call(taiyi, 'taiyi.ji=riji&year=2026')).toMatchObject({
+      status: 400,
+      body: { code: 'REGISTER_WANTS_DATE' },
+    });
+    expect(await call(taiyiPrompt, 'taiyi.ji=riji&date=2026-12-24')).toMatchObject({
+      status: 501,
+      body: { code: 'OPTION_NOT_IMPLEMENTED' },
+    });
+    expect((await call(taiyi, 'taiyi.ji=yueji')).status).toBe(501);
+  });
+
   it('is the one board here that may be cached in public', async () => {
     // Every other endpoint is a pure function of its URL too, and every other
     // one is `private`, because the key of a shared cache would hold somebody's

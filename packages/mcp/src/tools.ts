@@ -33,6 +33,7 @@ import {
   formatTaiyi,
   formatWarnings,
   liurenBoard,
+  liurenRequest,
   liurenLabels,
   lunarDate,
   matchRuns,
@@ -42,10 +43,14 @@ import {
   solarTermsOfYear,
   systemTimezone,
   taiyiBoard,
+  taiyiDateAt,
+  taiyiDayBoard,
   type LiurenOptions,
   type QizhengOptions,
   type ZiweiOptions,
   type ScanCriteria,
+  ChartError,
+  julianDayFromMillis,
 } from '@shipan/core';
 import { searchLocations } from '@shipan/geo';
 import type { MessageKey } from '@shipan/i18n';
@@ -351,6 +356,12 @@ export function registerComputeLiuren(server: McpServer, context: ToolContext): 
         date: dateSchema,
         time: timeSchema,
         ...placeSchema,
+        yuejiang: z
+          .enum(['zhongqi', 'true'])
+          .optional()
+          .describe(
+            'When the general of the month 月將 changes. Default zhongqi: at each 中氣. true is the 景祐六壬神定經\'s: when the Sun enters the next stretch of the lodges, counted on the equator from the stars themselves. Precession has parted the two, so today the second is from two weeks to three and a half weeks later, and a board laid in between turns its heaven plate one branch differently, with other lessons and transmissions.',
+          ),
         guiren: z
           .enum(['chou', 'wei'])
           .optional()
@@ -383,14 +394,12 @@ export function registerComputeLiuren(server: McpServer, context: ToolContext): 
       try {
         const { moment, label } = resolveInput(args, context);
         const options: LiurenOptions = { ...DEFAULT_LIUREN_OPTIONS };
+        if (args.yuejiang) options.yuejiang = args.yuejiang;
         if (args.guiren) options.guiren = args.guiren;
         if (args.shehai) options.shehai = args.shehai;
         if (args.shehai_from) options.shehaiFrom = args.shehai_from;
 
-        const board = liurenBoard(
-          { term: moment.solarTerm.term, day: moment.pillars.day, hour: moment.hourBranch },
-          options,
-        );
+        const board = liurenBoard(liurenRequest(moment, options, ephemerisOf(context)), options);
 
         return ok(
           [
@@ -650,11 +659,11 @@ export function registerComputeZiwei(server: McpServer, context: ToolContext): v
   );
 }
 
-export function registerComputeTaiyi(server: McpServer): void {
+export function registerComputeTaiyi(server: McpServer, context: ToolContext): void {
   server.registerTool(
     'compute_taiyi',
     {
-      title: 'Lay the 太乙 board of a year',
+      title: 'Lay the 太乙 board of a year or of a day',
       description:
         'Lays the 太乙神數 board of a year in the 歲計, the register of the year, from ' +
         '《太乙金鏡式經》 (王希明, 唐, c. 730). It places 太乙 itself, which walks eight ' +
@@ -666,9 +675,9 @@ export function registerComputeTaiyi(server: McpServer): void {
         '格 對 — each with the fortune that chapter gives it, and 杜, the word the 《太乙數統宗大全》 ' +
         'writes where both generals of one party stand in the centre, which comes with no ' +
         'fortune because that work gives it none. ' +
-        'The input is a year and nothing else: no place, no hour, nobody’s birth. This board ' +
-        'is 太乙主天 and its subject is the year the world is standing in, which is why it is ' +
-        'the one board here that holds nobody’s data. ' +
+        'The input is a year and nothing else, or under ji riji a date and nothing else: no ' +
+        'place, no hour, nobody’s birth. This board is 太乙主天 and its subject is the year or ' +
+        'the day the world is standing in, never a person. ' +
         'Three things to state when reporting it. **The nine palaces are not numbered as a Qi ' +
         'Men chart numbers them**: 卷二 says 九宮皆差一位, so 一宮 is the north-west here ' +
         'and the north there, and every number is one seat off the 洛書. **It never says who ' +
@@ -686,11 +695,24 @@ export function registerComputeTaiyi(server: McpServer): void {
         'The received readings of this board are dynastic — which state falls, which year an ' +
         'army breaks — and are not here. It names positions and numbers and stops.',
       inputSchema: {
+        ji: z
+          .enum(['nianji', 'riji'])
+          .optional()
+          .describe(
+            'Which register the board is laid in. Default nianji, 歲計, the board of a year: pass year. riji, 日計, is the board of a day: pass date and no year. It counts one arrangement a day from the days the Taiyi Tongzong and the Taiyi Dunju date, reads the yin table from the day after the summer solstice and the yang table from the day after the winter one, and carries 太乙, the two eyes, the three counts and their generals and the conditions. The gate, the 三基, the 五福 and the 大遊 are the year\'s alone, so do not supply them for a day.',
+          ),
+        date: z
+          .string()
+          .optional()
+          .describe(
+            'Under ji riji only: the day, YYYY-MM-DD. Omit it for today, which is taken on the 120°E meridian the calendar is reckoned on; the answer says which date was laid.',
+          ),
         year: z
           .number()
           .int()
+          .optional()
           .describe(
-            'The year the board is laid on, counted from 立春 as the pillars are unless ' +
+            'Under ji nianji, and needed there: the year the board is laid on, counted from 立春 as the pillars are unless ' +
               'taiyi_year_boundary says otherwise. Astronomical numbering, so 1 BCE is 0.',
           ),
         taiyi_year_boundary: z
@@ -728,8 +750,13 @@ export function registerComputeTaiyi(server: McpServer): void {
         if (args.ge_host) options.geHost = args.ge_host;
         if (args.wenchang_taiyi) options.wenchangTaiyi = args.wenchang_taiyi;
         if (args.dayou_eye) options.dayouEye = args.dayou_eye;
-        const board = taiyiBoard({ year: args.year }, options);
-        return ok(formatTaiyi(board, t));
+        if (args.ji) options.ji = args.ji;
+        if (options.ji === 'riji' && args.year === undefined) {
+          const date = args.date ?? taiyiDateAt(julianDayFromMillis(Date.now()));
+          return ok(formatTaiyi(taiyiDayBoard({ date }, options, ephemerisOf(context)), t));
+        }
+        if (args.year === undefined) throw new ChartError('YEAR_NEEDED');
+        return ok(formatTaiyi(taiyiBoard({ year: args.year }, options), t));
       } catch (error) {
         return fail(describeError(error, t));
       }
@@ -967,6 +994,12 @@ export function registerDrawLiuren(server: McpServer, context: ToolContext): voi
         date: dateSchema,
         time: timeSchema,
         ...placeSchema,
+        yuejiang: z
+          .enum(['zhongqi', 'true'])
+          .optional()
+          .describe(
+            'When the general of the month 月將 changes. Default zhongqi: at each 中氣. true is the 景祐六壬神定經\'s: when the Sun enters the next stretch of the lodges, counted on the equator from the stars themselves. Precession has parted the two, so today the second is from two weeks to three and a half weeks later, and a board laid in between turns its heaven plate one branch differently, with other lessons and transmissions.',
+          ),
         guiren: z.enum(['chou', 'wei']).optional().describe('Which verse seats the 貴人.'),
         shehai: z.enum(['palace', 'depth']).optional().describe('Which comes first in 涉害.'),
         shehai_from: z
@@ -983,14 +1016,12 @@ export function registerDrawLiuren(server: McpServer, context: ToolContext): voi
       try {
         const { moment } = resolveInput(args, context);
         const options: LiurenOptions = { ...DEFAULT_LIUREN_OPTIONS };
+        if (args.yuejiang) options.yuejiang = args.yuejiang;
         if (args.guiren) options.guiren = args.guiren;
         if (args.shehai) options.shehai = args.shehai;
         if (args.shehai_from) options.shehaiFrom = args.shehai_from;
 
-        const board = liurenBoard(
-          { term: moment.solarTerm.term, day: moment.pillars.day, hour: moment.hourBranch },
-          options,
-        );
+        const board = liurenBoard(liurenRequest(moment, options, ephemerisOf(context)), options);
 
         return ok(
           renderLiurenSvg(board, {

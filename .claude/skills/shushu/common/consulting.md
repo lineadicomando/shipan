@@ -30,7 +30,7 @@ discipline files say more; neither is «more accurate».
 
 - MCP tools: `search_location` for a place, then `compute_qimen_chart`,
   `compute_liuren`, `compute_bazi`, `compute_ziwei`, `compute_qizheng`,
-  `compute_taiyi` (a year and nothing else), `lunar_date`, `solar_terms`,
+  `compute_taiyi` (a year, or a date for the board of a day), `lunar_date`, `solar_terms`,
   `scan_moments` to choose a time, `draw_*` only after a compute call.
 - CLI in the repository: `npm run cli -w @shipan/core -- <board> --help`, or
   `node packages/core/dist/cli.js` after `npm run build`.

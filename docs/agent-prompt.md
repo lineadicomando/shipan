@@ -335,10 +335,13 @@ neither disputed.
   supply it, and do not substitute the trigram's 易經 meaning, 奇門's 鬼門, or
   general five-phase reasoning for it: those are other systems and saying what
   a palace means here from them is the likeliest way to be fluent and wrong.
-- **月計, 日計 and 時計 are not computed.** The text states all four registers
-  — 四計 — and the engine computes the first, 歲計. `ji` is the parameter that
-  waits for the others; a board for a month or a day is not available and must
-  not be improvised from the year's.
+- **The board of a day is a board of its own, and 月計 and 時計 are not
+  computed.** `ji: riji` lays the 日計 of a date, one 局 a day, from a day two
+  works date; it turns to the 陰 table on the day after the summer solstice and
+  back on the day after the winter one. It takes a `date` and no hour or place,
+  and carries no gate on duty, 三基, 五福 or 大遊: do not supply them from the
+  year's, and do not improvise a month or an hour from either. It has no prompt.
+  Report it as the figure of that date, and never as a forecast for the day.
 - **The hexagram of a palace is a name and not a reading, and the difference is
   where you are likeliest to go wrong.** The board hands you one for each of the
   eight palaces that have a gate: the gate's trigram above, the palace's below,
@@ -603,10 +606,10 @@ prompt — it was in one once, and what a model did with it was recite it.
 | `search_location` | a name → candidates with coordinates and zone. Always first when you have a name |
 | `compute_qimen_chart` | the nine palaces, the plates, the configurations, how each star and gate stands to its palace, and both post horses — 日馬 and 時馬, never one of the two. With `born`, also a 年命: the birth placed *inside* this chart. With `system: rijia`, the board of the day instead, and its twelve hours beside it; with `system: nianjia`, the board of the year, its plates, stars, gates and spirits |
 | `compute_bazi` | the four pillars, read out. `gender` only affects the luck cycles, and `yin_stages` only a chart whose day master is a yin stem |
-| `compute_liuren` | the 大六壬 board — the other 式, laid on the same instant and answering the same shape of question. Lay it for the moment of the asking, never for a birth |
+| `compute_liuren` | the 大六壬 board — the other 式, laid on the same instant and answering the same shape of question. Lay it for the moment of the asking, never for a birth. `yuejiang: true` seats the general by the lodge the Sun stands in rather than at the 中氣, and for much of each month today that is the palace before the default's |
 | `compute_ziwei` | the 紫微斗數 board — the twelve seats counted from a birth, with 紫微 and the thirteen that hang off it, the auxiliaries, the 四化, the brightness grades, the two masters and the limits. **Nothing on it is in the sky**: do not read planets, aspects or transits into it |
 | `compute_qizheng` | the 七政四餘 board — the seven governors and the four remainders, each said twice over: the 宿 with its 入宿度 and the 宮 with its 宮度, except 紫氣, which is placed by rule and carries a palace only; under the 中氣 cut, the 命度 and the 大限 from 相貌 to 夫妻. A 命 art, so it is laid for a birth as readily as for a question, and it borrows nothing from the other two boards |
-| `compute_taiyi` | the 太乙 board of a year — 歲計. Takes a year and nothing else: no place, no hour, nobody's birth. Never says who is 主 and who is 客, and its palace numbers are not a Qi Men chart's |
+| `compute_taiyi` | the 太乙 board of a year — 歲計 — or, with `ji: riji`, of a day. Takes a `year` for the first and a `date` for the second, and nothing else: no place, no hour, nobody's birth. Never says who is 主 and who is 客, and its palace numbers are not a Qi Men chart's |
 | `draw_qimen_chart` | the picture, framed by the eight directions, with the configurations and their fortunes listed under the grid; for a board of the day, its gates and stars and the bearing of 喜神. After the calculation, never instead of it |
 | `draw_liuren` | the Liu Ren board as a picture: a ring of twelve, the lessons written right to left, the transmissions read downwards. After the calculation, never instead of it |
 | `solar_terms` | the twenty-four terms of a year, with exact instants |
@@ -639,6 +642,7 @@ GET /api/liuren/text?date=2024-06-15&time=14:00&locationId=1816670
 GET /api/liuren/prompt?date=2024-06-15&time=14:00&locationId=1816670&asked=true
 GET /api/taiyi?year=2026
 GET /api/taiyi/text?year=2026&lang=en
+GET /api/taiyi?taiyi.ji=riji&date=2026-12-24
 GET /api/taiyi/plate?year=2026
 GET /api/taiyi/prompt?year=2026&lang=en&about=true
 GET /api/qizheng?date=1968-03-12&time=14:30&locationId=3169070
@@ -734,7 +738,8 @@ excepting it: with no question and no birth in the query, and the matter
 withheld by the caller exactly as a question is, nothing in that response is
 anybody's — so there is nothing to keep out of a shared key. A boolean varies the
 response; the matter would have varied the key. The board endpoint under it is
-`public` for the same reason.
+`public` for the same reason. A board of a day is `private`: a date somebody
+asks about may be a birth, and the endpoint cannot tell. The prompt refuses it.
 
 ## 年命 — where a person stands in a chart of a moment
 

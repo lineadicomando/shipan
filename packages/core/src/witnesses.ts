@@ -101,6 +101,21 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '太乙淘金歌', pinyin: 'tàiyǐtáojīngē' },
   },
+  /** 《太乙遁局》, a Ming manuscript that dates a day's 局 and draws a page for each of the 144. */
+  dunju: {
+    kind: 'transmitted',
+    name: { hanzi: '太乙遁局', pinyin: 'tàiyǐdùnjú' },
+  },
+  /** 《景祐六壬神定經》, compiled under 仁宗, which seats the 月將 by the Sun's lodge. */
+  shendingjing: {
+    kind: 'transmitted',
+    name: { hanzi: '景祐六壬神定經', pinyin: 'jǐngyòuliùrénshéndìngjīng' },
+  },
+  /** 沈義方's 《星平大成》, whose 例 turns the day at 子正. */
+  xingpingdacheng: {
+    kind: 'transmitted',
+    name: { hanzi: '星平大成', pinyin: 'xīngpíngdàchéng' },
+  },
   /** 《新鍥纂集紫微斗數捷覽》, the Ming print that works the 大限 from the 命宮. */
   jielan: {
     kind: 'transmitted',

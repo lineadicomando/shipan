@@ -21,7 +21,8 @@ import type { LiurenBoard } from './liuren.js';
 import type { Nianming } from './nianming.js';
 import type { Moment } from './pillars.js';
 import type { QizhengBoard } from './qizheng.js';
-import type { TaiyiBoard } from './taiyi.js';
+import { ChartError } from './errors.js';
+import type { TaiyiBoard, TaiyiDayBoard, TaiyiOptions } from './taiyi.js';
 import type { ZiweiBoard } from './ziwei/index.js';
 
 /**
@@ -435,7 +436,7 @@ export function qizhengTranscript(
  * but an instruction governing how every position below is read.
  */
 export function taiyiTranscript(
-  board: TaiyiBoard,
+  board: TaiyiBoard | TaiyiDayBoard,
   t: Translator,
   extra: { source?: string } = {},
 ): string {
@@ -443,6 +444,23 @@ export function taiyiTranscript(
     formatTaiyi(board, t),
     ...(extra.source ? ['', `  ${t('prompt.source', { url: extra.source })}`] : []),
   ].join('\n');
+}
+
+/**
+ * Refuses a prompt for a register it is not written for.
+ *
+ * `taiyiReadingPrompt` tells a model that the subject is a year and reads the
+ * circuits only a year's board has. The board of a day is laid, printed, drawn
+ * and copied, and a prompt for it is not written: `docs/refusals.md` § "A board
+ * of the day, anywhere but on its own page".
+ */
+export function requirePromptRegister(options: Pick<TaiyiOptions, 'ji'>): void {
+  if (options.ji === 'nianji') return;
+  throw new ChartError('OPTION_NOT_IMPLEMENTED', {
+    option: 'ji',
+    value: options.ji,
+    implemented: 'nianji',
+  });
 }
 
 /**

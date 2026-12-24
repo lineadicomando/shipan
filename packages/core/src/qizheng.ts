@@ -282,7 +282,7 @@ export const CI: readonly Ci[] = (
  * 1752 by moving the two distances. See `data/sefstars.txt`, which carries
  * the stars and the same note, and the test that walks the ring.
  */
-const DETERMINATIVE_STARS: Record<LodgeId, string> = {
+export const DETERMINATIVE_STARS: Record<LodgeId, string> = {
   jiao: 'alVir', kang: 'kaVir', di: 'al-2Lib', fang: 'piSco',
   xin: 'siSco', wei3: 'mu-1Sco', ji: 'gaSgr', dou: 'phSgr',
   niu: 'beCap', nv: 'epAqr', xu: 'beAqr', wei1: 'alAqr',

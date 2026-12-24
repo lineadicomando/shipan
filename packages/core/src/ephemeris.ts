@@ -248,6 +248,35 @@ export function starLongitude(
 }
 
 /**
+ * Right ascension of the Sun and of a list of stars at one instant, in degrees.
+ *
+ * On the equator of the date, which is the circle a 赤道宿度 is counted on: the
+ * calendars gave the Sun's lodge there, and near a solstice a 度 of it is not a
+ * 度 of the ecliptic.
+ */
+export function rightAscensions(
+  stars: readonly string[],
+  julianDayUT: number,
+  context: EphemerisContext,
+): { sun: number; stars: number[] } {
+  assertEphemerisRange(julianDayUT);
+  const flags = context.flags | sweph.constants.SEFLG_EQUATORIAL;
+  const read = (name: string, result: { flag: number; error?: string; data: number[] }): number => {
+    if (result.flag < 0 || !Number.isFinite(result.data[0])) {
+      throw new ChartError('EPHEMERIS_FAILURE', {
+        reason: result.error || `no right ascension for ${name}`,
+        julianDay: julianDayUT,
+      });
+    }
+    return normalize360(result.data[0] as number);
+  };
+  return {
+    sun: read('the Sun', sweph.calc_ut(julianDayUT, sweph.constants.SE_SUN, flags)),
+    stars: stars.map((name) => read(name, sweph.fixstar2_ut(`,${name}`, julianDayUT, flags))),
+  };
+}
+
+/**
  * The instant at which the Sun's apparent longitude next crosses `target`,
  * searching forward from `after`.
  *

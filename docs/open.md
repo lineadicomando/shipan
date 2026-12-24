@@ -20,13 +20,10 @@ a work already held is not a witness.
 | `monthYuan: yuejian` | the 局 of each 元 under the 統宗's second month rule, 「甲己加四仲月為上元…亦冬至用陽遁，夏至用陰遁」, which names none; a text working a month board by it |
 | `strengths: star` | which of two arrangements from the star it is — 《金鏡寶鑑》卷之四's, or the 《三元經》's that the 符應經, 紀大奎 and the 探索錄 carry — and whether it reaches past the nine stars |
 | `yuejiang: jieqi` | a text stating it as its own. None found, on the plate or in the extracts |
-| `yuejiang: true` | the user's word: 《景祐六壬神定經》 states it and works a case, by a 三統 table of 宿度 that is not the one `gong: ci` computes. `docs/sources.md`, that work's section |
 | `zhouye: solar` | which limit parts 旦治 from 暮治, sunrise or dawn. 《景祐六壬神定經》 tabulates both by the term and does not say |
 | `xiudu: shixian` | a table with an epoch that can be cited |
 | `minggong: ascendant` | a holder. A second method and not a second reading |
-| `epoch: taojin` | the user's word: read in one manuscript, it is congruent with `jinjing` and would lay the same board, so it is a value to withdraw or a second holder of the default. `docs/sources.md` § "《太乙淘金歌》 and 《太乙遁局》" |
 | `ji: yueji` | the user's word, «wait» (§ "Held on the user's word"); read as a procedure. A board that takes an instant |
-| `ji: riji` | the user's word, «wait» (§ "Held on the user's word"). Its anchor is settled: 《太乙遁局》 dates 局 1 to a 甲子 of 1561, a whole number of 360 days from the 《統宗》's dated note |
 | `ji: shiji` | the user's word, «wait» (§ "Held on the user's word"). The hours run from the epoch and the 盈差 does not reach them; whether a day's hours open at 子初 or 子正 is asked first |
 | `yearBoundary: chunjie` | a holder. The default has none either |
 | `geChong: chong` | the rule as a sentence. 盧央's board for 940 shows it of 始擊; the 《統宗》卷七 states 格 by the facing palace alone, and on its 589 board adds a 格 of the 太歲, p. 69 |
@@ -37,7 +34,9 @@ a work already held is not a witness.
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,
   being 7 of the 19 seats `liurenLens` presses.
-- **太乙's 月計 · 日計 · 時計: wait, all three** (2026-10-11).
+- **太乙's 月計 and 時計: wait** (2026-10-11). The 日計 was lifted on 2026-12-24.
+- **A 日計 kept on the 陽 table all year: recorded, no value** (2026-12-24). One
+  sentence of the 《統宗》, 卷三 p. 30, with no worked case.
 - **囚 and 格 on the dated boards of 卷七: rung 5** (2026-10-14).
 - **The test of a count by its digits: not built** (2026-10-15).
 - **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26).

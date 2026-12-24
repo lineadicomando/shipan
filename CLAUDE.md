@@ -149,7 +149,8 @@ optional: without it the engine falls back to Moshier.
 ### The surfaces → [`docs/architecture.md`](docs/architecture.md)
 
 - **A chart is cacheable `private`, never `public`**: its URL holds somebody's
-  birth. `public` are the solar terms and a 太乙 歲計 board with its prompt.
+  birth. `public` are the solar terms and a 太乙 歲計 board with its prompt; its
+  board of a day is `private`.
 - **An installed copy keeps the site and nothing asked of it.** The service
   worker never touches `/api` and never writes a page back
   (`lib/cacheable.ts`); no notification of any kind.
@@ -198,7 +199,8 @@ optional: without it the engine falls back to Moshier.
   (`genderBelongsToBoard`).
 - **A 命 prompt asks for a reading of the person**: themes titled for a theme
   and never a factor, a method signed as its school's, the 用神 chosen aloud.
-- **Nobody is on a 太乙 board**: its subject is a year, and `--ask` is refused.
+- **Nobody is on a 太乙 board**: its subject is a year, or a date under
+  `ji: riji`, which has no prompt; `--ask` is refused.
   Its palaces are numbered **one seat off the 洛書**, and every surface printing
   it says so.
 - **How sure the numbers are stays in `docs/agent-prompt.md`**, unless it bounds

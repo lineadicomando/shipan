@@ -13,7 +13,7 @@ plate and moves no rung.
   elapsed units from an epoch**: years (歲計 suìjì), months (月計 yuèjì),
   days (日計 rìjì) or hours (時計 shíjì). 《太乙金鏡式經》卷二 sorts them by
   who uses each: 「王者用嵗計，卿士惟月計，師尹惟日計」. The engine lays the
-  歲計 only.
+  歲計 and the 日計.
 - **The question it answers.** It was asked about states and armies: which
   side, 主 zhǔ (host) or 客 kè (guest), the configuration favours, whether to
   move or hold, and what will befall a reign. In the 歲計 nobody is on the
@@ -98,8 +98,8 @@ plate and moves no rung.
 - ☆ **《太乙淘金歌》**, a verse 歌訣. The 國家圖書館 holds a late-Qing or
   Republican manuscript in 2 冊, catalogued 「（唐）王希明輯 （明）丘濬重編」
   (guoxuedashi holding record). It was appended to a 寶鑑 manuscript by 錢曾's
-  time, and the 上海大成書局 《太乙神數》 (1922) reprints it. `epoch: taojin`
-  is named for it and refused. A web transcription is summarised in § 4 and § 8.
+  time, and the 上海大成書局 《太乙神數》 (1922) reprints it. A copy lettered 敦本堂 is ★, its first
+  leaves read 2026-12-24: it holds `epoch: jinjing`. A web transcription is summarised in § 4 and § 8.
 - **《武經總要》後集 卷十九–二十**, 太乙定主客勝負陽局立成 / 陰局立成, 1044, on
   Wikisource. **Not on the shelf, and not in `docs/open.md`.** It is a third 立成
   of all 144 局, three centuries older than the 統宗 and outside the 大典
@@ -145,8 +145,8 @@ Register sections are cited as §. Parameters are `TaiyiOptions` in
    - `chunjie` is refused, with no holder.
 
    kintaiyi cuts at the lunar new year. A program is not a holder.
-2. **積年 jīnián, the count from 上元甲子.** `epoch`, implemented: `jinjing`;
-   refused: `taojin`. Who holds which figure:
+2. **積年 jīnián, the count from 上元甲子.** `epoch`, one value: `jinjing`.
+   Who holds which figure:
    - 金鏡 卷一 gives **1 937 281** at 開元十二年 (724) and **40 801** in the
      same paragraph (anchored on 開元十五年). 卷三 gives **30 001**. All three
      are ≡ 121 (mod 360). § "The epoch".
@@ -156,7 +156,7 @@ Register sections are cited as §. Parameters are `TaiyiOptions` in
      that this count does not return to a 甲子 day at the epoch: 「得氣應三十四萬
      七千八百七十五分，乃戊戌日酉正三刻」. So the 七曜齊元 claim fails
      arithmetically. The board does not care.
-   - 淘金歌 is not held. 盧央 says its figure gives 九宮 where 《南齊書》 has
+   - 淘金歌 ★, in the 敦本堂 copy, opens an 上元 at 1324: 局 1, as the 金鏡. 盧央 says its figure gives 九宮 where 《南齊書》 has
      四宮. Two web figures for it are 10 154 193 (kintaiyi) and 10 153 977 (a
      zhihu article). Either is ≡ 12 (mod 24), four palace-steps off, which is
      consistent with 盧央's 四→九. Its verse opens 「黃帝元年上元頭」
@@ -173,8 +173,8 @@ Register sections are cited as §. Parameters are `TaiyiOptions` in
      elapsed «from 局 1». Its 卷三十一 counts the year in. One work, two
      conventions, one board.
    - 陽局 is the default for the 歲計. 陰局 after 夏至 is for the 時計: the
-     統宗 says so on p. 30, and of the day as well on p. 386. That divergence
-     is recorded, with no parameter.
+     統宗 says so on p. 30, and of the day as well on p. 386. `ji: riji` turns the
+   day too, as 《太乙遁局》 dates it. The divergence is recorded, with no parameter.
 4. **The nine palaces are numbered one seat off the 洛書.** 乾1 離2 艮3 震4
    中5 兌6 坤7 坎8 巽9 (卷二 「九宮皆差一位」, three explanations: 郭璞, 樂產,
    王希明). The 淘金歌 has the same: 「一天二火三為鬼，四木六金坤在七，八水九巽」
@@ -431,12 +431,13 @@ same shape per 局 *(web)*:
 - **Computes:** the 歲計 board of a year, `taiyiBoard({ year }, options)`, on
   the 金鏡's count with the 統宗's additions. MCP `compute_taiyi`; REST
   `/api/taiyi`, `/api/taiyi/text`, `/api/taiyi/plate`, `/api/taiyi/prompt`;
-  CLI `taiyi`. It also exposes `taiyiJu(ju, dun, options)` for the 立成 rows.
+  CLI `taiyi`. And the 日計 board of a date, `taiyiDayBoard({ date }, options,
+  context)`, under `ji: riji`: no gate, 三基, 五福 or 大遊, and no prompt. It also exposes `taiyiJu(ju, dun, options)` for the 立成 rows.
 - **Refuses:**
-  - `ji: yueji / riji / shiji`. These wait by the user's decision of
-    2026-10-11. The 金鏡's constants are corrupt, the 統宗's day anchor is
-    off by a 盈差, and a board of an instant is a second input type.
-  - `epoch: taojin`, `geChong: chong`, `yearBoundary: chunjie`.
+  - `ji: yueji / shiji`. These wait by the user's decision of 2026-10-11. The
+    金鏡's constants are corrupt, and a board of an instant is an input type
+    this art has not.
+  - `geChong: chong`, `yearBoundary: chunjie`.
   - The dynastic and per-palace readings, and the 主/客 assignment
     (`docs/refusals.md`: § "The received readings of 太乙", § "Who is 主 and
     who is 客").
@@ -486,14 +487,13 @@ the shelf.
   (絕陰絕陽, 九宮所主). **On the shelf.**
 - **大遊 順 or 逆.** The 淘金歌 *(web)* walks 七六四三二一九八. The 金鏡 and the
   統宗 walk 順. Settled by the 淘金歌 itself. ☆ **Not held.**
-- **Fetch the 淘金歌's 積年 and procedure** to put flesh on `epoch: taojin`.
-  Candidates: the 國家圖書館 manuscript (2 冊), the 1922 大成書局 《太乙神數》,
-  or a 寶鑑 manuscript carrying the appended juan. ☆ Wanted; none held.
+- **The 淘金歌 past its first leaves.** The 敦本堂 copy is ★ and was read for its
+  上元 alone; the 大遊 above is a question it answers.
 - **The 寶鑑 in twenty juan** (謝路軍/李德潤 facsimile, or the 基本古籍庫 Ming
   manuscript). It answers "one recension?" and gives a second copy of the
   統宗's damaged cells (lunar constants, 天時's seat, 釋提執's broken case).
   **Not on the shelf.**
-- **The 時計 and 日計.** kintaiyi has open code for both on four bases. It is
+- **The 時計.** kintaiyi has open code for it and for the 日計 on four bases. It is
   not a witness, but it is an independent implementation to diff against once
   `ji: shiji` is built, as `lunar-javascript` is for the pillars.
 - **《景祐太乙福應經》** (Song, court): a third lineage for the epoch and the
@@ -535,8 +535,8 @@ None of these is a correction. Each says where a reading would look.
 5. **`epoch: taojin` and 盧央's 元**, *settled 2026-10-23*: the register gives
    the 元 to 盧央, not to the 元法 of 72. Both web figures for the 淘金歌
    (10 154 193 and 10 153 977) differ from the 統宗's by 276 and 60, each
-   ≡ 12 mod 24: four palace-steps, consistent with 四宮 → 九宮. The refusal
-   stands.
+   ≡ 12 mod 24: four palace-steps, consistent with 四宮 → 九宮. Read on
+   the 敦本堂 copy 2026-12-24, neither figure is its own, and the value is gone.
 6. **"The tables' trouble is older than either copy"** (§ "卷三十一"). The
    Wikisource 《武經總要》 立成 *(web)*, parsed against `taiyiJu`, agrees on
    主算 in 139 of 144 rows, 客算 in 126, and 太乙's palace in 140. In **all

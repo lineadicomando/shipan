@@ -1,7 +1,7 @@
 <script lang="ts">
   import Named from './Named.svelte';
   import type { MessageKey, Translator } from '@shipan/i18n';
-  import type { TaiyiBoard, TaiyiFief, TaiyiPalace } from '@shipan/core';
+  import type { TaiyiBoard, TaiyiDayBoard, TaiyiFief, TaiyiPalace } from '@shipan/core';
   import { glyph } from '$lib/glyph';
 
   /**
@@ -28,7 +28,11 @@
    * from `core`: a value import would drag the ephemerides and a native module
    * into the browser bundle.
    */
-  let { board, t }: { board: TaiyiBoard; t: Translator } = $props();
+  let { board, t }: { board: TaiyiBoard | TaiyiDayBoard; t: Translator } = $props();
+
+  /** The board of a day, which has no circuits of years under it. */
+  const ofDay = $derived('date' in board ? board : undefined);
+  const ofYear = $derived('date' in board ? undefined : board);
 
   const sides = $derived([
     { key: 'host', eye: board.wenchang, side: board.host, eyeWord: 'label.taiyi.wenchang', count: 'label.taiyi.hostCount' },
@@ -50,14 +54,25 @@
    * as literals in the markup, that number was one quantity kept in two
    * places, and the copy here could not be wrong in a way any test would see.
    */
-  const bases = $derived<[MessageKey, TaiyiFief][]>([
-    ['label.taiyi.junji', board.sanji.jun],
-    ['label.taiyi.chenji', board.sanji.chen],
-    ['label.taiyi.minji', board.sanji.min],
-  ]);
+  const bases = $derived<[MessageKey, TaiyiFief][]>(
+    ofYear
+      ? [
+          ['label.taiyi.junji', ofYear.sanji.jun],
+          ['label.taiyi.chenji', ofYear.sanji.chen],
+          ['label.taiyi.minji', ofYear.sanji.min],
+        ]
+      : [],
+  );
 </script>
 
 <div class="reading">
+  {#if ofDay}
+    <p class="caption">
+      {ofDay.date} · <span class="glyph">{glyph(ofDay.day)}</span>
+      · {t('cli.field.taiyiDun')}
+      <Named text={t(ofDay.dun === 'yang' ? 'cli.value.taiyiYang' : 'cli.value.taiyiYin')} />
+    </p>
+  {/if}
   <p class="caption">
     {t('label.taiyi.taiyi')}
     <strong>{seat(board.taiyi.palace)}</strong>
@@ -126,7 +141,7 @@
 
   <p class="caption">
     {t('label.taiyi.jishen')} <span class="glyph">{glyph(board.jishen)}</span>
-    · {t('label.taiyi.heshen')} <span class="glyph">{glyph(board.heshen)}</span>
+    · {t(ofDay ? 'label.taiyi.heshenDay' : 'label.taiyi.heshen')} <span class="glyph">{glyph(board.heshen)}</span>
   </p>
 
   {#if board.patterns.length > 0}
@@ -157,40 +172,42 @@
     </div>
   {/if}
 
-  <h2>{t('cli.field.taiyiCircuits')}</h2>
-  <div class="scroller">
-    <table>
-      <tbody>
-        <tr>
-          <th scope="row">{t('label.taiyi.zhishi')}</th>
-          <td>{t(`label.gate.${board.gate.gate.id}` as MessageKey)}
-            <span class="glyph">{glyph(board.gate.gate)}</span></td>
-          <td class="count">{board.gate.year}/30</td>
-        </tr>
-        <tr>
-          <th scope="row">{t('label.taiyi.wufu')}</th>
-          <td>
-            {t(`label.taiyiwufu.${board.wufu.palace.id}` as MessageKey)}
-            <span class="glyph">{glyph(board.wufu.palace)} · {glyph(board.wufu.palace.palace)}</span>
-          </td>
-          <td class="count">{board.wufu.year}/45</td>
-        </tr>
-        <tr>
-          <th scope="row">{t('label.taiyi.dayou')}</th>
-          <td>{seat(board.dayou.station.palace)}
-            <span class="glyph">{glyph(board.dayou.wenchang)}</span></td>
-          <td class="count">{board.dayou.station.year}/36</td>
-        </tr>
-        {#each bases as [word, fief]}
+  {#if ofYear}
+    <h2>{t('cli.field.taiyiCircuits')}</h2>
+    <div class="scroller">
+      <table>
+        <tbody>
           <tr>
-            <th scope="row">{t(word)}</th>
-            <td class="glyph">{glyph(fief.branch)}</td>
-            <td class="count">{fief.year}/{fief.period}</td>
+            <th scope="row">{t('label.taiyi.zhishi')}</th>
+            <td>{t(`label.gate.${ofYear.gate.gate.id}` as MessageKey)}
+              <span class="glyph">{glyph(ofYear.gate.gate)}</span></td>
+            <td class="count">{ofYear.gate.year}/30</td>
           </tr>
-        {/each}
-      </tbody>
-    </table>
-  </div>
+          <tr>
+            <th scope="row">{t('label.taiyi.wufu')}</th>
+            <td>
+              {t(`label.taiyiwufu.${ofYear.wufu.palace.id}` as MessageKey)}
+              <span class="glyph">{glyph(ofYear.wufu.palace)} · {glyph(ofYear.wufu.palace.palace)}</span>
+            </td>
+            <td class="count">{ofYear.wufu.year}/45</td>
+          </tr>
+          <tr>
+            <th scope="row">{t('label.taiyi.dayou')}</th>
+            <td>{seat(ofYear.dayou.station.palace)}
+              <span class="glyph">{glyph(ofYear.dayou.wenchang)}</span></td>
+            <td class="count">{ofYear.dayou.station.year}/36</td>
+          </tr>
+          {#each bases as [word, fief]}
+            <tr>
+              <th scope="row">{t(word)}</th>
+              <td class="glyph">{glyph(fief.branch)}</td>
+              <td class="count">{fief.year}/{fief.period}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  {/if}
 
   <!--
     Said where a reader is counting, and never in a footnote: it answers

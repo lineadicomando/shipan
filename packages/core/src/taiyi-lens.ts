@@ -1,5 +1,5 @@
 import { lensNames, phaseTable, type Lens, type LensThing } from './lens.js';
-import type { TaiyiBoard, TaiyiGod } from './taiyi.js';
+import type { TaiyiBoard, TaiyiDayBoard, TaiyiGod } from './taiyi.js';
 import type { Element } from './types.js';
 
 /**
@@ -63,7 +63,7 @@ export type TaiyiLens = Lens<TaiyiLayer, never>;
 export const rimSeatOf = (god: TaiyiGod): string => (god.seat.kind === 'branch' ? god.seat.branch.id : god.seat.palace.id);
 
 /** What a lens may show on this board: the sixteen gods, and the five relations. */
-export function taiyiLens(board: TaiyiBoard): TaiyiLens {
+export function taiyiLens(board: TaiyiBoard | TaiyiDayBoard): TaiyiLens {
   const things: LensThing<TaiyiLayer>[] = board.gods.map((god) => ({
     seat: rimSeatOf(god),
     layer: 'god',

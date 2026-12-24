@@ -4,11 +4,11 @@
   import { appearance } from '$lib/appearance.svelte';
   import { HeldLens } from '$lib/held-lens.svelte';
   import { taiyiWords } from '$lib/lens-words';
-  import type { TaiyiBoard, TaiyiLens } from '@shipan/core';
+  import type { TaiyiBoard, TaiyiDayBoard, TaiyiLens } from '@shipan/core';
   import LensReading from '$lib/components/LensReading.svelte';
   import LensSide from '$lib/components/LensSide.svelte';
   import { sayFailure } from '$lib/moment';
-  import type { Unit } from '$lib/step';
+  import { step, type Unit } from '$lib/step';
   import InlineBoard from '$lib/components/InlineBoard.svelte';
   import LayerLegend from '$lib/components/LayerLegend.svelte';
   import NameKey from '$lib/components/NameKey.svelte';
@@ -21,8 +21,8 @@
   import TaiyiReading from '$lib/components/TaiyiReading.svelte';
 
   /**
-   * The 太乙 board of a year, which is the only page here with no form to
-   * speak of.
+   * The 太乙 board of a year, or of a day, which is the only page here with no
+   * form to speak of.
    *
    * Every other section asks for an instant and most of them for a place. This
    * board is 太乙主天 and its subject is the year the world is standing in, so
@@ -57,7 +57,12 @@
   let aspect = $state(1360 / 900);
   const t = $derived(data.t);
 
-  const board = $derived(data.result?.taiyi);
+  const board = $derived<TaiyiBoard | TaiyiDayBoard | undefined>(data.result?.taiyi);
+  /** The board of a day, 日計, where that is the register the address names. */
+  const ofDay = $derived(board && 'date' in board ? board : undefined);
+  const ofYear = $derived(board && !('date' in board) ? board : undefined);
+  /** What the select shows: the register asked for, whether or not it was laid. */
+  const register = $derived(data.register === 'riji' ? 'riji' : 'nianji');
   const failure = $derived(data.failure ? sayFailure(t, data.failure) : '');
 
   let busy = $state(false);
@@ -71,7 +76,9 @@
    * repeated back here would ask the other endpoints the same open question
    * and could get a different answer across the boundary.
    */
-  const address = $derived(`year=${board?.year}&lang=${t.locale}`);
+  const address = $derived(
+    `${ofDay ? `taiyi.ji=riji&date=${ofDay.date}` : `year=${ofYear?.year}`}&lang=${t.locale}`,
+  );
   const plate = $derived(`/api/taiyi/plate?${address}&scheme=${appearance.current}&bare=true`);
 
   /**
@@ -101,7 +108,7 @@
   const lens = $derived<TaiyiLens | undefined>(data.result?.lens);
 
   /** How the board's names and seats are said, shared with the consultation. */
-  const words = $derived(taiyiWords(board as TaiyiBoard | undefined, t));
+  const words = $derived(taiyiWords(board, t));
 
   const held = new HeldLens({ lens: () => lens, t: () => t, words: () => words });
 
@@ -112,13 +119,14 @@
    * row, and a back button that has to walk back through every one of them is
    * a back button nobody can use.
    */
-  async function show(year: number | ''): Promise<void> {
+  async function show(to: Record<string, string>): Promise<void> {
     busy = true;
     try {
       // The lens goes with it: it is in the fragment, and a step of the year
       // is a new board looked at the same way.
       const fragment = held.fragment;
-      await goto(`${page.url.pathname}${year === '' ? '' : `?year=${year}`}${fragment ? `#${fragment}` : ''}`, {
+      const query = new URLSearchParams(to).toString();
+      await goto(`${page.url.pathname}${query ? `?${query}` : ''}${fragment ? `#${fragment}` : ''}`, {
         replaceState: true,
         noScroll: true,
         keepFocus: true,
@@ -138,21 +146,33 @@
    */
   function jump(value: string): void {
     const year = Number(value);
-    if (Number.isInteger(year) && year >= 1 && year <= 9999) void show(year);
+    if (Number.isInteger(year) && year >= 1 && year <= 9999) void show({ year: String(year) });
   }
 
-  function moved(_unit: Unit, by: number): void {
+  /** The address of a day's board: the register is said, being no default. */
+  const onDay = (date?: string) => ({ 'taiyi.ji': 'riji', ...(date ? { date } : {}) });
+
+  /** From one register to the other, each opening on the present of its own. */
+  function relay(to: string): void {
+    void show(to === 'riji' ? onDay() : {});
+  }
+
+  function moved(unit: Unit, by: number): void {
+    if (ofDay) {
+      void show(onDay(step({ date: ofDay.date, time: '12:00' }, unit, by).date));
+      return;
+    }
     // Stepped from the board on the page, so there is nothing to step from
     // when the year in the address was refused: the field and the way back to
     // the year being lived are how that gets corrected.
-    if (board === undefined) return;
-    const year = board.year + by;
-    if (year >= 1 && year <= 9999) void show(year);
+    if (ofYear === undefined) return;
+    const year = ofYear.year + by;
+    if (year >= 1 && year <= 9999) void show({ year: String(year) });
   }
 
-  /** The year being lived, which the address says by saying nothing. */
+  /** The year being lived, or today: the address says it by naming neither. */
   function now(): void {
-    void show('');
+    void show(register === 'riji' ? onDay() : {});
   }
 </script>
 
@@ -177,26 +197,58 @@
 -->
 <div class="bar">
   <div class="row">
-    <input
-      type="number"
-      class="year"
-      inputmode="numeric"
-      min="1"
-      max="9999"
-      value={data.asked ?? board?.year ?? ''}
-      aria-label={t('form.year')}
-      disabled={busy}
-      onchange={(event) => jump(event.currentTarget.value)}
-    />
-    <MomentSteps
-      {t}
-      units={['year']}
-      nowTitle="step.now.year"
-      disabled={busy}
-      values={{ year: String(board?.year ?? '') }}
-      onstep={moved}
-      onnow={now}
-    />
+    <span class="field">
+      {#if register === 'riji'}
+        <input
+          type="date"
+          class="day"
+          value={data.asked ?? ofDay?.date ?? ''}
+          aria-label={t('form.jumpDate')}
+          disabled={busy}
+          onchange={(event) => event.currentTarget.value && void show(onDay(event.currentTarget.value))}
+        />
+      {:else}
+        <input
+          type="number"
+          class="year"
+          inputmode="numeric"
+          min="1"
+          max="9999"
+          value={data.asked ?? ofYear?.year ?? ''}
+          aria-label={t('form.year')}
+          disabled={busy}
+          onchange={(event) => jump(event.currentTarget.value)}
+        />
+      {/if}
+      <!-- Which board, beside what it is laid on, as 奇門's bar has it. -->
+      <label class="register">
+        <span>{t('form.taiyi.ji.bar')}</span>
+        <select value={register} disabled={busy} onchange={(event) => relay(event.currentTarget.value)}>
+          <option value="nianji">{t('form.taiyi.ji.bar.nianji')}</option>
+          <option value="riji">{t('form.taiyi.ji.bar.riji')}</option>
+        </select>
+      </label>
+    </span>
+    {#if register === 'riji'}
+      <MomentSteps
+        {t}
+        units={['year', 'month', 'day']}
+        disabled={busy}
+        values={{ year: ofDay?.date.slice(0, -6), month: ofDay?.date.slice(-5, -3), day: ofDay?.date.slice(-2) }}
+        onstep={moved}
+        onnow={now}
+      />
+    {:else}
+      <MomentSteps
+        {t}
+        units={['year']}
+        nowTitle="step.now.year"
+        disabled={busy}
+        values={{ year: String(ofYear?.year ?? '') }}
+        onstep={moved}
+        onnow={now}
+      />
+    {/if}
   </div>
   <!-- The same corner in every section: finding them once is finding them
        everywhere. Only where there is something to take away. -->
@@ -233,7 +285,7 @@
       </div>
       <!-- The key to the names, under the board and outside the column: what
            grows in the column as the lens is used must move nothing under it. -->
-      <div class="under"><NameKey {t} groups={data.result ? taiyiKeyOf(data.result.taiyi, t) : []} inView={held.inView} /></div>
+      <div class="under"><NameKey {t} groups={board ? taiyiKeyOf(board, t) : []} inView={held.inView} /></div>
     </div>
 
     <!-- What the lens draws, said in words, at the page's measure. -->
@@ -241,10 +293,8 @@
 
     <div>
       <TaiyiReading {board} {t} />
-      <!-- Nothing to say today, and the mechanism saying it: 太乙's three
-           parameters have one implemented value apiece, and a board of a year
-           stands on no pillars. It is here so that the day 月計 lands the
-           reader is told which register they are looking at. -->
+      <!-- Which register this is, and whose names the conditions bear. No
+           layers: neither a year nor a date is read into pillars here. -->
       <Schools {t} board="taiyi" options={board.options} laidBy={data.result?.laidBy} />
     </div>
   </div>
@@ -283,6 +333,10 @@
     gap: 0.4rem 1rem;
     flex-wrap: wrap;
   }
+  .field { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 0.8rem; }
+  .register { display: inline-flex; align-items: baseline; gap: 0.4rem; font-size: 0.9rem; }
+  .register select { font-size: 0.9rem; max-width: 100%; }
+  .day { font-size: 0.9rem; padding: 0.15rem 0.35rem; color: var(--ink); }
   /* Dressed as the day is on the chart's bar: a field among text, not a form. */
   .year {
     width: 6rem;

@@ -40,6 +40,9 @@ export const en = {
     '"{value}" for {option} is not implemented. Only {implemented} is, and no other value is substituted for it: a chart cast under the wrong option looks right and is not.',
   'core.error.OPTION_NOT_READ':
     'A {system} board is laid without the option {option}, which belongs to the other family of 奇門 qímén board. It is refused rather than set aside, because a board that had dropped it would look as though it had honoured it.',
+  'core.error.REGISTER_WANTS_DATE':
+    'A {register} board is laid on a day. Give it a date in place of the year.',
+  'core.error.YEAR_NEEDED': 'The board of a year is laid on a year: name one.',
   'core.error.EPHEMERIS_FAILURE': 'Ephemeris calculation failed at Julian Day {julianDay}: {reason}',
   'core.error.EMPTY_INTERVAL': 'The interval from {from} to {to} contains no time: it must end after it begins.',
   'core.error.INTERVAL_TOO_LONG':
@@ -892,6 +895,7 @@ export const en = {
   'label.taiyi.shiji': 'the upper eye, the guest',
   'label.taiyi.jishen': 'the reckoner',
   'label.taiyi.heshen': 'the year’s companion',
+  'label.taiyi.heshenDay': 'the day’s companion',
   'label.taiyi.hostCount': 'the host’s count',
   'label.taiyi.guestCount': 'the guest’s count',
   // 定計目 and 定算: the third eye and the third count, the 太乙數統宗大全's
@@ -1425,9 +1429,9 @@ export const en = {
   'meta.intro.liuren.b':
     'Generate a Liu Ren board here to examine the hidden dynamics of an event, a relationship or a practical question.',
 
-  'meta.title.taiyi': 'Tai Yi Shen Shu — the board of a year',
+  'meta.title.taiyi': 'Tai Yi Shen Shu — the board of a year or a day',
   'meta.description.taiyi':
-    'The Tai Yi Shen Shu board of a year: sixteen gods in nine palaces, with the counts of host and guest. A year is its whole subject — nobody is on it.',
+    'The Tai Yi Shen Shu board of a year or of a day: sixteen gods in nine palaces, with the counts of host and guest. Nobody is on it.',
   // **The seat the palaces are off by leaves this paragraph and does not
   // leave the page.** `CLAUDE.md` has every surface printing this board say
   // that its nine palaces are numbered one seat off the 洛書 — and the
@@ -1677,6 +1681,14 @@ export const en = {
     'for the host’s great general and adjutant as well, as 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn has it',
   'form.taiyi.geHost.note':
     'The first text names one party where it states this condition. A modern study of the second reproduces one of its boards, in which the host’s great general faces 太乙 tàiyǐ and is marked the same way. The two texts are different works, and each is followed here as its own.',
+  'form.taiyi.ji': 'The board is laid on',
+  'form.taiyi.ji.nianji': 'a year, as the 歲計 suìjì',
+  'form.taiyi.ji.riji': 'a day, as the 日計 rìjì: one arrangement a day, in the order 《太乙遁局》 tàiyǐdùnjú counts them',
+  'form.taiyi.ji.note':
+    'The board of a year and the board of a day follow the same rules on two different counts. The board of a day holds 太乙 tàiyǐ, the two eyes, the counts and their generals. The gate on duty, the three bases, 五福 wǔfú and 大遊 dàyóu stay on the board of a year, because the sources date their circuits by the year.',
+  'form.taiyi.ji.bar': 'Board',
+  'form.taiyi.ji.bar.nianji': 'of the year · 歲計 suìjì',
+  'form.taiyi.ji.bar.riji': 'of the day · 日計 rìjì',
   'form.taiyi.yearBoundary': 'The year of this board begins',
   'form.taiyi.yearBoundary.lichun': 'at 立春 lìchūn, where the year of the pillars turns',
   'form.taiyi.yearBoundary.dongzhi':
@@ -2279,7 +2291,7 @@ export const en = {
   'notes.takes.pillars': 'an instant and a place, read according to those two boundaries.',
   'notes.takes.qimen': 'an instant and a place.',
   'notes.takes.liuren': 'an instant and a place.',
-  'notes.takes.taiyi': 'a year, and nothing else: no place, no hour, nobody.',
+  'notes.takes.taiyi': 'a year, or a date for the board of a day: no place, no hour, nobody.',
   'notes.takes.qizheng': 'a birth — an instant and a place.',
   'notes.takes.ziwei':
     'a birth, counted on the lunar calendar, and a sex where it decides the direction a ring is walked in.',
@@ -2293,7 +2305,7 @@ export const en = {
   'notes.does.liuren':
     'Twelve branches turned by the general of the month, the four lessons read off that turn, and three transmissions drawn from the four by nine named rules.',
   'notes.does.taiyi':
-    'The board of a year: sixteen gods in nine palaces, and the counts of host and guest. Nobody is on it.',
+    'The board of a year or of a day: sixteen gods in nine palaces, and the counts of host and guest. Nobody is on it.',
   'notes.does.qizheng':
     'The seven governors and the remainders, placed against the twenty-eight lodges 宿 xiù and the twelve palaces.',
   'notes.does.ziwei':
@@ -3107,6 +3119,12 @@ export const en = {
   // than a person or a matter, which the line has to make unmistakable or a
   // reader picks it expecting a forecast of their own.
   'form.instrument.taiyi': 'How a year stands, for everybody in it',
+  'form.liuren.yuejiang': 'The general of the month (月將 yuèjiàng) changes',
+  'form.liuren.yuejiang.zhongqi': 'at each 中氣 zhōngqì, the solar term in the middle of the month',
+  'form.liuren.yuejiang.true':
+    'when the Sun enters the next stretch of the lodges, as 《景祐六壬神定經》 jǐngyòuliùrénshéndìngjīng counts them',
+  'form.liuren.yuejiang.note':
+    'The 中氣 zhōngqì follow the seasons and the lodges follow the stars, so the two dates move apart over the centuries. Today the Sun enters each stretch of the lodges from two weeks to three and a half weeks after the 中氣 zhōngqì. A board laid between the two dates turns its ring of heaven one branch differently, and its lessons and transmissions change with it.',
   'form.liuren.guiren': 'Which verse seats the noble (貴人 guìrén)',
   'form.liuren.guiren.chou': '甲 jiǎ with 戊 wù and 庚 gēng, at 丑 chǒu and 未 wèi',
   'form.liuren.guiren.wei': '甲 jiǎ apart, at 未 wèi and 丑 chǒu',
@@ -3248,6 +3266,11 @@ export const en = {
     'the lodges begin at their determinative stars, placed at this instant; no table of 宿度 xiùdù and no epoch enters',
 
   'cli.heading.taiyi': 'The Tai Yi board of {year}',
+  'cli.heading.taiyiDay': 'The Tai Yi board of the day {date}',
+  'cli.field.taiyiDay': 'day',
+  'cli.field.taiyiDun': 'half of the year',
+  'cli.value.taiyiYang': 'yang, 陽遁 yángdùn',
+  'cli.value.taiyiYin': 'yin, 陰遁 yīndùn',
   'cli.field.taiyiSui': 'year',
   'cli.field.taiyiJu': 'arrangement',
   'cli.field.taiyiEyes': 'the two eyes',
@@ -3258,8 +3281,11 @@ export const en = {
   'cli.field.taiyiConditions': 'conditions',
   // Two lines every 太乙 board carries, because both are things a reader
   // holding a Qi Men chart beside it will otherwise get wrong in silence.
+  'cli.value.sunLodge': 'the Sun in {lodge}, {du} 度 dù',
   'cli.value.taiyiPalaces':
     'the palaces are numbered as 太乙 tàiyǐ numbers them, one seat from the Luoshu: 一宮 yīgōng is the north-west here and the north in a Qi Men chart',
+  'cli.value.taiyiDayEvidence':
+    'the count of days is checked against the days that 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn and 《太乙遁局》 tàiyǐdùnjú date, and the arrangements against six of the pages the second work draws',
   'cli.value.taiyiEvidence':
     'checked against the tables and worked boards of 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng itself, and against eleven dated positions a dynastic annal records; the one open program that lays this board, kintaiyi, agrees on nearly every cell of those tables, but it copies most of them instead of computing them',
 

@@ -627,8 +627,12 @@ export interface PlateZiweiOptions {
 }
 
 export interface PlateTaiyi {
-  year: number;
-  sui: { hanzi: string };
+  /** The year and its pair, on a board of the year. */
+  year?: number | undefined;
+  sui?: { hanzi: string } | undefined;
+  /** The date and its pair, on a board of the day. */
+  date?: string | undefined;
+  day?: { hanzi: string } | undefined;
   /** 太乙 itself, in one of the eight. It never enters the centre. */
   taiyi: { palace: PlateTaiyiPalace; year: number };
   /** 文昌, the lower eye, which is the host's. */

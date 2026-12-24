@@ -15,6 +15,9 @@ import {
   refuseOtherFamily,
   resolveMoment,
   systemTimezone,
+  taiyiBoard,
+  taiyiDateAt,
+  taiyiDayBoard,
   taiyiYearAt,
   yearsLived,
   zoneMeridian,
@@ -37,6 +40,8 @@ import {
   type StarId,
   type StemId,
   type StrengthId,
+  type TaiyiBoard,
+  type TaiyiDayBoard,
   type TaiyiOptions,
   type BaziOptions,
   type ZiweiOptions,
@@ -134,8 +139,51 @@ export function readTaiyiYear(params: URLSearchParams): { year: number; named: b
   };
 }
 
+/** What a 太乙 address lays, and what a surface owes to its being laid. */
+export interface ReadTaiyi {
+  board: TaiyiBoard | TaiyiDayBoard;
+  /** What the board is a function of, as an address writes it: the year, or the register and the date. */
+  pinned: Record<string, string>;
+  /** Whether the address named it, or the server's clock did. */
+  named: boolean;
+  cacheControl: string;
+}
+
 /**
- * How long a 太乙 answer may be kept.
+ * The 太乙 board an address asks for, in the register it names.
+ *
+ * One reader for the board, its transcript and its drawing. Under
+ * `taiyi.ji=riji` the board is of a day and takes `date`; without one it is
+ * today on 120°E, where the calendar is reckoned, and the answer says which
+ * date that was. A `year` there is refused by the engine rather than read as
+ * its first of January.
+ *
+ * **A day is never `public`.** It holds nobody's place and nobody's hour, and
+ * it is still what a birth date is: the key of a shared cache would be one.
+ */
+export function readTaiyi(params: URLSearchParams): ReadTaiyi {
+  const options = readTaiyiOptions(params);
+  if (options.ji === 'riji' && !params.has('year')) {
+    const asked = params.get('date');
+    const date = asked ?? taiyiDateAt(julianDayFromMillis(Date.now()));
+    return {
+      board: taiyiDayBoard({ date }, options, ephemerisContext()),
+      pinned: { 'taiyi.ji': 'riji', date },
+      named: asked !== null,
+      cacheControl: asked === null ? 'no-store' : 'private, max-age=86400',
+    };
+  }
+  const { year, named } = readTaiyiYear(params);
+  return {
+    board: taiyiBoard({ year }, options),
+    pinned: { year: String(year) },
+    named,
+    cacheControl: taiyiCacheControl(named),
+  };
+}
+
+/**
+ * How long the answer of a 太乙 board of a year may be kept.
  *
  * `public` either way, because a 歲計 board holds nobody's data — that much is
  * a property of the board and does not turn on the address. What does turn on

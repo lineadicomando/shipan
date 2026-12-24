@@ -405,7 +405,7 @@ almanac takes none of these at all. Both are below.
 
 | Board | Parameter | Values | Default |
 |---|---|---|---|
-| 六壬 | `yuejiang` | `zhongqi` (太陽過宮 at the 中氣 zhōngqì), `jieqi` (節氣 jiéqì, half a term earlier), `true` (太陽實躔 tàiyángshíchán) | `zhongqi` |
+| 六壬 | `yuejiang` | `zhongqi` (太陽過宮 at the 中氣 zhōngqì), `jieqi` (節氣 jiéqì, half a term earlier), `true` (太陽實躔 tàiyángshíchán — the 宿度 xiùdù the Sun stands in, on the stretches 《景祐六壬神定經》 jǐngyòu liùrén shéndìngjīng tabulates; tied to the stars, so precession carries it later after the 中氣 each century) | `zhongqi` |
 | 六壬 | `guiren` | `chou` (丑 chǒu and 未, which 甲 shares with 戊庚), `wei` (未 wèi and 丑, with 甲 standing alone) | `chou` |
 | 六壬 | `zhouye` | `branch` (晝 from 卯 to 申), `solar` (actual sunrise and sunset) | `branch` |
 | 六壬 | `shehai` | which comes first in 涉害 shèhài: `palace` (the 孟 · 仲 · 季 of the 地盤 a candidate stands on, then depth inside the grade, the grade 陳公獻's), `depth` (the controls met on the way home, then the palace, as 《六壬視斯》 liùrénshìsī and 《六壬大全》卷五 count) | `palace` |
@@ -417,8 +417,8 @@ almanac takes none of these at all. Both are below.
 | 七政四餘 | `minggong` | `yuejiang` (立命 by 加時, the hour laid on the palace of the 月將 yuèjiàng), `ascendant` (the true rising degree) | `yuejiang` |
 | 七政四餘 | `gong` | where the twelve 宮 are cut: `zhongqi` (太陽過宮 at the 中氣 zhōngqì, thirty degrees each), `ci` (the 次 cì, each opened at the lodge and degree of the 授時 宿度過宮 table that 《星學大成》 and 《張果星宗》 print, counted in whichever frame `xiudu` lays) | `zhongqi` |
 | 七政四餘 | `qixian` | how the age the 大限 dàxiàn open at is found, `du` and `ri` counting three to a year with ten added: `du` (度 dù — degrees from the 命度 mìngdù to the edge of the 相貌宮, a whole year, as 《張果星宗》 and 《御定五星精義》 state it), `ri` (日 rì — days from the 中氣 before the birth, a fraction of a year, as 《星度指南》 works it), `ming` (命宮 mìnggōng — no count: the 命宮 holds its fifteen years whole and 相貌 is entered at sixteen by everybody, under either `gong`, as 《星學大成》卷七 states it). Under `gong: ci`, `du` counts thirtieths of the 命宮, as 《張果星宗》 卷569's 量天尺 does, and `ri` is not counted | `du` |
-| 太乙 | `epoch` | which 上元積年 the count runs from: `jinjing` (《太乙金鏡式經》 tàiyǐjīnjìngshìjīng), `taojin` (《太乙淘金歌》 tàiyǐtáojīngē, refused; as read in one manuscript it lays the same board) | `jinjing` |
-| 太乙 | `ji` | which register the board is laid in: `nianji` (歲計 suìjì, which is what both witnesses call it), `yueji` (月計 yuèjì), `riji` (日計 rìjì), `shiji` (時計 shíjì) | `nianji` |
+| 太乙 | `epoch` | which 上元積年 the count runs from: `jinjing` (《太乙金鏡式經》 tàiyǐjīnjìngshìjīng), which 《太乙淘金歌》 tàiyǐtáojīngē and the 《統宗》 are congruent with | `jinjing` |
+| 太乙 | `ji` | which register the board is laid in: `nianji` (歲計 suìjì, which is what both witnesses call it), `riji` (日計 rìjì — the board of a date, one 局 a day), `yueji` (月計 yuèjì, refused), `shiji` (時計 shíjì, refused) | `nianji` |
 | 太乙 | `geHost` | whose bodies the condition 格 is marked for: `ke` (客 kè — the guest's eye and generals alone, as 《太乙金鏡式經》 has it), `zhuke` (主客 zhǔkè — the host's generals as well, as the 《統宗》 has it) | `ke` |
 | 太乙 | `geChong` | what makes a 格: `gong` (對宮 duìgōng — the palace facing 太乙), `chong` (沖 chōng — a clash of branches as well) | `gong` |
 | 太乙 | `wenchangTaiyi` | what 文昌 in 太乙's own palace is called: `qiu` (囚 qiú, the 金鏡's, and the 統宗's for 文昌 and the four generals together), `guan` (關 guān, 樂產's, and where the 統宗's own list files it), `yan` (掩 yǎn, the 統宗's under 釋掩) | `qiu` |
@@ -466,6 +466,11 @@ worse than a branch that does not exist — the load-bearing quantity turned out
 to be an *anchor* the text states in datable form and checks four ways, not
 the magnitude the three chapters disagree about. See the 太乙 section of
 `docs/sources.md`.
+
+**`ji` decides what a 太乙 board is laid on**, a year or a date, and each asks
+for its own: a year under `riji` or a date under `nianji` is refused rather than
+converted. `yearBoundary` and `dayouEye` are read under `nianji` alone, because
+a day is not cut out of a year and its board carries no 大遊.
 
 **紫微斗數's `yearBoundary` defaults to `chunjie` where the pillars' defaults
 to `lichun`**, and the two are not in disagreement: they are different

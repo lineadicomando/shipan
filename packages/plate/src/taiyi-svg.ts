@@ -676,7 +676,7 @@ function saidOnBoard(board: PlateTaiyi, words: Record<string, string>): Said[][]
 
 function ariaLabel(board: PlateTaiyi): string {
   return (
-    `太乙 ${board.year} ${board.sui.hanzi} · ` +
+    `太乙 ${board.date ?? board.year} ${(board.day ?? board.sui)?.hanzi ?? ''} · ` +
     `太乙${board.taiyi.palace.hanzi}${board.taiyi.palace.number}宮 · ` +
     `主算${board.host.count} 客算${board.guest.count}`
   );

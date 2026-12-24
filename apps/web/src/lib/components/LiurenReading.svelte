@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { MessageKey, Translator } from '@shipan/i18n';
+  import Named from './Named.svelte';
   import type { LiurenBoard, Moment } from '@shipan/core';
   import CalendarAndAlmanac from './CalendarAndAlmanac.svelte';
   import { glyph } from '$lib/glyph';
@@ -63,7 +64,13 @@
     {t('cli.field.yuejiang')}:
     <strong>{t(`label.yuejiang.${board.yuejiang.id}` as MessageKey)}</strong>
     <span class="glyph">{glyph(board.yuejiang)} · {glyph(board.yuejiang.branch)}</span>
-    <span class="term">{t(`label.term.${board.yuejiang.term.id}` as MessageKey)}</span>
+    {#if board.yuejiang.sun}
+      <span class="term">
+        <Named text={t('cli.value.sunLodge', { lodge: glyph(board.yuejiang.sun.lodge), du: board.yuejiang.sun.du.toFixed(1) })} />
+      </span>
+    {:else if board.yuejiang.term}
+      <span class="term">{t(`label.term.${board.yuejiang.term.id}` as MessageKey)}</span>
+    {/if}
   </p>
 
   <h2>{t('cli.field.transmissions')}</h2>

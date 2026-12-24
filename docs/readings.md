@@ -72,7 +72,8 @@ Under 命 or 天 there is nothing to withhold — nothing is asked of those boar
 — and the line the prompt ends on is not there either. Under 天 that is what
 makes `/api/taiyi/prompt` the one prompt endpoint cacheable `public`: a 歲計
 board and its instructions are a pure function of a year and hold nobody's
-data. Everything else is `private`, never `public`: a chart is a pure function
+data. The board of a day is a function of a date, which may be somebody's
+birth, so it is `private`, and it has no prompt. Everything else is `private`, never `public`: a chart is a pure function
 of its URL, but the key of a shared cache would hold somebody's date, time and
 place of birth. The solar terms are `public`; they are about the sky.
 
@@ -105,7 +106,7 @@ lays nothing until somebody presses the button, and which opens on whichever
 instrument the address names.
 
 **The address says what the board is a function of, even where the request did
-not.** An instant for the five boards that have one, a year for 太乙: a request
+not.** An instant for the five boards that have one, a year or a date for 太乙: a request
 that leaves it out means «now», and an address as silent as the request lays a
 different board every time it is followed. The consultation pins the instant it
 cast rather than the fields it cast from, so a prompt copied there has always

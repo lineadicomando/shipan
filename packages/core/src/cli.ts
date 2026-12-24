@@ -61,7 +61,7 @@ import {
 import { lunarDate } from './lunar.js';
 import {
   DEFAULT_LIUREN_OPTIONS,
-  liurenBoard,
+  liurenBoard, liurenRequest,
 } from './liuren.js';
 import {
   DEFAULT_QIZHENG_OPTIONS,
@@ -79,6 +79,7 @@ import {
   qizhengReadingPrompt,
   readingPrompt,
   ziweiReadingPrompt,
+  requirePromptRegister,
   taiyiReadingPrompt,
 } from './prompt.js';
 import { PURPOSES, purposeCriteria, type PurposeId } from './purposes.js';
@@ -87,6 +88,7 @@ import { solarTermsOfYear } from './solar-terms.js';
 import {
   DEFAULT_TAIYI_OPTIONS,
   taiyiBoard,
+  taiyiDayBoard,
   taiyiYearAt,
 } from './taiyi.js';
 import {
@@ -334,7 +336,8 @@ Usage
   shipan qimen     [options]     the 奇門遁甲 nine palaces for a moment
   shipan liuren    [options]     the 大六壬 board for a moment
   shipan qizheng   [options]     the 七政四餘 board for a moment
-  shipan taiyi     [--year N]    the 太乙 board of a year — 歲計
+  shipan taiyi     [--year N]    the 太乙 board of a year — 歲計, or of the day
+                                 of --date with --ji riji — 日計
   shipan bazi      [options]     the four pillars, read out
   shipan ziwei     [options]     the 紫微斗數 board for a birth
   shipan terms     [options]     the twenty-four solar terms of a year
@@ -509,6 +512,13 @@ async function execute(command: Command, options: Options, locale: Locale): Prom
       throw new UsageError('cli.error.numberRequired', { option: '--year', value: options.year });
     }
     const taiyiOptions = declared(['taiyi'], { ...DEFAULT_TAIYI_OPTIONS }, options);
+    if (options.prompt || options.about !== undefined) requirePromptRegister(taiyiOptions);
+    // The day's board is a function of a date: the one named, or the one on the
+    // clock here. A year beside it is refused by the engine, below.
+    if (taiyiOptions.ji === 'riji' && options.year === undefined) {
+      const day = taiyiDayBoard({ date: input.date }, taiyiOptions, context);
+      return options.json ? JSON.stringify(day, null, 2) : formatTaiyi(day, t);
+    }
     // Without `--year` the board is the one being stood in, which is a
     // question about where the year was cut — so 立春 answers it rather than
     // the calendar. Asked of the sky and not of a resolved moment: a moment
@@ -622,14 +632,8 @@ async function execute(command: Command, options: Options, locale: Locale): Prom
   }
 
   if (command === 'liuren') {
-    const board = liurenBoard(
-      {
-        term: moment.solarTerm.term,
-        day: moment.pillars.day,
-        hour: moment.hourBranch,
-      },
-      declared(['liuren'], { ...DEFAULT_LIUREN_OPTIONS }, options),
-    );
+    const liurenOptions = declared(['liuren'], { ...DEFAULT_LIUREN_OPTIONS }, options);
+    const board = liurenBoard(liurenRequest(moment, liurenOptions, context), liurenOptions);
     if (options.json) return JSON.stringify({ moment, liuren: board }, null, 2);
 
     // As for the chart: a question asked is a question meant to be carried,

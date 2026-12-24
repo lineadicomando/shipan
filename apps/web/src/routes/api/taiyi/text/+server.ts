@@ -1,12 +1,10 @@
-import { taiyiBoard, taiyiTranscript } from '@shipan/core';
+import { taiyiTranscript } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import {
   localeVary,
   pageAddress,
   readLocale,
-  readTaiyiOptions,
-  readTaiyiYear,
-  taiyiCacheControl,
+  readTaiyi,
 } from '$lib/server/params';
 import { isHttpError, toHttpError } from '$lib/server/errors';
 import type { RequestHandler } from './$types';
@@ -23,23 +21,23 @@ import type { RequestHandler } from './$types';
  * board itself wants — and it is what goes inside that prompt's fence, so the
  * two cannot drift.
  *
- * `public` like the board itself, and `vary: Accept-Language` only where the
+ * As public as the board itself, and `vary: Accept-Language` only where the
  * address does not say `lang` — see `localeVary`, since a header nearly unique
  * to a reader makes a shared cache a private one with extra steps.
  */
 export const GET: RequestHandler = ({ url, request, setHeaders }) => {
   try {
     const locale = readLocale(url.searchParams, request.headers.get('accept-language'));
-    const { year, named } = readTaiyiYear(url.searchParams);
+    const { board, pinned, cacheControl } = readTaiyi(url.searchParams);
 
     const t = createTranslator(locale);
     setHeaders({
-      'cache-control': taiyiCacheControl(named),
+      'cache-control': cacheControl,
       ...localeVary(url.searchParams),
     });
     return new Response(
-      taiyiTranscript(taiyiBoard({ year }, readTaiyiOptions(url.searchParams)), t, {
-        source: pageAddress(url, locale, 'taiyi', { year: String(year) }),
+      taiyiTranscript(board, t, {
+        source: pageAddress(url, locale, 'taiyi', pinned),
       }),
       { headers: { 'content-type': 'text/plain; charset=utf-8' } },
     );

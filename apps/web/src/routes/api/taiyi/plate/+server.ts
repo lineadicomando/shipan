@@ -1,13 +1,11 @@
-import { divergenceLines, taiyiBoard, taiyiLabels } from '@shipan/core';
+import { divergenceLines, isTaiyiDay, taiyiLabels } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import { renderTaiyiSvg } from '@shipan/plate';
 import {
   localeVary,
   readLocale,
   readPlateOptions,
-  readTaiyiOptions,
-  readTaiyiYear,
-  taiyiCacheControl,
+  readTaiyi,
 } from '$lib/server/params';
 import { isHttpError, toHttpError } from '$lib/server/errors';
 import type { RequestHandler } from './$types';
@@ -35,15 +33,14 @@ import type { RequestHandler } from './$types';
  * and the readings are said together in the band under the grid, as they are
  * on every other drawing here.
  *
- * `public` like the board itself: a 歲計 board holds nobody's data.
+ * `public` like the board itself, where that is a year's: a 歲計 board holds
+ * nobody's data. A day's is `private`, as the board is.
  */
 export const GET: RequestHandler = ({ url, request, setHeaders }) => {
   try {
     const locale = readLocale(url.searchParams, request.headers.get('accept-language'));
     const t = createTranslator(locale);
-    const { year, named } = readTaiyiYear(url.searchParams);
-
-    const board = taiyiBoard({ year }, readTaiyiOptions(url.searchParams));
+    const { board, cacheControl } = readTaiyi(url.searchParams);
 
     const { size, scheme, bare } = readPlateOptions(url.searchParams);
 
@@ -56,9 +53,11 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
       // board's height and the one nobody reads.
       labels: bare ? { ...taiyiLabels(t), palaces: undefined } : taiyiLabels(t),
       conditions: !bare,
-      // The year and its pillar, which is the whole of what this board is laid
+      // The year or the day and its pair, which is the whole of what this board is laid
       // on — no instant, no place, and nobody's birth.
-      heading: `${board.year} · ${board.sui.hanzi} ${board.sui.pinyin}`,
+      heading: isTaiyiDay(board)
+        ? `${board.date} · ${board.day.hanzi} ${board.day.pinyin}`
+        : `${board.year} · ${board.sui.hanzi} ${board.sui.pinyin}`,
       readings: t('cli.heading.readings'),
       // Bare, the numerals stay in the board and the key to them is set by
       // the page beside it, read off the same numbering — see `lib/key.ts`.
@@ -69,7 +68,7 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
     });
 
     setHeaders({
-      'cache-control': taiyiCacheControl(named),
+      'cache-control': cacheControl,
       ...localeVary(url.searchParams),
     });
     return new Response(svg, { headers: { 'content-type': 'image/svg+xml; charset=utf-8' } });

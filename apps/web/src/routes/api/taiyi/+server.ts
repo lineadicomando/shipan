@@ -1,6 +1,6 @@
-import { taiyiBoard, taiyiLens } from '@shipan/core';
+import { taiyiLens } from '@shipan/core';
 import { json } from '@sveltejs/kit';
-import { readTaiyiOptions, readTaiyiYear, taiyiCacheControl } from '$lib/server/params';
+import { readTaiyi } from '$lib/server/params';
 import { isHttpError, toHttpError } from '$lib/server/errors';
 import { laidBy } from '$lib/server/laid';
 import type { RequestHandler } from './$types';
@@ -20,16 +20,18 @@ import type { RequestHandler } from './$types';
  * function of the year, like the solar terms and for the same reason — it is
  * about something everyone is standing in. It can be linked, shared and
  * indexed, and it is the first thing on this site that can be.
+ *
+ * `?taiyi.ji=riji&date=2026-12-24` lays the board of a day, 日計, which is a
+ * type of its own and is `private`: see `readTaiyi`.
  */
 export const GET: RequestHandler = ({ url, setHeaders }) => {
   try {
     // Bounded, and defaulted at 立春 rather than at New Year: see
-    // `readTaiyiYear`, which is where every surface here asks what year is
+    // `readTaiyi`, which is where every surface here asks what year is
     // being lived so that they all answer the same.
-    const { year, named } = readTaiyiYear(url.searchParams);
+    const { board: taiyi, cacheControl } = readTaiyi(url.searchParams);
 
-    setHeaders({ 'cache-control': taiyiCacheControl(named) });
-    const taiyi = taiyiBoard({ year }, readTaiyiOptions(url.searchParams));
+    setHeaders({ 'cache-control': cacheControl });
     // `lens` is every relation a reader may ask the board to show, in no
     // language and about nobody, so it is as public as the board.
     return json({ taiyi, laidBy: laidBy('taiyi', taiyi.options), lens: taiyiLens(taiyi) });

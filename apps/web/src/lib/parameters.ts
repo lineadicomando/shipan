@@ -542,8 +542,11 @@ export const DIVERGENCES: readonly Divergence[] = [
     id: 'yuejiang',
     board: 'liuren',
     values: ['zhongqi', 'jieqi', 'true'],
-    implemented: ['zhongqi'],
+    implemented: ['zhongqi', 'true'],
     fallback: 'zhongqi',
+    label: 'form.liuren.yuejiang',
+    says: { zhongqi: 'form.liuren.yuejiang.zhongqi', true: 'form.liuren.yuejiang.true' },
+    notes: { zhongqi: 'form.liuren.yuejiang.note', true: 'form.liuren.yuejiang.note' },
   },
   {
     id: 'guiren',
@@ -693,6 +696,7 @@ export const DIVERGENCES: readonly Divergence[] = [
   {
     id: 'dayouEye',
     board: 'taiyi',
+    inside: { id: 'ji', value: 'nianji' },
     values: ['jinjing', 'tongzong'],
     implemented: ['jinjing', 'tongzong'],
     fallback: 'jinjing',
@@ -709,7 +713,7 @@ export const DIVERGENCES: readonly Divergence[] = [
   {
     id: 'epoch',
     board: 'taiyi',
-    values: ['jinjing', 'taojin'],
+    values: ['jinjing'],
     implemented: ['jinjing'],
     fallback: 'jinjing',
   },
@@ -717,12 +721,16 @@ export const DIVERGENCES: readonly Divergence[] = [
     id: 'ji',
     board: 'taiyi',
     values: ['nianji', 'yueji', 'riji', 'shiji'],
-    implemented: ['nianji'],
+    implemented: ['nianji', 'riji'],
     fallback: 'nianji',
+    label: 'form.taiyi.ji',
+    says: { nianji: 'form.taiyi.ji.nianji', riji: 'form.taiyi.ji.riji' },
+    notes: { nianji: 'form.taiyi.ji.note', riji: 'form.taiyi.ji.note' },
   },
   {
     id: 'yearBoundary',
     board: 'taiyi',
+    inside: { id: 'ji', value: 'nianji' },
     values: ['lichun', 'dongzhi', 'chunjie'],
     implemented: ['lichun', 'dongzhi'],
     fallback: 'lichun',
@@ -929,9 +937,16 @@ export function offered(board?: string, families = false): readonly Divergence[]
  * consultation and the scan lay the hour board — a prompt and a criterion are
  * both written against a plate of stems — so they neither offer the family nor
  * read it off an address that carried it there.
+ *
+ * 太乙's `ji` is the same case: the board of a day stands on its own section,
+ * and what the consultation hands over is the board of a year.
  */
 function ofFamilies(row: Divergence): boolean {
-  return (row.board === 'qimen' && row.id === 'system') || !readsOn(row, 'shijia');
+  return (
+    (row.board === 'qimen' && row.id === 'system') ||
+    (row.board === 'taiyi' && row.id === 'ji') ||
+    !readsOn(row, 'shijia')
+  );
 }
 
 /** What a reader has chosen, keyed by the name each one travels under. */
@@ -979,13 +994,17 @@ export function chosenFields(chosen: Chosen): Record<string, string | undefined>
 /** Whether a divergence is shown at all, given what else is set. */
 export function shown(row: Divergence, chosen: Chosen): boolean {
   if (!readsOn(row, chosen[named(row.board, 'system')] ?? 'shijia')) return false;
-  return insideHolds(row, chosen[named(row.board, row.inside?.id ?? '')]);
+  if (!row.inside) return true;
+  return insideHolds(row, chosen[named(row.board, row.inside.id)]);
 }
 
 /** Whether the value a divergence's outer one stands on is one it lives inside. */
 function insideHolds(row: Divergence, chosen: unknown): boolean {
   if (!row.inside) return true;
-  const { value } = row.inside;
+  const { id, value } = row.inside;
+  // One nobody stated stands on its default, as the engine has it: `ji` is no
+  // field of the consultation, and the year's divergences are.
+  chosen ??= DIVERGENCES.find((one) => one.board === row.board && one.id === id)?.fallback;
   return typeof value === 'string' ? chosen === value : value.includes(chosen as string);
 }
 

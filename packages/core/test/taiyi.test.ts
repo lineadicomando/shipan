@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { initEphemeris } from '../src/ephemeris.js';
 import { yearGanzhi } from '../src/ganzhi.js';
+import { resolveMoment } from '../src/pillars.js';
 import { resolveTime } from '../src/time.js';
+import { DEFAULT_OPTIONS } from '../src/types.js';
 import {
   DEFAULT_TAIYI_OPTIONS,
   TAIYI_GODS,
   taiyiBoard,
+  taiyiDayBoard,
   taiyiJu,
   taiyiPatternName,
   taiyiYearAt,
@@ -1537,5 +1540,85 @@ describe('the 定算 of the 《統宗》', () => {
       }
     }
     expect(new Set(parting)).toEqual(new Set(DING_GENERAL_SLIPS));
+  });
+});
+
+describe('日計, the board of a day', () => {
+  const context = initEphemeris();
+  const ofDay = { ...options, ji: 'riji' } as const;
+  const lay = (date: string) => taiyiDayBoard({ date }, ofDay, context);
+
+  // 《太乙遁局》 sheet 2, a Ming manuscript: 「四十年五月初五日甲子，用陽一局；至三十日
+  // 己丑，用陽二十六局；閏五月初一日庚寅，接用陰二十七局」. And the note of the
+  // 《統宗》, 正德庚午正月初七日甲子 上元第一紀.
+  it.each([
+    ['1561-05-28', '甲子', 'yang', 1],
+    ['1561-06-22', '己丑', 'yang', 26],
+    ['1561-06-23', '庚寅', 'yin', 27],
+    ['1510-02-25', '甲子', 'yang', 1],
+  ])('lays %s where its source dates it', (date, day, dun, ju) => {
+    const board = lay(date);
+    expect([board.day.hanzi, board.dun, board.ju]).toEqual([day, dun, ju]);
+  });
+
+  // The pages of 《太乙遁局》, sheets 4, 85, 303, 307 and 440, field by field:
+  // 太乙, 計神 by its branch, 文昌, 主算 and its generals, 始擊, 客算 and its.
+  it.each([
+    ['yang', 1, [1, '寅', '武德', 7, 7, 1, '大武', 13, 3, 9]],
+    ['yang', 2, [1, '丑', '太蔟', 6, 6, 8, '陰主', 1, 1, 3]],
+    ['yang', 26, [1, '丑', '陽德', 32, 2, 6, '和德', 31, 1, 3]],
+    ['yin', 26, [9, '未', '天道', 30, 3, 9, '和德', 7, 7, 1]],
+    ['yin', 27, [9, '午', '大武', 29, 9, 7, '高叢', 4, 4, 2]],
+    ['yin', 72, [1, '酉', '和德', 31, 1, 3, '大威', 15, 5, 5]],
+  ] as const)('agrees with the page drawn for %s %i', (dun, ju, page) => {
+    const one = taiyiJu(ju, dun);
+    expect([
+      one.taiyi.palace.number,
+      one.jishen.hanzi,
+      one.wenchang.hanzi,
+      one.host.count,
+      one.host.general.number,
+      one.host.assistant.number,
+      one.shiji.hanzi,
+      one.guest.count,
+      one.guest.general.number,
+      one.guest.assistant.number,
+    ]).toEqual(page);
+  });
+
+  it('runs one 局 a day without a break, and turns the half on the day after a solstice', () => {
+    let before = lay('2025-12-01');
+    const turns: string[] = [];
+    for (let at = Date.UTC(2025, 11, 2); at <= Date.UTC(2027, 0, 5); at += 86_400_000) {
+      const board = lay(new Date(at).toISOString().slice(0, 10));
+      expect(board.ju).toBe((before.ju % 72) + 1);
+      expect(board.day.index).toBe((before.day.index + 1) % 60);
+      if (board.dun !== before.dun) turns.push(`${board.date} ${board.dun}`);
+      before = board;
+    }
+    // The solstices of 2025 and 2026 on 120°E: 21 December, 21 June, 22 December.
+    expect(turns).toEqual(['2025-12-22 yang', '2026-06-22 yin', '2026-12-23 yang']);
+  });
+
+  it('has the pair of the day the pillars have', () => {
+    for (const date of ['1968-03-12', '2026-12-24', '1700-01-01']) {
+      const moment = resolveMoment(
+        { date, time: '12:00', timezone: 'Asia/Shanghai' },
+        { latitude: 31.23, longitude: 121.47, timezone: 'Asia/Shanghai' },
+        DEFAULT_OPTIONS,
+        context,
+      );
+      expect(lay(date).day.hanzi).toBe(moment.pillars.day.hanzi);
+    }
+  });
+
+  it('carries no circuit of years, and refuses a year', () => {
+    const board = lay('2026-12-24');
+    for (const absent of ['year', 'sui', 'accumulated', 'gate', 'sanji', 'wufu', 'dayou'])
+      expect(board).not.toHaveProperty(absent);
+    expect(() => taiyiBoard({ year: 2026 }, ofDay)).toThrow(
+      expect.objectContaining({ code: 'REGISTER_WANTS_DATE' }),
+    );
+    expect(() => lay('2026-13-01')).toThrow(expect.objectContaining({ code: 'INVALID_DATE' }));
   });
 });

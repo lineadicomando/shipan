@@ -255,6 +255,28 @@ describe('compute_qimen_chart', () => {
     expect(turned).toContain('日家奇門');
   });
 
+  it('lays the 太乙 board of a day on a date, and wants a year for the other', async () => {
+    const text = await call('compute_taiyi', { ji: 'riji', date: '1561-06-23', lang: 'en' });
+    expect(text).toContain('1561-06-23');
+    expect(text).toContain('庚寅 gēngyín');
+    expect(text).toContain('陰遁 yīndùn');
+    expect(text).not.toContain('1/30');
+    expect(await failing('compute_taiyi', { ji: 'riji', year: 2026, lang: 'en' })).toContain(
+      translate('en', 'core.error.REGISTER_WANTS_DATE', { register: 'riji' }),
+    );
+    expect(await failing('compute_taiyi', { lang: 'en' })).toContain(
+      translate('en', 'core.error.YEAR_NEEDED'),
+    );
+  });
+
+  it('seats the general of the month by the lodge of the Sun when asked', async () => {
+    const at = { ...BEIJING, date: '2026-12-24', time: '15:00', lang: 'en' };
+    expect(await call('compute_liuren', at)).toContain('大吉 dàjí');
+    const bySun = await call('compute_liuren', { ...at, yuejiang: 'true' });
+    expect(bySun).toContain('功曹 gōngcáo');
+    expect(bySun).toContain('箕 jī');
+  });
+
   it('refuses an option of the hour board beside the board of a day, by its name here', async () => {
     const text = await failing('compute_qimen_chart', {
       ...BEIJING,

@@ -34,15 +34,11 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-24
 
-**0.58.1** (phase 116) is on `main`, tagged `v0.58.1`, and is what
-https://shipan.it reads. The tags before it are `v0.57.0` and `v0.56.1`; the
-versions between went out untagged.
+**0.59.0** (phase 118) is on `main`, tagged `v0.59.0`, and is what
+https://shipan.it reads.
 
 ## What to do next, in the user's order
 
-0. **What phase 117 read, put to the user**: `yuejiang: true` can be built,
-   `epoch: taojin` lays the default's board, `dayBoundary: midnight` has a
-   second holder, `ji: riji` has its anchor. `docs/open.md`.
 1. **The rest of the review**: `docs/open-errands.md`. kintaiyi has been run
    against the 太乙 board (`docs/sources.md` § "kintaiyi, run against the
    engine").
@@ -61,9 +57,9 @@ What each waits on: `docs/open.md` § "What each refused value waits on".
 | Board | Refused today |
 |---|---|
 | 奇門 | `monthYuan: yuejian`, `strengths: star` |
-| 六壬 | `yuejiang: jieqi`, `yuejiang: true`, `zhouye: solar` |
+| 六壬 | `yuejiang: jieqi`, `zhouye: solar` |
 | 七政四餘 | `xiudu: shixian`, `minggong: ascendant` |
-| 太乙 | `geChong: chong`, `epoch: taojin`, `ji: yueji`, `ji: riji`, `ji: shiji`, `yearBoundary: chunjie` |
+| 太乙 | `geChong: chong`, `ji: yueji`, `ji: shiji`, `yearBoundary: chunjie` |
 | 紫微斗數 | `leapMonth: current`, `leapMonth: split` |
 
 ## 2. What stays out

@@ -1,7 +1,11 @@
+import { LODGES, type Lodge, type LodgeId } from './almanac.js';
 import { CONTROLS } from './bazi/relations.js';
 import { horseBranch } from './dunjia/horse.js';
+import { rightAscensions, type EphemerisContext } from './ephemeris.js';
 import { BRANCHES, STEMS, decade, type Branch, type Ganzhi, type Stem } from './ganzhi.js';
 import { LIUREN_PARAMETERS, requireImplemented } from './parameters.js';
+import type { Moment } from './pillars.js';
+import { DETERMINATIVE_STARS } from './qizheng.js';
 import { SOLAR_TERMS, type SolarTermDefinition, type SolarTermId } from './solar-terms.js';
 import type { Element } from './types.js';
 
@@ -37,11 +41,18 @@ export interface LiurenOptions {
   /**
    * When the 太陽 changes palace, which fixes the 月將.
    *
-   * `zhongqi` is the classical rule and the only one implemented: the general
-   * of the month turns at the 中氣 and holds through the 節氣 that follows it,
-   * so 雨水 and 驚蟄 both stand at 亥. `jieqi` turns it half a term earlier;
-   * `true` would place the Sun by its actual longitude rather than by the
-   * term, which is a different quantity and not merely a more precise one.
+   * `zhongqi` is the classical rule: the general of the month turns at the
+   * 中氣 and holds through the 節氣 that follows it, so 雨水 and 驚蟄 both stand
+   * at 亥.
+   *
+   * `true` is the 《景祐六壬神定經》's, and reads the lodge the Sun is in: the
+   * twelve stand on stretches of 宿度 (`SANTONG_ENTRY`), 大吉 from 斗 12. It is
+   * a different quantity and not a more precise one, **and it slides**. The
+   * lodges are stars and the 中氣 are seasons, so precession parts the two by
+   * a day in some seventy years: from one day after the 中氣 to nine in the
+   * work's own century, from two weeks to three and a half now.
+   *
+   * `jieqi` turns it half a term earlier, and is declared and refused.
    */
   yuejiang: 'zhongqi' | 'jieqi' | 'true';
 
@@ -117,8 +128,17 @@ export interface Yuejiang {
   hanzi: string;
   pinyin: string;
   branch: Branch;
-  /** The 中氣 that seated it. */
-  term: SolarTermDefinition;
+  /** The 中氣 that seated it, under `zhongqi`. */
+  term?: SolarTermDefinition;
+  /** Where among the lodges the Sun stood, under `true`, which seats it by that. */
+  sun?: SunSeat;
+}
+
+/** The Sun's 宿度: a lodge, and how many 度 of the equator into it. */
+export interface SunSeat {
+  lodge: Lodge;
+  /** 度, of which the circle has 365¼. */
+  du: number;
 }
 
 export type YuejiangId =
@@ -149,14 +169,85 @@ const YUEJIANG: Record<string, { id: YuejiangId; hanzi: string; pinyin: string; 
   };
 
 /**
+ * Where each general is entered under `yuejiang: true`, by branch from 子.
+ *
+ * The 三統 stretches the 《景祐六壬神定經》 tabulates: 「自南斗十二度至須女七度」
+ * is 大吉's and is written here by its first 度. The end of one is the 度 before
+ * the next, all the way round.
+ */
+export const SANTONG_ENTRY: readonly { lodge: LodgeId; du: number }[] = [
+  { lodge: 'nv', du: 8 },
+  { lodge: 'dou', du: 12 },
+  { lodge: 'wei3', du: 10 },
+  { lodge: 'di', du: 5 },
+  { lodge: 'zhen', du: 12 },
+  { lodge: 'zhang', du: 17 },
+  { lodge: 'liu', du: 9 },
+  { lodge: 'jing', du: 16 },
+  { lodge: 'bi18', du: 12 },
+  { lodge: 'wei4', du: 7 },
+  { lodge: 'kui', du: 5 },
+  { lodge: 'wei1', du: 16 },
+];
+
+/** 周天, the 度 of a circle. */
+const CIRCLE = 365.25;
+
+/** How far forward of `from` a point stands, in 度, on a circle of degrees. */
+const duPast = (at: number, from: number): number => ((((at - from) % 360) + 360) % 360) * (CIRCLE / 360);
+
+/**
+ * The Sun's 宿度 at an instant, and the general it seats.
+ *
+ * **On the equator and by the stars.** The work prints the Sun's place at the
+ * twenty-four 氣, and those places are 赤道 度: held to the sky of 1034 on the
+ * equator they part by a smooth yearly wave of about three 度, and on the
+ * ecliptic by up to ten, in jumps at the lodges. A lodge opens at its 距星 at
+ * the instant, as the 七政四餘 board has it.
+ */
+export function sunGeneral(
+  julianDayUT: number,
+  context: EphemerisContext,
+): { branch: Branch; sun: SunSeat } {
+  const { sun, stars } = rightAscensions(
+    LODGES.map((lodge) => DETERMINATIVE_STARS[lodge.id]),
+    julianDayUT,
+    context,
+  );
+  const past = stars.map((star) => duPast(sun, star));
+  const lodge = past.indexOf(Math.min(...past));
+
+  const since = SANTONG_ENTRY.map((entry) => {
+    const star = stars[LODGES.findIndex((one) => one.id === entry.lodge)] as number;
+    return duPast(sun, star + (entry.du * 360) / CIRCLE);
+  });
+  return {
+    branch: BRANCHES[since.indexOf(Math.min(...since))] as Branch,
+    sun: { lodge: LODGES[lodge] as Lodge, du: past[lodge] as number },
+  };
+}
+
+/**
  * The general in force under a solar term.
  *
  * A 節氣 carries the general of the 中氣 before it, so a term of that kind is
  * stepped back 15° rather than looked up. No ephemeris is consulted: the term
- * in force already answers this.
+ * in force already answers this. Under `true` the term answers nothing, and
+ * the Sun's seat is what the caller brings (`liurenRequest`).
  */
-export function yuejiangOf(term: SolarTermDefinition, options: LiurenOptions): Yuejiang {
+export function yuejiangOf(
+  term: SolarTermDefinition,
+  options: LiurenOptions,
+  seated?: ReturnType<typeof sunGeneral>,
+): Yuejiang {
   requireImplemented(LIUREN_PARAMETERS, options, 'yuejiang');
+  if (options.yuejiang === 'true') {
+    if (!seated) throw new Error('yuejiang: true is laid from the lodge of the Sun, which was not given');
+    const { id, hanzi, pinyin } = Object.values(YUEJIANG).find(
+      (general) => general.branch === seated.branch.index,
+    ) as (typeof YUEJIANG)[string];
+    return { id, hanzi, pinyin, branch: seated.branch, sun: seated.sun };
+  }
   const qi =
     term.kind === 'qi'
       ? term
@@ -360,15 +451,38 @@ export interface LiurenBoard {
   options: LiurenOptions;
 }
 
+/** What a board is laid from. */
+export interface LiurenRequest {
+  term: SolarTermDefinition;
+  day: Ganzhi;
+  hour: Branch;
+  /** The general the Sun's lodge seats: read, and needed, under `yuejiang: true` alone. */
+  seated?: ReturnType<typeof sunGeneral>;
+}
+
+/** A resolved moment as a board takes it, the sky asked only where the options read it. */
+export function liurenRequest(
+  moment: Moment,
+  options: LiurenOptions,
+  context: EphemerisContext,
+): LiurenRequest {
+  return {
+    term: moment.solarTerm.term,
+    day: moment.pillars.day,
+    hour: moment.hourBranch,
+    ...(options.yuejiang === 'true' ? { seated: sunGeneral(moment.julianDayUT, context) } : {}),
+  };
+}
+
 /**
  * Lays the board for a moment already resolved into pillars.
  *
  * It takes the term and the pillars rather than an instant, because those are
  * what the board is built from and this engine already computes them. Nothing
- * here reaches for an ephemeris.
+ * here reaches for an ephemeris: `liurenRequest` does, where an option asks.
  */
 export function liurenBoard(
-  request: { term: SolarTermDefinition; day: Ganzhi; hour: Branch },
+  request: LiurenRequest,
   options: LiurenOptions,
 ): LiurenBoard {
   // The noble as well as the day's cut, though both of the noble's verses are
@@ -377,7 +491,7 @@ export function liurenBoard(
   // refusal it is.
   requireImplemented(LIUREN_PARAMETERS, options, 'zhouye', 'guiren');
 
-  const yuejiang = yuejiangOf(request.term, options);
+  const yuejiang = yuejiangOf(request.term, options, request.seated);
   const { day, hour } = request;
 
   // 月將加時: the general is set on the palace of the hour, and the rest of

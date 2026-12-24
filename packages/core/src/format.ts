@@ -30,6 +30,8 @@ import type { ZiweiBoard, ZiweiPalace } from './ziwei/index.js';
 import {
   taiyiPalace,
   type TaiyiBoard,
+  type TaiyiDayBoard,
+  isTaiyiDay,
   type TaiyiGod,
   type TaiyiPattern,
   type TaiyiSide,
@@ -899,6 +901,19 @@ function lodging(chart: QimenChart | YearChart | MonthChart, t: Translator): str
  * for their matter is theirs, and this prints them in the order the board
  * produced them.
  */
+/** What seated the general: the 中氣 in force, or the Sun's place among the lodges. */
+function yuejiangSeat({ yuejiang }: LiurenBoard, t: Translator): string {
+  if (yuejiang.sun) {
+    return t('cli.value.sunLodge', {
+      lodge: glyph(yuejiang.sun.lodge),
+      du: yuejiang.sun.du.toFixed(1),
+    });
+  }
+  return yuejiang.term
+    ? named(yuejiang.term, `label.term.${yuejiang.term.id}` as MessageKey, t)
+    : '';
+}
+
 export function formatLiuren(board: LiurenBoard, t: Translator): string {
   const lines = [t('cli.heading.liuren')];
 
@@ -908,7 +923,7 @@ export function formatLiuren(board: LiurenBoard, t: Translator): string {
         [
           t('cli.field.yuejiang'),
           `${named(board.yuejiang, `label.yuejiang.${board.yuejiang.id}` as MessageKey, t)} · ` +
-            `${glyph(board.yuejiang.branch)} · ${named(board.yuejiang.term, `label.term.${board.yuejiang.term.id}` as MessageKey, t)}`,
+            `${glyph(board.yuejiang.branch)} · ${yuejiangSeat(board, t)}`,
         ],
         [
           t('cli.field.half'),
@@ -1181,13 +1196,27 @@ export function formatQizheng(board: QizhengBoard, t: Translator): string {
  * checked against the text that states it rather than against anything that
  * runs, which is weaker evidence and is said where the numbers are.
  */
-export function formatTaiyi(board: TaiyiBoard, t: Translator): string {
-  const lines = [t('cli.heading.taiyi', { year: String(board.year) })];
+export function formatTaiyi(board: TaiyiBoard | TaiyiDayBoard, t: Translator): string {
+  // The day's board says which day and which half of the year; the rest of the
+  // rows are the same, and the circuits that count years are the year's alone.
+  const ofDay = isTaiyiDay(board) ? board : undefined;
+  const ofYear = isTaiyiDay(board) ? undefined : board;
+  const lines = [
+    ofDay
+      ? t('cli.heading.taiyiDay', { date: ofDay.date })
+      : t('cli.heading.taiyi', { year: String(ofYear?.year) }),
+  ];
 
   lines.push(
     '',
     ...table([
-      [t('cli.field.taiyiSui'), ganzhi(board.sui, t)],
+      ...(ofYear ? [[t('cli.field.taiyiSui'), ganzhi(ofYear.sui, t)]] : []),
+      ...(ofDay
+        ? [
+            [t('cli.field.taiyiDay'), ganzhi(ofDay.day, t)],
+            [t('cli.field.taiyiDun'), t(ofDay.dun === 'yang' ? 'cli.value.taiyiYang' : 'cli.value.taiyiYin')],
+          ]
+        : []),
       [
         t('cli.field.taiyiJu'),
         // The 局 leads, the row being its own; the 元 follows it, which is the
@@ -1200,7 +1229,7 @@ export function formatTaiyi(board: TaiyiBoard, t: Translator): string {
         `${glyph(board.taiyi.palace)} ${board.taiyi.palace.number} · ${board.taiyi.year}/3`,
       ],
       [t('label.taiyi.jishen'), glyph(board.jishen)],
-      [t('label.taiyi.heshen'), glyph(board.heshen)],
+      [t(ofDay ? 'label.taiyi.heshenDay' : 'label.taiyi.heshen'), glyph(board.heshen)],
     ]),
   );
 
@@ -1237,47 +1266,49 @@ export function formatTaiyi(board: TaiyiBoard, t: Translator): string {
     ).map((line) => `  ${line}`),
   );
 
-  lines.push(
-    '',
-    ...table([
-      [
-        t('cli.field.taiyiGate'),
-        `${glyph(board.gate.gate)} · ${board.gate.year}/30`,
-      ],
-      [
-        t('label.taiyi.wufu'),
-        `${glyph(board.wufu.palace)} ${glyph(board.wufu.palace.palace)} · ${board.wufu.year}/45`,
-      ],
-      [
-        t('label.taiyi.dayou'),
-        `${glyph(board.dayou.station.palace)} ${board.dayou.station.palace.number} · ` +
-          `${board.dayou.station.year}/36 · ${taiyiGod(board.dayou.wenchang, t)}`,
-      ],
-    ]),
-  );
-
-  lines.push(
-    '',
-    `  ${t('cli.field.taiyiBases')}`,
-    ...table(
-      (
+  if (ofYear) {
+    lines.push(
+      '',
+      ...table([
         [
-          ['junji', board.sanji.jun],
-          ['chenji', board.sanji.chen],
-          ['minji', board.sanji.min],
-        ] as const
-      ).map(([id, fief]) => [
-        t(`label.taiyi.${id}` as MessageKey),
-        // The period beside the count, as every other circuit here prints one.
-        // The three bases are the only ones that ran without it, and the count
-        // alone is unreadable in a way that does not look unreadable: 民基
-        // moves a fief a year, so its `1` is a constant and was read as a base
-        // that had just begun. `1/1` cannot be read that way.
-        `${glyph(fief.branch)} · ${fief.year}/${fief.period}`,
+          t('cli.field.taiyiGate'),
+          `${glyph(ofYear.gate.gate)} · ${ofYear.gate.year}/30`,
+        ],
+        [
+          t('label.taiyi.wufu'),
+          `${glyph(ofYear.wufu.palace)} ${glyph(ofYear.wufu.palace.palace)} · ${ofYear.wufu.year}/45`,
+        ],
+        [
+          t('label.taiyi.dayou'),
+          `${glyph(ofYear.dayou.station.palace)} ${ofYear.dayou.station.palace.number} · ` +
+            `${ofYear.dayou.station.year}/36 · ${taiyiGod(ofYear.dayou.wenchang, t)}`,
+        ],
       ]),
-      2,
-    ).map((line) => `  ${line}`),
-  );
+    );
+
+    lines.push(
+      '',
+      `  ${t('cli.field.taiyiBases')}`,
+      ...table(
+        (
+          [
+            ['junji', ofYear.sanji.jun],
+            ['chenji', ofYear.sanji.chen],
+            ['minji', ofYear.sanji.min],
+          ] as const
+        ).map(([id, fief]) => [
+          t(`label.taiyi.${id}` as MessageKey),
+          // The period beside the count, as every other circuit here prints one.
+          // The three bases are the only ones that ran without it, and the count
+          // alone is unreadable in a way that does not look unreadable: 民基
+          // moves a fief a year, so its `1` is a constant and was read as a base
+          // that had just begun. `1/1` cannot be read that way.
+          `${glyph(fief.branch)} · ${fief.year}/${fief.period}`,
+        ]),
+        2,
+      ).map((line) => `  ${line}`),
+    );
+  }
 
   // In the order the engine found them, never sorted by fortune: a board with
   // six adverse conditions is not a worse board, because worse is a word about
@@ -1310,7 +1341,11 @@ export function formatTaiyi(board: TaiyiBoard, t: Translator): string {
     );
   }
 
-  lines.push('', `  ${t('cli.value.taiyiPalaces')}`, `  ${t('cli.value.taiyiEvidence')}`);
+  lines.push(
+    '',
+    `  ${t('cli.value.taiyiPalaces')}`,
+    `  ${t(ofDay ? 'cli.value.taiyiDayEvidence' : 'cli.value.taiyiEvidence')}`,
+  );
 
   // Which readings named the conditions above, and who lays them together.
   // No layers: this board stands on a year and opened no calendar of hours.

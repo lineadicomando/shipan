@@ -105,8 +105,8 @@ fail until the value is there: the MCP schemas in `packages/mcp/src/`,
 `apps/web/src/lib/parameters.ts`, and `PATTERN_IDS` with `STEM_PAIR_TABLES`. A
 criterion only one school can lay goes in `layableUnder`, or the scan form
 offers it in silence. A configuration may carry no fortune (`Pattern.valence`
-is optional), and a surface prints its mark without one. 太乙's answer is cached
-`public` for a week, so a change to its shape reaches a returning reader late.
+is optional), and a surface prints its mark without one. 太乙's board of a year is cached
+`public` for a week, and its board of a day `private`, so a change to its shape reaches a returning reader late.
 
 ## Inside `core`
 

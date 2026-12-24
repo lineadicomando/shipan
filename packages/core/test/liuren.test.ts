@@ -1,13 +1,22 @@
 import { describe, expect, it } from 'vitest';
+import type { LodgeId } from '../src/almanac.js';
+import { initEphemeris, rightAscensions, sunCrossing } from '../src/ephemeris.js';
 import { BRANCHES, ganzhiOf, type Branch, type Ganzhi } from '../src/ganzhi.js';
 import {
   DEFAULT_LIUREN_OPTIONS,
   GENERALS,
+  SANTONG_ENTRY,
   liurenBoard,
+  liurenRequest,
   lodgingOf,
+  sunGeneral,
   yuejiangOf,
   type LiurenOptions,
 } from '../src/liuren.js';
+import { resolveMoment } from '../src/pillars.js';
+import { DETERMINATIVE_STARS } from '../src/qizheng.js';
+import { toJulianDay } from '../src/time.js';
+import { DEFAULT_OPTIONS } from '../src/types.js';
 import { SOLAR_TERMS, type SolarTermDefinition, type SolarTermId } from '../src/solar-terms.js';
 
 const term = (id: SolarTermId): SolarTermDefinition =>
@@ -326,5 +335,82 @@ describe('涉害, under each school', () => {
   it('asks the starting palace only under depth', () => {
     // Under the grade no count decides, so the two counts lay one board.
     expect(opening('yushui', '甲辰', '卯', { shehaiFrom: 'seat' })).toBe(opening('yushui', '甲辰', '卯'));
+  });
+});
+
+describe('yuejiang: true, the general by the lodge the Sun is in', () => {
+  const context = initEphemeris();
+  const bySun = { ...DEFAULT_LIUREN_OPTIONS, yuejiang: 'true' } as const;
+
+  // 《景祐六壬神定經》, 「釋月將」: 「自南斗十二度至須女七度」 and the other eleven.
+  // The end of each stretch is the 度 before the next begins.
+  it('stands the twelve on the stretches the work tabulates', () => {
+    expect(SANTONG_ENTRY.map(({ lodge, du }) => `${lodge} ${du}`)).toEqual([
+      'nv 8', 'dou 12', 'wei3 10', 'di 5', 'zhen 12', 'zhang 17',
+      'liu 9', 'jing 16', 'bi18 12', 'wei4 7', 'kui 5', 'wei1 16',
+    ]);
+  });
+
+  // The Sun at the twenty-four 氣 as the work prints it, from 冬至 of 景祐甲戌.
+  // 小雪 is printed 危 and can only be 尾. The 度 are the equator's: on the
+  // ecliptic the worst of them is ten out, and here none is four.
+  it('measures the Sun on the circle the work measures it on', () => {
+    const printed: [LodgeId, number][] = [
+      ['dou', 6.26], ['dou', 22.22], ['nv', 6.77], ['wei1', 0.97], ['wei1', 16.53], ['shi', 14.2],
+      ['kui', 2.5], ['lou', 0.4], ['wei4', 2.4], ['mao', 1.52], ['bi18', 6.28], ['shen', 3.89],
+      ['jing', 9.13], ['jing', 23.66], ['liu', 5.48], ['xing', 5.98], ['zhang', 13.86], ['yi', 10.12],
+      ['zhen', 6.01], ['jiao', 2.54], ['kang', 4.98], ['di', 11.05], ['wei3', 1.48], ['ji', 0.3],
+    ];
+    let at = toJulianDay(1034, 12, 1, 0);
+    printed.forEach(([lodge, du], index) => {
+      at = sunCrossing((270 + 15 * index) % 360, at, context);
+      const { sun, stars } = rightAscensions([DETERMINATIVE_STARS[lodge]], at, context);
+      const past = ((((sun - (stars[0] as number) + 540) % 360) - 180) * 365.25) / 360;
+      expect(Math.abs(past - du), `${lodge} ${du}`).toBeLessThan(4);
+    });
+  });
+
+  // 「假令十一月十五日冬至，日在南斗六度，至二十一日在南斗十二度…用大吉為月將。若二十
+  // 日以前…猶用功曹」: 功曹 five days past the solstice still, 大吉 from 斗 12. The
+  // calendar the case is worked on had the Sun two and a half 度 further on than
+  // the sky did, so the sky turns the general a day or two after the case does.
+  it('turns to 大吉 where the worked case does, the solstice past and not at it', () => {
+    const solstice = sunCrossing(270, toJulianDay(1034, 12, 1, 0), context);
+    expect(sunGeneral(solstice + 5, context).branch.hanzi).toBe('寅');
+    let days = 5;
+    while (sunGeneral(solstice + days, context).branch.hanzi === '寅') days += 0.25;
+    expect(days).toBeGreaterThan(6);
+    expect(days).toBeLessThan(9);
+    const { sun } = sunGeneral(solstice + days, context);
+    expect(sun.lodge.id).toBe('dou');
+    expect(sun.du).toBeGreaterThanOrEqual(12);
+  });
+
+  it('comes after the 中氣 by two weeks and more in this century', () => {
+    for (let index = 0; index < 12; index += 1) {
+      const qi = sunCrossing((270 + 30 * index) % 360, toJulianDay(2025, 12, 1, 0) + 30 * index, context);
+      const entered = BRANCHES[(13 - index) % 12] as { hanzi: string };
+      expect(sunGeneral(qi + 13, context).branch.hanzi).not.toBe(entered.hanzi);
+      expect(sunGeneral(qi + 25, context).branch.hanzi).toBe(entered.hanzi);
+    }
+  });
+
+  it('carries the lodge in place of the term, and moves the ring one branch', () => {
+    const place = { latitude: 31.23, longitude: 121.47, timezone: 'Asia/Shanghai' };
+    const moment = resolveMoment(
+      { date: '2026-12-24', time: '15:00', timezone: 'Asia/Shanghai' },
+      place,
+      DEFAULT_OPTIONS,
+      context,
+    );
+    const board = liurenBoard(liurenRequest(moment, bySun, context), bySun);
+    expect(board.yuejiang).toMatchObject({ id: 'gongcao', sun: { lodge: { id: 'ji' } } });
+    expect(board.yuejiang.term).toBeUndefined();
+    const byTerm = liurenBoard(
+      liurenRequest(moment, DEFAULT_LIUREN_OPTIONS, context),
+      DEFAULT_LIUREN_OPTIONS,
+    );
+    expect(byTerm.yuejiang).toMatchObject({ id: 'daji', term: { id: 'dongzhi' } });
+    expect((board.heaven[0]!.index - byTerm.heaven[0]!.index + 12) % 12).toBe(1);
   });
 });

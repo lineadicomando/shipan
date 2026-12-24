@@ -48,6 +48,9 @@ export const it: Record<MessageKey, string> = {
     '"{value}" per {option} non è implementato. Lo è soltanto {implemented}, e nessun altro valore viene messo al suo posto: una carta posta con l’opzione sbagliata sembra giusta e non lo è.',
   'core.error.OPTION_NOT_READ':
     'Una tavola {system} si posa senza l’opzione {option}, che appartiene all’altra famiglia di tavole 奇門 qímén. Per questo viene rifiutata anziché messa da parte: una tavola che l’avesse lasciata cadere sembrerebbe averla rispettata.',
+  'core.error.REGISTER_WANTS_DATE':
+    'Una tavola {register} si posa su un giorno. Indica una data al posto dell’anno.',
+  'core.error.YEAR_NEEDED': 'La tavola di un anno si posa su un anno: indicane uno.',
   'core.error.EPHEMERIS_FAILURE':
     'Calcolo delle effemeridi fallito al giorno giuliano {julianDay}: {reason}',
   'core.error.EMPTY_INTERVAL':
@@ -868,6 +871,7 @@ export const it: Record<MessageKey, string> = {
   'label.taiyi.shiji': 'l’occhio superiore, chi arriva',
   'label.taiyi.jishen': 'il computista',
   'label.taiyi.heshen': 'il compagno dell’anno',
+  'label.taiyi.heshenDay': 'il compagno del giorno',
   'label.taiyi.hostCount': 'il conto di chi riceve',
   'label.taiyi.dingEye': 'l’occhio fisso',
   'label.taiyi.dingCount': 'il conto fisso',
@@ -1328,9 +1332,9 @@ export const it: Record<MessageKey, string> = {
   'meta.intro.liuren.b':
     'Genera qui il quadro per analizzare le dinamiche nascoste di un evento, una relazione o una questione pratica.',
 
-  'meta.title.taiyi': 'Tai Yi Shen Shu: la tavola di un anno',
+  'meta.title.taiyi': 'Tai Yi Shen Shu: tavola dell’anno o del giorno',
   'meta.description.taiyi':
-    'La tavola Tai Yi Shen Shu di un anno: sedici divinità in nove palazzi, con i conti di ospite e ospitante. Il soggetto è l’anno: non c’è nessuno sopra.',
+    'La tavola Tai Yi Shen Shu di un anno o di un giorno: sedici divinità in nove palazzi, con i conti di ospite e ospitante. Non c’è nessuno sopra.',
   // Il seggio di cui i palazzi sono sfalsati esce da qui e non esce dalla
   // pagina: lo stampa `TaiyiReading` sotto la tavola, con
   // `cli.value.taiyiPalaces`, dove il lettore sta contando. L'argomento sta in
@@ -1548,6 +1552,14 @@ export const it: Record<MessageKey, string> = {
     'anche per il gran generale e l’aiutante di chi riceve, come nel 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn',
   'form.taiyi.geHost.note':
     'Il primo testo nomina una sola parte dove enuncia questa condizione. Uno studio moderno del secondo ne riproduce una tavola, nella quale il gran generale di chi riceve sta di fronte a 太乙 tàiyǐ ed è segnato allo stesso modo. I due testi sono opere diverse, e qui ciascuno è seguito come proprio.',
+  'form.taiyi.ji': 'La tavola si posa su',
+  'form.taiyi.ji.nianji': 'un anno, come 歲計 suìjì',
+  'form.taiyi.ji.riji': 'un giorno, come 日計 rìjì: una disposizione al giorno, nell’ordine in cui le conta il 《太乙遁局》 tàiyǐdùnjú',
+  'form.taiyi.ji.note':
+    'La tavola di un anno e la tavola di un giorno seguono le stesse regole su due conti diversi. La tavola di un giorno contiene 太乙 tàiyǐ, i due occhi, i conti e i loro generali. La porta di turno, le tre basi, 五福 wǔfú e 大遊 dàyóu restano sulla tavola di un anno, perché le fonti datano i loro giri con l’anno.',
+  'form.taiyi.ji.bar': 'Tavola',
+  'form.taiyi.ji.bar.nianji': 'dell’anno · 歲計 suìjì',
+  'form.taiyi.ji.bar.riji': 'del giorno · 日計 rìjì',
   'form.taiyi.yearBoundary': 'L’anno di questa tavola comincia',
   'form.taiyi.yearBoundary.lichun': 'a 立春 lìchūn, dove gira l’anno dei pilastri',
   'form.taiyi.yearBoundary.dongzhi':
@@ -2010,7 +2022,7 @@ export const it: Record<MessageKey, string> = {
   'notes.takes.pillars': 'un istante e un luogo, letti secondo quei due confini.',
   'notes.takes.qimen': 'un istante e un luogo.',
   'notes.takes.liuren': 'un istante e un luogo.',
-  'notes.takes.taiyi': 'un anno, e nient’altro: nessun luogo, nessuna ora, nessuno.',
+  'notes.takes.taiyi': 'un anno, oppure una data per la tavola di un giorno: nessun luogo, nessuna ora, nessuno.',
   'notes.takes.qizheng': 'una nascita: un istante e un luogo.',
   'notes.takes.ziwei':
     'una nascita, contata sul calendario lunare, e un sesso dove decide la direzione in cui si percorre un anello.',
@@ -2024,7 +2036,7 @@ export const it: Record<MessageKey, string> = {
   'notes.does.liuren':
     'Dodici rami girati dal generale del mese, le quattro lezioni che se ne leggono, e tre trasmissioni tratte dalle quattro secondo nove regole con un nome.',
   'notes.does.taiyi':
-    'La tavola di un anno: sedici divinità in nove palazzi, e i conti dell’ospite e dell’ospitante. Non c’è nessuno sopra.',
+    'La tavola di un anno o di un giorno: sedici divinità in nove palazzi, e i conti dell’ospite e dell’ospitante. Non c’è nessuno sopra.',
   'notes.does.qizheng':
     'I sette governatori e i complementi, collocati sulle ventotto dimore 宿 xiù e sui dodici palazzi.',
   'notes.does.ziwei':
@@ -2717,6 +2729,12 @@ export const it: Record<MessageKey, string> = {
   'form.instrument.ziwei': 'I seggi in cui una vita è contata',
   'form.instrument.bazi': 'Di che cosa è fatta una vita, all’ora di una nascita',
   'form.instrument.taiyi': 'Come sta un anno, per tutti quelli che ci stanno dentro',
+  'form.liuren.yuejiang': 'Il generale del mese (月將 yuèjiàng) cambia',
+  'form.liuren.yuejiang.zhongqi': 'a ogni 中氣 zhōngqì, il termine solare a metà del mese',
+  'form.liuren.yuejiang.true':
+    'quando il Sole entra nel tratto successivo delle dimore, come le conta il 《景祐六壬神定經》 jǐngyòuliùrénshéndìngjīng',
+  'form.liuren.yuejiang.note':
+    'I 中氣 zhōngqì seguono le stagioni e le dimore seguono le stelle, quindi le due date si allontanano nei secoli. Oggi il Sole entra in ciascun tratto delle dimore da due settimane a tre settimane e mezzo dopo il 中氣 zhōngqì. Un quadro posato tra le due date ha l’anello del cielo ruotato di un ramo, e con esso cambiano le lezioni e le trasmissioni.',
   'form.liuren.guiren': 'Il verso che insedia il nobile (貴人 guìrén) mette',
   'form.liuren.guiren.chou': '甲 jiǎ con 戊 wù e 庚 gēng, a 丑 chǒu e 未 wèi',
   'form.liuren.guiren.wei': '甲 jiǎ da solo, a 未 wèi e 丑 chǒu',
@@ -2846,6 +2864,11 @@ export const it: Record<MessageKey, string> = {
     'le dimore cominciano alle loro stelle di riferimento, collocate a questo istante; nessuna tavola di 宿度 xiùdù e nessuna epoca vi entra',
 
   'cli.heading.taiyi': 'La tavola di Tai Yi del {year}',
+  'cli.heading.taiyiDay': 'La tavola di Tai Yi del giorno {date}',
+  'cli.field.taiyiDay': 'giorno',
+  'cli.field.taiyiDun': 'metà dell’anno',
+  'cli.value.taiyiYang': 'yang, 陽遁 yángdùn',
+  'cli.value.taiyiYin': 'yin, 陰遁 yīndùn',
   'cli.field.taiyiSui': 'anno',
   'cli.field.taiyiJu': 'disposizione',
   'cli.field.taiyiEyes': 'i due occhi',
@@ -2857,8 +2880,11 @@ export const it: Record<MessageKey, string> = {
   // Due righe che ogni tavola di 太乙 porta con sé, perché su entrambe un
   // lettore che le tenga accanto a una carta di Qi Men sbaglierebbe in
   // silenzio.
+  'cli.value.sunLodge': 'il Sole in {lodge}, {du} 度 dù',
   'cli.value.taiyiPalaces':
     'i palazzi sono numerati come li numera 太乙 tàiyǐ, a un seggio dal 洛書 luòshū: qui 一宮 yīgōng è il nord-ovest, in una carta di Qi Men il nord',
+  'cli.value.taiyiDayEvidence':
+    'il conto dei giorni è verificato sui giorni che il 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn e il 《太乙遁局》 tàiyǐdùnjú datano, e le disposizioni su sei delle pagine che la seconda opera disegna',
   'cli.value.taiyiEvidence':
     'verificata sulle tavole e sulle carte svolte del 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng stesso e su undici posizioni datate che una storia dinastica registra; l’unico programma aperto che stende questa tavola, kintaiyi, concorda su quasi tutte le celle di quelle tavole, ma in gran parte le ricopia invece di calcolarle',
 

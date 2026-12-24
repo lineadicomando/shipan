@@ -87,7 +87,7 @@ names a 月將 here and is also the name of a 式: one name, two objects.
 **節 and 中氣 serve different arts.** The 節 opens the month pillar (八字, and
 every board's month stem) and starts the luck-cycle count (大運 dàyùn). The
 中氣 decides the lunar leap month (§ 1.3), the 太陽過宮 that turns 六壬's 月將
-(`liuren.yuejiang: zhongqi`, with `jieqi` and `true` as the alternatives) and
+(`liuren.yuejiang: zhongqi`, with `true`, the Sun's own 宿度, beside it and `jieqi` refused) and
 the cut of 七政四餘's twelve 宮 (`qizheng.gong: zhongqi`). 奇門 reads all
 twenty-four. Each term has three 候 hòu of five days, which are 奇門's 上中下元
 (《煙波釣叟奇門定局》 p. 340 ★ writes 上候 中候 下候, `CAL-02`).
@@ -204,7 +204,7 @@ it lives.
 | Value | What it does | Who holds it |
 |---|---|---|
 | `zishi` | The day pillar turns at 23:00 local, the start of the 子 hour. The whole 子 hour belongs to the coming day | 盧央 p. 24 ★ states it, 「一日是从子时起（23h～1h）」, and works six days, read on the plate 2026-10-31; a study describing the count, recorded and holding nothing (the user's word, 2026-10-31). No text holds this value yet. Most modern Taiwanese and mainland 子平 practice (*web*, unweighed) |
-| `midnight` | The day turns at 00:00. From 23:00 to 24:00 is the **夜子 yèzǐ** (晚子): its day pillar is the day that is ending, and its hour stem is read from the coming day. From 00:00 to 01:00 is the **早子** | 《命理新論》 第九章 ★: 「早子應用本日子時的天干，夜子應用明日子時的天干…以半夜正子…為前後兩日的交換點」, with worked charts for both halves. The engine's `midnight` computes the hour stem exactly this way |
+| `midnight` | The day turns at 00:00. From 23:00 to 24:00 is the **夜子 yèzǐ** (晚子): its day pillar is the day that is ending, and its hour stem is read from the coming day. From 00:00 to 01:00 is the **早子** | 《命理新論》 第九章 ★: 「早子應用本日子時的天干，夜子應用明日子時的天干…以半夜正子…為前後兩日的交換點」, with worked charts for both halves. The engine's `midnight` computes the hour stem exactly this way. 沈義方 《星平大成》 ★ holds the same cut, with a dated case |
 
 **Older evidence, unweighed.** The calendar's own day, as opposed to the 干支
 day of a 命 chart, has begun at **midnight** since at least the Tang. 李淳風's
@@ -512,7 +512,7 @@ and whether that source is on the shelf.
 - **`yearBoundary: lichun` has one modern holder**, 洪丕謨 p. 59, read on the plate 2026-10-31. A classical 子平 sentence would be stronger: 《三命通會》卷二 and 《淵海子平》卷一's 起例 were asked and have none.
 - **`yearBoundary: chunjie` unattributed for the pillars.** GB/T 33661 §6.1.1 ★ holds it as the civil convention. Whether a 子平 practitioner holds it is a separate question. A modern 紫微 or 八字 manual that casts the year pillar by the new year is wanted: none is located.
 - **`dayBoundary: zishi` unattributed.** 盧央 pp. 23–24 ★ works it over six days and is entered as describing it, not holding it.
-- **`dayBoundary: midnight` older witness.** 沈義方 《星平大成》 ☆: Princeton holds a 康熙 懷德堂 print in seven 卷. Also 王逵 《蠡海集》 (四庫 子部雜家類, probably on wikisource or ctext), not on the shelf; read it in a 四庫 image rather than a paraphrase.
+- **`dayBoundary: midnight` older witness**: found, 沈義方 《星平大成》 ★, 康熙 懷德堂 print, read on the plate 2026-12-24 and declared as a holder. Still to read: 王逵 《蠡海集》 (四庫 子部雜家類, probably on wikisource or ctext), not on the shelf; read it in a 四庫 image rather than a paraphrase.
 - **The 曆's midnight day is not the 子平 day.** 李淳風 640 「古曆分日，起於子半」 and the 1800 Joseon record are evidence about the *calendar*. If a surface ever explains `dayBoundary`, it should not cite them as a 子平 holder. They argue only that `midnight` is the almanac's convention.
 - **`trueSolarTime: false` unattributed.** A dated manual that states clock-time casting is wanted. None is located.
 - **`luckGranularity: minute` unattributed.** Look in modern Hong Kong and Taiwan software manuals and 梁湘潤's works (梁湘潤 萬年曆 ★ is an instrument, not a doctrine).

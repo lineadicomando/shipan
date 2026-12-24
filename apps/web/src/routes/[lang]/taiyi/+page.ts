@@ -1,7 +1,7 @@
 import type { PageLoad } from './$types';
 
 /**
- * The one section on this site whose whole address is a number.
+ * The one section on this site whose whole address is a number, or a date.
  *
  * No place, no hour, no birth: a 歲計 board is a function of the year and of
  * nothing else, so the load is a year and a fetch. An empty address is the
@@ -19,18 +19,40 @@ import type { PageLoad } from './$types';
  * agree in January, which they did not while one read a local year and the
  * other a UTC one.
  *
+ * Under `taiyi.ji=riji` the board is of a day and the address carries `date`.
+ * An empty one is the reader's own today, said by the browser: the server
+ * knows no clock but its own.
+ *
  * No `lang` either: the board is identifiers, hanzi and numbers, and the
  * endpoint never reads one. Sending it split a shared week-long cache into a
  * copy per locale of an identical answer.
  */
 export const load: PageLoad = async ({ url, fetch }) => {
-  const asked = url.searchParams.get('year');
-  const query = asked === null || asked === '' ? '' : `?year=${encodeURIComponent(asked)}`;
+  // Any register but the year's goes to the endpoint as it stands, so that one
+  // it does not lay comes back refused by name.
+  const register = url.searchParams.get('taiyi.ji') ?? 'nianji';
+  const field = register === 'nianji' ? 'year' : 'date';
+  const asked = url.searchParams.get(field);
+  const params = new URLSearchParams();
+  if (register !== 'nianji') params.set('taiyi.ji', register);
+  if (asked !== null && asked !== '') params.set(field, asked);
+  else if (register === 'riji') params.set('date', today());
+  const query = params.size > 0 ? `?${params}` : '';
 
   const response = await fetch(`/api/taiyi${query}`);
   const body = await response.json();
 
   return response.ok
-    ? { asked, year: body.taiyi.year as number, result: body, failure: undefined }
-    : { asked, year: undefined, result: undefined, failure: body };
+    ? { asked, register, year: body.taiyi.year as number | undefined, result: body, failure: undefined }
+    : { asked, register, year: undefined, result: undefined, failure: body };
 };
+
+/** The date on the reader's own clock, `YYYY-MM-DD`. */
+function today(): string {
+  const now = new Date();
+  return [
+    String(now.getFullYear()).padStart(4, '0'),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0'),
+  ].join('-');
+}

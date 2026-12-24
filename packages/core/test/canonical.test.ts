@@ -4,10 +4,10 @@ import { computeQimenChart } from '../src/dunjia/index.js';
 import { computeMonthChart, computeYearChart } from '../src/dunjia/nianjia.js';
 import { computeDayChart } from '../src/dunjia/rijia.js';
 import { initEphemeris, resetEphemerisCache, type EphemerisContext } from '../src/ephemeris.js';
-import { liurenBoard, DEFAULT_LIUREN_OPTIONS } from '../src/liuren.js';
+import { liurenBoard, liurenRequest, DEFAULT_LIUREN_OPTIONS } from '../src/liuren.js';
 import { resolveMoment, type Moment } from '../src/pillars.js';
 import { qizhengBoard, DEFAULT_QIZHENG_OPTIONS } from '../src/qizheng.js';
-import { taiyiBoard, DEFAULT_TAIYI_OPTIONS } from '../src/taiyi.js';
+import { taiyiBoard, taiyiDayBoard, DEFAULT_TAIYI_OPTIONS } from '../src/taiyi.js';
 import { DEFAULT_OPTIONS, type Place } from '../src/types.js';
 import { computeZiwei, DEFAULT_ZIWEI_OPTIONS } from '../src/ziwei/index.js';
 
@@ -108,13 +108,24 @@ const FASCICLE: Record<string, () => Record<string, unknown>> = {
         { term: one.solarTerm.term, day: one.pillars.day, hour: one.hourBranch },
         DEFAULT_LIUREN_OPTIONS,
       );
-    return { 'the canonical moment, 晝': lay(day), '02:00, 夜': lay(night) };
+    const bySun = { ...DEFAULT_LIUREN_OPTIONS, yuejiang: 'true' as const };
+    return {
+      'the canonical moment, 晝': lay(day),
+      '02:00, 夜': lay(night),
+      'the canonical moment, 太陽實躔': liurenBoard(liurenRequest(day, bySun, context), bySun),
+    };
   },
   taiyi: () => ({
     // A year with both generals on the ring, and one with a 客算 of 25, which
     // seats the guest's two in 五宮 — 杜塞, and the case a single board misses.
     '2026': taiyiBoard({ year: 2026 }, DEFAULT_TAIYI_OPTIONS),
     '940, 杜塞': taiyiBoard({ year: 940 }, DEFAULT_TAIYI_OPTIONS),
+    // The board of a day, a type of its own, in the 陰 half its source dates.
+    '1561-06-23, 日計': taiyiDayBoard(
+      { date: '1561-06-23' },
+      { ...DEFAULT_TAIYI_OPTIONS, ji: 'riji' },
+      context,
+    ),
   }),
   bazi: () => {
     const birth = moment(CANONICAL.date, CANONICAL.time);

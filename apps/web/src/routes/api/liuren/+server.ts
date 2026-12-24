@@ -1,7 +1,7 @@
-import { liurenBoard, liurenLens } from '@shipan/core';
+import { liurenBoard, liurenLens, liurenRequest } from '@shipan/core';
 import { liurenReadings } from '@shipan/plate';
 import { json } from '@sveltejs/kit';
-import { momentIsFixed, readLiurenOptions, readMoment } from '$lib/server/params';
+import { ephemerisContext, momentIsFixed, readLiurenOptions, readMoment } from '$lib/server/params';
 import { isHttpError, toHttpError } from '$lib/server/errors';
 import { laidBy } from '$lib/server/laid';
 import type { RequestHandler } from './$types';
@@ -24,10 +24,7 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
 
     const options = readLiurenOptions(url.searchParams);
 
-    const board = liurenBoard(
-      { term: moment.solarTerm.term, day: moment.pillars.day, hour: moment.hourBranch },
-      options,
-    );
+    const board = liurenBoard(liurenRequest(moment, options, ephemerisContext()), options);
 
     setHeaders({
       'cache-control': momentIsFixed(url.searchParams) ? 'private, max-age=86400' : 'no-store',

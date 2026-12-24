@@ -68,8 +68,8 @@ export function createServer(context: ToolContext = {}): McpServer {
         'as they were read on a clock at the place; the conversion happens here. ' +
         'For the present moment omit date and time entirely — the server knows the current ' +
         'date and you do not. ' +
-        'compute_taiyi is the exception to all of that: its input is a year and nothing else. ' +
-        'No place, no hour, nobody. ' +
+        'compute_taiyi is the exception to all of that: its input is a year and nothing else, ' +
+        'or a date and nothing else for its board of a day. No place, no hour, nobody. ' +
         'To SHOW a board rather than read it there are draw_qimen_chart and draw_liuren, each ' +
         'called after its compute tool and never instead of it: a picture carries the glyphs ' +
         'but not the warnings. ' +
@@ -108,7 +108,7 @@ export function createServer(context: ToolContext = {}): McpServer {
   registerComputeLiuren(server, context);
   registerComputeQizheng(server, context);
   registerComputeZiwei(server, context);
-  registerComputeTaiyi(server);
+  registerComputeTaiyi(server, context);
   registerDrawQimenChart(server, context);
   registerDrawLiuren(server, context);
   registerSolarTerms(server, context);

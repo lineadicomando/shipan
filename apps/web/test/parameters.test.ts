@@ -101,6 +101,7 @@ describe('what a form offers', () => {
     expect(offered('liuren').map((row) => `${row.board}.${row.id}`)).toEqual([
       'pillars.yearBoundary',
       'pillars.dayBoundary',
+      'liuren.yuejiang',
       'liuren.guiren',
       'liuren.shehai',
       'liuren.shehaiFrom',
@@ -254,14 +255,21 @@ describe('what a laid board stands on', () => {
    * page says nothing because it hands over no layers.
    */
   it('names no layer for a board laid on no instant', () => {
-    // Its own four divergences, and no layer under them. The last is the
+    // Its own five divergences, and no layer under them. The last is the
     // board's own year, which is not the pillars': it is cut at 冬至 where the
     // 《統宗》 is followed, and travels as `taiyi.yearBoundary`.
     expect(inForce('taiyi', {}).map(({ row }) => row.id)).toEqual([
       'geHost',
       'wenchangTaiyi',
       'dayouEye',
+      'ji',
       'yearBoundary',
+    ]);
+    // The board of a day has no 大遊 and cuts no year.
+    expect(inForce('taiyi', { ji: 'riji' }).map(({ row }) => row.id)).toEqual([
+      'geHost',
+      'wenchangTaiyi',
+      'ji',
     ]);
     expect(inForce('taiyi', {}, {}).map(({ row }) => row.id)).toEqual([
       'yearBoundary',
@@ -269,6 +277,7 @@ describe('what a laid board stands on', () => {
       'geHost',
       'wenchangTaiyi',
       'dayouEye',
+      'ji',
       'yearBoundary',
     ]);
   });

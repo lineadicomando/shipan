@@ -370,6 +370,13 @@ two hours" is why none of that is here. A noble is flagged on both its
 branches and the mark says neither 陽貴 nor 陰貴, the tables parting over
 which is which; whether one counts in an hour of the night is the reader's.
 
+**太乙's board of a day is held to the same line.** `ji: riji` is laid, printed
+and drawn by the section, `/api/taiyi`, `/api/taiyi/text`, `/api/taiyi/plate`,
+`shipan taiyi` and `compute_taiyi`; `/api/taiyi/prompt` and the consultation
+refuse it by name. That prompt is written about a year, its circuits and a
+matter looked at over one, and the 《統宗》's sentence for who uses a day's
+count — 「眾庶用日計」 — is a use and not a method of reading.
+
 ## A board of the year or of the month, anywhere but on its own page
 
 *Asked by:* whoever has just laid one and wants it read, scanned or met by a

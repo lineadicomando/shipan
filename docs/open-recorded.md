@@ -68,7 +68,8 @@ of [`docs/open.md`](open.md), and held to the code with it by
   of the 立成 of 卷三十一 and carries neither. Whether the 計大將 of the 定算 is read off
   the tens, as 卷四's one case reads 三十二, or off the units, as 133 of the 144
   boards draw it: the engine follows the boards. 陰局 after 夏至 as the hour's
-  alone or the day's as well: the 《統宗》 prints both.
+  alone or the day's as well: the 《統宗》 prints both, 卷三 p. 30 and 卷三十六
+  p. 386. `ji: riji` turns the day too, as 《太乙遁局》 dates it.
 - **紫微斗數.** The stars 卷二 does not place, 解神 off the month among them; 王亭之's
   table at 戊, 庚 and 壬, named by a manual here and printed in none held.
 - **曆注.** 截路空亡 on a 戊 or 癸 day: the 歷例 the 協紀 quotes gives every 壬 and 癸 hour,
@@ -81,7 +82,7 @@ of [`docs/open.md`](open.md), and held to the code with it by
   seated with 辛's.
 
 **Asked and not found, so not asked of the same works again**: a 日計 or
-時計 board with a date on it, of 《太乙金鏡式經》卷六 and 卷九 and of the
+時計 board with a date on it (《太乙遁局》 has since dated the day), of 《太乙金鏡式經》卷六 and 卷九 and of the
 《統宗》卷四, 卷十八, 卷三十六 and the 144 boards of 卷三十二–三十五, whose only
 part left unread, the 命法 of 卷三十七–四十, takes a birth; the lists of 上和 ·
 次和 · 下和 and the count read against 太乙's palace, of 金鏡 卷二, 《統宗》卷六

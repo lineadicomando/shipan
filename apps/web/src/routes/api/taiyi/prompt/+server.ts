@@ -1,4 +1,4 @@
-import { taiyiBoard, taiyiReadingPrompt } from '@shipan/core';
+import { requirePromptRegister, taiyiBoard, taiyiReadingPrompt } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import {
   localeVary,
@@ -61,6 +61,8 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
     // Bounded and cut at 立春 as the board endpoint is, and by the same reader:
     // a prompt built around a different board from the one the section shows
     // would be the two surfaces disagreeing inside one conversation.
+    const options = readTaiyiOptions(url.searchParams);
+    requirePromptRegister(options);
     const { year, named } = readTaiyiYear(url.searchParams);
 
     const t = createTranslator(locale);
@@ -69,7 +71,7 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
       ...localeVary(url.searchParams),
     });
     return new Response(
-      taiyiReadingPrompt(taiyiBoard({ year }, readTaiyiOptions(url.searchParams)), t, {
+      taiyiReadingPrompt(taiyiBoard({ year }, options), t, {
         // An empty string, never the text: the caller is saying a matter exists
         // and that it will append it. See `TaiyiReadingRequest.matter`.
         ...(url.searchParams.get('about') === 'true' ? { matter: '' } : {}),

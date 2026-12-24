@@ -771,11 +771,12 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
       },
       // 「以半夜正子為前後兩日的交換點」, 《命理新論》 第九章: the day turns at
       // midnight and the hour before it is the 夜子 of the day that is ending.
+      // 沈義方 in 《星平大成》, 例 leaf 五: 「夜子者，今日之夜，非今日之蚤也」.
       {
         id: 'midnight',
         says: 'form.pillars.dayBoundary.midnight',
         implemented: true,
-        heldBy: ['xinlun'],
+        heldBy: ['xinlun', 'xingpingdacheng'],
       },
     ],
     default: 'zishi',
@@ -1203,15 +1204,27 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
 export const LIUREN_PARAMETERS: ParameterSet<LiurenOptions> = {
   yuejiang: {
     board: 'liuren',
+    label: 'form.liuren.yuejiang',
     values: [
       {
         id: 'zhongqi',
         name: { hanzi: '中氣', pinyin: 'zhōngqì' },
+        says: 'form.liuren.yuejiang.zhongqi',
+        note: 'form.liuren.yuejiang.note',
         implemented: true,
         heldBy: ['liurendaquan', 'jingjie', 'jingwei', 'zhizhi', 'zhinan', 'shisi'],
       },
       { id: 'jieqi', name: { hanzi: '節氣', pinyin: 'jiéqì' }, implemented: false },
-      { id: 'true', name: { hanzi: '太陽實躔', pinyin: 'tàiyángshíchán' }, implemented: false },
+      // 「至二十一日在南斗十二度，於辰在丑方，用大吉為月將」: the lodge the Sun is
+      // in, by the 三統 stretches, and not the 中氣 the month carries.
+      {
+        id: 'true',
+        name: { hanzi: '太陽實躔', pinyin: 'tàiyángshíchán' },
+        says: 'form.liuren.yuejiang.true',
+        note: 'form.liuren.yuejiang.note',
+        implemented: true,
+        heldBy: ['shendingjing'],
+      },
     ],
     default: 'zhongqi',
   },
@@ -1529,6 +1542,8 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
   // seat. See `docs/sources.md` § "What is not here", under 大遊.
   dayouEye: {
     board: 'taiyi',
+    // The day's board has no 大遊 and cuts no year: see `TaiyiDayBoard`.
+    inside: { id: 'ji', value: 'nianji' },
     label: 'form.taiyi.dayouEye',
     values: [
       {
@@ -1550,14 +1565,11 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
     ],
     default: 'jinjing',
   },
-  // The counts differ by millions and mostly do not differ at all: 《統宗》's
-  // is congruent with 《金鏡》's modulo both 360 and 24, so it lays the identical
-  // board and is a second witness rather than a second value. 《太乙淘金歌》's is
-  // not — it puts 太乙 in a different palace for the same year — which is
-  // what makes it the one alternative the engine can be asked for and must
-  // refuse by name. 《南齊書》卷一's eleven dated positions are what discards it,
-  // and a value is declared when the engine can refuse it by name rather than
-  // when it can compute it. See `docs/sources.md` § 太乙.
+  // The counts differ by millions and lay one board: 《統宗》's is congruent with
+  // 《金鏡》's modulo both 360 and 24, and 《太乙淘金歌》 opens an 上元 at 1324,
+  // which is the same phase. Each is a witness of one value rather than a value
+  // of its own. A second one would have to be incongruent, which is what 盧央
+  // reports of a copy of the 歌 nobody here has read. See `docs/sources.md` § 太乙.
   epoch: {
     board: 'taiyi',
     values: [
@@ -1565,29 +1577,23 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
         id: 'jinjing',
         name: { hanzi: '太乙金鏡式經', pinyin: 'tàiyǐjīnjìngshìjīng' },
         implemented: true,
-        heldBy: ['jinjing', 'taiyitongzong'],
-      },
-      {
-        id: 'taojin',
-        name: { hanzi: '太乙淘金歌', pinyin: 'tàiyǐtáojīngē' },
-        implemented: false,
-        heldBy: ['taojin'],
+        heldBy: ['jinjing', 'taiyitongzong', 'taojin'],
       },
     ],
     default: 'jinjing',
   },
-  // 月計, 日計 and 時計 are the registers this one is the first of, and the
-  // engine is now ready to refuse them by name: 太乙金鏡式經 卷一 prints all
-  // three procedures, so what they are is no longer a guess, and what stops
-  // each of them is a constant that fails a check the text itself supplies.
-  // A value is declared when the engine can refuse it by name, not when it
-  // can compute it. See `docs/sources.md` § 太乙.
+  // Four registers, 四計, and two computed: the year's, and since 2026-12-24 the
+  // day's, which is a board of its own on a date (`TaiyiDayBoard`). 月計 and
+  // 時計 wait on the user's word. See `docs/open.md`.
   ji: {
     board: 'taiyi',
+    label: 'form.taiyi.ji',
     values: [
       {
         id: 'nianji',
         name: { hanzi: '歲計', pinyin: 'suìjì' },
+        says: 'form.taiyi.ji.nianji',
+        note: 'form.taiyi.ji.note',
         implemented: true,
         heldBy: ['jinjing', 'taiyitongzong'],
       },
@@ -1600,8 +1606,12 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
       {
         id: 'riji',
         name: { hanzi: '日計', pinyin: 'rìjì' },
-        implemented: false,
-        heldBy: ['jinjing', 'taiyitongzong'],
+        says: 'form.taiyi.ji.riji',
+        note: 'form.taiyi.ji.note',
+        implemented: true,
+        // The 金鏡 states a 日計 too, on constants that fail its own check;
+        // what is laid is the count these two date alike.
+        heldBy: ['taiyitongzong', 'dunju'],
       },
       {
         id: 'shiji',
@@ -1618,6 +1628,7 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
   // the next. See `docs/sources.md` § "《太乙數統宗大全》卷二 again".
   yearBoundary: {
     board: 'taiyi',
+    inside: { id: 'ji', value: 'nianji' },
     label: 'form.taiyi.yearBoundary',
     values: [
       {
@@ -2019,7 +2030,9 @@ export function refuseOtherFamily(
 function insideHolds(parameter: ParameterEntry, bag: Record<string, unknown>): boolean {
   if (!parameter.inside) return true;
   const { id, value } = parameter.inside;
-  const chosen = bag[id];
+  // A bag that does not say stands on the outer one's default, as a board does.
+  const outer = PARAMETERS.find((one) => one.board === parameter.board && one.id === id);
+  const chosen = bag[id] ?? outer?.default;
   return typeof value === 'string' ? chosen === value : value.includes(chosen as string);
 }
 

@@ -1,12 +1,14 @@
 import {
   divergenceLines,
   liurenBoard,
+  liurenRequest,
   liurenLabels,
   sayGanzhi,
 } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import { renderLiurenSvg } from '@shipan/plate';
 import {
+  ephemerisContext,
   momentIsFixed,
   readLiurenOptions,
   readLocale,
@@ -31,10 +33,7 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
 
     const options = readLiurenOptions(url.searchParams);
 
-    const board = liurenBoard(
-      { term: moment.solarTerm.term, day: moment.pillars.day, hour: moment.hourBranch },
-      options,
-    );
+    const board = liurenBoard(liurenRequest(moment, options, ephemerisContext()), options);
 
     const { size, scheme, bare } = readPlateOptions(url.searchParams);
 

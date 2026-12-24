@@ -3,9 +3,10 @@ import { PALACES, type Direction, type Palace, type PalaceId } from './dunjia/pa
 import { VALENCE, type Valence } from './dunjia/patterns.js';
 import type { EphemerisContext } from './ephemeris.js';
 import { BRANCHES, ganzhiOf, yearGanzhi, type Branch, type Ganzhi } from './ganzhi.js';
+import { ChartError } from './errors.js';
 import { TAIYI_PARAMETERS, requireImplemented } from './parameters.js';
 import { lastCrossingBefore } from './pillars.js';
-import { fromJulianDay } from './time.js';
+import { fromJulianDay, resolveTime, toJulianDay } from './time.js';
 import type { Element } from './types.js';
 
 /**
@@ -47,35 +48,32 @@ export interface TaiyiOptions {
    * differs by an exact multiple of 360 and of 24 and therefore lays the
    * identical board: a second witness rather than a second value.
    *
-   * `taojin` is 《太乙淘金歌》's. 盧央 reports it as incongruent, putting 太乙 in
-   * 九宮 where 《南齊書》卷一 has 四宮; the one manuscript read opens its 上元 at
-   * 1324 and is congruent. Declared and refused until that is decided:
-   * `docs/sources.md` § "《太乙淘金歌》 and 《太乙遁局》".
+   * And so is 《太乙淘金歌》's, which opens an 上元 at 泰定元年, 1324, in the one
+   * manuscript read. 盧央 reports a copy that puts 太乙 in 九宮 where 《南齊書》
+   * 卷一 has 四宮; no copy read does. A second value was declared for it until
+   * 2026-12-24: `docs/sources.md` § "《太乙淘金歌》 and 《太乙遁局》".
    */
-  epoch: 'jinjing' | 'taojin';
+  epoch: 'jinjing';
 
   /**
    * Which register the board is laid in.
    *
-   * The register of the year is the only one implemented, and it is the one
-   * 卷二 assigns to the highest subject — 「王者用嵗計」. **Its name is 歲計 in
-   * both witnesses**, which is what the parameter carries; the identifier stays
-   * `nianji`, the name the value shipped under and the one in modern
-   * circulation, because an identifier is not renamed under a shared link.
-   * 月計, 日計 and 時計 run the same placements over a count of months, days or
-   * hours; 《統宗》 calls the four together 四計, the text states all four, and
-   * this engine computes one.
+   * `nianji` is the register of the year, which 卷二 assigns to the highest
+   * subject — 「王者用嵗計」. **Its name is 歲計 in both witnesses**, which is
+   * what the parameter carries; the identifier stays `nianji`, the name the
+   * value shipped under and the one in modern circulation, because an
+   * identifier is not renamed under a shared link.
    *
-   * The other three are declared and refused because 卷一 prints their
-   * procedures entire and prints constants that do not check: in each of the
-   * three the failure is one character wide, and correcting it would mean
-   * emending a Tang text from modern astronomy rather than from a witness.
-   * See `docs/sources.md` § 太乙 — "The three registers this engine does not
-   * compute". 《太乙數統宗大全》, which each of the three declares in `heldBy`
-   * beside the 金鏡, states all three as procedures on its own calendar and
-   * collates none of these constants, so it lays a different board rather
-   * than repairing this one. Building any of them on the 統宗's arithmetic
-   * waits on the user's word of 2026-10-11 (`TODO.md`).
+   * `riji` is the register of the day, and its board is a type of its own:
+   * `TaiyiDayBoard`, laid by `taiyiDayBoard` on a date. It stands on the count
+   * 《太乙遁局》 and the 《統宗》's note date alike, one 局 a day without a break,
+   * and on 卷一's constants for none of it.
+   *
+   * 月計 and 時計 are declared and refused on the user's word of 2026-10-11.
+   * 卷一 prints the procedures of all three lower registers with constants that
+   * fail the check the text supplies, one character wide each; 《統宗》 states
+   * them on its own calendar. See `docs/sources.md` § "The three registers
+   * this engine does not compute" and § "《太乙淘金歌》 and 《太乙遁局》".
    */
   ji: 'nianji' | 'yueji' | 'riji' | 'shiji';
 
@@ -622,6 +620,37 @@ export interface TaiyiBoard {
 }
 
 /**
+ * The board of a day, 日計: a type of its own beside the board of a year.
+ *
+ * It holds what the works that lay it draw. Every 局 of 《太乙遁局》 is a page
+ * with 太乙, 計神, the two eyes, the two counts and their four generals; the
+ * 合神, the 定目 and the 定算 are the 《統宗》's, whose 卷四 states them of the
+ * four 計 together.
+ *
+ * **The 八門直使, the 三基, the 五福 and the 大遊 are not on it.** They walk
+ * periods of 240, 225, 288 and 360 from a first year each text dates. For the
+ * day the works date the 局, which settles the count after 360 and no further,
+ * and the figures they give for the whole of it do not agree.
+ *
+ * `taiyi.year`, `liuji.year` and the rest of the names shared with the year's
+ * board count days here, the unit of the register.
+ */
+export interface TaiyiDayBoard
+  extends Omit<TaiyiBoard, 'year' | 'sui' | 'accumulated' | 'gate' | 'sanji' | 'wufu' | 'dayou'> {
+  /** The civil date the board is laid on, `YYYY-MM-DD`, Gregorian. */
+  date: string;
+  /** The pair of that day, read out of the count itself. */
+  day: Ganzhi;
+  /** 陽遁 from the day after the winter solstice, 陰遁 from the day after the summer one. */
+  dun: 'yang' | 'yin';
+}
+
+/** Whether a board is the day's rather than the year's. */
+export function isTaiyiDay(board: TaiyiBoard | TaiyiDayBoard): board is TaiyiDayBoard {
+  return 'date' in board;
+}
+
+/**
  * 五福太乙's five stations, which are named palaces rather than numbers.
  *
  * 卷五: 「其一曰黄秘宫，在西河之乾地，西北方也；其二曰黄始宫，在遼東之艮
@@ -681,6 +710,11 @@ export function taiyiBoard(request: { year: number }, options: TaiyiOptions): Ta
     'wenchangTaiyi',
     'dayouEye',
   );
+  // The day's board is a function of a date, and a year is not one: laid all
+  // the same, this would be the year's board under the day's name.
+  if (options.ji !== 'nianji') {
+    throw new ChartError('REGISTER_WANTS_DATE', { register: options.ji });
+  }
 
   const { year } = request;
   const elapsed = year - ANCHOR_YEAR;
@@ -696,18 +730,9 @@ export function taiyiBoard(request: { year: number }, options: TaiyiOptions): Ta
   // itself — which is what makes 開元十二年 come out 甲子, as the text says.
   const sui = ganzhiOf(inclusive(accumulated.taiyi, 60) - 1);
 
-  const intoCycle = inclusive(accumulated.taiyi, 360);
-  const liuji = { number: Math.floor((intoCycle - 1) / 60) + 1, year: inclusive(intoCycle, 60) };
-  const ju = inclusive(intoCycle, 72);
-  const yuanNumber = Math.floor((intoCycle - 1) / 72) + 1;
-  // Opened by the year 72 × (n − 1) into the 周紀, whose pair is a 子 every time.
-  const yuan = { number: yuanNumber, head: ganzhiOf((72 * (yuanNumber - 1)) % 60) };
+  const { liuji, yuan, ju } = cycleOf(inclusive(accumulated.taiyi, 360));
 
   const board = taiyiJu(ju, 'yang', options);
-
-  // 合神 — 「假令太嵗在子，合神在丑」, which is the 六合 of the year: 子丑,
-  // 寅亥, 卯戌, 辰酉, 巳申, 午未, each pair summing to thirteen on the wheel.
-  const heshen = BRANCHES[(13 - sui.branch.index) % 12] as Branch;
 
   return {
     year,
@@ -717,7 +742,7 @@ export function taiyiBoard(request: { year: number }, options: TaiyiOptions): Ta
     yuan,
     ju,
     ...board,
-    heshen,
+    heshen: heshenOf(sui),
     gate: gateOf(accumulated.xiaoyou),
     sanji: sanjiOf(accumulated.sanji),
     wufu: wufuOf(accumulated.wufu),
@@ -726,14 +751,101 @@ export function taiyiBoard(request: { year: number }, options: TaiyiOptions): Ta
   };
 }
 
+/** Where a count stands in the 周紀 of 360: the 紀 of sixty, the 元 and the 局 of seventy-two. */
+function cycleOf(intoCycle: number): Pick<TaiyiBoard, 'liuji' | 'yuan' | 'ju'> {
+  const number = Math.floor((intoCycle - 1) / 72) + 1;
+  return {
+    liuji: { number: Math.floor((intoCycle - 1) / 60) + 1, year: inclusive(intoCycle, 60) },
+    // Opened 72 × (n − 1) into the 周紀, whose pair is a 子 every time.
+    yuan: { number, head: ganzhiOf((72 * (number - 1)) % 60) },
+    ju: inclusive(intoCycle, 72),
+  };
+}
+
+/**
+ * 合神 — 「假令太嵗在子，合神在丑」, which is the 六合 of what is counted: 子丑,
+ * 寅亥, 卯戌, 辰酉, 巳申, 午未, each pair summing to thirteen on the wheel.
+ */
+function heshenOf(counted: Ganzhi): Branch {
+  return BRANCHES[(13 - counted.branch.index) % 12] as Branch;
+}
+
+/**
+ * The day the 日計 is anchored on: 正德庚午正月初七日甲子, 25 February 1510 in
+ * the proleptic Gregorian calendar.
+ *
+ * 《太乙數統宗大全》 names it 上元第一紀 twice, in the notes of 卷二 and 卷三.
+ * 《太乙遁局》 dates 局 1 to 嘉靖四十年五月初五日甲子, 28 May 1561, which is
+ * 18 720 days later and so fifty-two whole cycles of 360. The count 卷二 of the
+ * first work states puts its own anchor on 局 25; the two dates are followed.
+ */
+const DAY_ANCHOR = toJulianDay(1510, 2, 25, 12);
+
+/** The meridian the calendar is reckoned on, 120°E, as days ahead of UT. */
+const CALENDAR_MERIDIAN = 8 / 24;
+
+/**
+ * Lays the 日計 board for a date.
+ *
+ * 「每一日用一局順去，至冬至後復接用陽局，周而復始」, 《太乙遁局》: one 局 a day,
+ * in order and without a break, the half of the year changing only which of the
+ * two tables the 局 is read in. Its case has the 陽 half still on 己丑, the day
+ * of the summer solstice, at 局 26, and the 陰 half on the day after at 局 27.
+ * The winter solstice is read the same way, the leaf having 「冬至後」.
+ *
+ * **A date is the whole of the input**, and no hour or place: where a day
+ * opens is not asked, because the caller names the day. The solstice is dated
+ * on 120°E, where the calendar is reckoned, so one date has one board
+ * everywhere.
+ */
+export function taiyiDayBoard(
+  request: { date: string },
+  options: TaiyiOptions,
+  context: EphemerisContext,
+): TaiyiDayBoard {
+  requireImplemented(TAIYI_PARAMETERS, options, 'ji', 'geHost', 'geChong', 'wenchangTaiyi');
+  if (options.ji !== 'riji') throw new Error(`the board of a day is laid under riji, not ${options.ji}`);
+
+  // The noon of the date, by its calendar fields and not by an instant: the
+  // zone is UTC only so that no clock change can touch it.
+  const { time } = resolveTime({ date: request.date, time: '12:00', timezone: 'UTC' });
+  const noon = time.julianDayUT;
+  const elapsed = Math.round(noon - DAY_ANCHOR);
+
+  const day = ganzhiOf(((elapsed % 60) + 60) % 60);
+  const cycle = cycleOf(inclusive(elapsed + 1, 360));
+
+  // Which solstice was the last to fall on a day before this one.
+  const opens = noon - 0.5 - CALENDAR_MERIDIAN;
+  const dun =
+    lastCrossingBefore(90, opens, context) > lastCrossingBefore(270, opens, context) ? 'yin' : 'yang';
+
+  return {
+    date: request.date,
+    day,
+    dun,
+    ...cycle,
+    ...taiyiJu(cycle.ju, dun, options),
+    heshen: heshenOf(day),
+    options,
+  };
+}
+
+/**
+ * The date a clock on the calendar's meridian shows, for a caller who names none.
+ */
+export function taiyiDateAt(julianDayUT: number): string {
+  return fromJulianDay(julianDayUT, 'Etc/GMT-8').toISODate() as string;
+}
+
 /**
  * Everything the 立成 of seventy-two holds, for one of its rows.
  *
  * Split out because 卷三 prints the table twice — 陽局 and 陰局 — and the two
  * are the same procedure counted from opposite seats. The 歲計 uses the yang
- * table alone; the yin one is here because it is what the text's own worked
- * boards in 卷六 and 卷九 are checked against, and because the registers
- * below the year will need it.
+ * table alone; the 日計 reads the yin one from the day after the summer
+ * solstice, and the text's own worked boards in 卷六 and 卷九 are checked
+ * against it.
  */
 export function taiyiJu(
   ju: number,

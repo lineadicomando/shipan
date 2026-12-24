@@ -129,13 +129,17 @@ hékuí, 酉 從魁, 申 傳送, 未 小吉, 午 勝光, 巳 太乙, 辰 天罡,
   hour, so the general must be the true Sun. 黃宗羲 (《易學象數論》 卷六)
   disputes what 合神 meant and rejects both reformers. Modern 精解 prints the
   節 beside the 氣 in every row and endorses only the 氣.
-- **By the Sun's actual 宿度** (`yuejiang: true`, refused).
-  - 《景祐六壬神定經》 釋日度 (web transcription):
+- **By the Sun's actual 宿度** (`yuejiang: true`, implemented 2026-12-24).
+  - 《景祐六壬神定經》 ★ 釋日度 (first quoted from a web transcription; the table
+    and the case read on the plate, `docs/sources.md`):
     > 「臣等今依大宋《崇天曆》…二十四氣、日宿次合、分璧度數，以定月將」
   - It tabulates the 次 boundaries by 宿度 (e.g. 「自畢宿十二度至東井十五度為傳送於辰在申」)
     and the Sun at each term. It then works a case:
     > 「假令十一月十五日冬至，在南斗六度。至二十一日，在南斗十二度。於辰在丑方，用大吉為月將。若二十日以前…猶用功曹」
-  - So the general changes about six days *after* the 中氣.
+  - So the general changes about six days *after* the 中氣 in that case. The
+    stretches are fixed to the stars, so precession widens the gap: two weeks
+    to three and a half today, and for that long each month the board stands on
+    the palace before the default's.
   - 程樹勳: 「交月將之法，古書間有異同，然總在中氣之後，或一日二日，或三日五日不等」,
     because the Sun's 過宮 was fixed 「於某宿某度」 while the terms were 恆氣
     (mean).
@@ -484,7 +488,7 @@ keeps the generals by kind, unrelated.
 | `options` {`yuejiang`, `guiren`, `zhouye`, `shehai`, `shehaiFrom`} | 3.2, 3.6 (3), 3.7 |
 
 **Refused, and why.**
-- `yuejiang: jieqi` and `true`, and `zhouye: solar`, each want a holder with a
+- `yuejiang: jieqi` and `zhouye: solar` each want a holder with a
   procedure (`TODO.md` § 1). § 8 lists the leads.
 - Interpretation is refused: the 用神, ranking, timing, advice
   (`docs/refusals.md`, `purposes.ts`). The 課體 travel as names only.
@@ -500,8 +504,7 @@ keeps the generals by kind, unrelated.
 - Name `guiren` and `shehai` as the schools that laid the board (the
   divergences block), and say the others exist; on a 涉害 board name the
   order, and under `depth` the starting palace. The block prints only a parameter with more than
-  one implemented value, so it does not carry `yuejiang`; name that from
-  `options` where the reading turns on it.
+  one implemented value, and `yuejiang` is one: say which rule seated the general.
 - Never re-derive the transmissions (`prompt.liuren.drawn`).
 - Never lay a 奇門 chart of the same instant beside it as corroboration: they
   share the day pillar, the 旬, the void and the generals' names.
@@ -511,12 +514,7 @@ keeps the generals by kind, unrelated.
 Each line gives what, why, what would settle it, and whether that is on the
 shelf.
 
-1. **`yuejiang: true` — a holder with a procedure.**
-   - 《景祐六壬神定經》 釋月將 and 釋日度 (崇天曆 宿度 boundaries, a worked
-     case at 冬至 + 6 days). ☆ 四庫 子部, not held.
-   - Also 程樹勳 「總在中氣之後」. ☆
-   - The engine's `qizheng` `gong: ci` (次 as stretches of 宿度) is the same
-     computation, so one implementation could serve both.
+1. **`yuejiang: true`**: built 2026-12-24 on 《景祐六壬神定經》 ★. See § 3.2.
 2. **`yuejiang: jieqi` — whether 沈括's report of the 合神 practice counts as
    attribution.**
    - 《夢溪筆談》 卷七 describes it and rejects it.
@@ -556,7 +554,6 @@ shelf.
     the 旬遁 and not against it; recorded, on the user's word
     (`docs/open-recorded.md`).
 13. **Works to acquire** ☆:
-    - 《景祐六壬神定經》 (四庫).
     - 《六壬心鏡》 (嘉慶 鄭天民 校本).
     - 《壬學瑣記》 and its companion 《畢法集覽》.
     - 《黃帝金匱玉衡經》 and 《龍首經》 (道藏).
@@ -589,8 +586,7 @@ shelf.
    - Neither is in the `guiren: wei` row of `sources.tsv`.
 6. **`zhouye: solar` — "neither with a procedure".** See § 7.3.
    神定經's sunrise table is a procedure printed in a 六壬 work.
-7. **`yuejiang: true` — "no text states the second at all".** 神定經 states it
-   and works it (§ 3.2). `yuejiang: jieqi` — "None found". 沈括 describes it
+7. `yuejiang: jieqi` — "None found". 沈括 describes it
    as a current practice (LR-01 already quotes this; the register's row does
    not).
 8. **返吟 「六日」.** The register checks the engine against 卷一's six days.

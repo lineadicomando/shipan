@@ -94,6 +94,9 @@ const READINGS: Readonly<Record<string, string>> = {
   // stands on. No board seats it, so the engine cannot say it.
   大數: 'dàshù',
   大遊: 'dàyóu',
+  五福: 'wǔfú',
+  // The half of the year a board of a day stands in, said beside its 局.
+  陰遁: 'yīndùn',
   金函玉鏡: 'jīnhányùjìng',
   十干克應: 'shígānkèyìng',
   干論: 'gànlùn',

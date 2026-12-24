@@ -102,6 +102,7 @@ describe('the divergences in force', () => {
     expect(named).toEqual([
       'pillars.yearBoundary',
       'pillars.dayBoundary',
+      'liuren.yuejiang',
       'liuren.guiren',
       'liuren.shehai',
     ]);
