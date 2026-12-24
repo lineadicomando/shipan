@@ -450,7 +450,7 @@ convention matters: 大全卷二 gives 太常 「旺四季各十八日」, which
 - **返吟 on 丁未 and 己未.** One source names these boards 井欄 and another
   八專; the transmissions are the same.
 - **Names that vary.**
-  - 井欄射 has the alternative names 無親 and 無依 (大全卷五).
+  - 井欄射 is also 無親, and a 返吟 with a control 無依 (大全卷五).
   - 昴星's 剛 case is 虎視 or 轉蓬.
   - 綴瑕 is 復等.
   - 太乙 is a 月將 name here (巳), not the 太乙 of 太乙神數.
@@ -567,13 +567,9 @@ shelf.
 
 1. *(read on the page on 2026-10-30: § 3.7, and `docs/sources.md` § "The phases
    of the twelve generals, read in 《六壬大全》卷二".)*
-2. **「無親, which no source consulted carries」.**
-   - 精解 ★ names it: 「名无亲，即所谓井栏格也」 (`texts/rules/LR-04.md`,
-     W02243 p. 21).
-   - 大全卷五 訂訛 ★ heads 「井欄射亦名無親」, glossed 「全是冲開渙散不屬故又名無親」.
-   - It also heads 「返吟亦名無依」, which supports the engine's `wuyi` for
-     返吟 with a control.
-   - 陳公獻's 增注 (web transcription): 「乃名無依（無親、井欄）」.
+2. *(settled on the page on 2026-12-24: 無親 is a second name of the 井欄射 and
+   無依 the 返吟's, 訂訛 of 大全卷五; `docs/sources.md` § "What the text settled,
+   once it was measured".)*
 3. *(settled on the plate on 2026-10-30: § 3, item 3.)*
 4. *(the same.)*
 5. **`guiren: wei` holders.**

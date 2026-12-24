@@ -509,9 +509,9 @@ What a consultant owes the person, in the order it comes up:
 Each line gives what is open, why it matters, which source would settle it,
 and whether that source is on the shelf.
 
-- **`yearBoundary: lichun` unattributed.** It is the default and has no holder. 洪丕謨 p. 59 states it outright (`CAL-03`). **On the shelf** (★ `shushu/zhongguo-gudai-suanmingshu.pdf`); it needs reading on the plate and entering. A classical 子平 sentence would be stronger: 《淵海子平》's 論年上起月例 ★ is the place to look.
+- **`yearBoundary: lichun` has one modern holder**, 洪丕謨 p. 59, read on the plate 2026-10-31. A classical 子平 sentence would be stronger: 《三命通會》卷二 and 《淵海子平》卷一's 起例 were asked and have none.
 - **`yearBoundary: chunjie` unattributed for the pillars.** GB/T 33661 §6.1.1 ★ holds it as the civil convention. Whether a 子平 practitioner holds it is a separate question. A modern 紫微 or 八字 manual that casts the year pillar by the new year is wanted: none is located.
-- **`dayBoundary: zishi` unattributed.** 盧央 pp. 23–24 ★ works it over six days (`CAL-06`). On the shelf. Read on the plate and enter it, as a modern study.
+- **`dayBoundary: zishi` unattributed.** 盧央 pp. 23–24 ★ works it over six days and is entered as describing it, not holding it.
 - **`dayBoundary: midnight` older witness.** 沈義方 《星平大成》 ☆: Princeton holds a 康熙 懷德堂 print in seven 卷. Also 王逵 《蠡海集》 (四庫 子部雜家類, probably on wikisource or ctext), not on the shelf; read it in a 四庫 image rather than a paraphrase.
 - **The 曆's midnight day is not the 子平 day.** 李淳風 640 「古曆分日，起於子半」 and the 1800 Joseon record are evidence about the *calendar*. If a surface ever explains `dayBoundary`, it should not cite them as a 子平 holder. They argue only that `midnight` is the almanac's convention.
 - **`trueSolarTime: false` unattributed.** A dated manual that states clock-time casting is wanted. None is located.

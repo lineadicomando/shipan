@@ -510,12 +510,8 @@ the shelf.
 
 None of these is a correction. Each says where a reading would look.
 
-1. **《齊書·武帝紀》 should probably be 《南齊書》卷一 高帝紀上, 史臣曰.** The
-   eleven positions (漢高五年 → 昇明元年) stand there on Wikisource. Ho Peng
-   Yoke's 1996 title is 〈太乙術數與《南齊書·高帝本紀上》史臣曰章〉. The 四庫
-   提要 of the 金鏡 says 「《南齊書·高帝紀贊》」. The register (§ "The witness
-   that is not a manual"), the `compute_taiyi` description and possibly
-   `docs/agent-prompt.md` say 武帝紀. Check 盧央's page for which he wrote.
+1. *(settled 2026-12-24: the register cites 《南齊書》卷一, and says 盧央 prints
+   《齊書·武帝紀》.)*
 2. **The elements and planets of the 五將** — *settled on the plate
    2026-10-25*: the 金鏡 卷二 推五將所主法 and the 統宗 卷五 both give 始擊 火
    熒惑 and 文昌 土 鎮星, as the web text had it; 盧央's reverse is his, after
@@ -526,11 +522,10 @@ None of these is a correction. Each says where a reading would look.
    count against the palace, with the 厄 falling on that party. The register
    read 卷六 leaves 1–6 for the seven 術 boards. This passage (術 15) is
    later in the juan and was apparently not put to the question.
-4. **"There is no `lunar-javascript` here. Nothing open computes this board."**
-   (§ "The verification"). kintaiyi (GitHub kentang2017/kintaiyi, MIT, since
-   2020) does. It offers four bases: 統宗 10 153 917, 金鏡 1 936 557, 淘金歌
-   10 154 193 and 太乙局. It is not a witness. It is the independent
-   implementation the sentence says does not exist.
+4. **kintaiyi has not been run against the engine** (GitHub kentang2017/kintaiyi,
+   MIT, since 2020). It offers four bases: 統宗 10 153 917, 金鏡 1 936 557,
+   淘金歌 10 154 193 and 太乙局. It is not a witness. It is the one independent
+   implementation there is.
 5. **`epoch: taojin` and 盧央's 元**, *settled 2026-10-23*: the register gives
    the 元 to 盧央, not to the 元法 of 72. Both web figures for the 淘金歌
    (10 154 193 and 10 153 977) differ from the 統宗's by 276 and 60, each

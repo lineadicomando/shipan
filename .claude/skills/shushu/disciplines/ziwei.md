@@ -434,9 +434,8 @@ Refused or not done, and where it is argued:
 - **A second named holder for 同相**: 吳師青's 鐵版神算 manuscript, 「陽武同相」,
   per the xuanmen.com.cn 王亭之 article (web). That is the 南陽堂 reading (科
   天同), not `tianxiang` (科 太陰): it would hold `tianxiang`'s 忌 cell only.
-- **「辨生剋制化以定窮通」**: the register's five-phases section gives it to the
-  太微賦; the Wikisource 卷一 prints it in 斗數準繩 (太微賦 has 「須明其生剋之要」).
-  A one-word attribution fix, if the plate agrees.
+- *(settled on the plate on 2026-12-24: 「辨生尅制化以定窮通」 is the 斗數準繩's,
+  南陽堂 卷之一 leaf 六.)*
 
 ## 9. Bibliography
 

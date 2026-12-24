@@ -823,7 +823,7 @@ const SHENSHA: readonly {
   // 地囊, two whole day pillars to a month, as 卷六's 按 states them. The list
   // printed above it is the 歷例's, which the 按 calls corrupt in twenty-three
   // characters of forty-eight and derives again from the 納甲 of the season's
-  // trigrams: 「今推其義而改正之」. `docs/sources.md` § "神煞 — the seven a day
+  // trigrams: 「今推其義而改正之」. `docs/sources.md` § "神煞 — what a day
   // carries or does not".
   {
     id: 'dinang', hanzi: '地囊', pinyin: 'dìnáng', valence: 'xiong',

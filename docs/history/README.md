@@ -141,6 +141,7 @@ phase.
 | 105 | [the lens of the pillar boards](105-the-lens-of-the-pillar-boards.md) | done — `qimenLens` on the year and month boards, `spiritPhase` read on both; 0.53.0 |
 | 107 | [six decisions of the shelf](107-six-decisions-of-the-shelf.md) | done — 地囊 by the 協紀's own correction and 臨日 `ji`; `monthYuan: yiqisi`, `monthTurn`, `dayRest`; `luohou: ascending` reported by the 協紀; 0.55.0 |
 | 108 | [three of the five](108-three-of-the-five.md) | done — `qixian: ming`, `xishenHour`, `spiritPhase: taiyinshui` as an exception; the stems day board and the gate of three months held on their shape; 0.56.0 |
+| 109 | [the review taken up](109-the-review-taken-up.md) | done — the rows the register lacked, 十二神 to rung 1, 無親 and 「辨生尅制化」 given back to their texts, the 《南齊書》 named; the two 奇門 boards wait for a text; 0.56.1 |
 
 ## The rest of the record
 
@@ -161,4 +162,5 @@ phase.
 | [`roadmap-2026-11-10-phase106.md`](roadmap-2026-11-10-phase106.md) | `TODO.md` and the three open-question files whole at the end of phase 106, after 0.54.0 was released with the Four Pillars' plate over the 奇門 board, before `TODO.md` was cut a twelfth time: its decisions held open and its standing answers, which moved to `docs/open.md` § "Held on the user's word" |
 | [`roadmap-2026-12-24-phase107.md`](roadmap-2026-12-24-phase107.md) | `TODO.md`, the three open-question files and `CLAUDE.md` whole at the end of phase 107, at 0.55.0, before `TODO.md` was cut a thirteenth time: the rules at length as they were loaded, and the catalog strings of phases 102 and 104 owed a look |
 | [`roadmap-2026-12-24-phase108.md`](roadmap-2026-12-24-phase108.md) | `TODO.md` and the three open-question files whole at the end of phase 108, at 0.56.0, before `TODO.md` was cut a fourteenth time: the notes on surfaces that moved to `docs/architecture.md`, and the catalog strings of phases 107 and 108 |
+| [`roadmap-2026-12-24-phase109.md`](roadmap-2026-12-24-phase109.md) | `TODO.md` and the three open-question files whole at the end of phase 109, at 0.56.1, before `TODO.md` was cut a fifteenth time: the reasoning under each standing answer and each surface fault, at length |
 | [`order.md`](order.md) | why the phases were sequenced as they were. Entirely retrospective except for what it says about phase 17 |

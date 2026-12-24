@@ -5,7 +5,7 @@ removes it. The order is `TODO.md`; what is established is `docs/sources.md`;
 each file on the shelf is `texts/README.md`. `docs/open-recorded.md` holds the
 divergences the register carries with no parameter, `docs/open-errands.md` the
 small errands. `node texts/todo-check.mjs` holds the backticked names of all
-three to the code. What was dropped is in the roadmaps under `docs/history/`.
+three to the code, after a build.
 
 ## What each refused value waits on
 
@@ -31,17 +31,6 @@ a work already held is not a witness.
 | `geChong: chong` | the rule as a sentence. 盧央's board for 940 shows it of 始擊; the 《統宗》卷七 states 格 by the facing palace alone, and on its 589 board adds a 格 of the 太歲, p. 69 |
 | `leapMonth: current`, `leapMonth: split` | a manual stating either. A program computes one |
 
-## Two boards waiting on an answer
-
-The user asked for both on 2026-12-24 and left the question of their shape
-unanswered. Put it again before building either; the readings are lines of
-`docs/open-recorded.md`.
-
-| | to be settled | proposed |
-|---|---|---|
-| 奇門, a day board with a plate of stems | where a 局 opens: the texts put it at a 符頭 「前後」 the term and do not say which | a family of its own, named 日奇 (riqi), the 局 turning at the head of an 上元 (甲子 · 甲午 · 己卯 · 己酉) nearest the first of its four terms, which the four worked days fit; the 統宗's 甲子 and leap declared and refused |
-| 奇門, 休門 three months to a palace | whether the round restarts at each 甲子 month: no text says | a line on the month's board, 休門 alone, and a parameter with both readings, the round running on by default, as 徐昂's gloss reads more easily |
-
 ## Held on the user's word
 
 **Waiting, and not to be proposed again until the user moves them**:
@@ -51,28 +40,29 @@ unanswered. Put it again before building either; the readings are lines of
 - **囚 and 格 on the dated boards of 卷七: rung 5** (2026-10-14).
 - **The test of a count by its digits: not built** (2026-10-15).
 - **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26).
+- **奇門's day board with a plate of stems: wait for a text** (2026-12-24)
+  saying which 符頭 opens a 局 when one stands before the term and one after.
+  The four worked days are each the head of an 上元 and settle no rule.
+- **奇門's 休門 three months to a palace: wait for a text** (2026-12-24) saying
+  whether the round restarts at each 甲子 month. Both boards are lines of
+  `docs/open-recorded.md`.
 
 **Answered once, and applied rather than asked again**:
-- A run of worked cases unanimous on a question makes a holder (2026-10-30);
-  a study describing a count does not (2026-10-31).
+- Worked cases unanimous on a question make a holder; a study describing a
+  count does not (2026-10-30, 31).
 - A compiler's note disowning a layer his own juan states does not block a
   value whose text is attributed and transcribed (2026-11-02).
-- A parameter has one default for every board it reads on, and a form may
-  fill a field from a value (`fills`, 2026-11-05); a parameter about a thing
-  reads wherever that thing is laid (`spiritPhase` on the year and month
-  boards, 2026-11-08).
-- Two schools parting on two things are two axes, and a name follows the
-  print that carries it (2026-11-06); a value is named for its rule and not
-  for a label a holder swaps (`monthYuan`, 2026-11-08).
-- A quantity derivable under one value and not under another is built where
-  it can be and left null where it cannot, saying why (the 大限 under
-  `gong: ci` with `qixian: ri`, 2026-11-08).
-- **A variant of a copy names no value, with one exception**:
-  `spiritPhase: taiyinshui`, asked for with that said (2026-12-24). It is no
-  precedent.
-- The 八字 section's plate stands whole over the 奇門 board, at the width of
-  its frame, and the column beside the board is held until the frame reaches
-  it (2026-11-10): `docs/architecture.md` § "The bench".
+- A parameter has one default for every board it reads on, and reads wherever
+  its thing is laid; a form may fill a field from a value (`fills`)
+  (2026-11-05, 08).
+- Two schools parting on two things are two axes. A name follows the print
+  that carries it, and the rule rather than a label holders swap (2026-11-06, 08).
+- A quantity derivable under one value and not another is built where it can be
+  and null where it cannot, saying why (2026-11-08).
+- **A variant of a copy names no value**; `spiritPhase: taiyinshui` is the one
+  exception and no precedent (2026-12-24).
+- The 八字 plate stands whole over the 奇門 board (2026-11-10):
+  `docs/architecture.md` § "The bench".
 
 ## The shelf
 
@@ -100,25 +90,15 @@ files each end on «Leads against the register», none read on a plate:
 
 ## Surfaces and code
 
-- **`lodged` and `heavenLodged` are not on the drawing**, which shows one
-  stem to a plate in each palace. The transcript prints both as a line under
-  the plates and the table of palaces in its cell; a reader of the drawing
-  alone does not see that 坤 hosts the centre, or that under
-  `centreStem: host` the centre's stem rides to a second palace.
-- **`accord` and `ding` are not on the drawing.** The transcript and the
-  section print both; `packages/plate` was left as it was, its
-  `PlateTaiyiSide` without `accord` and its `PlateTaiyi` without `ding`. 杜
-  is drawn, among the conditions, with no fortune beside it.
-- **No seat of the eye of 太乙's 大遊 is dated**, in either work. `dayouEye`
-  computes both counts; `tongzong` is held by a printed count and `jinjing`
-  by nothing past its transcription.
-- **`taiyiYearOf` is exported and no surface calls it.** Every surface asks
-  `taiyiYearAt`. Under `dongzhi` it reads a pillar that must have been cut
-  at the solstice too, which nothing checks.
-- **A rasterised board sets its Latin in resvg's fallback face** on any line
-  that also holds a hanzi, so two registers of one drawing are set unalike.
-  It wants a text engine, or a resvg resolving a font stack a character at a
-  time. No surface asks for a PNG. `familiesByScript` in `png.ts`.
-- **The 奇門 section's bar** wraps the moment's steps to a second line at
-  1920 wide with the family selector in it; not looked at narrower, nor
-  choosing another hour with the scan's dialog open.
+- **Not on the drawing**, though the transcript prints them: 奇門's `lodged` and
+  `heavenLodged`, so it does not show that 坤 hosts the centre or carries its
+  stem; 太乙's `accord` and `ding`, which `PlateTaiyiSide` and `PlateTaiyi` lack.
+- **No seat of the eye of 太乙's 大遊 is dated**, in either work: `dayouEye:
+  tongzong` is held by a printed count, `jinjing` by its transcription alone.
+- **`taiyiYearOf` is exported and no surface calls it**; under `dongzhi` it
+  reads a pillar that must have been cut at the solstice too, unchecked.
+- **A rasterised board sets its Latin in resvg's fallback face** on a line that
+  also holds a hanzi (`familiesByScript` in `png.ts`). No surface asks for a PNG.
+- **The 奇門 section's bar** wraps the moment's steps to a second line at 1920
+  wide with the family selector in it; not looked at narrower, nor with the
+  scan's dialog open while another hour is chosen.

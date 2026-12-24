@@ -11,7 +11,7 @@ a correct-looking fix from being wrong. Grep a heading and read that section;
 
 | | |
 |---|---|
-| [`TODO.md`](TODO.md) | how to resume and what to do next; open questions are [`docs/open.md`](docs/open.md) |
+| [`TODO.md`](TODO.md) | read first: how to resume and what to do next; open questions are [`docs/open.md`](docs/open.md) |
 | [`docs/`](docs/README.md) | the project as it is now |
 | [`docs/history/`](docs/history/README.md) | how it got here. Never normative, never rewritten to match the present |
 | [`README.md`](README.md), [`design/logo/`](design/logo/README.md) | for somebody arriving; the name and the marks |
@@ -230,9 +230,3 @@ Domain identifiers are toneless pinyin where the domain is Chinese (`ganzhi`,
   file.
 - **Where a rule points at the code, it names the code**: `minggong: ascendant`,
   with the paraphrase beside it and never instead of it.
-
-## Skills
-
-`new-feature` for a calculation that has to cross the surfaces; `reader-copy`
-for prose a reader reads; `shushu` for consulting, teaching, or judging a source
-as a practitioner; `review` for auditing what is already there.

@@ -6,56 +6,35 @@ blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
 
 ## Left open by the readings
 
-Each reading's errands, newest first; older ones are in the roadmaps under
-`docs/history/`.
-
-- **Phase 103**, the shelf's last two lines. Where a 日家 count running at a
-  solstice ends, finished at its 癸亥 or dropped on the solstice day as
-  `dayDun: solstice` drops it: the 金函玉鏡's 卷二十 p. 413 states the anchor
-  and not the boundary, and no other held text has been named for it. 潘鼐's
-  report that the Ming 《三垣列舍入宿去極集》 opens on the 授時曆經's
-  黃道十二次宿度, in a manuscript not held.
-
-- **Phases 98–100**: 定限度法's 「以量天尺九難」 in the 集成's 《張果星宗》, as
-  printed; and the thirteen at which 《星學大成》卷三 起大限's case opens, where the
-  rule gives fourteen.
-
-## Small, inside works already read
-
-In the 符應經, 玉女守門 as two tables in two copies; in the 集成's 度數所在過宮圖, 井's 分 and 畢's 秒, at the limit of
-the scan. In the 《統宗》: one damaged constant of 卷二 for the moon; the board
-under 釋擊, p. 68, which is another 局's; and whether that work and the
-《太乙統宗寶鑑》 the engine names its witness for are one recension —
-`taiyitongzong` in `packages/core/src/witnesses.ts`, and the catalogs with
-it, carry the second title and the file on the shelf the first.
+- Where a 日家 count running at a solstice ends, finished at its 癸亥 or dropped
+  on the solstice day as `dayDun: solstice` drops it: the 金函玉鏡's 卷二十 p. 413
+  states the anchor and not the boundary, and no other held text is named for it.
+- 定限度法's 「以量天尺九難」 in the 集成's 《張果星宗》, as printed; and the thirteen
+  at which 《星學大成》卷三 起大限's case opens, where the rule gives fourteen.
+- In the 符應經, 玉女守門 as two tables in two copies; in the 集成's
+  度數所在過宮圖, 井's 分 and 畢's 秒, at the limit of the scan.
+- In the 《統宗》: one damaged constant of 卷二 for the moon; the board under 釋擊,
+  p. 68, which is another 局's; and whether that work and the 《太乙統宗寶鑑》 are
+  one recension, `taiyitongzong` in `packages/core/src/witnesses.ts` and the
+  catalogs carrying the second title and the file on the shelf the first.
 
 ## The review of 2026-10-23
 
-Each wants a plate or the user's word; rechecked against the code and the
-register 2026-10-31, 2026-11-05 and 2026-11-06.
+What is left of it, rechecked 2026-12-24. Each wants a plate, a run or the
+user's word.
 
-- 六壬: 無親, which the 精解 names, closed as unnamed; no row for the
-  direction of the generals, the 遁干, or 無依, 自任, 自信, 虎視, 冬蛇掩目.
-- 曆注: 十二神 at rung 4 on a
-  7 300-day check; the 神煞 row still says seven; 宜忌 refused with no
-  entry in `docs/refusals.md`.
+- 六壬: no row for the direction of the generals or the 遁干.
 - 八字: yin-stem 長生 is a school (任鐵樵) the prompt does not sign;
-  `dongzhi` turns the 大運 for six weeks with no witness; no row for
-  `dayBoundary: midnight`.
-- 奇門: no row for `spirits: fixed`, `spirits: baihu`,
-  `centreTravel: travel`; the 入墓 row (rung 4 since 2026-11-05) carrying
-  two axes that each part; the 日家 refusal row, and the 飛盤 one in
-  `docs/sources.md`'s table, which `plate: fei`, `gateSeats` and `spiritRing`
-  now compute; the 十干克應 row (a second witness asked for, 70 for
-  67).
-- 七政: the 三辰通載 described two ways; `minggong: yuejiang`'s 三命通會 lays on the month's
-  palace and would part from the Sun's under `gong: ci`.
-- 太乙: no row for 陽宮/陰宮; 《齊書》 likely 《南齊書》; kintaiyi (MIT)
-  exists against `docs/agent-prompt.md`'s «nothing open computes this
-  board».
-- 紫微: no row for `yearBoundary: lichun`; the five phases row's rung;
-  「辨生剋制化以定窮通」 is 斗數準繩's and not the 太微賦's; 第五冊 of the
-  絕學 holds three works; the `sihua` refusal row unmarked.
+  `dongzhi` turns the 大運 for six weeks with no witness.
+- 奇門: the 入墓 row (rung 4 since 2026-11-05) carrying two axes that each
+  part.
+- 七政: `minggong: yuejiang`'s 三命通會 lays on the month's palace and would
+  part from the Sun's under `gong: ci`.
+- 太乙: kintaiyi (MIT), the one open program that computes the board, has not
+  been run against the engine. Run it on the 金鏡's base of its four, and mind
+  that it reads the lunar year: `disciplines/taiyi.md` of the `shushu` skill,
+  § 8.
+- 紫微: the five phases row's rung; 第五冊 of the 絕學 holds three works.
 
 ## The lens elsewhere
 
@@ -80,5 +59,5 @@ values and note:
   `form.qimen.monthYuan.yiqisi`, `form.qimen.dayDun.note`,
   `label.shensha.linri`.
 
-Earlier ones are in the roadmaps under `docs/history/`, those of phases 102 and
-104 in `docs/history/roadmap-2026-12-24-phase107.md`.
+Those of phases 102 and 104 are in
+`docs/history/roadmap-2026-12-24-phase107.md`.

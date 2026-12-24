@@ -588,6 +588,7 @@ describe('the register weighs what a board hands out', () => {
       taiyi: [
         'the placements — 太乙宮, 天目, 主算, 客目, 客算, 計神',
         'the nine palaces, numbered one seat off the 洛書',
+        '陽宮 and 陰宮: 三 八 四 九 and 二 七 六 一',
       ],
       gods: [
         'the placements — 太乙宮, 天目, 主算, 客目, 客算, 計神',
@@ -620,7 +621,10 @@ describe('the register weighs what a board hands out', () => {
       half: ['which hours are 晝 and which 夜'],
       transmissions: ['the three transmissions and the 九宗門', '返吟'],
       rule: ['the three transmissions and the 九宗門'],
-      keti: ['the three transmissions and the 九宗門'],
+      keti: [
+        'the three transmissions and the 九宗門',
+        'the names of the 課體 at 昴星, 伏吟 and 返吟: 虎視, 冬蛇掩目, 自任, 自信, 杜傳, 無依',
+      ],
     },
     qizheng: {
       governors: ['the places of the seven governors'],

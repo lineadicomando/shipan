@@ -668,11 +668,11 @@ export function registerComputeTaiyi(server: McpServer): void {
         'is 主 and who is 客** — identifying host and guest is the first interpretive act the ' +
         'system asks for, and it is the reader’s, exactly as choosing a 用神 is. **It is ' +
         'checked against texts and not against any independent implementation**, because ' +
-        'none exists: 卷三 prints a 立成 of seventy-two rows twice over and 卷一, 卷六 and ' +
+        'none has been run against it, though one open program computes the board: 卷三 prints a 立成 of seventy-two rows twice over and 卷一, 卷六 and ' +
         '卷九 work individual boards, which is the tradition auditing itself and is weaker ' +
         'evidence than a second program would be. Four things on it are also checked from ' +
         'outside the manuals — the palace 太乙 stands in against the eleven dated positions ' +
-        '《齊書·武帝紀》 records, the 五福 against the three temples the Song court built for ' +
+        '《南齊書》卷一 records, the 五福 against the three temples the Song court built for ' +
         'it in 984, 1029 and 1074, the 三基 against three dated entries, and the 參將 rule, ' +
         'which 《太乙金鏡式經》 only exemplifies and 《太乙數統宗大全》 states. ' +
         'The received readings of this board are dynastic — which state falls, which year an ' +

@@ -49,7 +49,7 @@ export interface TaiyiOptions {
    *
    * `taojin` is 《太乙淘金歌》's, and it is the one count known to be
    * incongruent — it puts 太乙 in 九宮 where the annal has 四宮, a different
-   * palace for the same year. It is declared and refused: what discards it is 《齊書·武帝紀》's
+   * palace for the same year. It is declared and refused: what discards it is 《南齊書》卷一's
    * eleven dated positions, which agree with this one, and a value is declared
    * when the engine can refuse it by name rather than when it can compute it.
    */

@@ -786,9 +786,8 @@ function fuyin(context: Context): Drawn {
  * days it names are the six this engine produces, opening on 亥 and 巳, which
  * are the 驛馬 of 丑 and of 未. Enumeration and derivation meet exactly.
  *
- * The 課體 is the verse's own: 「無尅别有井欄名」. It used to be `wuqin` 無親,
- * a name no source consulted carries, and the rename is the register catching
- * one. See `docs/sources.md`.
+ * The 課體 is the verse's own: 「無尅别有井欄名」. 無親 is a second name for the
+ * same board, in the 訂訛 of 《六壬大全》卷五. See `docs/sources.md`.
  */
 function fanyin(context: Context): Drawn {
   const byControl = zeike(context);

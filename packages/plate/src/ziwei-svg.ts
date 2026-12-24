@@ -59,8 +59,8 @@ import type {
  * palace's 鄉, its country, which is what a tint depicts; and it closes with
  * the table of what is checked: 「金入火鄉，火入水鄉，水入土鄉，土入木鄉，
  * 俱為受制」. So a reader meeting 廉貞 in fire ink on a wood-tinted 寅 sees
- * 木生火 without looking anything up, which is the operation the 太微賦 opens
- * the whole art with: 「辨生剋制化，以定窮通」.
+ * 木生火 without looking anything up, which is the operation the 斗數準繩
+ * judges by: 「辨生尅制化以定窮通」.
  *
  * This is the argument the Qi Men chart colours its stems on, arriving in a
  * second art: a stem *is* its phase, and so is a star here. Sixteen names are

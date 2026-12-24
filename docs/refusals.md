@@ -57,6 +57,12 @@ numbers, gambling picks, a partner judged or a compatibility settled. Under 命
 the verbs stay conditional — «tends to», never «you will». See
 `docs/readings.md`, and `prompt.ming.limits`.
 
+**The 宜忌 of the almanac are advice**, and the page of a day carries none: what
+a day, a god or an officer suits and forbids is ordering days and telling
+somebody what to do. What travels is the name, the bearing and the fortune the
+source gives in one line (`docs/sources.md` § "What is refused, and why" and
+the almanac's sections).
+
 **The surface says what the refusal leaves the reader with, and it is the
 footer's line given room.** `footer.disclaimer` carries the claim in one
 sentence on every page — a space for reflection, and in no case a substitute

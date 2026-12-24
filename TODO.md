@@ -4,13 +4,13 @@ What a session needs to resume, and nothing more. The open questions are
 [`docs/open.md`](docs/open.md), with
 [`docs/open-recorded.md`](docs/open-recorded.md) and
 [`docs/open-errands.md`](docs/open-errands.md). Each cut of these four is
-archived whole in `docs/history/`, the last in
-`docs/history/roadmap-2026-12-24-phase108.md`.
+archived whole in `docs/history/`, the last as
+`docs/history/roadmap-2026-12-24-phase109.md`.
 
 ## Resuming cold
 
-**Nothing is in progress.** Start at item 1 below unless the user says
-otherwise. Read a section of a file, not the file.
+**Nothing is in progress**, and no reading is owed a write-up. Start at item 1
+below unless the user says otherwise. Read a section of a file, not the file.
 
 - **A build**: the `new-feature` skill; surface work starts from
   `docs/architecture.md` § "A board the page can point into". Put a new
@@ -19,38 +19,34 @@ otherwise. Read a section of a file, not the file.
 - **A reading**: the file's row in `texts/README.md` (grep the filename), the
   work's section in `docs/sources.md` (grep its title), `docs/scans.md`, and
   the `shushu` skill's `common/development.md`.
+- **Before proposing** a value, a default or a refusal: `docs/open.md` § "Held
+  on the user's word".
 - **Checks, version, release**: `docs/architecture.md` § "Running the checks",
   § "Which term moves" and § "Releasing". Tag, push and deploy only on the
   user's word.
 - **Do not open** `docs/sources.md` or `texts/README.md` whole,
-  `docs/sources.tsv` (grep a row, edit in place), `docs/history/`,
-  `texts/rules/`, `texts/crosswalk.tsv`, `texts/manifest.json`.
+  `docs/sources.tsv` (grep a row through `cut -c1-300`, edit in place),
+  `docs/history/`, `texts/rules/`, `texts/crosswalk.tsv`,
+  `texts/manifest.json`.
 - **Before ending**, sweep the register, the shelf's README, the art's file in
   the `shushu` skill, the open-question files and this one for sentences the
   session outlived.
 
 ## Where it stands, 2026-12-24
 
-**0.56.0** (phase 108) is on `main` and is what https://shipan.it reads. It is
-**not tagged**: the last tag is `v0.55.0`. Every check passes. No reading is
-owed a write-up.
+**0.56.1** (phase 109) is on `main` and is what https://shipan.it reads. It is
+**not tagged**: the last tag is `v0.56.0`.
 
 ## What to do next, in the user's order
 
-1. **Tag `v0.56.0`** on the commit that carries phase 108, on the user's word.
-2. **Two 奇門 boards the user asked for**, the day's with a plate of stems and
-   the month's gate of three months. Each waits on one answer about its shape:
-   `docs/open.md` § "Two boards waiting on an answer". Ask, then build.
-3. **The shelf** names no section today: `docs/open.md` § "The shelf", then
-   `docs/open-errands.md` § "Left open by the readings".
-4. **Two leads**, neither file held: `docs/open.md` § "The shelf".
-5. **The review of 2026-10-23**: `docs/open-errands.md`; several lines are a
-   missing row in `docs/sources.tsv`.
-6. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
+1. **Tag `v0.56.1`** on the commit that carries phase 109, on the user's word.
+2. **Run kintaiyi against the 太乙 board**, the first independent check it would
+   have, then the rest of the review: `docs/open-errands.md`.
+3. **The shelf** names no section today, and wants files it does not hold:
+   `docs/open.md` § "The shelf", then `docs/open-errands.md` § "Left open by
+   the readings".
+4. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
    user wants it.
-
-Before proposing a value, a default or a refusal, read `docs/open.md` § "Held
-on the user's word".
 
 ## 1. Parameters that are declared and refused
 

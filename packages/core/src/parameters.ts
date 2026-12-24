@@ -1555,7 +1555,7 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
   // board and is a second witness rather than a second value. 《太乙淘金歌》's is
   // not — it puts 太乙 in a different palace for the same year — which is
   // what makes it the one alternative the engine can be asked for and must
-  // refuse by name. 《齊書·武帝紀》's eleven dated positions are what discards it,
+  // refuse by name. 《南齊書》卷一's eleven dated positions are what discards it,
   // and a value is declared when the engine can refuse it by name rather than
   // when it can compute it. See `docs/sources.md` § 太乙.
   epoch: {

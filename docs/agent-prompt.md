@@ -543,7 +543,8 @@ Not uniformly, and the difference matters when you are asked to justify one.
   officer's one awkward clause, the doubling at a 節, is stated outright by
   《協紀辨方書》; the lodge's epoch is additionally pinned by the fact that
   twenty-eight is four weeks, so each lodge keeps a fixed weekday and its 七政
-  names it. The **十二神** agree over 7 300 days, and their rule is one the
+  names it. The **十二神** agree on every day of the same
+  years, and their rule is one the
   協紀 derived itself after rejecting the two it inherited. Of the almanac's
   twenty-eight 神煞, **three have no runnable reference of any kind** — no
   implementation consulted carries 兵禁, 四絕 or 四離 — though the last two rest
@@ -555,8 +556,9 @@ Not uniformly, and the difference matters when you are asked to justify one.
   Say so if you quote a bearing.
 
 - **The 太乙 board** — the weakest evidence in the engine, and the only kind
-  available: **nothing open computes this board**, and the closed programs that
-  do disagree with each other. So it is checked against 《太乙金鏡式經》 itself
+  available: **no independent implementation has been run against it**. One open
+  program computes the board, kintaiyi, and the closed ones disagree with each
+  other. So it is checked against 《太乙金鏡式經》 itself
   — the 立成 of seventy-two rows that 卷三 prints twice over, the boards 卷一,
   卷六 and 卷九 work out in words, and the twenty-six datable 甲子 years 卷二
   lists against the 紀 each enters. That is the tradition auditing itself, not
@@ -564,7 +566,7 @@ Not uniformly, and the difference matters when you are asked to justify one.
   reproduce exactly, and the fourteen that do not are mostly settled by the
   text against itself — but say what it is if you are asked. **Four things on
   it are also checked from outside the tradition's manuals**: the palace 太乙
-  stands in, against the eleven dated positions 《齊書·武帝紀》 records; the
+  stands in, against the eleven dated positions 《南齊書》卷一 records; the
   五福, against the three temples the Song court built for it in 984, 1029 and
   1074; the 三基, against three dated entries; and the 參將, whose rule
   《太乙金鏡式經》 only exemplifies and 《太乙統宗大全》 states. Two things about

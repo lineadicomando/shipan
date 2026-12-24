@@ -18,7 +18,7 @@ surface that prints the rung prints a stale one. Everything below inherits it.
 - `docs/scans.md` § "A search returning nothing is not a negative" and § "What a
   file is, before what it says", if anything on the shelf is in question
 
-`docs/sources.md` is ~5 000 lines. **Grep it for the quantity or the title; read
+`docs/sources.md` is far too long to open. **Grep it for the quantity or the title; read
 the section the hit is in and no more.** Opening it whole to check one row is
 the expensive mistake.
 

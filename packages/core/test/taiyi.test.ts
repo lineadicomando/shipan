@@ -16,8 +16,9 @@ import {
 /**
  * 太乙 is checked against the text that states it, and now against more.
  *
- * There is no `lunar-javascript` here. Nothing open computes this board, and
- * the closed programs that do disagree with each other — so the reference is
+ * There is no `lunar-javascript` here. One open program computes this board,
+ * kintaiyi, and it has not been run against this; the closed ones disagree
+ * with each other. So the reference is
  * 《太乙金鏡式經》 itself, which happens to be unusually well equipped to be
  * one. 卷三 prints a 立成 of seventy-two rows twice over, 卷一, 卷六 and 卷九
  * work individual boards, and 卷二 lists twenty-six datable 甲子 years against
@@ -590,10 +591,10 @@ describe('the checks that come from outside the text', () => {
   const bce = (year: number) => 1 - year;
 
   /**
-   * 《齊書·武帝紀》 — eleven years, each with the palace 太乙 stood in.
+   * 《南齊書》卷一 — eleven years, each with the palace 太乙 stood in.
    *
    * 蕭子顯 records them for reigns from 漢 to 宋, and 盧央 quotes the passage
-   * whole at p. 469 to adjudicate between the three 上元積年 in circulation:
+   * whole at p. 468 to adjudicate between the three 上元積年 in circulation:
    * 《金鏡》 and 《統宗》 give the palace the history gives, 《太乙淘金歌》 is
    * out by a 元 (his word, and not this board's 元法 of 72, which is a whole
    * number of 24-year rounds and would move nothing) and gives nine where the history says four,
@@ -619,7 +620,7 @@ describe('the checks that come from outside the text', () => {
     { reign: '宋升明元年', year: 477, palace: 7, sui: '丁巳' },
   ];
 
-  it.each(ANNALS)('stands where 《齊書》 puts it in $reign', ({ year, palace, sui }) => {
+  it.each(ANNALS)('stands where 《南齊書》 puts it in $reign', ({ year, palace, sui }) => {
     const board = taiyiBoard({ year }, options);
     expect(board.taiyi.palace.number).toBe(palace);
     if (sui) expect(board.sui.hanzi).toBe(sui);

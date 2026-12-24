@@ -228,9 +228,7 @@ calendrical layer under every board" and § "The other boards").
       八祿, 日建 · 日破 · 日合 · 日害 · 日刑, 四大吉時 (the 四煞 sunk in the four
       corners by the 月將), 貴登天門時 (the noble on 乾亥), 九醜, 旬中空亡.
 11. **宜忌**: refused (`docs/sources.md` § 曆注, "What is not here", and the
-    header of `packages/core/src/almanac.ts`). `docs/refusals.md` has no entry
-    of its own for it yet (`docs/open-errands.md` § "The review of 2026-10-23"); § "Ordering two
-    hours, and dating an outcome" covers only the verdicts built on it.
+    header of `packages/core/src/almanac.ts`). `docs/refusals.md` § "Advice" names it.
     The consultant supplies it, attributed (§ 4).
 
 ---
@@ -506,8 +504,6 @@ Each: what · why · what would settle it · on the shelf or not.
 
 ## 8. Leads against the register
 
-- **The register's 神煞 row still says seven** where the layer ships more
-  (`sources.tsv`): `docs/open-errands.md` § "The review of 2026-10-23".
 - **楊公忌.** `docs/sources.md` § 二十八宿值日 records «a check the source
   suggests, which fails»: the 楊公忌 as «the days the count gives 室», laid against
   the engine's 室 days, 2 of 78. The 協紀 卷三十六 *(web transcription)* says the

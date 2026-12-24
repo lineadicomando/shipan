@@ -79,7 +79,7 @@ heading that exists. What it adds is the rung, and what a rung means is
 **`provenance.tsv` is the exception, and it is here because it is the one part
 of that shelf worth sharing.** It holds no source and reproduces nothing: it
 says which URL each retrieved file came from, at which revision, on which day,
-and what its bytes hash to. Four kilobytes that let somebody else assemble the
+and what its bytes hash to. Enough to let somebody else assemble the
 same shelf and know they got the same bytes — which is exactly what the
 gitignored copies cannot do for them. Paths are relative to the repository
 root and point into `texts/`, so a clone that has fetched the files can check
