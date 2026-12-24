@@ -1748,8 +1748,10 @@ export const en = {
     'take the phase of the branch each one is identified with, as in 《奇門秘訣》 qíménmìjué',
   'form.qimen.spiritPhase.huaqi':
     'take the phases of 《奇門遁甲秘笈大全》 qíméndùnjiǎmìjídàquán, where 值符 zhífú is fire and 螣蛇 téngshé earth',
+  'form.qimen.spiritPhase.taiyinshui':
+    'take those same phases with 太陰 tàiyīn as water, as 《奇門旨歸》 qíménzhǐguī prints them',
   'form.qimen.spiritPhase.note':
-    'This choice is about the lens alone: it decides whether the spirits can be related to the rest of the board by the five phases, and the board stays the same. Under the second and third readings every spirit has a phase. The two readings give the same phase to eight of the ten names and part at 值符 zhífú and 螣蛇 téngshé.',
+    'This choice is about the lens alone: it decides whether the spirits can be related to the rest of the board by the five phases, and the board stays the same. Under every reading but the first, each spirit has a phase. The second and the third readings give the same phase to eight of the ten names and part at 值符 zhífú and 螣蛇 téngshé. The fourth reading is the third with one phase changed: 太陰 tàiyīn is water instead of metal. 《奇門旨歸》 qíménzhǐguī copies its list from the work behind the third reading, and it is the only text read that gives water.',
   // The moving pair against the plate under it. 《金鏡寶鑑》 separates the two in
   // one clause — 其星寄 for the star, 符使不必寄於二 for the 符 and the 使 — so
   // the label asks about the pair and neither value promises a different board.
@@ -1817,6 +1819,13 @@ export const en = {
     'a palace that changes every four solar terms, as the verses 大八門逐日出行訣 dàbāménzhúrìchūxíngjué have it',
   'form.qimen.dayRest.note':
     'The day board keeps 休門 xiūmén on one palace for three days, and takes the count up again on every 甲子 jiǎzǐ day. Under the first reading the count opens at 坎 kǎn; where the seven other gates turn and the year is divided, the yin half opens it at 離 lí and runs it back. The verses divide the year into six parts instead. From 冬至 dōngzhì the count opens at 坎 kǎn, then at 兌 duì, then at 巽 xùn; from 夏至 xiàzhì it opens at 離 lí, then at 震 zhèn, then at 乾 qián; and it always runs forward. They say where 休門 xiūmén stands and nothing of the other seven gates, which follow it by the choice above. The nine stars stay where they were.',
+  'form.qimen.xishenHour': 'The spirit of joy 喜神 xǐshén marks',
+  'form.qimen.xishenHour.wuhu':
+    'one hour a day, as 《協紀辨方書》 xiéjìbiànfāngshū computes it',
+  'form.qimen.xishenHour.wushu':
+    'every hour whose stem is 丙 bǐng or 丁 dīng, a rule 《協紀辨方書》 xiéjìbiànfāngshū reports',
+  'form.qimen.xishenHour.note':
+    'The board of a day lists the twelve hours of that day and marks the ones that carry a name. Under the first reading 喜神 xǐshén marks a single hour, the one its bearing for the day is read from. Under the second reading it marks from two to four hours, and the hour of the first reading is always one of them. The palace where 喜神 xǐshén stands for the day is the same under both readings.',
   'form.qimen.dayDun.note':
     'In the yang half the nine stars move one palace on each day, and in the yin half they move one palace back. Under the first reading the board of a day therefore depends on the season as well as on the day. Under the second reading the stars depend on the day alone, and each of the sixty days has one board all year, unless the gates are opened by the solar terms.',
   'form.qimen.yearYuan': 'The three sixty-year periods of a board of the year take',
@@ -2316,6 +2325,8 @@ export const en = {
   'notes.parameter.dayDun': 'Where the year of a board of the day divides into its two halves.',
   'notes.parameter.dayRest':
     'Which palace the count of 休門 xiūmén opens from on a board of the day.',
+  'notes.parameter.xishenHour':
+    'Which hours 喜神 xǐshén marks on a board of the day.',
   'notes.parameter.yearYuan':
     'Which board each sixty-year period of a board of the year takes.',
   'notes.parameter.monthYuan':
@@ -2866,7 +2877,7 @@ export const en = {
   'prompt.qizheng.gong.ci':
     'The twelve palaces on this board are the 次 cì. Each opens at the lodge and degree the 授時曆 shòushílì table gives it, as the 星學大成 xīngxuédàchéng and the 張果星宗 zhāngguǒxīngzōng print it, so they move with the lodges and are unequal, between 27 and 33 degrees wide. They stand about half a palace from the palaces cut at the 中氣 zhōngqì, which most modern boards use, and the palace of the self follows the Sun’s palace under this cut. Read the palaces as this cut lays them, and say so where a palace is doing work in what you write, not in a section of its own.',
   'prompt.qizheng.limits':
-    'Where the 大限 dàxiàn are shown, each seat from 相貌 xiàngmào to 夫妻 fūqī holds a stretch of years, after the 命宮 mìnggōng has held the first: ten, eleven, fifteen, eight, seven and eleven, which every text read agrees on. The board stops there because the texts part on the years of the seats after it. The age the run opens at is counted as the school named under the pillars says: in degrees from the 命度 mìngdù, or in days from the 中氣 zhōngqì before the birth. The 命度 mìngdù is the degree of the 命宮 mìnggōng on the Sun’s row of the 量天尺 liàngtiānchǐ: it stands the same share of the way into the 命宮 mìnggōng as the Sun stands into its own palace. Where the palaces are cut at the 中氣 zhōngqì, every palace is thirty degrees and the share is a distance in degrees. Where the palaces are the 次 cì, they are unequal, the share is counted in thirtieths of each palace as the table of the 張果星宗 zhāngguǒxīngzōng lays it, and the count in degrees from the 命度 mìngdù is a count of thirtieths of the 命宮 mìnggōng. These locate a stretch of life on the board. They do not date an event, and nothing here says what will happen in one.',
+    'Where the 大限 dàxiàn are shown, each seat from 相貌 xiàngmào to 夫妻 fūqī holds a stretch of years, after the 命宮 mìnggōng has held the first: ten, eleven, fifteen, eight, seven and eleven, which every text read agrees on. The board stops there because the texts part on the years of the seats after it. The age the run opens at is counted as the school named under the pillars says: in degrees from the 命度 mìngdù, or in days from the 中氣 zhōngqì before the birth, or not at all, with the 命宮 mìnggōng holding fifteen years whole for everybody. The 命度 mìngdù is the degree of the 命宮 mìnggōng on the Sun’s row of the 量天尺 liàngtiānchǐ: it stands the same share of the way into the 命宮 mìnggōng as the Sun stands into its own palace. Where the palaces are cut at the 中氣 zhōngqì, every palace is thirty degrees and the share is a distance in degrees. Where the palaces are the 次 cì, they are unequal, the share is counted in thirtieths of each palace as the table of the 張果星宗 zhāngguǒxīngzōng lays it, and the count in degrees from the 命度 mìngdù is a count of thirtieths of the 命宮 mìnggōng. These locate a stretch of life on the board. They do not date an event, and nothing here says what will happen in one.',
   'prompt.qizheng.board': 'The board',
   // In the model's own words, situating and nothing else: the frame a reading
   // needs is where and when, and anything more is preamble.
@@ -3192,11 +3203,13 @@ export const en = {
   'form.qizheng.luohou': 'Which node is 羅睺 luóhóu',
   'form.qizheng.luohou.descending': 'the descending node: the astrologers’ law',
   'form.qizheng.luohou.ascending': 'the ascending node: 湯若望 Tāng Ruòwàng and the 時憲曆 shíxiànlì',
-  'form.qizheng.qixian': 'The age the great limits open at is counted',
+  'form.qizheng.qixian': 'The age the great limits open at is found',
   'form.qizheng.qixian.du': 'in degrees from the degree of the life 命度 mìngdù, three to a year',
   'form.qizheng.qixian.ri': 'in days from the 中氣 zhōngqì before the birth, three to a year',
+  'form.qizheng.qixian.ming':
+    'without a count: sixteen for everybody, as 《星學大成》 xīngxuédàchéng states it',
   'form.qizheng.qixian.note':
-    'Both counts add ten years and give one year for every three. The first counts from the degree of the life to the edge of the next palace, as the 張果星宗 zhāngguǒxīngzōng and the 御定五星精義 yùdìngwǔxīngjīngyì state it, and gives a whole year from eleven to twenty. When the palaces are cut in the lodges they are unequal, so the first count measures thirtieths of the palace instead of degrees, as the table of the 張果星宗 zhāngguǒxīngzōng does. The second count adds up the days back to the 中氣 zhōngqì, as the 星度指南 xīngdùzhǐnán works it, and gives a fraction of a year. The 星度指南 xīngdùzhǐnán cuts its palaces at the 中氣 zhōngqì, so the engine applies the second count under that cut only; under the cut in the lodges the board lays the degree of the life and leaves the limits to the first count. The Sun covers a little more or a little less than a degree a day, so the two counts can open the limits a year apart.',
+    'The first two readings are counts, and both add ten years and give one year for every three. The first counts from the degree of the life to the edge of the next palace, as the 張果星宗 zhāngguǒxīngzōng and the 御定五星精義 yùdìngwǔxīngjīngyì state it, and gives a whole year from eleven to twenty. When the palaces are cut in the lodges they are unequal, so the first count measures thirtieths of the palace instead of degrees, as the table of the 張果星宗 zhāngguǒxīngzōng does. The second count adds up the days back to the 中氣 zhōngqì, as the 星度指南 xīngdùzhǐnán works it, and gives a fraction of a year. The 星度指南 xīngdùzhǐnán cuts its palaces at the 中氣 zhōngqì, so the engine applies the second count under that cut only; under the cut in the lodges the board lays the degree of the life and leaves the limits to the first count. The Sun covers a little more or a little less than a degree a day, so the two counts can open the limits a year apart. The third reading leaves the birth out of it: the palace of life 命宮 mìnggōng holds its fifteen years whole, and the next palace is entered at sixteen. 《星學大成》 xīngxuédàchéng states this rule in one chapter and the count in degrees in another.',
   'form.qizheng.gong': 'The twelve palaces are cut',
   'form.qizheng.gong.zhongqi': 'at the 中氣 zhōngqì: every thirty degrees of the Sun’s path, from the spring equinox',
   'form.qizheng.gong.ci': 'in the lodges, as the 次 cì: where the 授時曆 shòushílì table opens each palace',

@@ -5,7 +5,7 @@ import {
   DEFAULT_QIZHENG_OPTIONS,
   DEFAULT_ZIWEI_OPTIONS,
   DEFAULT_TAIYI_OPTIONS,
-  GATES,
+  ALL_GATES,
   PATTERN_IDS,
   SPIRIT_IDS,
   STARS,
@@ -462,16 +462,19 @@ export function registerComputeQizheng(server: McpServer, context: ToolContext):
               'cut the board was laid with.',
           ),
         qixian: z
-          .enum(['du', 'ri'])
+          .enum(['du', 'ri', 'ming'])
           .optional()
           .describe(
-            'How the age the great limits (大限) open at is counted, ten years added and three ' +
-              'to a year. Default du: degrees from the 命度 to the edge of the next palace, a ' +
+            'How the age the great limits (大限) open at is found. du and ri count three to a ' +
+              'year and add ten. Default du: degrees from the 命度 to the edge of the next palace, a ' +
               'whole year from eleven to twenty, as the Zhang Guo Xingzong and the Yuding Wuxing ' +
               'Jingyi state it. ri: days from the 中氣 before the birth, a fraction of a year, as ' +
               'the Xingdu Zhinan works it. Under gong ci the palaces are unequal and du counts ' +
               'thirtieths of the 命宮, as the Zhang Guo Xingzong’s table does; ri is read only ' +
-              'when the palaces are cut at the 中氣, and under gong ci it leaves the limits unlaid.',
+              'when the palaces are cut at the 中氣, and under gong ci it leaves the limits unlaid. ' +
+              'ming counts nothing: the 命宮 holds its fifteen years whole and the next palace is ' +
+              'entered at sixteen by everybody, under either cut, as juan 7 of the Xingxue ' +
+              'Dacheng states it for the 洞微 limits.',
           ),
         luohou: z
           .enum(['descending', 'ascending'])
@@ -1047,7 +1050,12 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/)
           .describe('Day the interval ends, exclusive. Required.'),
-        gate: z.enum(ids(GATES)).optional().describe('One of the eight gates, e.g. kaimen 開門.'),
+        gate: z
+          .enum(ids(ALL_GATES))
+          .optional()
+          .describe(
+            'One of the eight gates, e.g. kaimen 開門, or zhong 中, the ninth, which only a board laid under gate_seats nine carries.',
+          ),
         star: z.enum(ids(STARS)).optional().describe('One of the nine stars, e.g. tianxin 天心.'),
         spirit: z
           .enum(SPIRIT_IDS as unknown as [string, ...string[]])

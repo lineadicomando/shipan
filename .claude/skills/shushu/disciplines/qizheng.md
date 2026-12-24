@@ -315,7 +315,7 @@ board through the pillars. Not modelled.
   張果星宗 卷567 年分訣 and 卷569 定行限度法 give 11 and 8; 星學大成's own
   卷七 洞微百六限起例 gives 11 and 8 too (**plate, 2026-12-24**), so the case is
   miscopied. 卷七 has the 命宮 hold fifteen years whole, 相貌 opening at sixteen
-  for everybody: a third way to open the limits, not declared by the engine.
+  for everybody: `qixian: ming`.
   The 張果星宗's 定行限度法 casts
   every palace as thirty degrees crossed at a fixed rate, 相貌 3° a year,
   官祿 2°, 福德 and 妻妾 2.727°… The 量天尺 is 卷569's 授時過宮度 table, at
@@ -330,10 +330,11 @@ board through the pillars. Not modelled.
   year (星學大成 卷三; 張果星宗一 「以生年支加在命宮，逆數至太歲宮」), turning
   at the birthday. 月限 from the 小限. 童限 before the 大限 (張果星宗 says the
   小限 and 童限 「未聞果老言也，惟鄭希誠…」).
-- Engine, since 2026-11-06, under `gong: zhongqi` only: `mingdu` (the
+- Engine, under either `gong` (`ri` under `zhongqi` alone): `mingdu` (the
   Sun's distance into its palace, laid in the 命宮, 《星度指南》's 同絡) and
   `limit` on each `HouseSeat` for 命 and 相貌 to 夫妻; `qixian: du` (degrees,
-  張果星宗 and 御定) or `ri` (days to the 中氣, 星度指南). 奴僕 onward is left
+  張果星宗 and 御定), `ri` (days to the 中氣, 星度指南) or `ming` (no count, 相貌 at
+  sixteen for everybody, 星學大成 卷七). 奴僕 onward is left
   open, where the witnesses part. 小限, 月限, 童限 and 限度主 are not computed.
   The order is the check on the 人事宮 direction.
 

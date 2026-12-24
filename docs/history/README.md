@@ -22,7 +22,7 @@ So: **nothing here is normative.** For what holds today,
 | what happens when a board reaches a model | `docs/readings.md` |
 | what crosses the language boundary | `docs/i18n.md` |
 | what an agent calling this has to know | `docs/agent-prompt.md` |
-| what is not built yet | `ROADMAP.md` |
+| what is not built yet | `TODO.md` |
 
 When a decision changes, **change `docs/`, and let the new phase say that it
 revises the old one** — as phase 18 says of phase 14. Do not edit the old
@@ -140,6 +140,7 @@ phase.
 | 104 | [the month family](104-the-month-family.md) | done — `system: yuejia` on the month pillar, `monthYuan` named for the branches (`ziwu` the 統宗's and the 法竅's, default; `yinshen` the 演義's; `yuejian` declared and refused), no lens; 0.52.0 |
 | 105 | [the lens of the pillar boards](105-the-lens-of-the-pillar-boards.md) | done — `qimenLens` on the year and month boards, `spiritPhase` read on both; 0.53.0 |
 | 107 | [six decisions of the shelf](107-six-decisions-of-the-shelf.md) | done — 地囊 by the 協紀's own correction and 臨日 `ji`; `monthYuan: yiqisi`, `monthTurn`, `dayRest`; `luohou: ascending` reported by the 協紀; 0.55.0 |
+| 108 | [three of the five](108-three-of-the-five.md) | done — `qixian: ming`, `xishenHour`, `spiritPhase: taiyinshui` as an exception; the stems day board and the gate of three months held on their shape; 0.56.0 |
 
 ## The rest of the record
 
@@ -159,4 +160,5 @@ phase.
 | [`roadmap-2026-11-08-phase105.md`](roadmap-2026-11-08-phase105.md) | `TODO.md` and the three open-question files whole at the end of phase 105, after 0.53.0 was released, before `TODO.md` was cut an eleventh time: the release history since `v0.50.0`, the catalog strings of phases 97–101 and the scan form's criteria as two items |
 | [`roadmap-2026-11-10-phase106.md`](roadmap-2026-11-10-phase106.md) | `TODO.md` and the three open-question files whole at the end of phase 106, after 0.54.0 was released with the Four Pillars' plate over the 奇門 board, before `TODO.md` was cut a twelfth time: its decisions held open and its standing answers, which moved to `docs/open.md` § "Held on the user's word" |
 | [`roadmap-2026-12-24-phase107.md`](roadmap-2026-12-24-phase107.md) | `TODO.md`, the three open-question files and `CLAUDE.md` whole at the end of phase 107, at 0.55.0, before `TODO.md` was cut a thirteenth time: the rules at length as they were loaded, and the catalog strings of phases 102 and 104 owed a look |
+| [`roadmap-2026-12-24-phase108.md`](roadmap-2026-12-24-phase108.md) | `TODO.md` and the three open-question files whole at the end of phase 108, at 0.56.0, before `TODO.md` was cut a fourteenth time: the notes on surfaces that moved to `docs/architecture.md`, and the catalog strings of phases 107 and 108 |
 | [`order.md`](order.md) | why the phases were sequenced as they were. Entirely retrospective except for what it says about phase 17 |

@@ -193,6 +193,17 @@ export interface ChartOptions {
   dayRest: 'kan' | 'siqi';
 
   /**
+   * Which hours of a day board 喜神 marks. `system: rijia` alone. The bearing
+   * of the day does not move with it.
+   *
+   * `wuhu` marks one hour a day, the 丙 counted from 寅 by 五虎遁: the entry
+   * 《協紀辨方書》卷七 gives 喜神, 「甲己之干用五虎元起丙寅，寅為艮，故在艮也」.
+   * `wushu` marks every hour whose own stem, by 五鼠遁, is 丙 or 丁, two to four
+   * a day: the 神煞起例, which the same juan reports, 「得丙丁則為喜神」.
+   */
+  xishenHour: 'wuhu' | 'wushu';
+
+  /**
    * Which 局 each 元 of a year board takes, in a round of a hundred and eighty
    * years. `system: nianjia` alone; always 陰遁.
    *
@@ -334,8 +345,12 @@ export interface ChartOptions {
    * `huaqi` is 《奇門遁甲秘笈大全》卷六's 九神主論章, which parts from it at
    * two spirits: 值符 is fire, 「其體屬火」, and 螣蛇 earth, 「丁火之化氣，其實
    * 屬陰土」. The other eight agree.
+   *
+   * `taiyinshui` is `huaqi` with 太陰 as water, the list 《奇門旨歸》卷一 prints
+   * under 「九神五行」. That list is a copy of the 秘笈大全's, and a variant of a
+   * copy is not a school: the value stands as an exception, on the user's word.
    */
-  spiritPhase: 'none' | 'branch' | 'huaqi';
+  spiritPhase: 'none' | 'branch' | 'huaqi' | 'taiyinshui';
 
   /**
    * Where the repeated block goes under 置閏.
@@ -539,6 +554,7 @@ export const DEFAULT_OPTIONS: ChartOptions = Object.freeze({
   dayGates: 'fei',
   dayDun: 'solstice',
   dayRest: 'kan',
+  xishenHour: 'wuhu',
   yearYuan: 'yisiqi',
   monthYuan: 'ziwu',
   monthTurn: 'nianzhu',

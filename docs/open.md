@@ -31,21 +31,18 @@ a work already held is not a witness.
 | `geChong: chong` | the rule as a sentence. 盧央's board for 940 shows it of 始擊; the 《統宗》卷七 states 格 by the facing palace alone, and on its 589 board adds a 格 of the 太歲, p. 69 |
 | `leapMonth: current`, `leapMonth: split` | a manual stating either. A program computes one |
 
-## Held on the user's word
+## Two boards waiting on an answer
 
-**Five decisions the readings of 2026-12-24 raised**, put off by the user to
-the next session, with what was proposed that day:
+The user asked for both on 2026-12-24 and left the question of their shape
+unanswered. Put it again before building either; the readings are lines of
+`docs/open-recorded.md`.
 
-| | proposed | because |
+| | to be settled | proposed |
 |---|---|---|
-| 奇門, 休門 three months to a palace | wait | no text says whether the round restarts at each 甲子 month |
-| 七政四餘, the 大限 opened at sixteen for everybody | wait | 《星學大成》 states it and the count by degrees, and reconciles neither |
-| 曆注, the 喜神 hour as every hour of 丙 or 丁 | keep it recorded | the 神煞起例 alone has it |
-| 奇門, 太陰 as water among the eight spirits | no value | one list has it |
-| 奇門, a day board with a plate of stems | keep it recorded | a family of its own, and the 統宗's leap is not placed |
+| 奇門, a day board with a plate of stems | where a 局 opens: the texts put it at a 符頭 「前後」 the term and do not say which | a family of its own, named 日奇 (riqi), the 局 turning at the head of an 上元 (甲子 · 甲午 · 己卯 · 己酉) nearest the first of its four terms, which the four worked days fit; the 統宗's 甲子 and leap declared and refused |
+| 奇門, 休門 three months to a palace | whether the round restarts at each 甲子 month: no text says | a line on the month's board, 休門 alone, and a parameter with both readings, the round running on by default, as 徐昂's gloss reads more easily |
 
-The fourth is argued in `docs/sources.md`, on `spiritPhase`; the others are
-lines of `docs/open-recorded.md`.
+## Held on the user's word
 
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,
@@ -70,54 +67,39 @@ lines of `docs/open-recorded.md`.
 - A quantity derivable under one value and not under another is built where
   it can be and left null where it cannot, saying why (the 大限 under
   `gong: ci` with `qixian: ri`, 2026-11-08).
+- **A variant of a copy names no value, with one exception**:
+  `spiritPhase: taiyinshui`, asked for with that said (2026-12-24). It is no
+  precedent.
 - The 八字 section's plate stands whole over the 奇門 board, at the width of
   its frame, and the column beside the board is held until the frame reaches
   it (2026-11-10): `docs/architecture.md` § "The bench".
 
 ## The shelf
 
-**In order.** Each is a named section of a held file; nothing here is a
-sweep of a book. A file's offsets and map are its row in `texts/README.md`.
-No line stands today: the last was read on 2026-12-24.
+A line here is a named section of a held file, never a sweep of a book. **None
+stands today.** `docs/sources.md` says what is read, `docs/provenance.tsv` what
+is held, `texts/README.md` what each file is.
 
-**Wanted and not held**: the 《元史·曆志》; the Ming manuscript 《三垣列舍入宿去極集》 in the 《天文匯鈔》, 北京圖書館, which 潘鼐 reports opens on the 黃道十二次宿度 as the 授時曆經 gives it (a third copy of the table `gong: ci` stands on, which would settle cells and move no rung); 《太乙淘金歌》; 沈義方's
-《星平大成》, a lead for the day turned at midnight; a second dated chart with
-炁 on it. Judged worth having on guoxueziyuan.com and not bought: 《宮藏奇門
-大全》, 《遁甲奇門秘傳要旨》, 《明抄奇門陰遁書》 and 《李衛公奇門心法》, the last
-with a Tang attribution. None of that platform's files states a provenance.
+**Wanted and not held**:
+- the 《元史·曆志》, and 《太乙淘金歌》;
+- the Ming manuscript 《三垣列舍入宿去極集》 in the 《天文匯鈔》, 北京圖書館, which
+  潘鼐 reports opens on the 授時曆經's 黃道十二次宿度: a third copy of the table
+  `gong: ci` stands on, which would settle cells and move no rung;
+- 沈義方's 《星平大成》, a lead for the day turned at midnight;
+- a second dated chart with 炁 on it.
 
-**What is left to read**: the errands in
-`docs/open-errands.md`. No page is owed a reading; the tools are in the
-`shushu` skill's `common/development.md`.
+On guoxueziyuan.com, judged worth having and not bought: 《宮藏奇門大全》,
+《遁甲奇門秘傳要旨》, 《明抄奇門陰遁書》 and 《李衛公奇門心法》, the last with a Tang
+attribution. None of that platform's files states a provenance.
 
-**Where the state is kept**: `docs/sources.md` what is read,
-`docs/provenance.tsv` what is held, `texts/README.md` what each file is.
-
-## Leads from the `shushu` skill
-
-Each art's file in `.claude/skills/shushu/disciplines/` ends on «Leads against
-the register», none read on a plate. Those touching a standing question: 截路空亡 at two
-hours in 《星曆考原》卷五, beside 寶鏡圖's (`almanac.md`, file not held); the
-楊公忌 check, which the 協紀 says is not the 值日 count (`almanac.md`, in the
-華齡 協紀's 下 volume).
+**Leads that touch a standing question**, from the `shushu` skill, whose art
+files each end on «Leads against the register», none read on a plate:
+截路空亡 at two hours in 《星曆考原》卷五, beside 寶鏡圖's (not held); and the
+楊公忌, which the 協紀 says is not the 值日 count (`almanac.md`, in the 華齡
+協紀's 下 volume).
 
 ## Surfaces and code
 
-- **The scan form has silent criteria.** `gongpo` is offered always
-  (`PATTERN_IDS` in `apps/web/src/lib/vocabulary.ts`) and occurs only under
-  `menpo: gongzhimen`; the filter `layableUnder` applies for `stemPairs`
-  (`STEM_PAIR_TABLES`), and the same keyed on `qimen.menpo` would fix it. 太常
-  (`SPIRIT_IDS`) is offered and found only under `spiritRing: nine`. The gate
-  中 the other way about: `GATE_IDS` mirrors the engine's eight `GATES`, and
-  `CENTRE_GATE` stands outside them, so a scan under `gateSeats: nine` cannot
-  ask for it.
-- **Three lists are written by hand** and held to the declaration by tests:
-  the MCP schemas in `packages/mcp/src/`, `apps/web/src/lib/parameters.ts`, and
-  `PATTERN_IDS` with `STEM_PAIR_TABLES` (held to `stemPairIds`). A value added
-  to the engine fails those suites until it is added there.
-- **A configuration may carry no fortune**, since `stemPairs: jinhan`:
-  `Pattern.valence` and `valenceOf` are optional, and every surface prints the
-  mark without one. A surface added later has to do the same.
 - **`lodged` and `heavenLodged` are not on the drawing**, which shows one
   stem to a plate in each palace. The transcript prints both as a line under
   the plates and the table of palaces in its cell; a reader of the drawing
@@ -140,5 +122,3 @@ hours in 《星曆考原》卷五, beside 寶鏡圖's (`almanac.md`, file not he
 - **The 奇門 section's bar** wraps the moment's steps to a second line at
   1920 wide with the family selector in it; not looked at narrower, nor
   choosing another hour with the scan's dialog open.
-- **太乙's answer is cached `public` for a week**, so a change to its shape
-  reaches a returning reader late.

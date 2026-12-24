@@ -191,6 +191,7 @@ export function computeQimenChart(moment: Moment, options: ChartOptions): QimenC
     'dayGates',
     'dayDun',
     'dayRest',
+    'xishenHour',
   );
   // A family is a board of its own, and this one is the hour's: a day board
   // has no plate of stems for anything below to stand on. `computeDayChart`.
@@ -452,6 +453,8 @@ export {
   type PalaceId,
 } from './palaces.js';
 export {
+  ALL_GATES,
+  TAICHANG,
   GATES,
   SPIRITS_YANG,
   SPIRITS_YIN,

@@ -1614,8 +1614,10 @@ export const it: Record<MessageKey, string> = {
     'prendono la fase del ramo a cui ciascuno corrisponde, come nel 《奇門秘訣》 qíménmìjué',
   'form.qimen.spiritPhase.huaqi':
     'prendono le fasi del 《奇門遁甲秘笈大全》 qíméndùnjiǎmìjídàquán, dove 值符 zhífú è fuoco e 螣蛇 téngshé è terra',
+  'form.qimen.spiritPhase.taiyinshui':
+    'prendono le stesse fasi con 太陰 tàiyīn come acqua, come le stampa il 《奇門旨歸》 qíménzhǐguī',
   'form.qimen.spiritPhase.note':
-    'Questa scelta riguarda solo la lente: decide se gli spiriti si possono mettere in relazione con il resto della tavola secondo le cinque fasi, e la tavola resta la stessa. Con la seconda e la terza lettura ogni spirito ha una fase. Le due letture danno la stessa fase a otto dei dieci nomi e si separano su 值符 zhífú e 螣蛇 téngshé.',
+    'Questa scelta riguarda solo la lente: decide se gli spiriti si possono mettere in relazione con il resto della tavola secondo le cinque fasi, e la tavola resta la stessa. Con tutte le letture tranne la prima ogni spirito ha una fase. La seconda e la terza lettura danno la stessa fase a otto dei dieci nomi e si separano su 值符 zhífú e 螣蛇 téngshé. La quarta lettura è la terza con una sola fase cambiata: 太陰 tàiyīn è acqua invece che metallo. Il 《奇門旨歸》 qíménzhǐguī copia la sua lista dall’opera su cui si basa la terza lettura, ed è l’unico testo letto che dia l’acqua.',
   'form.qimen.plate': 'Le stelle, i tronchi e le porte sopra i palazzi si muovono',
   'form.qimen.plate.zhuan':
     'girandoli sugli otto palazzi esterni, come nel 《奇門遁甲統宗》 qíméndùnjiǎtǒngzōng',
@@ -1676,6 +1678,13 @@ export const it: Record<MessageKey, string> = {
     'da un palazzo che cambia ogni quattro termini solari, come nelle strofe 大八門逐日出行訣 dàbāménzhúrìchūxíngjué',
   'form.qimen.dayRest.note':
     'La tavola del giorno tiene 休門 xiūmén su un palazzo per tre giorni e riprende il conto da capo a ogni giorno 甲子 jiǎzǐ. Con la prima lettura il conto si apre da 坎 kǎn; quando le altre sette porte girano e l’anno è diviso, la metà yin lo apre da 離 lí e lo percorre all’indietro. Le strofe dividono invece l’anno in sei parti. Da 冬至 dōngzhì il conto si apre da 坎 kǎn, poi da 兌 duì, poi da 巽 xùn; da 夏至 xiàzhì si apre da 離 lí, poi da 震 zhèn, poi da 乾 qián; e procede sempre in avanti. Le strofe danno il posto della sola 休門 xiūmén: le altre sette porte la seguono secondo la scelta fatta sopra. Le nove stelle restano dove sono.',
+  'form.qimen.xishenHour': 'Lo spirito della gioia 喜神 xǐshén segna',
+  'form.qimen.xishenHour.wuhu':
+    'un’ora al giorno, come la calcola il 《協紀辨方書》 xiéjìbiànfāngshū',
+  'form.qimen.xishenHour.wushu':
+    'ogni ora il cui tronco è 丙 bǐng o 丁 dīng, una regola riferita dal 《協紀辨方書》 xiéjìbiànfāngshū',
+  'form.qimen.xishenHour.note':
+    'La tavola di un giorno elenca le dodici ore di quel giorno e segna quelle che portano un nome. Con la prima lettura 喜神 xǐshén segna una sola ora, quella da cui si legge la sua direzione del giorno. Con la seconda lettura segna da due a quattro ore, e l’ora della prima lettura è sempre tra queste. Il palazzo in cui 喜神 xǐshén sta per quel giorno è lo stesso con entrambe le letture.',
   'form.qimen.dayDun.note':
     'Nella metà yang le nove stelle avanzano di un palazzo ogni giorno, e nella metà yin arretrano di un palazzo. Con la prima lettura la tavola di un giorno dipende quindi dalla stagione oltre che dal giorno. Con la seconda lettura le stelle dipendono solo dal giorno, e ciascuno dei sessanta giorni ha una sola tavola per tutto l’anno, a meno che le porte si aprano secondo i termini solari.',
   'form.qimen.yearYuan': 'I tre periodi di sessant’anni di una tavola dell’anno prendono',
@@ -2060,6 +2069,8 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.dayDun': 'Dove l’anno di una tavola del giorno si divide nelle sue due metà.',
   'notes.parameter.dayRest':
     'Da quale palazzo si apre il conto di 休門 xiūmén su una tavola del giorno.',
+  'notes.parameter.xishenHour':
+    'Quali ore segna 喜神 xǐshén su una tavola del giorno.',
   'notes.parameter.yearYuan':
     'Quale tavola prende ciascun periodo di sessant’anni di una tavola dell’anno.',
   'notes.parameter.monthYuan':
@@ -2547,7 +2558,7 @@ export const it: Record<MessageKey, string> = {
   'prompt.qizheng.gong.ci':
     'I dodici palazzi di questo quadro sono i 次 cì. Ciascuno si apre alla dimora e al grado che gli dà la tavola del 授時曆 shòushílì, come la stampano il 星學大成 xīngxuédàchéng e il 張果星宗 zhāngguǒxīngzōng; si muovono quindi con le dimore e sono disuguali, larghi fra 27 e 33 gradi. Distano circa mezzo palazzo dai palazzi tagliati ai 中氣 zhōngqì, che usa la maggior parte dei quadri moderni, e con questo taglio il palazzo della vita segue il palazzo del Sole. Leggi i palazzi come li dispone questo taglio, e dillo dove un palazzo sta facendo un lavoro in ciò che scrivi, non in una sezione a sé.',
   'prompt.qizheng.limits':
-    'Dove sono mostrati i 大限 dàxiàn, ogni seggio da 相貌 xiàngmào a 夫妻 fūqī tiene un tratto di anni, dopo che il 命宮 mìnggōng ha tenuto i primi: dieci, undici, quindici, otto, sette e undici, su cui concordano tutti i testi letti. La tavola si ferma lì perché sugli anni dei seggi successivi i testi si separano. L’età a cui si apre la corsa si conta come dice la scuola nominata sotto i pilastri: in gradi dal 命度 mìngdù, oppure in giorni dal 中氣 zhōngqì prima della nascita. Il 命度 mìngdù è il grado del 命宮 mìnggōng sulla riga del Sole nel 量天尺 liàngtiānchǐ: sta dentro il 命宮 mìnggōng per la stessa quota per cui il Sole sta dentro il proprio palazzo. Dove i palazzi sono tagliati ai 中氣 zhōngqì, ogni palazzo è di trenta gradi e la quota è una distanza in gradi. Dove i palazzi sono i 次 cì, sono disuguali, la quota si conta in trentesimi di ciascun palazzo come la stende la tavola del 張果星宗 zhāngguǒxīngzōng, e il conto in gradi dal 命度 mìngdù è un conto di trentesimi del 命宮 mìnggōng. Questi collocano un tratto di vita sulla tavola. Non datano un evento, e nulla qui dice che cosa vi accadrà.',
+    'Dove sono mostrati i 大限 dàxiàn, ogni seggio da 相貌 xiàngmào a 夫妻 fūqī tiene un tratto di anni, dopo che il 命宮 mìnggōng ha tenuto i primi: dieci, undici, quindici, otto, sette e undici, su cui concordano tutti i testi letti. La tavola si ferma lì perché sugli anni dei seggi successivi i testi si separano. L’età a cui si apre la corsa si conta come dice la scuola nominata sotto i pilastri: in gradi dal 命度 mìngdù, oppure in giorni dal 中氣 zhōngqì prima della nascita, oppure senza alcun conto, con il 命宮 mìnggōng che tiene quindici anni interi per tutti. Il 命度 mìngdù è il grado del 命宮 mìnggōng sulla riga del Sole nel 量天尺 liàngtiānchǐ: sta dentro il 命宮 mìnggōng per la stessa quota per cui il Sole sta dentro il proprio palazzo. Dove i palazzi sono tagliati ai 中氣 zhōngqì, ogni palazzo è di trenta gradi e la quota è una distanza in gradi. Dove i palazzi sono i 次 cì, sono disuguali, la quota si conta in trentesimi di ciascun palazzo come la stende la tavola del 張果星宗 zhāngguǒxīngzōng, e il conto in gradi dal 命度 mìngdù è un conto di trentesimi del 命宮 mìnggōng. Questi collocano un tratto di vita sulla tavola. Non datano un evento, e nulla qui dice che cosa vi accadrà.',
   'prompt.qizheng.board': 'Il quadro',
   'prompt.qizheng.opening':
     'Poi situa la nascita, in una o due frasi tue: che cosa ha davanti (una nascita scritta in cielo, il sole, la luna, i cinque pianeti e i corpi d’ombra contro le ventotto 宿 xiù in cui il cielo cinese è tagliato) e quando è stata stesa. Situa e prosegui: nessun paragrafo su che cosa sia l’arte, che cosa sia il destino, o che cosa stai per fare.',
@@ -2790,11 +2801,13 @@ export const it: Record<MessageKey, string> = {
   'form.qizheng.luohou': 'Il corpo 羅睺 luóhóu è',
   'form.qizheng.luohou.descending': 'il nodo discendente: la legge degli astrologi',
   'form.qizheng.luohou.ascending': 'il nodo ascendente: 湯若望 Tāng Ruòwàng e il 時憲曆 shíxiànlì',
-  'form.qizheng.qixian': 'L’età a cui si aprono i grandi limiti si conta',
+  'form.qizheng.qixian': 'L’età a cui si aprono i grandi limiti si ricava',
   'form.qizheng.qixian.du': 'in gradi dal grado della vita 命度 mìngdù, tre per anno',
   'form.qizheng.qixian.ri': 'in giorni dal 中氣 zhōngqì prima della nascita, tre per anno',
+  'form.qizheng.qixian.ming':
+    'senza alcun conto: sedici anni per tutti, come enuncia il 《星學大成》 xīngxuédàchéng',
   'form.qizheng.qixian.note':
-    'Entrambi i conti aggiungono dieci anni e danno un anno ogni tre. Il primo conto va dal grado della vita fino al bordo del palazzo seguente, come lo enunciano il 張果星宗 zhāngguǒxīngzōng e il 御定五星精義 yùdìngwǔxīngjīngyì, e dà un anno intero, da undici a venti. Quando i palazzi sono tagliati nelle dimore sono disuguali, e il primo conto misura allora trentesimi del palazzo invece di gradi, come fa la tavola del 張果星宗 zhāngguǒxīngzōng. Il secondo conto somma i giorni a ritroso fino al 中氣 zhōngqì, come lo svolge il 星度指南 xīngdùzhǐnán, e dà una frazione d’anno. Il 星度指南 xīngdùzhǐnán taglia i suoi palazzi ai 中氣 zhōngqì, perciò il motore applica il secondo conto solo con quel taglio; con il taglio nelle dimore il quadro stende il grado della vita e lascia i limiti al primo conto. Il Sole percorre poco più o poco meno di un grado al giorno, perciò i due conti possono aprire i limiti a un anno di distanza.',
+    'Le prime due letture sono conti, ed entrambi aggiungono dieci anni e danno un anno ogni tre. Il primo conto va dal grado della vita fino al bordo del palazzo seguente, come lo enunciano il 張果星宗 zhāngguǒxīngzōng e il 御定五星精義 yùdìngwǔxīngjīngyì, e dà un anno intero, da undici a venti. Quando i palazzi sono tagliati nelle dimore sono disuguali, e il primo conto misura allora trentesimi del palazzo invece di gradi, come fa la tavola del 張果星宗 zhāngguǒxīngzōng. Il secondo conto somma i giorni a ritroso fino al 中氣 zhōngqì, come lo svolge il 星度指南 xīngdùzhǐnán, e dà una frazione d’anno. Il 星度指南 xīngdùzhǐnán taglia i suoi palazzi ai 中氣 zhōngqì, perciò il motore applica il secondo conto solo con quel taglio; con il taglio nelle dimore il quadro stende il grado della vita e lascia i limiti al primo conto. Il Sole percorre poco più o poco meno di un grado al giorno, perciò i due conti possono aprire i limiti a un anno di distanza. La terza lettura non dipende dalla nascita: il palazzo della vita 命宮 mìnggōng tiene per intero i suoi quindici anni, e nel palazzo seguente si entra a sedici. Il 《星學大成》 xīngxuédàchéng enuncia questa regola in un capitolo e il conto in gradi in un altro.',
   'form.qizheng.gong': 'I dodici palazzi sono tagliati',
   'form.qizheng.gong.zhongqi': 'ai 中氣 zhōngqì: ogni trenta gradi del cammino del Sole, dall’equinozio di primavera',
   'form.qizheng.gong.ci': 'nelle dimore, come i 次 cì: dove la tavola del 授時曆 shòushílì apre ciascun palazzo',

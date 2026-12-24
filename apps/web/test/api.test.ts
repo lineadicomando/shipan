@@ -27,6 +27,7 @@ import { GET as locations } from '../src/routes/api/locations/+server';
 import { GET as moments } from '../src/routes/api/moments/+server';
 import { INSTRUMENTS, type InstrumentId } from '../src/lib/instruments';
 import { DIVERGENCES, wire } from '../src/lib/parameters';
+import { SPIRIT_IDS } from '../src/lib/vocabulary';
 
 /**
  * The endpoints are called as SvelteKit calls them, with a URL and a request.
@@ -1624,6 +1625,21 @@ describe('GET /api/moments', () => {
     expect(status).toBe(400);
     expect((body as { code: string; params: { value: string } }).code).toBe('UNKNOWN_IDENTIFIER');
     expect((body as { params: { value: string } }).params.value).toBe('kaimen1');
+  });
+
+  it('takes every gate and every spirit a form offers', async () => {
+    // 白虎 and 玄武 were refused while the list read was the yang half's eight.
+    // One day: what is asked is whether the name is taken, thirteen times over.
+    const day = INTERVAL.replace('to=2026-09-03', 'to=2026-09-02');
+    for (const id of SPIRIT_IDS) {
+      expect((await call(moments, `${day}&spirit=${id}`)).status, id).toBe(200);
+    }
+    const nine = '&qimen.plate=fei&qimen.gateSeats=nine&qimen.spiritRing=nine';
+    for (const criterion of ['gate=zhong', 'spirit=taichang']) {
+      const { status, body } = await call(moments, `${day}${nine}&${criterion}`);
+      expect(status, criterion).toBe(200);
+      expect((body as { moments: unknown[] }).moments.length, criterion).toBeGreaterThan(0);
+    }
   });
 
   it('answers with nothing rather than with the nearest thing', async () => {

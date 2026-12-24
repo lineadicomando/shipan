@@ -149,6 +149,7 @@
         "dayGates": "fei",
         "dayDun": "solstice",
         "dayRest": "kan",
+        "xishenHour": "wuhu",
         "yearYuan": "yisiqi",
         "monthYuan": "ziwu",
         "monthTurn": "nianzhu",
@@ -2061,6 +2062,7 @@
       "dayGates": "fei",
       "dayDun": "solstice",
       "dayRest": "kan",
+      "xishenHour": "wuhu",
       "yearYuan": "yisiqi",
       "monthYuan": "ziwu",
       "monthTurn": "nianzhu",
@@ -2231,6 +2233,7 @@
         "dayGates": "fei",
         "dayDun": "solstice",
         "dayRest": "kan",
+        "xishenHour": "wuhu",
         "yearYuan": "yisiqi",
         "monthYuan": "ziwu",
         "monthTurn": "nianzhu",
@@ -4114,6 +4117,5127 @@
       "dayGates": "fei",
       "dayDun": "solstice",
       "dayRest": "kan",
+      "xishenHour": "wuhu",
+      "yearYuan": "yisiqi",
+      "monthYuan": "ziwu",
+      "monthTurn": "nianzhu",
+      "centreLodging": "kun",
+      "earthPlate": "yuan",
+      "spirits": "dun",
+      "spiritSeat": "tianpan",
+      "spiritPhase": "branch",
+      "leap": "solstice",
+      "strengths": "season",
+      "earth": "quarters",
+      "centreTravel": "stay",
+      "centreStem": "centre",
+      "dingTomb": "gen",
+      "yiTomb": "kun",
+      "menpo": "menzhigong",
+      "deshi": "liuyi",
+      "stemPairs": "shared",
+      "shensha": "xieji"
+    }
+  },
+  "the canonical moment, 日家": {
+    "moment": {
+      "input": {
+        "date": "1968-03-12",
+        "time": "14:30",
+        "timezone": "Asia/Shanghai"
+      },
+      "julianDayUT": 2439927.7708333335,
+      "utc": "1968-03-12T06:30:00Z",
+      "local": "1968-03-12T14:30:00+08:00",
+      "solar": {
+        "julianDayUT": 2439927.7708333335,
+        "hour": 14.434070348739624,
+        "dayShift": 0,
+        "correctionMinutes": -3.9557791453599975,
+        "longitudeMinutes": 5.8799999999999955,
+        "equationOfTimeMinutes": -9.835779145359993
+      },
+      "pillars": {
+        "year": {
+          "index": 44,
+          "stem": {
+            "index": 4,
+            "id": "wu",
+            "hanzi": "戊",
+            "pinyin": "wù",
+            "element": "tu",
+            "yang": true
+          },
+          "branch": {
+            "index": 8,
+            "id": "shen",
+            "hanzi": "申",
+            "pinyin": "shēn",
+            "element": "jin",
+            "yang": true
+          },
+          "hanzi": "戊申",
+          "pinyin": "wùshēn",
+          "id": "wushen"
+        },
+        "month": {
+          "index": 51,
+          "stem": {
+            "index": 1,
+            "id": "yi",
+            "hanzi": "乙",
+            "pinyin": "yǐ",
+            "element": "mu",
+            "yang": false
+          },
+          "branch": {
+            "index": 3,
+            "id": "mao",
+            "hanzi": "卯",
+            "pinyin": "mǎo",
+            "element": "mu",
+            "yang": false
+          },
+          "hanzi": "乙卯",
+          "pinyin": "yǐmǎo",
+          "id": "yimao"
+        },
+        "day": {
+          "index": 17,
+          "stem": {
+            "index": 7,
+            "id": "xin",
+            "hanzi": "辛",
+            "pinyin": "xīn",
+            "element": "jin",
+            "yang": false
+          },
+          "branch": {
+            "index": 5,
+            "id": "si",
+            "hanzi": "巳",
+            "pinyin": "sì",
+            "element": "huo",
+            "yang": false
+          },
+          "hanzi": "辛巳",
+          "pinyin": "xīnsì",
+          "id": "xinsi"
+        },
+        "hour": {
+          "index": 31,
+          "stem": {
+            "index": 1,
+            "id": "yi",
+            "hanzi": "乙",
+            "pinyin": "yǐ",
+            "element": "mu",
+            "yang": false
+          },
+          "branch": {
+            "index": 7,
+            "id": "wei",
+            "hanzi": "未",
+            "pinyin": "wèi",
+            "element": "tu",
+            "yang": false
+          },
+          "hanzi": "乙未",
+          "pinyin": "yǐwèi",
+          "id": "yiwei"
+        }
+      },
+      "hourBranch": {
+        "index": 7,
+        "id": "wei",
+        "hanzi": "未",
+        "pinyin": "wèi",
+        "element": "tu",
+        "yang": false
+      },
+      "solarTerm": {
+        "term": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "julianDayUT": 2439921.012334502
+      },
+      "jie": {
+        "term": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "julianDayUT": 2439921.012334502
+      },
+      "options": {
+        "method": "chaibu",
+        "plate": "zhuan",
+        "gateSeats": "eight",
+        "spiritRing": "eight",
+        "trueSolarTime": true,
+        "yearBoundary": "lichun",
+        "dayBoundary": "zishi",
+        "system": "shijia",
+        "dayGates": "fei",
+        "dayDun": "solstice",
+        "dayRest": "kan",
+        "xishenHour": "wuhu",
+        "yearYuan": "yisiqi",
+        "monthYuan": "ziwu",
+        "monthTurn": "nianzhu",
+        "centreLodging": "kun",
+        "earthPlate": "yuan",
+        "spirits": "dun",
+        "spiritSeat": "tianpan",
+        "spiritPhase": "branch",
+        "leap": "solstice",
+        "strengths": "season",
+        "earth": "quarters",
+        "centreTravel": "stay",
+        "centreStem": "centre",
+        "dingTomb": "gen",
+        "yiTomb": "kun",
+        "menpo": "menzhigong",
+        "deshi": "liuyi",
+        "stemPairs": "shared",
+        "shensha": "xieji"
+      },
+      "lunar": {
+        "year": 1968,
+        "month": 2,
+        "leap": false,
+        "day": 14,
+        "monthStartJD": 2439914.788541558
+      },
+      "almanac": {
+        "officer": {
+          "id": "man",
+          "hanzi": "滿",
+          "pinyin": "mǎn"
+        },
+        "lodge": {
+          "id": "zi",
+          "hanzi": "觜",
+          "pinyin": "zī",
+          "planet": {
+            "hanzi": "火",
+            "pinyin": "huǒ"
+          }
+        },
+        "god": {
+          "id": "zhuque",
+          "hanzi": "朱雀",
+          "pinyin": "zhūquè",
+          "valence": {
+            "id": "xiong",
+            "hanzi": "凶",
+            "pinyin": "xiōng"
+          }
+        },
+        "day": {
+          "index": 17,
+          "stem": {
+            "index": 7,
+            "id": "xin",
+            "hanzi": "辛",
+            "pinyin": "xīn",
+            "element": "jin",
+            "yang": false
+          },
+          "branch": {
+            "index": 5,
+            "id": "si",
+            "hanzi": "巳",
+            "pinyin": "sì",
+            "element": "huo",
+            "yang": false
+          },
+          "hanzi": "辛巳",
+          "pinyin": "xīnsì",
+          "id": "xinsi"
+        },
+        "monthBranch": {
+          "index": 3,
+          "id": "mao",
+          "hanzi": "卯",
+          "pinyin": "mǎo",
+          "element": "mu",
+          "yang": false
+        },
+        "jie": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "doubled": false,
+        "year": {
+          "index": 44,
+          "stem": {
+            "index": 4,
+            "id": "wu",
+            "hanzi": "戊",
+            "pinyin": "wù",
+            "element": "tu",
+            "yang": true
+          },
+          "branch": {
+            "index": 8,
+            "id": "shen",
+            "hanzi": "申",
+            "pinyin": "shēn",
+            "element": "jin",
+            "yang": true
+          },
+          "hanzi": "戊申",
+          "pinyin": "wùshēn",
+          "id": "wushen"
+        },
+        "yearGods": [
+          {
+            "id": "taisui",
+            "hanzi": "太歲",
+            "pinyin": "tàisuì",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 8,
+                "id": "shen",
+                "hanzi": "申",
+                "pinyin": "shēn",
+                "element": "jin",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "suipo",
+            "hanzi": "歲破",
+            "pinyin": "suìpò",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 2,
+                "id": "yin",
+                "hanzi": "寅",
+                "pinyin": "yín",
+                "element": "mu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "dajiangjun",
+            "hanzi": "大將軍",
+            "pinyin": "dàjiāngjūn",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "taiyin",
+            "hanzi": "太陰",
+            "pinyin": "tàiyīn",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "huangfan",
+            "hanzi": "黃幡",
+            "pinyin": "huángfān",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 4,
+                "id": "chen",
+                "hanzi": "辰",
+                "pinyin": "chén",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "baowei",
+            "hanzi": "豹尾",
+            "pinyin": "bàowěi",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 10,
+                "id": "xu",
+                "hanzi": "戌",
+                "pinyin": "xū",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "sangmen",
+            "hanzi": "喪門",
+            "pinyin": "sāngmén",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 10,
+                "id": "xu",
+                "hanzi": "戌",
+                "pinyin": "xū",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "diaoke",
+            "hanzi": "弔客",
+            "pinyin": "diàokè",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "baihu",
+            "hanzi": "白虎",
+            "pinyin": "báihǔ",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 4,
+                "id": "chen",
+                "hanzi": "辰",
+                "pinyin": "chén",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "bingfu",
+            "hanzi": "病符",
+            "pinyin": "bìngfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 7,
+                "id": "wei",
+                "hanzi": "未",
+                "pinyin": "wèi",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "sifu",
+            "hanzi": "死符",
+            "pinyin": "sǐfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 1,
+                "id": "chou",
+                "hanzi": "丑",
+                "pinyin": "chǒu",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "dasha",
+            "hanzi": "大煞",
+            "pinyin": "dàshà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 0,
+                "id": "zi",
+                "hanzi": "子",
+                "pinyin": "zǐ",
+                "element": "shui",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "jiesha",
+            "hanzi": "劫煞",
+            "pinyin": "jiéshà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 5,
+                "id": "si",
+                "hanzi": "巳",
+                "pinyin": "sì",
+                "element": "huo",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "zaisha",
+            "hanzi": "災煞",
+            "pinyin": "zāishà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "suisha",
+            "hanzi": "歲煞",
+            "pinyin": "suìshà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 7,
+                "id": "wei",
+                "hanzi": "未",
+                "pinyin": "wèi",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "dahao",
+            "hanzi": "大耗",
+            "pinyin": "dàhào",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 2,
+                "id": "yin",
+                "hanzi": "寅",
+                "pinyin": "yín",
+                "element": "mu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "xiaohao",
+            "hanzi": "小耗",
+            "pinyin": "xiǎohào",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 1,
+                "id": "chou",
+                "hanzi": "丑",
+                "pinyin": "chǒu",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "suizhide",
+            "hanzi": "歲枝德",
+            "pinyin": "suìzhīdé",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 1,
+                "id": "chou",
+                "hanzi": "丑",
+                "pinyin": "chǒu",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "suide",
+            "hanzi": "歲德",
+            "pinyin": "suìdé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 4,
+                "id": "wu",
+                "hanzi": "戊",
+                "pinyin": "wù",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "suidehe",
+            "hanzi": "歲德合",
+            "pinyin": "suìdéhé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 9,
+                "id": "gui",
+                "hanzi": "癸",
+                "pinyin": "guǐ",
+                "element": "shui",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "pobaiwugui",
+            "hanzi": "破敗五鬼",
+            "pinyin": "pòbàiwǔguǐ",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              }
+            }
+          },
+          {
+            "id": "zoushu",
+            "hanzi": "奏書",
+            "pinyin": "zòushū",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              }
+            }
+          },
+          {
+            "id": "boshi",
+            "hanzi": "博士",
+            "pinyin": "bóshì",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              }
+            }
+          },
+          {
+            "id": "lishi",
+            "hanzi": "力士",
+            "pinyin": "lìshì",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              }
+            }
+          },
+          {
+            "id": "canshi",
+            "hanzi": "蠶室",
+            "pinyin": "cánshì",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              }
+            }
+          },
+          {
+            "id": "jinshen",
+            "hanzi": "金神",
+            "pinyin": "jīnshén",
+            "seat": {
+              "kind": "branches",
+              "branches": [
+                {
+                  "index": 8,
+                  "id": "shen",
+                  "hanzi": "申",
+                  "pinyin": "shēn",
+                  "element": "jin",
+                  "yang": true
+                },
+                {
+                  "index": 9,
+                  "id": "you",
+                  "hanzi": "酉",
+                  "pinyin": "yǒu",
+                  "element": "jin",
+                  "yang": false
+                },
+                {
+                  "index": 0,
+                  "id": "zi",
+                  "hanzi": "子",
+                  "pinyin": "zǐ",
+                  "element": "shui",
+                  "yang": true
+                },
+                {
+                  "index": 1,
+                  "id": "chou",
+                  "hanzi": "丑",
+                  "pinyin": "chǒu",
+                  "element": "tu",
+                  "yang": false
+                }
+              ]
+            }
+          }
+        ],
+        "monthGods": [
+          {
+            "id": "tiande",
+            "hanzi": "天德",
+            "pinyin": "tiāndé",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              }
+            },
+            "onDay": false
+          },
+          {
+            "id": "tiandehe",
+            "hanzi": "天德合",
+            "pinyin": "tiāndéhé",
+            "onDay": false
+          },
+          {
+            "id": "yuede",
+            "hanzi": "月德",
+            "pinyin": "yuèdé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 0,
+                "id": "jia",
+                "hanzi": "甲",
+                "pinyin": "jiǎ",
+                "element": "mu",
+                "yang": true
+              }
+            },
+            "onDay": false
+          },
+          {
+            "id": "yuedehe",
+            "hanzi": "月德合",
+            "pinyin": "yuèdéhé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 5,
+                "id": "ji",
+                "hanzi": "己",
+                "pinyin": "jǐ",
+                "element": "tu",
+                "yang": false
+              }
+            },
+            "onDay": false
+          }
+        ],
+        "shensha": [
+          {
+            "id": "tianshe",
+            "hanzi": "天赦",
+            "pinyin": "tiānshè",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sixiang",
+            "hanzi": "四相",
+            "pinyin": "sìxiàng",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "jieshen",
+            "hanzi": "解神",
+            "pinyin": "jiěshén",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "jiukong",
+            "hanzi": "九空",
+            "pinyin": "jiǔkōng",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "wuxu",
+            "hanzi": "五虛",
+            "pinyin": "wǔxū",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": true
+          },
+          {
+            "id": "wuhe",
+            "hanzi": "五合",
+            "pinyin": "wǔhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "wuli",
+            "hanzi": "五離",
+            "pinyin": "wǔlí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sanhe",
+            "hanzi": "三合",
+            "pinyin": "sānhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "liuhe",
+            "hanzi": "六合",
+            "pinyin": "liùhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tiancang",
+            "hanzi": "天倉",
+            "pinyin": "tiāncāng",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "dashi",
+            "hanzi": "大時",
+            "pinyin": "dàshí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "youhuo",
+            "hanzi": "遊禍",
+            "pinyin": "yóuhuò",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "guiji",
+            "hanzi": "歸忌",
+            "pinyin": "guījì",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yinde",
+            "hanzi": "隂德",
+            "pinyin": "yīndé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yaoan",
+            "hanzi": "要安",
+            "pinyin": "yàoān",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "jintang",
+            "hanzi": "金堂",
+            "pinyin": "jīntáng",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "puhu",
+            "hanzi": "普護",
+            "pinyin": "pǔhù",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "shengxin",
+            "hanzi": "聖心",
+            "pinyin": "shèngxīn",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": true
+          },
+          {
+            "id": "xushi",
+            "hanzi": "續世",
+            "pinyin": "xùshì",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yangde",
+            "hanzi": "陽德",
+            "pinyin": "yángdé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tianma",
+            "hanzi": "天馬",
+            "pinyin": "tiānmǎ",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "bingjin",
+            "hanzi": "兵禁",
+            "pinyin": "bīngjìn",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tufu",
+            "hanzi": "土符",
+            "pinyin": "tǔfú",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": true
+          },
+          {
+            "id": "yuesha",
+            "hanzi": "月煞",
+            "pinyin": "yuèshà",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "dinang",
+            "hanzi": "地囊",
+            "pinyin": "dìnáng",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yuehai",
+            "hanzi": "月害",
+            "pinyin": "yuèhài",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tianli",
+            "hanzi": "天吏",
+            "pinyin": "tiānlì",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "linri",
+            "hanzi": "臨日",
+            "pinyin": "línrì",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sijue",
+            "hanzi": "四絕",
+            "pinyin": "sìjué",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sili",
+            "hanzi": "四離",
+            "pinyin": "sìlí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          }
+        ]
+      }
+    },
+    "yang": true,
+    "term": {
+      "id": "jingzhe",
+      "hanzi": "驚蟄",
+      "pinyin": "jīngzhé"
+    },
+    "rest": {
+      "number": 7,
+      "id": "dui",
+      "hanzi": "兌",
+      "pinyin": "duì",
+      "symbol": "☱",
+      "element": "jin",
+      "direction": "w"
+    },
+    "taiyi": {
+      "number": 7,
+      "id": "dui",
+      "hanzi": "兌",
+      "pinyin": "duì",
+      "symbol": "☱",
+      "element": "jin",
+      "direction": "w"
+    },
+    "palaces": [
+      {
+        "palace": {
+          "number": 1,
+          "id": "kan",
+          "hanzi": "坎",
+          "pinyin": "kǎn",
+          "symbol": "☵",
+          "element": "shui",
+          "direction": "n"
+        },
+        "gate": {
+          "id": "dumen",
+          "hanzi": "杜門",
+          "pinyin": "dùmén",
+          "home": 4
+        },
+        "star": {
+          "id": "zhaoyao",
+          "hanzi": "招搖",
+          "pinyin": "zhāoyáo"
+        }
+      },
+      {
+        "palace": {
+          "number": 2,
+          "id": "kun",
+          "hanzi": "坤",
+          "pinyin": "kūn",
+          "symbol": "☷",
+          "element": "tu",
+          "direction": "sw"
+        },
+        "gate": {
+          "id": "kaimen",
+          "hanzi": "開門",
+          "pinyin": "kāimén",
+          "home": 6
+        },
+        "star": {
+          "id": "tianfu",
+          "hanzi": "天符",
+          "pinyin": "tiānfú"
+        }
+      },
+      {
+        "palace": {
+          "number": 3,
+          "id": "zhen",
+          "hanzi": "震",
+          "pinyin": "zhèn",
+          "symbol": "☳",
+          "element": "mu",
+          "direction": "e"
+        },
+        "gate": {
+          "id": "jing1men",
+          "hanzi": "驚門",
+          "pinyin": "jīngmén",
+          "home": 7
+        },
+        "star": {
+          "id": "qinglong",
+          "hanzi": "青龍",
+          "pinyin": "qīnglóng"
+        }
+      },
+      {
+        "palace": {
+          "number": 4,
+          "id": "xun",
+          "hanzi": "巽",
+          "pinyin": "xùn",
+          "symbol": "☴",
+          "element": "mu",
+          "direction": "se"
+        },
+        "gate": {
+          "id": "shengmen",
+          "hanzi": "生門",
+          "pinyin": "shēngmén",
+          "home": 8
+        },
+        "star": {
+          "id": "xianchi",
+          "hanzi": "咸池",
+          "pinyin": "xiánchí"
+        }
+      },
+      {
+        "palace": {
+          "number": 5,
+          "id": "zhong",
+          "hanzi": "中",
+          "pinyin": "zhōng",
+          "element": "tu",
+          "direction": null
+        },
+        "star": {
+          "id": "taiyin",
+          "hanzi": "太陰",
+          "pinyin": "tàiyīn"
+        }
+      },
+      {
+        "palace": {
+          "number": 6,
+          "id": "qian",
+          "hanzi": "乾",
+          "pinyin": "qián",
+          "symbol": "☰",
+          "element": "jin",
+          "direction": "nw"
+        },
+        "gate": {
+          "id": "jing3men",
+          "hanzi": "景門",
+          "pinyin": "jǐngmén",
+          "home": 9
+        },
+        "star": {
+          "id": "tianyi",
+          "hanzi": "天乙",
+          "pinyin": "tiānyǐ"
+        }
+      },
+      {
+        "palace": {
+          "number": 7,
+          "id": "dui",
+          "hanzi": "兌",
+          "pinyin": "duì",
+          "symbol": "☱",
+          "element": "jin",
+          "direction": "w"
+        },
+        "gate": {
+          "id": "xiumen",
+          "hanzi": "休門",
+          "pinyin": "xiūmén",
+          "home": 1
+        },
+        "star": {
+          "id": "taiyi",
+          "hanzi": "太乙",
+          "pinyin": "tàiyǐ"
+        }
+      },
+      {
+        "palace": {
+          "number": 8,
+          "id": "gen",
+          "hanzi": "艮",
+          "pinyin": "gèn",
+          "symbol": "☶",
+          "element": "tu",
+          "direction": "ne"
+        },
+        "gate": {
+          "id": "simen",
+          "hanzi": "死門",
+          "pinyin": "sǐmén",
+          "home": 2
+        },
+        "star": {
+          "id": "sheti",
+          "hanzi": "攝提",
+          "pinyin": "shètí"
+        }
+      },
+      {
+        "palace": {
+          "number": 9,
+          "id": "li",
+          "hanzi": "離",
+          "pinyin": "lí",
+          "symbol": "☲",
+          "element": "huo",
+          "direction": "s"
+        },
+        "gate": {
+          "id": "shangmen",
+          "hanzi": "傷門",
+          "pinyin": "shāngmén",
+          "home": 3
+        },
+        "star": {
+          "id": "xuanyuan",
+          "hanzi": "軒轅",
+          "pinyin": "xuānyuán"
+        }
+      }
+    ],
+    "hours": [
+      {
+        "ganzhi": {
+          "index": 24,
+          "stem": {
+            "index": 4,
+            "id": "wu",
+            "hanzi": "戊",
+            "pinyin": "wù",
+            "element": "tu",
+            "yang": true
+          },
+          "branch": {
+            "index": 0,
+            "id": "zi",
+            "hanzi": "子",
+            "pinyin": "zǐ",
+            "element": "shui",
+            "yang": true
+          },
+          "hanzi": "戊子",
+          "pinyin": "wùzǐ",
+          "id": "wuzi"
+        },
+        "god": {
+          "id": "baihu",
+          "hanzi": "白虎",
+          "pinyin": "báihǔ",
+          "valence": {
+            "id": "xiong",
+            "hanzi": "凶",
+            "pinyin": "xiōng"
+          }
+        },
+        "marks": []
+      },
+      {
+        "ganzhi": {
+          "index": 25,
+          "stem": {
+            "index": 5,
+            "id": "ji",
+            "hanzi": "己",
+            "pinyin": "jǐ",
+            "element": "tu",
+            "yang": false
+          },
+          "branch": {
+            "index": 1,
+            "id": "chou",
+            "hanzi": "丑",
+            "pinyin": "chǒu",
+            "element": "tu",
+            "yang": false
+          },
+          "hanzi": "己丑",
+          "pinyin": "jǐchǒu",
+          "id": "jichou"
+        },
+        "god": {
+          "id": "yutang",
+          "hanzi": "玉堂",
+          "pinyin": "yùtáng",
+          "valence": {
+            "id": "ji",
+            "hanzi": "吉",
+            "pinyin": "jí"
+          }
+        },
+        "marks": []
+      },
+      {
+        "ganzhi": {
+          "index": 26,
+          "stem": {
+            "index": 6,
+            "id": "geng",
+            "hanzi": "庚",
+            "pinyin": "gēng",
+            "element": "jin",
+            "yang": true
+          },
+          "branch": {
+            "index": 2,
+            "id": "yin",
+            "hanzi": "寅",
+            "pinyin": "yín",
+            "element": "mu",
+            "yang": true
+          },
+          "hanzi": "庚寅",
+          "pinyin": "gēngyín",
+          "id": "gengyin"
+        },
+        "god": {
+          "id": "tianlao",
+          "hanzi": "天牢",
+          "pinyin": "tiānláo",
+          "valence": {
+            "id": "xiong",
+            "hanzi": "凶",
+            "pinyin": "xiōng"
+          }
+        },
+        "marks": [
+          {
+            "id": "guiren",
+            "hanzi": "天乙貴人",
+            "pinyin": "tiānyǐguìrén"
+          }
+        ]
+      },
+      {
+        "ganzhi": {
+          "index": 27,
+          "stem": {
+            "index": 7,
+            "id": "xin",
+            "hanzi": "辛",
+            "pinyin": "xīn",
+            "element": "jin",
+            "yang": false
+          },
+          "branch": {
+            "index": 3,
+            "id": "mao",
+            "hanzi": "卯",
+            "pinyin": "mǎo",
+            "element": "mu",
+            "yang": false
+          },
+          "hanzi": "辛卯",
+          "pinyin": "xīnmǎo",
+          "id": "xinmao"
+        },
+        "god": {
+          "id": "xuanwu",
+          "hanzi": "玄武",
+          "pinyin": "xuánwǔ",
+          "valence": {
+            "id": "xiong",
+            "hanzi": "凶",
+            "pinyin": "xiōng"
+          }
+        },
+        "marks": []
+      },
+      {
+        "ganzhi": {
+          "index": 28,
+          "stem": {
+            "index": 8,
+            "id": "ren",
+            "hanzi": "壬",
+            "pinyin": "rén",
+            "element": "shui",
+            "yang": true
+          },
+          "branch": {
+            "index": 4,
+            "id": "chen",
+            "hanzi": "辰",
+            "pinyin": "chén",
+            "element": "tu",
+            "yang": true
+          },
+          "hanzi": "壬辰",
+          "pinyin": "rénchén",
+          "id": "renchen"
+        },
+        "god": {
+          "id": "siming",
+          "hanzi": "司命",
+          "pinyin": "sīmìng",
+          "valence": {
+            "id": "ji",
+            "hanzi": "吉",
+            "pinyin": "jí"
+          }
+        },
+        "marks": [
+          {
+            "id": "jielu",
+            "hanzi": "截路空亡",
+            "pinyin": "jiélùkōngwáng"
+          }
+        ]
+      },
+      {
+        "ganzhi": {
+          "index": 29,
+          "stem": {
+            "index": 9,
+            "id": "gui",
+            "hanzi": "癸",
+            "pinyin": "guǐ",
+            "element": "shui",
+            "yang": false
+          },
+          "branch": {
+            "index": 5,
+            "id": "si",
+            "hanzi": "巳",
+            "pinyin": "sì",
+            "element": "huo",
+            "yang": false
+          },
+          "hanzi": "癸巳",
+          "pinyin": "guǐsì",
+          "id": "guisi"
+        },
+        "god": {
+          "id": "gouchen",
+          "hanzi": "勾陳",
+          "pinyin": "gōuchén",
+          "valence": {
+            "id": "xiong",
+            "hanzi": "凶",
+            "pinyin": "xiōng"
+          }
+        },
+        "marks": [
+          {
+            "id": "jielu",
+            "hanzi": "截路空亡",
+            "pinyin": "jiélùkōngwáng"
+          }
+        ]
+      },
+      {
+        "ganzhi": {
+          "index": 30,
+          "stem": {
+            "index": 0,
+            "id": "jia",
+            "hanzi": "甲",
+            "pinyin": "jiǎ",
+            "element": "mu",
+            "yang": true
+          },
+          "branch": {
+            "index": 6,
+            "id": "wu",
+            "hanzi": "午",
+            "pinyin": "wǔ",
+            "element": "huo",
+            "yang": true
+          },
+          "hanzi": "甲午",
+          "pinyin": "jiǎwǔ",
+          "id": "jiawu"
+        },
+        "god": {
+          "id": "qinglong",
+          "hanzi": "青龍",
+          "pinyin": "qīnglóng",
+          "valence": {
+            "id": "ji",
+            "hanzi": "吉",
+            "pinyin": "jí"
+          }
+        },
+        "marks": [
+          {
+            "id": "guiren",
+            "hanzi": "天乙貴人",
+            "pinyin": "tiānyǐguìrén"
+          }
+        ]
+      },
+      {
+        "ganzhi": {
+          "index": 31,
+          "stem": {
+            "index": 1,
+            "id": "yi",
+            "hanzi": "乙",
+            "pinyin": "yǐ",
+            "element": "mu",
+            "yang": false
+          },
+          "branch": {
+            "index": 7,
+            "id": "wei",
+            "hanzi": "未",
+            "pinyin": "wèi",
+            "element": "tu",
+            "yang": false
+          },
+          "hanzi": "乙未",
+          "pinyin": "yǐwèi",
+          "id": "yiwei"
+        },
+        "god": {
+          "id": "mingtang",
+          "hanzi": "明堂",
+          "pinyin": "míngtáng",
+          "valence": {
+            "id": "ji",
+            "hanzi": "吉",
+            "pinyin": "jí"
+          }
+        },
+        "marks": []
+      },
+      {
+        "ganzhi": {
+          "index": 32,
+          "stem": {
+            "index": 2,
+            "id": "bing",
+            "hanzi": "丙",
+            "pinyin": "bǐng",
+            "element": "huo",
+            "yang": true
+          },
+          "branch": {
+            "index": 8,
+            "id": "shen",
+            "hanzi": "申",
+            "pinyin": "shēn",
+            "element": "jin",
+            "yang": true
+          },
+          "hanzi": "丙申",
+          "pinyin": "bǐngshēn",
+          "id": "bingshen"
+        },
+        "god": {
+          "id": "tianxing",
+          "hanzi": "天刑",
+          "pinyin": "tiānxíng",
+          "valence": {
+            "id": "xiong",
+            "hanzi": "凶",
+            "pinyin": "xiōng"
+          }
+        },
+        "marks": [
+          {
+            "id": "xishen",
+            "hanzi": "喜神",
+            "pinyin": "xǐshén"
+          }
+        ]
+      },
+      {
+        "ganzhi": {
+          "index": 33,
+          "stem": {
+            "index": 3,
+            "id": "ding",
+            "hanzi": "丁",
+            "pinyin": "dīng",
+            "element": "huo",
+            "yang": false
+          },
+          "branch": {
+            "index": 9,
+            "id": "you",
+            "hanzi": "酉",
+            "pinyin": "yǒu",
+            "element": "jin",
+            "yang": false
+          },
+          "hanzi": "丁酉",
+          "pinyin": "dīngyǒu",
+          "id": "dingyou"
+        },
+        "god": {
+          "id": "zhuque",
+          "hanzi": "朱雀",
+          "pinyin": "zhūquè",
+          "valence": {
+            "id": "xiong",
+            "hanzi": "凶",
+            "pinyin": "xiōng"
+          }
+        },
+        "marks": [
+          {
+            "id": "wubuyu",
+            "hanzi": "五不遇時",
+            "pinyin": "wǔbùyùshí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            }
+          }
+        ]
+      },
+      {
+        "ganzhi": {
+          "index": 34,
+          "stem": {
+            "index": 4,
+            "id": "wu",
+            "hanzi": "戊",
+            "pinyin": "wù",
+            "element": "tu",
+            "yang": true
+          },
+          "branch": {
+            "index": 10,
+            "id": "xu",
+            "hanzi": "戌",
+            "pinyin": "xū",
+            "element": "tu",
+            "yang": true
+          },
+          "hanzi": "戊戌",
+          "pinyin": "wùxū",
+          "id": "wuxu"
+        },
+        "god": {
+          "id": "jingui",
+          "hanzi": "金匱",
+          "pinyin": "jīnguì",
+          "valence": {
+            "id": "ji",
+            "hanzi": "吉",
+            "pinyin": "jí"
+          }
+        },
+        "marks": []
+      },
+      {
+        "ganzhi": {
+          "index": 35,
+          "stem": {
+            "index": 5,
+            "id": "ji",
+            "hanzi": "己",
+            "pinyin": "jǐ",
+            "element": "tu",
+            "yang": false
+          },
+          "branch": {
+            "index": 11,
+            "id": "hai",
+            "hanzi": "亥",
+            "pinyin": "hài",
+            "element": "shui",
+            "yang": false
+          },
+          "hanzi": "己亥",
+          "pinyin": "jǐhài",
+          "id": "jihai"
+        },
+        "god": {
+          "id": "tiande",
+          "hanzi": "天德",
+          "pinyin": "tiāndé",
+          "valence": {
+            "id": "ji",
+            "hanzi": "吉",
+            "pinyin": "jí"
+          }
+        },
+        "marks": []
+      }
+    ],
+    "xishen": {
+      "hanzi": "喜神",
+      "pinyin": "xǐshén",
+      "palace": {
+        "number": 2,
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "kūn",
+        "symbol": "☷",
+        "element": "tu",
+        "direction": "sw"
+      },
+      "hour": {
+        "index": 8,
+        "id": "shen",
+        "hanzi": "申",
+        "pinyin": "shēn",
+        "element": "jin",
+        "yang": true
+      }
+    },
+    "options": {
+      "method": "chaibu",
+      "plate": "zhuan",
+      "gateSeats": "eight",
+      "spiritRing": "eight",
+      "trueSolarTime": true,
+      "yearBoundary": "lichun",
+      "dayBoundary": "zishi",
+      "system": "rijia",
+      "dayGates": "fei",
+      "dayDun": "solstice",
+      "dayRest": "kan",
+      "xishenHour": "wuhu",
+      "yearYuan": "yisiqi",
+      "monthYuan": "ziwu",
+      "monthTurn": "nianzhu",
+      "centreLodging": "kun",
+      "earthPlate": "yuan",
+      "spirits": "dun",
+      "spiritSeat": "tianpan",
+      "spiritPhase": "branch",
+      "leap": "solstice",
+      "strengths": "season",
+      "earth": "quarters",
+      "centreTravel": "stay",
+      "centreStem": "centre",
+      "dingTomb": "gen",
+      "yiTomb": "kun",
+      "menpo": "menzhigong",
+      "deshi": "liuyi",
+      "stemPairs": "shared",
+      "shensha": "xieji"
+    }
+  },
+  "the canonical moment, 月家": {
+    "moment": {
+      "input": {
+        "date": "1968-03-12",
+        "time": "14:30",
+        "timezone": "Asia/Shanghai"
+      },
+      "julianDayUT": 2439927.7708333335,
+      "utc": "1968-03-12T06:30:00Z",
+      "local": "1968-03-12T14:30:00+08:00",
+      "solar": {
+        "julianDayUT": 2439927.7708333335,
+        "hour": 14.434070348739624,
+        "dayShift": 0,
+        "correctionMinutes": -3.9557791453599975,
+        "longitudeMinutes": 5.8799999999999955,
+        "equationOfTimeMinutes": -9.835779145359993
+      },
+      "pillars": {
+        "year": {
+          "index": 44,
+          "stem": {
+            "index": 4,
+            "id": "wu",
+            "hanzi": "戊",
+            "pinyin": "wù",
+            "element": "tu",
+            "yang": true
+          },
+          "branch": {
+            "index": 8,
+            "id": "shen",
+            "hanzi": "申",
+            "pinyin": "shēn",
+            "element": "jin",
+            "yang": true
+          },
+          "hanzi": "戊申",
+          "pinyin": "wùshēn",
+          "id": "wushen"
+        },
+        "month": {
+          "index": 51,
+          "stem": {
+            "index": 1,
+            "id": "yi",
+            "hanzi": "乙",
+            "pinyin": "yǐ",
+            "element": "mu",
+            "yang": false
+          },
+          "branch": {
+            "index": 3,
+            "id": "mao",
+            "hanzi": "卯",
+            "pinyin": "mǎo",
+            "element": "mu",
+            "yang": false
+          },
+          "hanzi": "乙卯",
+          "pinyin": "yǐmǎo",
+          "id": "yimao"
+        },
+        "day": {
+          "index": 17,
+          "stem": {
+            "index": 7,
+            "id": "xin",
+            "hanzi": "辛",
+            "pinyin": "xīn",
+            "element": "jin",
+            "yang": false
+          },
+          "branch": {
+            "index": 5,
+            "id": "si",
+            "hanzi": "巳",
+            "pinyin": "sì",
+            "element": "huo",
+            "yang": false
+          },
+          "hanzi": "辛巳",
+          "pinyin": "xīnsì",
+          "id": "xinsi"
+        },
+        "hour": {
+          "index": 31,
+          "stem": {
+            "index": 1,
+            "id": "yi",
+            "hanzi": "乙",
+            "pinyin": "yǐ",
+            "element": "mu",
+            "yang": false
+          },
+          "branch": {
+            "index": 7,
+            "id": "wei",
+            "hanzi": "未",
+            "pinyin": "wèi",
+            "element": "tu",
+            "yang": false
+          },
+          "hanzi": "乙未",
+          "pinyin": "yǐwèi",
+          "id": "yiwei"
+        }
+      },
+      "hourBranch": {
+        "index": 7,
+        "id": "wei",
+        "hanzi": "未",
+        "pinyin": "wèi",
+        "element": "tu",
+        "yang": false
+      },
+      "solarTerm": {
+        "term": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "julianDayUT": 2439921.012334502
+      },
+      "jie": {
+        "term": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "julianDayUT": 2439921.012334502
+      },
+      "options": {
+        "method": "chaibu",
+        "plate": "zhuan",
+        "gateSeats": "eight",
+        "spiritRing": "eight",
+        "trueSolarTime": true,
+        "yearBoundary": "lichun",
+        "dayBoundary": "zishi",
+        "system": "shijia",
+        "dayGates": "fei",
+        "dayDun": "solstice",
+        "dayRest": "kan",
+        "xishenHour": "wuhu",
+        "yearYuan": "yisiqi",
+        "monthYuan": "ziwu",
+        "monthTurn": "nianzhu",
+        "centreLodging": "kun",
+        "earthPlate": "yuan",
+        "spirits": "dun",
+        "spiritSeat": "tianpan",
+        "spiritPhase": "branch",
+        "leap": "solstice",
+        "strengths": "season",
+        "earth": "quarters",
+        "centreTravel": "stay",
+        "centreStem": "centre",
+        "dingTomb": "gen",
+        "yiTomb": "kun",
+        "menpo": "menzhigong",
+        "deshi": "liuyi",
+        "stemPairs": "shared",
+        "shensha": "xieji"
+      },
+      "lunar": {
+        "year": 1968,
+        "month": 2,
+        "leap": false,
+        "day": 14,
+        "monthStartJD": 2439914.788541558
+      },
+      "almanac": {
+        "officer": {
+          "id": "man",
+          "hanzi": "滿",
+          "pinyin": "mǎn"
+        },
+        "lodge": {
+          "id": "zi",
+          "hanzi": "觜",
+          "pinyin": "zī",
+          "planet": {
+            "hanzi": "火",
+            "pinyin": "huǒ"
+          }
+        },
+        "god": {
+          "id": "zhuque",
+          "hanzi": "朱雀",
+          "pinyin": "zhūquè",
+          "valence": {
+            "id": "xiong",
+            "hanzi": "凶",
+            "pinyin": "xiōng"
+          }
+        },
+        "day": {
+          "index": 17,
+          "stem": {
+            "index": 7,
+            "id": "xin",
+            "hanzi": "辛",
+            "pinyin": "xīn",
+            "element": "jin",
+            "yang": false
+          },
+          "branch": {
+            "index": 5,
+            "id": "si",
+            "hanzi": "巳",
+            "pinyin": "sì",
+            "element": "huo",
+            "yang": false
+          },
+          "hanzi": "辛巳",
+          "pinyin": "xīnsì",
+          "id": "xinsi"
+        },
+        "monthBranch": {
+          "index": 3,
+          "id": "mao",
+          "hanzi": "卯",
+          "pinyin": "mǎo",
+          "element": "mu",
+          "yang": false
+        },
+        "jie": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "doubled": false,
+        "year": {
+          "index": 44,
+          "stem": {
+            "index": 4,
+            "id": "wu",
+            "hanzi": "戊",
+            "pinyin": "wù",
+            "element": "tu",
+            "yang": true
+          },
+          "branch": {
+            "index": 8,
+            "id": "shen",
+            "hanzi": "申",
+            "pinyin": "shēn",
+            "element": "jin",
+            "yang": true
+          },
+          "hanzi": "戊申",
+          "pinyin": "wùshēn",
+          "id": "wushen"
+        },
+        "yearGods": [
+          {
+            "id": "taisui",
+            "hanzi": "太歲",
+            "pinyin": "tàisuì",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 8,
+                "id": "shen",
+                "hanzi": "申",
+                "pinyin": "shēn",
+                "element": "jin",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "suipo",
+            "hanzi": "歲破",
+            "pinyin": "suìpò",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 2,
+                "id": "yin",
+                "hanzi": "寅",
+                "pinyin": "yín",
+                "element": "mu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "dajiangjun",
+            "hanzi": "大將軍",
+            "pinyin": "dàjiāngjūn",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "taiyin",
+            "hanzi": "太陰",
+            "pinyin": "tàiyīn",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "huangfan",
+            "hanzi": "黃幡",
+            "pinyin": "huángfān",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 4,
+                "id": "chen",
+                "hanzi": "辰",
+                "pinyin": "chén",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "baowei",
+            "hanzi": "豹尾",
+            "pinyin": "bàowěi",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 10,
+                "id": "xu",
+                "hanzi": "戌",
+                "pinyin": "xū",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "sangmen",
+            "hanzi": "喪門",
+            "pinyin": "sāngmén",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 10,
+                "id": "xu",
+                "hanzi": "戌",
+                "pinyin": "xū",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "diaoke",
+            "hanzi": "弔客",
+            "pinyin": "diàokè",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "baihu",
+            "hanzi": "白虎",
+            "pinyin": "báihǔ",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 4,
+                "id": "chen",
+                "hanzi": "辰",
+                "pinyin": "chén",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "bingfu",
+            "hanzi": "病符",
+            "pinyin": "bìngfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 7,
+                "id": "wei",
+                "hanzi": "未",
+                "pinyin": "wèi",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "sifu",
+            "hanzi": "死符",
+            "pinyin": "sǐfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 1,
+                "id": "chou",
+                "hanzi": "丑",
+                "pinyin": "chǒu",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "dasha",
+            "hanzi": "大煞",
+            "pinyin": "dàshà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 0,
+                "id": "zi",
+                "hanzi": "子",
+                "pinyin": "zǐ",
+                "element": "shui",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "jiesha",
+            "hanzi": "劫煞",
+            "pinyin": "jiéshà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 5,
+                "id": "si",
+                "hanzi": "巳",
+                "pinyin": "sì",
+                "element": "huo",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "zaisha",
+            "hanzi": "災煞",
+            "pinyin": "zāishà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "suisha",
+            "hanzi": "歲煞",
+            "pinyin": "suìshà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 7,
+                "id": "wei",
+                "hanzi": "未",
+                "pinyin": "wèi",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "dahao",
+            "hanzi": "大耗",
+            "pinyin": "dàhào",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 2,
+                "id": "yin",
+                "hanzi": "寅",
+                "pinyin": "yín",
+                "element": "mu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "xiaohao",
+            "hanzi": "小耗",
+            "pinyin": "xiǎohào",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 1,
+                "id": "chou",
+                "hanzi": "丑",
+                "pinyin": "chǒu",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "suizhide",
+            "hanzi": "歲枝德",
+            "pinyin": "suìzhīdé",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 1,
+                "id": "chou",
+                "hanzi": "丑",
+                "pinyin": "chǒu",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "suide",
+            "hanzi": "歲德",
+            "pinyin": "suìdé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 4,
+                "id": "wu",
+                "hanzi": "戊",
+                "pinyin": "wù",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "suidehe",
+            "hanzi": "歲德合",
+            "pinyin": "suìdéhé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 9,
+                "id": "gui",
+                "hanzi": "癸",
+                "pinyin": "guǐ",
+                "element": "shui",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "pobaiwugui",
+            "hanzi": "破敗五鬼",
+            "pinyin": "pòbàiwǔguǐ",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              }
+            }
+          },
+          {
+            "id": "zoushu",
+            "hanzi": "奏書",
+            "pinyin": "zòushū",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              }
+            }
+          },
+          {
+            "id": "boshi",
+            "hanzi": "博士",
+            "pinyin": "bóshì",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              }
+            }
+          },
+          {
+            "id": "lishi",
+            "hanzi": "力士",
+            "pinyin": "lìshì",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              }
+            }
+          },
+          {
+            "id": "canshi",
+            "hanzi": "蠶室",
+            "pinyin": "cánshì",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              }
+            }
+          },
+          {
+            "id": "jinshen",
+            "hanzi": "金神",
+            "pinyin": "jīnshén",
+            "seat": {
+              "kind": "branches",
+              "branches": [
+                {
+                  "index": 8,
+                  "id": "shen",
+                  "hanzi": "申",
+                  "pinyin": "shēn",
+                  "element": "jin",
+                  "yang": true
+                },
+                {
+                  "index": 9,
+                  "id": "you",
+                  "hanzi": "酉",
+                  "pinyin": "yǒu",
+                  "element": "jin",
+                  "yang": false
+                },
+                {
+                  "index": 0,
+                  "id": "zi",
+                  "hanzi": "子",
+                  "pinyin": "zǐ",
+                  "element": "shui",
+                  "yang": true
+                },
+                {
+                  "index": 1,
+                  "id": "chou",
+                  "hanzi": "丑",
+                  "pinyin": "chǒu",
+                  "element": "tu",
+                  "yang": false
+                }
+              ]
+            }
+          }
+        ],
+        "monthGods": [
+          {
+            "id": "tiande",
+            "hanzi": "天德",
+            "pinyin": "tiāndé",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              }
+            },
+            "onDay": false
+          },
+          {
+            "id": "tiandehe",
+            "hanzi": "天德合",
+            "pinyin": "tiāndéhé",
+            "onDay": false
+          },
+          {
+            "id": "yuede",
+            "hanzi": "月德",
+            "pinyin": "yuèdé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 0,
+                "id": "jia",
+                "hanzi": "甲",
+                "pinyin": "jiǎ",
+                "element": "mu",
+                "yang": true
+              }
+            },
+            "onDay": false
+          },
+          {
+            "id": "yuedehe",
+            "hanzi": "月德合",
+            "pinyin": "yuèdéhé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 5,
+                "id": "ji",
+                "hanzi": "己",
+                "pinyin": "jǐ",
+                "element": "tu",
+                "yang": false
+              }
+            },
+            "onDay": false
+          }
+        ],
+        "shensha": [
+          {
+            "id": "tianshe",
+            "hanzi": "天赦",
+            "pinyin": "tiānshè",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sixiang",
+            "hanzi": "四相",
+            "pinyin": "sìxiàng",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "jieshen",
+            "hanzi": "解神",
+            "pinyin": "jiěshén",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "jiukong",
+            "hanzi": "九空",
+            "pinyin": "jiǔkōng",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "wuxu",
+            "hanzi": "五虛",
+            "pinyin": "wǔxū",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": true
+          },
+          {
+            "id": "wuhe",
+            "hanzi": "五合",
+            "pinyin": "wǔhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "wuli",
+            "hanzi": "五離",
+            "pinyin": "wǔlí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sanhe",
+            "hanzi": "三合",
+            "pinyin": "sānhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "liuhe",
+            "hanzi": "六合",
+            "pinyin": "liùhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tiancang",
+            "hanzi": "天倉",
+            "pinyin": "tiāncāng",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "dashi",
+            "hanzi": "大時",
+            "pinyin": "dàshí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "youhuo",
+            "hanzi": "遊禍",
+            "pinyin": "yóuhuò",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "guiji",
+            "hanzi": "歸忌",
+            "pinyin": "guījì",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yinde",
+            "hanzi": "隂德",
+            "pinyin": "yīndé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yaoan",
+            "hanzi": "要安",
+            "pinyin": "yàoān",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "jintang",
+            "hanzi": "金堂",
+            "pinyin": "jīntáng",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "puhu",
+            "hanzi": "普護",
+            "pinyin": "pǔhù",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "shengxin",
+            "hanzi": "聖心",
+            "pinyin": "shèngxīn",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": true
+          },
+          {
+            "id": "xushi",
+            "hanzi": "續世",
+            "pinyin": "xùshì",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yangde",
+            "hanzi": "陽德",
+            "pinyin": "yángdé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tianma",
+            "hanzi": "天馬",
+            "pinyin": "tiānmǎ",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "bingjin",
+            "hanzi": "兵禁",
+            "pinyin": "bīngjìn",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tufu",
+            "hanzi": "土符",
+            "pinyin": "tǔfú",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": true
+          },
+          {
+            "id": "yuesha",
+            "hanzi": "月煞",
+            "pinyin": "yuèshà",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "dinang",
+            "hanzi": "地囊",
+            "pinyin": "dìnáng",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yuehai",
+            "hanzi": "月害",
+            "pinyin": "yuèhài",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tianli",
+            "hanzi": "天吏",
+            "pinyin": "tiānlì",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "linri",
+            "hanzi": "臨日",
+            "pinyin": "línrì",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sijue",
+            "hanzi": "四絕",
+            "pinyin": "sìjué",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sili",
+            "hanzi": "四離",
+            "pinyin": "sìlí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          }
+        ]
+      }
+    },
+    "month": {
+      "index": 51,
+      "stem": {
+        "index": 1,
+        "id": "yi",
+        "hanzi": "乙",
+        "pinyin": "yǐ",
+        "element": "mu",
+        "yang": false
+      },
+      "branch": {
+        "index": 3,
+        "id": "mao",
+        "hanzi": "卯",
+        "pinyin": "mǎo",
+        "element": "mu",
+        "yang": false
+      },
+      "hanzi": "乙卯",
+      "pinyin": "yǐmǎo",
+      "id": "yimao"
+    },
+    "year": {
+      "index": 44,
+      "stem": {
+        "index": 4,
+        "id": "wu",
+        "hanzi": "戊",
+        "pinyin": "wù",
+        "element": "tu",
+        "yang": true
+      },
+      "branch": {
+        "index": 8,
+        "id": "shen",
+        "hanzi": "申",
+        "pinyin": "shēn",
+        "element": "jin",
+        "yang": true
+      },
+      "hanzi": "戊申",
+      "pinyin": "wùshēn",
+      "id": "wushen"
+    },
+    "yuan": {
+      "id": "xia",
+      "hanzi": "下元",
+      "pinyin": "xiàyuán",
+      "opened": 1964,
+      "opener": {
+        "index": 40,
+        "stem": {
+          "index": 0,
+          "id": "jia",
+          "hanzi": "甲",
+          "pinyin": "jiǎ",
+          "element": "mu",
+          "yang": true
+        },
+        "branch": {
+          "index": 4,
+          "id": "chen",
+          "hanzi": "辰",
+          "pinyin": "chén",
+          "element": "tu",
+          "yang": true
+        },
+        "hanzi": "甲辰",
+        "pinyin": "jiǎchén",
+        "id": "jiachen"
+      }
+    },
+    "monthStem": {
+      "index": 1,
+      "id": "yi",
+      "hanzi": "乙",
+      "pinyin": "yǐ",
+      "element": "mu",
+      "yang": false
+    },
+    "ju": {
+      "yang": false,
+      "number": 7
+    },
+    "instrument": {
+      "index": 9,
+      "id": "gui",
+      "hanzi": "癸",
+      "pinyin": "guǐ",
+      "element": "shui",
+      "yang": false
+    },
+    "chief": {
+      "star": {
+        "id": "tianrui",
+        "hanzi": "天芮",
+        "pinyin": "tiānruì",
+        "home": 2
+      },
+      "palace": {
+        "number": 8,
+        "id": "gen",
+        "hanzi": "艮",
+        "pinyin": "gèn",
+        "symbol": "☶",
+        "element": "tu",
+        "direction": "ne"
+      }
+    },
+    "chiefGate": {
+      "gate": {
+        "id": "simen",
+        "hanzi": "死門",
+        "pinyin": "sǐmén",
+        "home": 2
+      },
+      "palace": {
+        "number": 1,
+        "id": "kan",
+        "hanzi": "坎",
+        "pinyin": "kǎn",
+        "symbol": "☵",
+        "element": "shui",
+        "direction": "n"
+      }
+    },
+    "palaces": [
+      {
+        "palace": {
+          "number": 1,
+          "id": "kan",
+          "hanzi": "坎",
+          "pinyin": "kǎn",
+          "symbol": "☵",
+          "element": "shui",
+          "direction": "n"
+        },
+        "earth": {
+          "index": 3,
+          "id": "ding",
+          "hanzi": "丁",
+          "pinyin": "dīng",
+          "element": "huo",
+          "yang": false
+        },
+        "heaven": {
+          "index": 2,
+          "id": "bing",
+          "hanzi": "丙",
+          "pinyin": "bǐng",
+          "element": "huo",
+          "yang": true
+        },
+        "star": {
+          "id": "tianying",
+          "hanzi": "天英",
+          "pinyin": "tiānyīng",
+          "home": 9
+        },
+        "gate": {
+          "id": "simen",
+          "hanzi": "死門",
+          "pinyin": "sǐmén",
+          "home": 2
+        },
+        "spirit": {
+          "id": "tengshe",
+          "hanzi": "螣蛇",
+          "pinyin": "téngshé"
+        }
+      },
+      {
+        "palace": {
+          "number": 2,
+          "id": "kun",
+          "hanzi": "坤",
+          "pinyin": "kūn",
+          "symbol": "☷",
+          "element": "tu",
+          "direction": "sw"
+        },
+        "earth": {
+          "index": 9,
+          "id": "gui",
+          "hanzi": "癸",
+          "pinyin": "guǐ",
+          "element": "shui",
+          "yang": false
+        },
+        "heaven": {
+          "index": 1,
+          "id": "yi",
+          "hanzi": "乙",
+          "pinyin": "yǐ",
+          "element": "mu",
+          "yang": false
+        },
+        "star": {
+          "id": "tianren",
+          "hanzi": "天任",
+          "pinyin": "tiānrèn",
+          "home": 8
+        },
+        "gate": {
+          "id": "shangmen",
+          "hanzi": "傷門",
+          "pinyin": "shāngmén",
+          "home": 3
+        },
+        "spirit": {
+          "id": "baihu",
+          "hanzi": "白虎",
+          "pinyin": "báihǔ"
+        },
+        "lodged": {
+          "index": 6,
+          "id": "geng",
+          "hanzi": "庚",
+          "pinyin": "gēng",
+          "element": "jin",
+          "yang": true
+        }
+      },
+      {
+        "palace": {
+          "number": 3,
+          "id": "zhen",
+          "hanzi": "震",
+          "pinyin": "zhèn",
+          "symbol": "☳",
+          "element": "mu",
+          "direction": "e"
+        },
+        "earth": {
+          "index": 8,
+          "id": "ren",
+          "hanzi": "壬",
+          "pinyin": "rén",
+          "element": "shui",
+          "yang": true
+        },
+        "heaven": {
+          "index": 4,
+          "id": "wu",
+          "hanzi": "戊",
+          "pinyin": "wù",
+          "element": "tu",
+          "yang": true
+        },
+        "star": {
+          "id": "tianzhu",
+          "hanzi": "天柱",
+          "pinyin": "tiānzhù",
+          "home": 7
+        },
+        "gate": {
+          "id": "kaimen",
+          "hanzi": "開門",
+          "pinyin": "kāimén",
+          "home": 6
+        },
+        "spirit": {
+          "id": "jiutian",
+          "hanzi": "九天",
+          "pinyin": "jiǔtiān"
+        }
+      },
+      {
+        "palace": {
+          "number": 4,
+          "id": "xun",
+          "hanzi": "巽",
+          "pinyin": "xùn",
+          "symbol": "☴",
+          "element": "mu",
+          "direction": "se"
+        },
+        "earth": {
+          "index": 7,
+          "id": "xin",
+          "hanzi": "辛",
+          "pinyin": "xīn",
+          "element": "jin",
+          "yang": false
+        },
+        "heaven": {
+          "index": 5,
+          "id": "ji",
+          "hanzi": "己",
+          "pinyin": "jǐ",
+          "element": "tu",
+          "yang": false
+        },
+        "star": {
+          "id": "tianxin",
+          "hanzi": "天心",
+          "pinyin": "tiānxīn",
+          "home": 6
+        },
+        "gate": {
+          "id": "xiumen",
+          "hanzi": "休門",
+          "pinyin": "xiūmén",
+          "home": 1
+        },
+        "spirit": {
+          "id": "jiudi",
+          "hanzi": "九地",
+          "pinyin": "jiǔdì"
+        }
+      },
+      {
+        "palace": {
+          "number": 5,
+          "id": "zhong",
+          "hanzi": "中",
+          "pinyin": "zhōng",
+          "element": "tu",
+          "direction": null
+        },
+        "earth": {
+          "index": 6,
+          "id": "geng",
+          "hanzi": "庚",
+          "pinyin": "gēng",
+          "element": "jin",
+          "yang": true
+        },
+        "heaven": {
+          "index": 6,
+          "id": "geng",
+          "hanzi": "庚",
+          "pinyin": "gēng",
+          "element": "jin",
+          "yang": true
+        },
+        "star": {
+          "id": "tianqin",
+          "hanzi": "天禽",
+          "pinyin": "tiānqín",
+          "home": 5
+        }
+      },
+      {
+        "palace": {
+          "number": 6,
+          "id": "qian",
+          "hanzi": "乾",
+          "pinyin": "qián",
+          "symbol": "☰",
+          "element": "jin",
+          "direction": "nw"
+        },
+        "earth": {
+          "index": 5,
+          "id": "ji",
+          "hanzi": "己",
+          "pinyin": "jǐ",
+          "element": "tu",
+          "yang": false
+        },
+        "heaven": {
+          "index": 7,
+          "id": "xin",
+          "hanzi": "辛",
+          "pinyin": "xīn",
+          "element": "jin",
+          "yang": false
+        },
+        "star": {
+          "id": "tianfu",
+          "hanzi": "天輔",
+          "pinyin": "tiānfǔ",
+          "home": 4
+        },
+        "gate": {
+          "id": "jing3men",
+          "hanzi": "景門",
+          "pinyin": "jǐngmén",
+          "home": 9
+        },
+        "spirit": {
+          "id": "taiyin",
+          "hanzi": "太陰",
+          "pinyin": "tàiyīn"
+        }
+      },
+      {
+        "palace": {
+          "number": 7,
+          "id": "dui",
+          "hanzi": "兌",
+          "pinyin": "duì",
+          "symbol": "☱",
+          "element": "jin",
+          "direction": "w"
+        },
+        "earth": {
+          "index": 4,
+          "id": "wu",
+          "hanzi": "戊",
+          "pinyin": "wù",
+          "element": "tu",
+          "yang": true
+        },
+        "heaven": {
+          "index": 8,
+          "id": "ren",
+          "hanzi": "壬",
+          "pinyin": "rén",
+          "element": "shui",
+          "yang": true
+        },
+        "star": {
+          "id": "tianchong",
+          "hanzi": "天沖",
+          "pinyin": "tiānchōng",
+          "home": 3
+        },
+        "gate": {
+          "id": "dumen",
+          "hanzi": "杜門",
+          "pinyin": "dùmén",
+          "home": 4
+        },
+        "spirit": {
+          "id": "liuhe",
+          "hanzi": "六合",
+          "pinyin": "liùhé"
+        }
+      },
+      {
+        "palace": {
+          "number": 8,
+          "id": "gen",
+          "hanzi": "艮",
+          "pinyin": "gèn",
+          "symbol": "☶",
+          "element": "tu",
+          "direction": "ne"
+        },
+        "earth": {
+          "index": 1,
+          "id": "yi",
+          "hanzi": "乙",
+          "pinyin": "yǐ",
+          "element": "mu",
+          "yang": false
+        },
+        "heaven": {
+          "index": 9,
+          "id": "gui",
+          "hanzi": "癸",
+          "pinyin": "guǐ",
+          "element": "shui",
+          "yang": false
+        },
+        "star": {
+          "id": "tianrui",
+          "hanzi": "天芮",
+          "pinyin": "tiānruì",
+          "home": 2
+        },
+        "gate": {
+          "id": "jing1men",
+          "hanzi": "驚門",
+          "pinyin": "jīngmén",
+          "home": 7
+        },
+        "spirit": {
+          "id": "zhifu",
+          "hanzi": "值符",
+          "pinyin": "zhífú"
+        }
+      },
+      {
+        "palace": {
+          "number": 9,
+          "id": "li",
+          "hanzi": "離",
+          "pinyin": "lí",
+          "symbol": "☲",
+          "element": "huo",
+          "direction": "s"
+        },
+        "earth": {
+          "index": 2,
+          "id": "bing",
+          "hanzi": "丙",
+          "pinyin": "bǐng",
+          "element": "huo",
+          "yang": true
+        },
+        "heaven": {
+          "index": 3,
+          "id": "ding",
+          "hanzi": "丁",
+          "pinyin": "dīng",
+          "element": "huo",
+          "yang": false
+        },
+        "star": {
+          "id": "tianpeng",
+          "hanzi": "天蓬",
+          "pinyin": "tiānpéng",
+          "home": 1
+        },
+        "gate": {
+          "id": "shengmen",
+          "hanzi": "生門",
+          "pinyin": "shēngmén",
+          "home": 8
+        },
+        "spirit": {
+          "id": "xuanwu",
+          "hanzi": "玄武",
+          "pinyin": "xuánwǔ"
+        }
+      }
+    ],
+    "options": {
+      "method": "chaibu",
+      "plate": "zhuan",
+      "gateSeats": "eight",
+      "spiritRing": "eight",
+      "trueSolarTime": true,
+      "yearBoundary": "lichun",
+      "dayBoundary": "zishi",
+      "system": "yuejia",
+      "dayGates": "fei",
+      "dayDun": "solstice",
+      "dayRest": "kan",
+      "xishenHour": "wuhu",
+      "yearYuan": "yisiqi",
+      "monthYuan": "ziwu",
+      "monthTurn": "nianzhu",
+      "centreLodging": "kun",
+      "earthPlate": "yuan",
+      "spirits": "dun",
+      "spiritSeat": "tianpan",
+      "spiritPhase": "branch",
+      "leap": "solstice",
+      "strengths": "season",
+      "earth": "quarters",
+      "centreTravel": "stay",
+      "centreStem": "centre",
+      "dingTomb": "gen",
+      "yiTomb": "kun",
+      "menpo": "menzhigong",
+      "deshi": "liuyi",
+      "stemPairs": "shared",
+      "shensha": "xieji"
+    }
+  },
+  "the canonical moment, 年家": {
+    "moment": {
+      "input": {
+        "date": "1968-03-12",
+        "time": "14:30",
+        "timezone": "Asia/Shanghai"
+      },
+      "julianDayUT": 2439927.7708333335,
+      "utc": "1968-03-12T06:30:00Z",
+      "local": "1968-03-12T14:30:00+08:00",
+      "solar": {
+        "julianDayUT": 2439927.7708333335,
+        "hour": 14.434070348739624,
+        "dayShift": 0,
+        "correctionMinutes": -3.9557791453599975,
+        "longitudeMinutes": 5.8799999999999955,
+        "equationOfTimeMinutes": -9.835779145359993
+      },
+      "pillars": {
+        "year": {
+          "index": 44,
+          "stem": {
+            "index": 4,
+            "id": "wu",
+            "hanzi": "戊",
+            "pinyin": "wù",
+            "element": "tu",
+            "yang": true
+          },
+          "branch": {
+            "index": 8,
+            "id": "shen",
+            "hanzi": "申",
+            "pinyin": "shēn",
+            "element": "jin",
+            "yang": true
+          },
+          "hanzi": "戊申",
+          "pinyin": "wùshēn",
+          "id": "wushen"
+        },
+        "month": {
+          "index": 51,
+          "stem": {
+            "index": 1,
+            "id": "yi",
+            "hanzi": "乙",
+            "pinyin": "yǐ",
+            "element": "mu",
+            "yang": false
+          },
+          "branch": {
+            "index": 3,
+            "id": "mao",
+            "hanzi": "卯",
+            "pinyin": "mǎo",
+            "element": "mu",
+            "yang": false
+          },
+          "hanzi": "乙卯",
+          "pinyin": "yǐmǎo",
+          "id": "yimao"
+        },
+        "day": {
+          "index": 17,
+          "stem": {
+            "index": 7,
+            "id": "xin",
+            "hanzi": "辛",
+            "pinyin": "xīn",
+            "element": "jin",
+            "yang": false
+          },
+          "branch": {
+            "index": 5,
+            "id": "si",
+            "hanzi": "巳",
+            "pinyin": "sì",
+            "element": "huo",
+            "yang": false
+          },
+          "hanzi": "辛巳",
+          "pinyin": "xīnsì",
+          "id": "xinsi"
+        },
+        "hour": {
+          "index": 31,
+          "stem": {
+            "index": 1,
+            "id": "yi",
+            "hanzi": "乙",
+            "pinyin": "yǐ",
+            "element": "mu",
+            "yang": false
+          },
+          "branch": {
+            "index": 7,
+            "id": "wei",
+            "hanzi": "未",
+            "pinyin": "wèi",
+            "element": "tu",
+            "yang": false
+          },
+          "hanzi": "乙未",
+          "pinyin": "yǐwèi",
+          "id": "yiwei"
+        }
+      },
+      "hourBranch": {
+        "index": 7,
+        "id": "wei",
+        "hanzi": "未",
+        "pinyin": "wèi",
+        "element": "tu",
+        "yang": false
+      },
+      "solarTerm": {
+        "term": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "julianDayUT": 2439921.012334502
+      },
+      "jie": {
+        "term": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "julianDayUT": 2439921.012334502
+      },
+      "options": {
+        "method": "chaibu",
+        "plate": "zhuan",
+        "gateSeats": "eight",
+        "spiritRing": "eight",
+        "trueSolarTime": true,
+        "yearBoundary": "lichun",
+        "dayBoundary": "zishi",
+        "system": "shijia",
+        "dayGates": "fei",
+        "dayDun": "solstice",
+        "dayRest": "kan",
+        "xishenHour": "wuhu",
+        "yearYuan": "yisiqi",
+        "monthYuan": "ziwu",
+        "monthTurn": "nianzhu",
+        "centreLodging": "kun",
+        "earthPlate": "yuan",
+        "spirits": "dun",
+        "spiritSeat": "tianpan",
+        "spiritPhase": "branch",
+        "leap": "solstice",
+        "strengths": "season",
+        "earth": "quarters",
+        "centreTravel": "stay",
+        "centreStem": "centre",
+        "dingTomb": "gen",
+        "yiTomb": "kun",
+        "menpo": "menzhigong",
+        "deshi": "liuyi",
+        "stemPairs": "shared",
+        "shensha": "xieji"
+      },
+      "lunar": {
+        "year": 1968,
+        "month": 2,
+        "leap": false,
+        "day": 14,
+        "monthStartJD": 2439914.788541558
+      },
+      "almanac": {
+        "officer": {
+          "id": "man",
+          "hanzi": "滿",
+          "pinyin": "mǎn"
+        },
+        "lodge": {
+          "id": "zi",
+          "hanzi": "觜",
+          "pinyin": "zī",
+          "planet": {
+            "hanzi": "火",
+            "pinyin": "huǒ"
+          }
+        },
+        "god": {
+          "id": "zhuque",
+          "hanzi": "朱雀",
+          "pinyin": "zhūquè",
+          "valence": {
+            "id": "xiong",
+            "hanzi": "凶",
+            "pinyin": "xiōng"
+          }
+        },
+        "day": {
+          "index": 17,
+          "stem": {
+            "index": 7,
+            "id": "xin",
+            "hanzi": "辛",
+            "pinyin": "xīn",
+            "element": "jin",
+            "yang": false
+          },
+          "branch": {
+            "index": 5,
+            "id": "si",
+            "hanzi": "巳",
+            "pinyin": "sì",
+            "element": "huo",
+            "yang": false
+          },
+          "hanzi": "辛巳",
+          "pinyin": "xīnsì",
+          "id": "xinsi"
+        },
+        "monthBranch": {
+          "index": 3,
+          "id": "mao",
+          "hanzi": "卯",
+          "pinyin": "mǎo",
+          "element": "mu",
+          "yang": false
+        },
+        "jie": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "doubled": false,
+        "year": {
+          "index": 44,
+          "stem": {
+            "index": 4,
+            "id": "wu",
+            "hanzi": "戊",
+            "pinyin": "wù",
+            "element": "tu",
+            "yang": true
+          },
+          "branch": {
+            "index": 8,
+            "id": "shen",
+            "hanzi": "申",
+            "pinyin": "shēn",
+            "element": "jin",
+            "yang": true
+          },
+          "hanzi": "戊申",
+          "pinyin": "wùshēn",
+          "id": "wushen"
+        },
+        "yearGods": [
+          {
+            "id": "taisui",
+            "hanzi": "太歲",
+            "pinyin": "tàisuì",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 8,
+                "id": "shen",
+                "hanzi": "申",
+                "pinyin": "shēn",
+                "element": "jin",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "suipo",
+            "hanzi": "歲破",
+            "pinyin": "suìpò",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 2,
+                "id": "yin",
+                "hanzi": "寅",
+                "pinyin": "yín",
+                "element": "mu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "dajiangjun",
+            "hanzi": "大將軍",
+            "pinyin": "dàjiāngjūn",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "taiyin",
+            "hanzi": "太陰",
+            "pinyin": "tàiyīn",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "huangfan",
+            "hanzi": "黃幡",
+            "pinyin": "huángfān",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 4,
+                "id": "chen",
+                "hanzi": "辰",
+                "pinyin": "chén",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "baowei",
+            "hanzi": "豹尾",
+            "pinyin": "bàowěi",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 10,
+                "id": "xu",
+                "hanzi": "戌",
+                "pinyin": "xū",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "sangmen",
+            "hanzi": "喪門",
+            "pinyin": "sāngmén",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 10,
+                "id": "xu",
+                "hanzi": "戌",
+                "pinyin": "xū",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "diaoke",
+            "hanzi": "弔客",
+            "pinyin": "diàokè",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "baihu",
+            "hanzi": "白虎",
+            "pinyin": "báihǔ",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 4,
+                "id": "chen",
+                "hanzi": "辰",
+                "pinyin": "chén",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "bingfu",
+            "hanzi": "病符",
+            "pinyin": "bìngfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 7,
+                "id": "wei",
+                "hanzi": "未",
+                "pinyin": "wèi",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "sifu",
+            "hanzi": "死符",
+            "pinyin": "sǐfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 1,
+                "id": "chou",
+                "hanzi": "丑",
+                "pinyin": "chǒu",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "dasha",
+            "hanzi": "大煞",
+            "pinyin": "dàshà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 0,
+                "id": "zi",
+                "hanzi": "子",
+                "pinyin": "zǐ",
+                "element": "shui",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "jiesha",
+            "hanzi": "劫煞",
+            "pinyin": "jiéshà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 5,
+                "id": "si",
+                "hanzi": "巳",
+                "pinyin": "sì",
+                "element": "huo",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "zaisha",
+            "hanzi": "災煞",
+            "pinyin": "zāishà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 6,
+                "id": "wu",
+                "hanzi": "午",
+                "pinyin": "wǔ",
+                "element": "huo",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "suisha",
+            "hanzi": "歲煞",
+            "pinyin": "suìshà",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 7,
+                "id": "wei",
+                "hanzi": "未",
+                "pinyin": "wèi",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "dahao",
+            "hanzi": "大耗",
+            "pinyin": "dàhào",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 2,
+                "id": "yin",
+                "hanzi": "寅",
+                "pinyin": "yín",
+                "element": "mu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "xiaohao",
+            "hanzi": "小耗",
+            "pinyin": "xiǎohào",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 1,
+                "id": "chou",
+                "hanzi": "丑",
+                "pinyin": "chǒu",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "suizhide",
+            "hanzi": "歲枝德",
+            "pinyin": "suìzhīdé",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 1,
+                "id": "chou",
+                "hanzi": "丑",
+                "pinyin": "chǒu",
+                "element": "tu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "suide",
+            "hanzi": "歲德",
+            "pinyin": "suìdé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 4,
+                "id": "wu",
+                "hanzi": "戊",
+                "pinyin": "wù",
+                "element": "tu",
+                "yang": true
+              }
+            }
+          },
+          {
+            "id": "suidehe",
+            "hanzi": "歲德合",
+            "pinyin": "suìdéhé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 9,
+                "id": "gui",
+                "hanzi": "癸",
+                "pinyin": "guǐ",
+                "element": "shui",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "pobaiwugui",
+            "hanzi": "破敗五鬼",
+            "pinyin": "pòbàiwǔguǐ",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              }
+            }
+          },
+          {
+            "id": "zoushu",
+            "hanzi": "奏書",
+            "pinyin": "zòushū",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              }
+            }
+          },
+          {
+            "id": "boshi",
+            "hanzi": "博士",
+            "pinyin": "bóshì",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              }
+            }
+          },
+          {
+            "id": "lishi",
+            "hanzi": "力士",
+            "pinyin": "lìshì",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              }
+            }
+          },
+          {
+            "id": "canshi",
+            "hanzi": "蠶室",
+            "pinyin": "cánshì",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              }
+            }
+          },
+          {
+            "id": "jinshen",
+            "hanzi": "金神",
+            "pinyin": "jīnshén",
+            "seat": {
+              "kind": "branches",
+              "branches": [
+                {
+                  "index": 8,
+                  "id": "shen",
+                  "hanzi": "申",
+                  "pinyin": "shēn",
+                  "element": "jin",
+                  "yang": true
+                },
+                {
+                  "index": 9,
+                  "id": "you",
+                  "hanzi": "酉",
+                  "pinyin": "yǒu",
+                  "element": "jin",
+                  "yang": false
+                },
+                {
+                  "index": 0,
+                  "id": "zi",
+                  "hanzi": "子",
+                  "pinyin": "zǐ",
+                  "element": "shui",
+                  "yang": true
+                },
+                {
+                  "index": 1,
+                  "id": "chou",
+                  "hanzi": "丑",
+                  "pinyin": "chǒu",
+                  "element": "tu",
+                  "yang": false
+                }
+              ]
+            }
+          }
+        ],
+        "monthGods": [
+          {
+            "id": "tiande",
+            "hanzi": "天德",
+            "pinyin": "tiāndé",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              }
+            },
+            "onDay": false
+          },
+          {
+            "id": "tiandehe",
+            "hanzi": "天德合",
+            "pinyin": "tiāndéhé",
+            "onDay": false
+          },
+          {
+            "id": "yuede",
+            "hanzi": "月德",
+            "pinyin": "yuèdé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 0,
+                "id": "jia",
+                "hanzi": "甲",
+                "pinyin": "jiǎ",
+                "element": "mu",
+                "yang": true
+              }
+            },
+            "onDay": false
+          },
+          {
+            "id": "yuedehe",
+            "hanzi": "月德合",
+            "pinyin": "yuèdéhé",
+            "seat": {
+              "kind": "stem",
+              "stem": {
+                "index": 5,
+                "id": "ji",
+                "hanzi": "己",
+                "pinyin": "jǐ",
+                "element": "tu",
+                "yang": false
+              }
+            },
+            "onDay": false
+          }
+        ],
+        "shensha": [
+          {
+            "id": "tianshe",
+            "hanzi": "天赦",
+            "pinyin": "tiānshè",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sixiang",
+            "hanzi": "四相",
+            "pinyin": "sìxiàng",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "jieshen",
+            "hanzi": "解神",
+            "pinyin": "jiěshén",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "jiukong",
+            "hanzi": "九空",
+            "pinyin": "jiǔkōng",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "wuxu",
+            "hanzi": "五虛",
+            "pinyin": "wǔxū",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": true
+          },
+          {
+            "id": "wuhe",
+            "hanzi": "五合",
+            "pinyin": "wǔhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "wuli",
+            "hanzi": "五離",
+            "pinyin": "wǔlí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sanhe",
+            "hanzi": "三合",
+            "pinyin": "sānhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "liuhe",
+            "hanzi": "六合",
+            "pinyin": "liùhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tiancang",
+            "hanzi": "天倉",
+            "pinyin": "tiāncāng",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "dashi",
+            "hanzi": "大時",
+            "pinyin": "dàshí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "youhuo",
+            "hanzi": "遊禍",
+            "pinyin": "yóuhuò",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "guiji",
+            "hanzi": "歸忌",
+            "pinyin": "guījì",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yinde",
+            "hanzi": "隂德",
+            "pinyin": "yīndé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yaoan",
+            "hanzi": "要安",
+            "pinyin": "yàoān",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "jintang",
+            "hanzi": "金堂",
+            "pinyin": "jīntáng",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "puhu",
+            "hanzi": "普護",
+            "pinyin": "pǔhù",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "shengxin",
+            "hanzi": "聖心",
+            "pinyin": "shèngxīn",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": true
+          },
+          {
+            "id": "xushi",
+            "hanzi": "續世",
+            "pinyin": "xùshì",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yangde",
+            "hanzi": "陽德",
+            "pinyin": "yángdé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tianma",
+            "hanzi": "天馬",
+            "pinyin": "tiānmǎ",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "bingjin",
+            "hanzi": "兵禁",
+            "pinyin": "bīngjìn",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tufu",
+            "hanzi": "土符",
+            "pinyin": "tǔfú",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": true
+          },
+          {
+            "id": "yuesha",
+            "hanzi": "月煞",
+            "pinyin": "yuèshà",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "dinang",
+            "hanzi": "地囊",
+            "pinyin": "dìnáng",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "yuehai",
+            "hanzi": "月害",
+            "pinyin": "yuèhài",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "tianli",
+            "hanzi": "天吏",
+            "pinyin": "tiānlì",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "linri",
+            "hanzi": "臨日",
+            "pinyin": "línrì",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sijue",
+            "hanzi": "四絕",
+            "pinyin": "sìjué",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          },
+          {
+            "id": "sili",
+            "hanzi": "四離",
+            "pinyin": "sìlí",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            },
+            "onDay": false
+          }
+        ]
+      }
+    },
+    "year": {
+      "index": 44,
+      "stem": {
+        "index": 4,
+        "id": "wu",
+        "hanzi": "戊",
+        "pinyin": "wù",
+        "element": "tu",
+        "yang": true
+      },
+      "branch": {
+        "index": 8,
+        "id": "shen",
+        "hanzi": "申",
+        "pinyin": "shēn",
+        "element": "jin",
+        "yang": true
+      },
+      "hanzi": "戊申",
+      "pinyin": "wùshēn",
+      "id": "wushen"
+    },
+    "yuan": {
+      "id": "zhong",
+      "hanzi": "中元",
+      "pinyin": "zhōngyuán",
+      "opened": 1924
+    },
+    "yearStem": {
+      "index": 4,
+      "id": "wu",
+      "hanzi": "戊",
+      "pinyin": "wù",
+      "element": "tu",
+      "yang": true
+    },
+    "ju": {
+      "yang": false,
+      "number": 4
+    },
+    "instrument": {
+      "index": 8,
+      "id": "ren",
+      "hanzi": "壬",
+      "pinyin": "rén",
+      "element": "shui",
+      "yang": true
+    },
+    "chief": {
+      "star": {
+        "id": "tianying",
+        "hanzi": "天英",
+        "pinyin": "tiānyīng",
+        "home": 9
+      },
+      "palace": {
+        "number": 4,
+        "id": "xun",
+        "hanzi": "巽",
+        "pinyin": "xùn",
+        "symbol": "☴",
+        "element": "mu",
+        "direction": "se"
+      }
+    },
+    "chiefGate": {
+      "gate": {
+        "id": "jing3men",
+        "hanzi": "景門",
+        "pinyin": "jǐngmén",
+        "home": 9
+      },
+      "palace": {
+        "number": 2,
+        "id": "kun",
+        "hanzi": "坤",
+        "pinyin": "kūn",
+        "symbol": "☷",
+        "element": "tu",
+        "direction": "sw"
+      }
+    },
+    "palaces": [
+      {
+        "palace": {
+          "number": 1,
+          "id": "kan",
+          "hanzi": "坎",
+          "pinyin": "kǎn",
+          "symbol": "☵",
+          "element": "shui",
+          "direction": "n"
+        },
+        "earth": {
+          "index": 7,
+          "id": "xin",
+          "hanzi": "辛",
+          "pinyin": "xīn",
+          "element": "jin",
+          "yang": false
+        },
+        "heaven": {
+          "index": 9,
+          "id": "gui",
+          "hanzi": "癸",
+          "pinyin": "guǐ",
+          "element": "shui",
+          "yang": false
+        },
+        "star": {
+          "id": "tianren",
+          "hanzi": "天任",
+          "pinyin": "tiānrèn",
+          "home": 8
+        },
+        "gate": {
+          "id": "kaimen",
+          "hanzi": "開門",
+          "pinyin": "kāimén",
+          "home": 6
+        },
+        "spirit": {
+          "id": "liuhe",
+          "hanzi": "六合",
+          "pinyin": "liùhé"
+        }
+      },
+      {
+        "palace": {
+          "number": 2,
+          "id": "kun",
+          "hanzi": "坤",
+          "pinyin": "kūn",
+          "symbol": "☷",
+          "element": "tu",
+          "direction": "sw"
+        },
+        "earth": {
+          "index": 6,
+          "id": "geng",
+          "hanzi": "庚",
+          "pinyin": "gēng",
+          "element": "jin",
+          "yang": true
+        },
+        "heaven": {
+          "index": 3,
+          "id": "ding",
+          "hanzi": "丁",
+          "pinyin": "dīng",
+          "element": "huo",
+          "yang": false
+        },
+        "star": {
+          "id": "tianzhu",
+          "hanzi": "天柱",
+          "pinyin": "tiānzhù",
+          "home": 7
+        },
+        "gate": {
+          "id": "jing3men",
+          "hanzi": "景門",
+          "pinyin": "jǐngmén",
+          "home": 9
+        },
+        "spirit": {
+          "id": "jiudi",
+          "hanzi": "九地",
+          "pinyin": "jiǔdì"
+        },
+        "lodged": {
+          "index": 1,
+          "id": "yi",
+          "hanzi": "乙",
+          "pinyin": "yǐ",
+          "element": "mu",
+          "yang": false
+        }
+      },
+      {
+        "palace": {
+          "number": 3,
+          "id": "zhen",
+          "hanzi": "震",
+          "pinyin": "zhèn",
+          "symbol": "☳",
+          "element": "mu",
+          "direction": "e"
+        },
+        "earth": {
+          "index": 5,
+          "id": "ji",
+          "hanzi": "己",
+          "pinyin": "jǐ",
+          "element": "tu",
+          "yang": false
+        },
+        "heaven": {
+          "index": 4,
+          "id": "wu",
+          "hanzi": "戊",
+          "pinyin": "wù",
+          "element": "tu",
+          "yang": true
+        },
+        "star": {
+          "id": "tianfu",
+          "hanzi": "天輔",
+          "pinyin": "tiānfǔ",
+          "home": 4
+        },
+        "gate": {
+          "id": "shengmen",
+          "hanzi": "生門",
+          "pinyin": "shēngmén",
+          "home": 8
+        },
+        "spirit": {
+          "id": "tengshe",
+          "hanzi": "螣蛇",
+          "pinyin": "téngshé"
+        }
+      },
+      {
+        "palace": {
+          "number": 4,
+          "id": "xun",
+          "hanzi": "巽",
+          "pinyin": "xùn",
+          "symbol": "☴",
+          "element": "mu",
+          "direction": "se"
+        },
+        "earth": {
+          "index": 4,
+          "id": "wu",
+          "hanzi": "戊",
+          "pinyin": "wù",
+          "element": "tu",
+          "yang": true
+        },
+        "heaven": {
+          "index": 8,
+          "id": "ren",
+          "hanzi": "壬",
+          "pinyin": "rén",
+          "element": "shui",
+          "yang": true
+        },
+        "star": {
+          "id": "tianying",
+          "hanzi": "天英",
+          "pinyin": "tiānyīng",
+          "home": 9
+        },
+        "gate": {
+          "id": "shangmen",
+          "hanzi": "傷門",
+          "pinyin": "shāngmén",
+          "home": 3
+        },
+        "spirit": {
+          "id": "zhifu",
+          "hanzi": "值符",
+          "pinyin": "zhífú"
+        }
+      },
+      {
+        "palace": {
+          "number": 5,
+          "id": "zhong",
+          "hanzi": "中",
+          "pinyin": "zhōng",
+          "element": "tu",
+          "direction": null
+        },
+        "earth": {
+          "index": 1,
+          "id": "yi",
+          "hanzi": "乙",
+          "pinyin": "yǐ",
+          "element": "mu",
+          "yang": false
+        },
+        "heaven": {
+          "index": 1,
+          "id": "yi",
+          "hanzi": "乙",
+          "pinyin": "yǐ",
+          "element": "mu",
+          "yang": false
+        },
+        "star": {
+          "id": "tianqin",
+          "hanzi": "天禽",
+          "pinyin": "tiānqín",
+          "home": 5
+        }
+      },
+      {
+        "palace": {
+          "number": 6,
+          "id": "qian",
+          "hanzi": "乾",
+          "pinyin": "qián",
+          "symbol": "☰",
+          "element": "jin",
+          "direction": "nw"
+        },
+        "earth": {
+          "index": 2,
+          "id": "bing",
+          "hanzi": "丙",
+          "pinyin": "bǐng",
+          "element": "huo",
+          "yang": true
+        },
+        "heaven": {
+          "index": 7,
+          "id": "xin",
+          "hanzi": "辛",
+          "pinyin": "xīn",
+          "element": "jin",
+          "yang": false
+        },
+        "star": {
+          "id": "tianpeng",
+          "hanzi": "天蓬",
+          "pinyin": "tiānpéng",
+          "home": 1
+        },
+        "gate": {
+          "id": "jing1men",
+          "hanzi": "驚門",
+          "pinyin": "jīngmén",
+          "home": 7
+        },
+        "spirit": {
+          "id": "baihu",
+          "hanzi": "白虎",
+          "pinyin": "báihǔ"
+        }
+      },
+      {
+        "palace": {
+          "number": 7,
+          "id": "dui",
+          "hanzi": "兌",
+          "pinyin": "duì",
+          "symbol": "☱",
+          "element": "jin",
+          "direction": "w"
+        },
+        "earth": {
+          "index": 3,
+          "id": "ding",
+          "hanzi": "丁",
+          "pinyin": "dīng",
+          "element": "huo",
+          "yang": false
+        },
+        "heaven": {
+          "index": 2,
+          "id": "bing",
+          "hanzi": "丙",
+          "pinyin": "bǐng",
+          "element": "huo",
+          "yang": true
+        },
+        "star": {
+          "id": "tianxin",
+          "hanzi": "天心",
+          "pinyin": "tiānxīn",
+          "home": 6
+        },
+        "gate": {
+          "id": "simen",
+          "hanzi": "死門",
+          "pinyin": "sǐmén",
+          "home": 2
+        },
+        "spirit": {
+          "id": "xuanwu",
+          "hanzi": "玄武",
+          "pinyin": "xuánwǔ"
+        }
+      },
+      {
+        "palace": {
+          "number": 8,
+          "id": "gen",
+          "hanzi": "艮",
+          "pinyin": "gèn",
+          "symbol": "☶",
+          "element": "tu",
+          "direction": "ne"
+        },
+        "earth": {
+          "index": 9,
+          "id": "gui",
+          "hanzi": "癸",
+          "pinyin": "guǐ",
+          "element": "shui",
+          "yang": false
+        },
+        "heaven": {
+          "index": 5,
+          "id": "ji",
+          "hanzi": "己",
+          "pinyin": "jǐ",
+          "element": "tu",
+          "yang": false
+        },
+        "star": {
+          "id": "tianchong",
+          "hanzi": "天沖",
+          "pinyin": "tiānchōng",
+          "home": 3
+        },
+        "gate": {
+          "id": "xiumen",
+          "hanzi": "休門",
+          "pinyin": "xiūmén",
+          "home": 1
+        },
+        "spirit": {
+          "id": "taiyin",
+          "hanzi": "太陰",
+          "pinyin": "tàiyīn"
+        }
+      },
+      {
+        "palace": {
+          "number": 9,
+          "id": "li",
+          "hanzi": "離",
+          "pinyin": "lí",
+          "symbol": "☲",
+          "element": "huo",
+          "direction": "s"
+        },
+        "earth": {
+          "index": 8,
+          "id": "ren",
+          "hanzi": "壬",
+          "pinyin": "rén",
+          "element": "shui",
+          "yang": true
+        },
+        "heaven": {
+          "index": 6,
+          "id": "geng",
+          "hanzi": "庚",
+          "pinyin": "gēng",
+          "element": "jin",
+          "yang": true
+        },
+        "star": {
+          "id": "tianrui",
+          "hanzi": "天芮",
+          "pinyin": "tiānruì",
+          "home": 2
+        },
+        "gate": {
+          "id": "dumen",
+          "hanzi": "杜門",
+          "pinyin": "dùmén",
+          "home": 4
+        },
+        "spirit": {
+          "id": "jiutian",
+          "hanzi": "九天",
+          "pinyin": "jiǔtiān"
+        }
+      }
+    ],
+    "options": {
+      "method": "chaibu",
+      "plate": "zhuan",
+      "gateSeats": "eight",
+      "spiritRing": "eight",
+      "trueSolarTime": true,
+      "yearBoundary": "lichun",
+      "dayBoundary": "zishi",
+      "system": "nianjia",
+      "dayGates": "fei",
+      "dayDun": "solstice",
+      "dayRest": "kan",
+      "xishenHour": "wuhu",
       "yearYuan": "yisiqi",
       "monthYuan": "ziwu",
       "monthTurn": "nianzhu",

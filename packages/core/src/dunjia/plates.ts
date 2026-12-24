@@ -88,6 +88,9 @@ export const GATES: readonly Gate[] = [
  */
 export const CENTRE_GATE: Gate = { id: 'zhong', hanzi: '中', pinyin: 'zhōng', home: 5 };
 
+/** Every gate a board can carry, the ninth of `gateSeats: nine` last: what a scan can ask for. */
+export const ALL_GATES: readonly Gate[] = [...GATES, CENTRE_GATE];
+
 export interface Spirit {
   id: SpiritId;
   hanzi: string;

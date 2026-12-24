@@ -7,10 +7,11 @@ import { ZIWEI_HOUSES, ZIWEI_STARS } from './ziwei/stars.js';
 import { TAIYI_GODS, TAIYI_PATTERN_IDS } from './taiyi.js';
 import {
   DIRECTIONS,
-  GATES,
+  ALL_GATES,
   PALACES,
   PATTERN_IDS,
   SPIRITS_YANG,
+  TAICHANG,
   SPIRITS_YIN,
   STARS,
   VALENCE_IDS,
@@ -63,8 +64,8 @@ export function chartLabels(t: Translator): ChartLabels {
       DIRECTIONS.map((id) => [id, t(`label.compass.${id}` as MessageKey)]),
     ),
     star: from(STARS, 'star'),
-    gate: from(GATES, 'gate'),
-    spirit: { ...from(SPIRITS_YANG, 'spirit'), ...from(SPIRITS_YIN, 'spirit') },
+    gate: from(ALL_GATES, 'gate'),
+    spirit: { ...from(SPIRITS_YANG, 'spirit'), ...from(SPIRITS_YIN, 'spirit'), ...from([TAICHANG], 'spirit') },
     stem: from(STEMS, 'stem'),
     pattern: Object.fromEntries(
       PATTERN_IDS.map((id) => [id, t(`label.pattern.${id}` as MessageKey)]),

@@ -14,7 +14,8 @@ of [`docs/open.md`](open.md), and held to the code with it by
     · 四 and 陰遁 九 · 三 · 六, 「法亦同於年奇」: the 統宗's 又法日奇門起例 (each 局
     on a 甲子, 超接 and a leap past thirty-odd days) against the 大全's 奇門古本
     (a 甲 or 己 day by the terms), which the day tables of 遁甲集成 第三冊, pp.
-    1205–1217, lay with four days worked. 《奇門法竅》's 論日奇法 is another,
+    1205–1217, lay with four days worked, each from the
+    head of an 上元. 《奇門法竅》's 論日奇法 is another,
     flown, 「或超或接，或拆或補」, with two days worked, and puts its gates in a
     《選擇金鏡》 not held. A family of its own; waits on the user's wish
     and on where the 統宗's leap goes (`docs/sources.md` § "The 統宗's sixty-day
@@ -57,8 +58,7 @@ of [`docs/open.md`](open.md), and held to the code with it by
   `gong: ci` with `qixian: ri`, which no text counts across the 次; the 大限 past 夫妻, where 《張果星宗》 gives 奴僕, 男女 and 田宅
   four and a half years each in words and in its calendar, and five and four
   for the first two in its table of ages, and 《御定五星精義》 five, four and
-  four; the 大限 opened at sixteen for everybody, the 命宮 holding its fifteen
-  years whole, as 《星學大成》卷七 states for the 洞微百六限; the 小限, 月限 and
+  four; the 小限, 月限 and
   童限; the 飛限, whose list and diagram in 《星學大成》卷七 part over which
   palace of the triad comes first; the 竹羅三限 of the same 卷; the 距星 of 觜 and 參. Which node 羅睺 is:
   《星學大成》 names 天首 and 天尾 and does not say.
@@ -78,7 +78,6 @@ of [`docs/open.md`](open.md), and held to the code with it by
   all twelve such leaves, read 2026-10-26. A parameter on the user's word;
   《星曆考原》卷五, reported to read 子 and 丑 too, would be a second holder and
   is not held.
-  The 喜神 hour as every hour of 丙 or 丁, the 神煞起例's rule.
   `docs/sources.md`, under each name.
 - **Not yet attributed.** The default of `earth`; who turns the year at
   正月初一 and the day at the 子 hour (盧央 describes it and holds nothing); the 大運 to the minute; the years

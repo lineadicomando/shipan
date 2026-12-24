@@ -294,8 +294,8 @@ Each step names the engine parameter, or says "not modelled".
      - `baihu`;
      - `huwu` (白虎 and 玄武 in both dun, the 大全's tables and fengshui-hacks).
    - Their phase, for a lens, is `spiritPhase`: `none`, `branch` (default since
-     2026-10-25), `huaqi`. It moves no seat and no name.
-   - The flying line uses nine spirits, adding 太常 (web lead). Not modelled.
+     2026-10-25), `huaqi`, `taiyinshui`. It moves no seat and no name.
+   - The flying line lays nine, 太常 among them: `spiritRing: nine`.
    - Choosing the name of the middle pair by the matter asked, 《金鏡寶鑑》's
      「可換虎、武用」, is refused as a licence to read and not a value
      (`docs/refusals.md` § "The middle pair named by the matter").
@@ -318,8 +318,9 @@ Each step names the engine parameter, or says "not modelled".
       `yang` is the 統宗's stated rule, 「其起九星八門之法，不必復分陰遁陽遁」,
       as well as 寶鏡圖's practice. The 統宗's 又法日奇門起例 divides a
       different day board: sixty-day 局 of the hour board's stems and stars,
-      陽 一七四 and 陰 九三六 (二 in the 統宗's prints), laid 「法亦同於年奇」,
-      which is recorded and not computed. `dayRest: siqi` opens 休門 at a
+      陽 一七四 and 陰 九三六 (二 in the 統宗's prints), laid 「法亦同於年奇」;
+      not computed, its shape before the user (`docs/open.md`). `xishenHour`
+      marks 喜神 on one hour or on every 丙 and 丁. `dayRest: siqi` opens 休門 at a
       palace for every four terms, 坎 兌 巽 · 離 震 乾, always forward: the
       金函玉鏡's 大八門逐日出行訣, which places 休門 alone.
     - `nianjia` is built (2026-11-05): the 時家 procedure on the year
@@ -464,7 +465,8 @@ the branch or trigram it is identified with; the 秘笈大全's 九神主論章 
 agrees on eight and makes 值符 fire and 螣蛇 earth. 幺學聲 (2005) gives the
 奇門秘訣's eight and denies they take part in generation and control
 (「其它書籍里有五行的生克制化，我認為那是作者主觀臆想」). That is `spiritPhase`:
-`none`, `branch`, `huaqi`, all read on the plate 2026-10-25. Long 類象 lists
+`none`, `branch`, `huaqi`, all read on the plate 2026-10-25, and `taiyinshui`,
+`huaqi` with 太陰 as water, from a copy of its list in the 《奇門旨歸》. Long 類象 lists
 of things, organs and persons follow in the modern manuals, and those are a
 modern school's.
 
@@ -549,7 +551,7 @@ than `none`, which reads on all three.
 - anything 卷十一 says after a hexagram's name;
 - a board of the year (`system: nianjia`) in a prompt, a scan, a 年命 or the
   consultation: refused by name, as the day's (`docs/refusals.md` § "A board
-  of the year, anywhere but on its own page");
+  of the year or of the month, anywhere but on its own page");
 - a board of the day (`system: rijia`) in a prompt, a scan or a 年命: each
   refuses the family by name, and the day table's 大吉時 and graded palaces
   stay out;

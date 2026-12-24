@@ -82,6 +82,32 @@ consultation lays nothing until a press, so it is printed by driving Chrome
 over the DevTools protocol (`--remote-debugging-port`, fill the form, press,
 print to PDF), for which Node's built-in WebSocket is enough.
 
+### Running the checks
+
+`npm ci` if there is no `node_modules`, then `npm run build`: the MCP and web
+suites and the shelf's scripts import `dist`. Then `npm test`,
+`npm run typecheck` and `node texts/todo-check.mjs`, which holds the backticked
+names of `TODO.md` and the open-question files to the code (it needs the local
+shelf).
+
+To save time the suites can run side by side, within two limits. **Share the
+cores out**, `npx vitest run --maxWorkers=N` in each package: six default pools
+at once pass vitest's five seconds a test and read as failures. **Keep
+`npm run typecheck` apart from any suite**: it rebuilds `i18n`, and a suite
+reading a half-written `dist` fails on missing Italian. With everything built,
+`npm run typecheck --workspaces --if-present` writes nothing and can run beside
+them.
+
+### What a value added to the engine has to reach
+
+Three lists are written by hand and held to the declaration by tests, which
+fail until the value is there: the MCP schemas in `packages/mcp/src/`,
+`apps/web/src/lib/parameters.ts`, and `PATTERN_IDS` with `STEM_PAIR_TABLES`. A
+criterion only one school can lay goes in `layableUnder`, or the scan form
+offers it in silence. A configuration may carry no fortune (`Pattern.valence`
+is optional), and a surface prints its mark without one. 太乙's answer is cached
+`public` for a week, so a change to its shape reaches a returning reader late.
+
 ## Inside `core`
 
 ```
@@ -721,7 +747,9 @@ holds six files, one an art, each carrying two boards laid on fixed inputs — t
 canonical instant every example here uses, and one input apiece chosen to sit on
 the branch that art turns on and the canonical instant misses: the other 遁, the
 night 貴人, a 太乙 count that seats both generals in the centre, a birth between
-New Year and 立春, two bodies retrograde, a birth in an intercalary month. **A
+New Year and 立春, two bodies retrograde, a birth in an intercalary month. 奇門's
+carries three more, the boards of the day, the month and the year at the
+canonical instant. **A
 diff to one of those files is question 1 answered, printed rather than judged.**
 `packages/core/test/canonical.test.ts` writes them, and pins them to the Moshier
 ephemeris so that a fixture cannot diff on a download; the same file asserts that

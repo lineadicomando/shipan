@@ -221,7 +221,7 @@ export function computeDayChart(moment: Moment, options: ChartOptions): DayChart
       implemented: 'rijia',
     });
   }
-  requireImplemented(CHART_PARAMETERS, options, 'dayGates', 'dayDun', 'dayRest');
+  requireImplemented(CHART_PARAMETERS, options, 'dayGates', 'dayDun', 'dayRest', 'xishenHour');
 
   const day = moment.pillars.day.index;
   const term = moment.solarTerm.term;
@@ -253,7 +253,7 @@ export function computeDayChart(moment: Moment, options: ChartOptions): DayChart
       ...(gates[seat.number] ? { gate: gates[seat.number] as Gate } : {}),
       star: stars[seat.number] as DayStar,
     })),
-    hours: dayHoursOf(moment.pillars.day),
+    hours: dayHoursOf(moment.pillars.day, options.xishenHour),
     xishen: xishenOf(moment.pillars.day.stem),
     options,
   };

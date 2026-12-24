@@ -47,6 +47,13 @@
   let asked = $state<IntervalInput>({ ...data.interval });
   // svelte-ignore state_referenced_locally
   let looking = $state<CriteriaInput>({ ...data.criteria });
+
+  /**
+   * What the chosen schools can lay, and whatever is already asked for: a
+   * criterion that left the form with a change of school would still travel.
+   */
+  const offered = (id: string, held: string | readonly string[]): boolean =>
+    layableUnder(id, asked.chosen) || (typeof held === 'string' ? held === id : held.includes(id));
   /**
    * Which hour's board is open — see `pick`.
    *
@@ -432,7 +439,7 @@
           {t('cli.column.gate')}
           <select bind:value={looking.gate}>
             <option value="">{t('form.any')}</option>
-            {#each GATE_IDS as id}
+            {#each GATE_IDS.filter((id) => offered(id, looking.gate)) as id}
               <option value={id}>{gloss('gate', id)}</option>
             {/each}
           </select>
@@ -450,7 +457,7 @@
           {t('cli.column.spirit')}
           <select bind:value={looking.spirit}>
             <option value="">{t('form.any')}</option>
-            {#each SPIRIT_IDS as id}
+            {#each SPIRIT_IDS.filter((id) => offered(id, looking.spirit)) as id}
               <option value={id}>{gloss('spirit', id)}</option>
             {/each}
           </select>
@@ -486,7 +493,7 @@
       <p class="group">{t('form.without')}</p>
       <div class="checks">
         <!-- A table's own names are offered only where the board can lay them. -->
-        {#each PATTERN_IDS.filter((id) => layableUnder(id, asked.chosen['qimen.stemPairs'])) as id}
+        {#each PATTERN_IDS.filter((id) => offered(id, looking.without)) as id}
           <label class="check">
             <input
               type="checkbox"

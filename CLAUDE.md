@@ -34,7 +34,7 @@ npm workspaces, Node ≥ 22, ESM, TypeScript. → [`docs/architecture.md`](docs/
 ```sh
 npm run build                           # first: some suites import dist
 npm test                                # every workspace; -w @shipan/core for one
-npm run typecheck
+npm run typecheck                       # rebuilds i18n: never beside a suite
 npm run cli -w @shipan/core -- qimen    # or `shipan qimen` once built
 npm run dev -w @shipan/web              # http://localhost:5173
 npm start -w @shipan/web                # http://localhost:3000, after build

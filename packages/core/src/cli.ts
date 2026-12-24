@@ -22,6 +22,7 @@ import { computeBazi, type Gender } from './bazi/index.js';
 import { computeDayChart } from './dunjia/rijia.js';
 import { computeMonthChart, computeYearChart } from './dunjia/nianjia.js';
 import {
+  ALL_GATES,
   GATES,
   PATTERN_IDS,
   SPIRIT_IDS,
@@ -1012,7 +1013,7 @@ function resolveCriteria(options: Options): ScanCriteria {
     throw new UsageError('cli.error.contradiction', { option: '--for', other: '--gate' });
   }
 
-  const gate = one<GateId>(options.gate ?? fromErrand, GATES, '--gate');
+  const gate = one<GateId>(options.gate ?? fromErrand, ALL_GATES, '--gate');
   const star = one<StarId>(options.star, STARS, '--star');
   // The full list of ten, not either dun's eight: a scan crosses terms, and
   // 白虎 is unaskable for half the charts of the year on the yang list alone.

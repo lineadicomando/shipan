@@ -74,7 +74,7 @@ change.
    row in `docs/sources.tsv`, which is the other half: the argument is what a
    reader follows, the row is what a surface reads. A row's `section` must be a
    heading that exists, and a test says so.
-6. `npm test && npm run typecheck`. If the feature added an endpoint, a tool,
+6. The checks (`docs/architecture.md` § "Running the checks"). If the feature added an endpoint, a tool,
    a section or a command, `docs.test.ts` will fail until the count stated in
    `docs/architecture.md` is corrected. That is what it is for. A board adds a
    `compute_` tool, so the MCP half fails too until the server's `instructions`

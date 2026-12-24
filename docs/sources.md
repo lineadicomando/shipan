@@ -1840,6 +1840,9 @@ under the naming of the spirits alone.
 | `monthYuan: yiqisi`, `monthTurn: jiazi` | 《月家奇門定局》 | the month's tables of 遁甲集成 第三冊, pp. 1182–1203: the three 局 stated before each 元 and laid under it, and 「康熙二十七年戊辰十一月甲子交二十八年己巳中元符頭」, p. 1187; added 2026-12-24 |
 | `dayRest: kan` | 《金函玉鏡奇門遁甲秘笈全書》, 《奇門遁甲統宗》, 《寶鏡圖》, 《日家奇門》 | the 定局's rows from 「甲子乙丑丙寅…休坎」; the 統宗's 「甲子日休門起坎一」; and both sets of tables; added 2026-12-24 |
 | `dayRest: siqi` | 《金函玉鏡奇門遁甲秘笈全書》 | 大八門逐日出行訣, 卷十八 pp. 372–373, six verses, with a second copy in 遁甲集成 第三冊 pp. 1218–1221; added 2026-12-24 |
+| `xishenHour: wuhu` | 《協紀辨方書》 | 卷七 leaves 二十一 and 二十二, 「甲己日艮方寅時」 and its reason, 「喜神者見丙也」; added 2026-12-24 |
+| `xishenHour: wushu` | nobody read; reported by 《協紀辨方書》 | 卷七 leaves 四十七 and 四十八, from the 神煞起例: 「以五鼠遁取日干遁支…得丙丁則為喜神」; added 2026-12-24 |
+| `spiritPhase: taiyinshui` | 《奇門旨歸》 | 卷一 leaf 五, 九神五行, 「太陰水」, in a list copied from the 秘笈大全's: an exception, § "The phases of the eight spirits"; added 2026-12-24 |
 | `yearYuan: yisiqi` | 《遁甲演義》, 《奇門遁甲統宗》 | 「上元六十年以陰遁一局加之，中元六十年以陰遁四局加之，下元六十年以陰遁七局加之」, on the 四庫 plate; the 統宗's 附年奇門起例 in the same order, 故宮 p. 19; added 2026-11-05 |
 | `plate: fei`, `centreLodging: dunni` | 《奇門法竅》 | the earth plate carried whole and the gates carried over the eight, stated in 卷二 and 卷五, drawn on 36 boards and tabulated over 1080 hours, every printed board lodging 「中五寄艮」 under 陽 and 「中五寄坤」 under 陰; § "《奇門法竅》: the hour board flown whole, stated, drawn and tabulated"; added 2026-11-05 |
 | `gateSeats: eight`, `spiritRing: eight` | 《奇門法竅》 | 「陽遁休死傷杜開驚生景，順飛八宮，不入中五」 and 「八神不用飛宮」, 卷二 論直使 and 論八神, on every drawing of 卷五; added 2026-11-06 |
@@ -4554,7 +4557,14 @@ the 秘笈大全 has 金 in both its places. Both give 太常 no phase: 「五�
 the one, 「五行化炁」 in the other, which is the reading the chapter's 「五行之
 化氣」 supports. **The 旨歸 is a second copy of the list and not a second
 witness**: it settles 炁 and moves no rung. Its 水 stands alone against the
-work it copies, so it is recorded here and is neither a value nor a holder.
+work it copies.
+
+**It is a value all the same, `taiyinshui`, since 2026-12-24, and an
+exception.** By the standard of this register a phase changed in a copy settles
+nothing and names no value, and the user, told so, asked for it. What the value
+asserts is what it can: that the 旨歸 prints 「太陰水」 and that the engine lays
+the list with it. It is on rung 5, it is no second reading of the doctrine, and
+no other variant of a copy follows from it.
 
 Last checked 2026-12-24.
 
@@ -5897,7 +5907,12 @@ and sixty days to each, entered at a 符頭 「前後」 the first of the four, 
 is the 奇門古本's reading and not the 統宗's leap. Four days are worked. 壬申
 under 陽四局 and 丁卯 under 陰三局 lay as printed, the second by
 `centreStem: host`; 丁酉 under 陽七局 and 陰六局, 「甲午第四日」, lay on 丁卯, the
-fourth day from 甲子, so the head is misnamed in both. **Pp. 1206–1207 and
+fourth day from 甲子, so the head is misnamed in both. **All four heads named
+are the first of an 上元**: 甲午 for 雨水 and for 霜降, 己酉 for 穀雨 and 甲子 for
+處暑, each 「前後」 its term, where the 古本's words, 「自甲己之日起」, would admit
+any 甲 or 己 day. Four of four among the twelve such days is evidence and not a
+statement, and no line says which head is taken when one stands before the term
+and one after. **Pp. 1206–1207 and
 1212–1213 are not in the file**: PDF 97 and 100 print the sheets before them a
 second time, so 陽一局 and 陰九局 were not seen. The wheel of p. 1205 states
 both.
@@ -8071,8 +8086,13 @@ bearing as a palace of the board, the hour as a mark on it.
 By it 喜神 is every hour whose stem is 丙 or 丁, two to four a day, and one
 name of a ring of five. The 協紀 reports it from the 神煞起例, says the
 《通書》 keep only the last of the five, and gives 喜神 its own entry by the
-other rule, which is the one computed. A second reading, recorded with no
-parameter.
+other rule, the default. **Both are computed since 2026-12-24, on the user's
+word**, as `xishenHour`: `wuhu` the entry's one hour, `wushu` every hour of 丙
+or 丁, reported by the 協紀 and held by nobody read, the 神煞起例 being on no
+shelf here. From 寅 on the two 遁 give an hour one stem, so the entry's hour is
+always one of the second rule's. The bearing is the entry's under both: the
+report gives the hours and no bearing. The other four names of the ring are
+not laid.
 
 **五不遇時** is the hour board's `unmetHour`, and this entry is one more text
 for its rule: 「神煞起例：五不遇時，時干尅日干也」, leaf 三十七, with a 按 that sets the
@@ -9216,7 +9236,9 @@ opens at sixteen for everybody and no degree is asked for. `qixian: du` and
 `ri` open it between eleven and twenty by the 命度 or by days. 卷三 states
 the degrees in the same work and heads them 「琴堂洞微皆同」, so the work prints
 both and does not reconcile them. The 《張果星宗》 knows the fifteen as 古之法.
-The engine declares no value for it, and whether it should is the user's word.
+**It is `qixian: ming` since 2026-12-24, on the user's word**, laid under
+either `gong`, since it reads neither a degree nor a day.
+`test/limits.test.ts` holds it to the ages of the leaves above.
 
 **A palace shared equally over its years is stated in a second work.** 卷八
 leaf 20 (djvu p. 455), glossing 「洞微限主有生意」: 「如命宮十五年，一年行二度；相貌
@@ -9800,6 +9822,7 @@ shoushi`.
 | `minggong: yuejiang` | 《星學大成》, 《三命通會》, 《張果星宗》 | 起立命 in the first and 安命度法 in the third, each with a case on the Sun's palace; the second lays the hour on the month's palace |
 | `qixian: du` | 《張果星宗》, 《御定五星精義》, 《星學大成》 | 定限度法, 起大限法 and 起大限, each counting three degrees to a year from the 命度 with ten added |
 | `qixian: ri` | 《星度指南》 | 起大限法 and the 丙戌 case, counting three days to a year from the 中氣 with ten added |
+| `qixian: ming` | 《星學大成》 | 卷七 洞微百六限起例, 「命宮十五貌宮十」, and the ages of leaves 2–6, 相貌 entered at sixteen; the work holds `du` too, in 卷三; added 2026-12-24 |
 | `gong: ci` | 《星學大成》, 《張果星宗》 | the 授時 宿度過宮 wheel, printed in both and read on the plate in both, eight cells agreeing to the 秒; each work opens the limits on it |
 
 **Reported and not held.** `luohou: ascending`: the memorials at the head of

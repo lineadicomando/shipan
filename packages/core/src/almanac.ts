@@ -338,16 +338,21 @@ export interface DayHour {
  * 遇壬癸也」, which is two hours on eight stems and four on 戊 and 癸: 「戊癸日
  * 子丑戌亥時」. 五不遇時 is `unmetHour`, the hour board's.
  *
+ * Which hours 喜神 marks is `xishenHour`: its own one, or every hour of 丙 or 丁.
+ *
  * The 子 hour is the one the day opens on, whichever way the day turns over.
  */
-export function dayHoursOf(day: Ganzhi): DayHour[] {
+export function dayHoursOf(day: Ganzhi, xishenHour: ChartOptions['xishenHour']): DayHour[] {
   const nobles = GUIREN_SEATS[day.stem.index] as readonly [number, number];
   const xishen = XISHEN[day.stem.index % 5] as { palace: number; hour: number };
   return BRANCHES.map((branch) => {
     const ganzhi = hourGanzhi(day.stem.index, branch.index);
     const marks: HourMark[] = [];
     if (nobles.includes(branch.index)) marks.push(HOUR_MARKS.guiren);
-    if (branch.index === xishen.hour) marks.push(HOUR_MARKS.xishen);
+    const joyful = xishenHour === 'wushu'
+      ? ganzhi.stem.id === 'bing' || ganzhi.stem.id === 'ding'
+      : branch.index === xishen.hour;
+    if (joyful) marks.push(HOUR_MARKS.xishen);
     if (ganzhi.stem.index >= 8) marks.push(HOUR_MARKS.jielu);
     if (unmetHour(day.stem, ganzhi)) marks.push(HOUR_MARKS.wubuyu);
     return { ganzhi, god: dayGodOf(day.branch, branch), marks };

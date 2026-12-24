@@ -4,9 +4,9 @@ import {
   DEFAULT_LIUREN_OPTIONS,
   DEFAULT_QIZHENG_OPTIONS,
   DEFAULT_TAIYI_OPTIONS,
-  GATES,
+  ALL_GATES,
   PATTERN_IDS,
-  SPIRITS_YANG,
+  SPIRIT_IDS,
   STARS,
   STEMS,
   currentMoment,
@@ -798,9 +798,10 @@ export function readCriteria(params: URLSearchParams): ScanCriteria {
     ).pillars.year;
   }
 
-  const gate = one<GateId>('gate', ids(GATES));
+  const gate = one<GateId>('gate', ids(ALL_GATES));
   const star = one<StarId>('star', ids(STARS));
-  const spirit = one<SpiritId>('spirit', ids(SPIRITS_YANG));
+  // Every name a board can carry and not one plate's eight: a scan crosses terms.
+  const spirit = one<SpiritId>('spirit', SPIRIT_IDS);
   const stem = one<StemId>('stem', ids(STEMS));
   const minStrength = one<StrengthId>('minStrength', STRENGTHS);
   const directions = many<Direction>('towards', DIRECTIONS);

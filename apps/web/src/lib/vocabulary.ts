@@ -22,6 +22,8 @@ export const GATE_IDS = [
   'simen',
   'jing1men',
   'kaimen',
+  // The ninth, of `gateSeats: nine`.
+  'zhong',
 ] as const;
 
 export const STAR_IDS = [
@@ -334,13 +336,23 @@ const STEM_PAIR_IDS: ReadonlySet<string> = new Set(
 );
 
 /**
- * Whether a configuration can occur on a board laid under a table of 十干克應:
- * one that is not a stem pair always can, one that is only where the table
- * names it.
+ * Whether a criterion can occur on a board laid under the schools a form has
+ * chosen. Offered where none can, it is a scan that finds nothing and does not
+ * say why.
+ *
+ * - A pairing of 十干克應 occurs where its table names it (`stemPairs`).
+ * - 宮迫 is named under `menpo: gongzhimen` alone.
+ * - 中, the ninth gate, and 太常, the ninth spirit, are the flying board's:
+ *   `gateSeats: nine` and `spiritRing: nine`, read under `plate: fei`.
  */
-export function layableUnder(id: string, table: string | undefined): boolean {
+export function layableUnder(id: string, chosen: Readonly<Record<string, string>>): boolean {
+  if (id === 'gongpo') return chosen['qimen.menpo'] === 'gongzhimen';
+  if (id === 'zhong' || id === 'taichang') {
+    const parameter = id === 'zhong' ? 'qimen.gateSeats' : 'qimen.spiritRing';
+    return chosen['qimen.plate'] === 'fei' && chosen[parameter] === 'nine';
+  }
   if (!STEM_PAIR_IDS.has(id)) return true;
-  const named = STEM_PAIR_TABLES[(table ?? 'shared') as StemPairTable];
+  const named = STEM_PAIR_TABLES[(chosen['qimen.stemPairs'] || 'shared') as StemPairTable];
   return named === undefined ? true : named.has(id);
 }
 

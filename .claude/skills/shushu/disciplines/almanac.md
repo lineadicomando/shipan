@@ -212,7 +212,7 @@ calendrical layer under every board" and § "The other boards").
       戊癸日巽方辰時」, the hour of 丙 by 五虎元. *Divergence:* the old 通書 also
       made 甲日丑時 a 喜神 hour, 「以丑寅皆屬艮」, corrected in 1739 (memorial,
       *web*). A second, hour-wise 喜神 — every 丙丁 hour by 五鼠遁 — is quoted from
-      the 神煞起例 inside the 截路 entry (§ 8). Not modelled.
+      the 神煞起例 inside the 截路 entry: `xishenHour: wushu`, on a 奇門 day board.
     - **截路空亡**: the 壬 and 癸 hours, by the 考原's rule 「遇壬癸也」, which on
       a 戊 or 癸 day is four (子丑戌亥) — the 協紀 quotes the 歷例's list with all
       four. **The engine marks four.** *Divergence:* the 考原 卷五's own list
@@ -526,12 +526,6 @@ Each: what · why · what would settle it · on the shelf or not.
   the list is an enumeration of», through the 協紀's quotation. In the 考原's own
   卷五 *(web)* the list beside that rule reads 「戊癸日子丑時」 — two hours, not
   four. The 協紀 kept the 歷例's four.
-- **喜神 by 五鼠遁.** The register says 喜神's 丙 is counted 「by the month's rule
-  and not from 子 by the hour's», so a day has one 喜神 hour. The 協紀's own 截路
-  按 quotes the 神煞起例 counting by 五鼠遁: 「以五䑕遁取日干遁支……得丙丁則為喜神，
-  得戊己則為五鬼，得庚辛則為金神，得壬癸則為截路空亡」 *(web)* — an hour-wise
-  喜神 (and 五鬼, 金神) on every 丙丁 hour, of which 「通書惟取截路空亡一種」. Two
-  喜神 rules inside one work; the register knows one.
 - **The 考原's title for 卷一.** A Wikisource fetch reported 「象數本要」; 黃啟書
   (from the 提要) and the register have 象數考原. Probably the fetch; check on the
   plate held ★.

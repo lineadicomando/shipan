@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { computeBazi } from '../src/bazi/index.js';
 import { computeQimenChart } from '../src/dunjia/index.js';
+import { computeMonthChart, computeYearChart } from '../src/dunjia/nianjia.js';
+import { computeDayChart } from '../src/dunjia/rijia.js';
 import { initEphemeris, resetEphemerisCache, type EphemerisContext } from '../src/ephemeris.js';
 import { liurenBoard, DEFAULT_LIUREN_OPTIONS } from '../src/liuren.js';
 import { resolveMoment, type Moment } from '../src/pillars.js';
@@ -17,7 +19,8 @@ import { computeZiwei, DEFAULT_ZIWEI_OPTIONS } from '../src/ziwei/index.js';
  * now?** That is a question about values and not about code, and no suite here
  * could answer it — each of the others asserts the thing it was written to
  * assert, and a board can change in a place nobody thought to assert. So this
- * one asserts a whole answer: six arts, two inputs apiece, the output entire.
+ * one asserts a whole answer: six arts, two inputs apiece, the output entire,
+ * and for 奇門 a board of each family besides.
  *
  * **A diff to a file under `canonical/` is the answer, printed rather than
  * judged.** It says the second term of the version moves. A run that changes
@@ -85,9 +88,14 @@ const FASCICLE: Record<string, () => Record<string, unknown>> = {
     // 大暑, which is 陰遁: the canonical moment is 驚蟄 and 陽遁, and the two
     // halves of the year lay the plates in opposite directions.
     const yin = moment('2026-08-01', '12:00');
+    // The other three families, each a board and a type of its own.
+    const family = (system: 'rijia' | 'yuejia' | 'nianjia') => ({ ...DEFAULT_OPTIONS, system });
     return {
       'the canonical moment, 陽遁': computeQimenChart(yang, yang.options),
       '2026-08-01, 陰遁': computeQimenChart(yin, yin.options),
+      'the canonical moment, 日家': computeDayChart(yang, family('rijia')),
+      'the canonical moment, 月家': computeMonthChart(yang, family('yuejia')),
+      'the canonical moment, 年家': computeYearChart(yang, family('nianjia')),
     };
   },
   liuren: () => {

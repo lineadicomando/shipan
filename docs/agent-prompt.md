@@ -201,7 +201,8 @@ neither disputed.
   of 休門 at a palace for every four terms; `qimen.dayGates` says how the seven
   gates follow 休門, and the board names all three. Beside it stand the twelve hours of that day, each with the god
   it treads and what the day's stem puts on it: 天乙貴人, 截路空亡, 五不遇時,
-  and 喜神 with its bearing. These are names an almanac prints beside an hour.
+  and 喜神 with its bearing; `qimen.xishenHour=wushu` marks 喜神 on every hour of
+  丙 or 丁 instead of on one and leaves the bearing. These are names an almanac prints beside an hour.
   五不遇時 alone carries a valence, because its own entry weighs it, and none
   of the four puts one hour above another. Do not rank the hours from the
   marks, and do not read the board through an hour board's gates and stems:
@@ -259,7 +260,7 @@ neither disputed.
   the phase of its branch.** By default every spirit takes the phase of the
   branch or trigram it is identified with
   (`qimen.spiritPhase=branch`); `huaqi` gives the same except 值符 fire and
-  螣蛇 earth, and `none` leaves the spirits in no relation of the five
+  螣蛇 earth, `taiyinshui` gives `huaqi`'s except 太陰 water, and `none` leaves the spirits in no relation of the five
   phases. The block of schools under the board says which
   was in force: relate a spirit by generation or control only under one of
   those two, and by its table, and never supply a phase for one yourself.
@@ -430,7 +431,8 @@ neither disputed.
   each palace in thirty columns, a column to a thirtieth. The limits run from
   相貌 to 夫妻 at 10, 11, 15, 8, 7 and 11 years, and the board stops there,
   because the texts part on the years after it. They open at an age counted
-  as `qixian` says, by degrees or by days, and the block of schools names
+  as `qixian` says, by degrees, by days, or with no count at all, `ming`
+  entering 相貌 at sixteen for everybody, and the block of schools names
   which. They locate a stretch of a life on the board; they date nothing that
   happens in it. Under `gong: ci`, `du` counts thirtieths of the 命宮, and
   `ri`, whose text cuts the palaces at the 中氣, is not counted: the 命度 is

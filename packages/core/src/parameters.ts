@@ -584,6 +584,34 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
     ],
     default: 'kan',
   },
+  xishenHour: {
+    board: 'qimen',
+    family: 'rijia',
+    // Which hours 喜神 marks. The day's bearing is the first rule's under both.
+    label: 'form.qimen.xishenHour',
+    values: [
+      {
+        id: 'wuhu',
+        name: { hanzi: '五虎遁', pinyin: 'wǔhǔdùn' },
+        says: 'form.qimen.xishenHour.wuhu',
+        note: 'form.qimen.xishenHour.note',
+        implemented: true,
+        // 「喜神者見丙也。假令甲己之干用五虎元起丙寅」, 卷七.
+        heldBy: ['xieji'],
+      },
+      {
+        id: 'wushu',
+        name: { hanzi: '五鼠遁', pinyin: 'wǔshǔdùn' },
+        says: 'form.qimen.xishenHour.wushu',
+        note: 'form.qimen.xishenHour.note',
+        implemented: true,
+        // 「其說載於神煞起例，以五鼠遁取日干遁支…得丙丁則為喜神」: reported by the
+        // 協紀, which computes the other.
+        reportedBy: ['xieji'],
+      },
+    ],
+    default: 'wuhu',
+  },
   yearYuan: {
     board: 'qimen',
     family: 'nianjia',
@@ -862,6 +890,17 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
         note: 'form.qimen.spiritPhase.note',
         implemented: true,
         heldBy: ['mijidaquan'],
+      },
+      // 「太陰水」, 九神五行, 《奇門旨歸》卷一 leaf 五: a copy of the list above with
+      // one phase changed. An exception to the rule that a variant of a copy is
+      // no value, on the user's word of 2026-12-24.
+      {
+        id: 'taiyinshui',
+        name: { hanzi: '太陰水', pinyin: 'tàiyīnshuǐ' },
+        says: 'form.qimen.spiritPhase.taiyinshui',
+        note: 'form.qimen.spiritPhase.note',
+        implemented: true,
+        heldBy: ['zhigui'],
       },
     ],
     // `branch` since 2026-10-25, on the user's word: the table two texts carry.
@@ -1397,6 +1436,15 @@ export const QIZHENG_PARAMETERS: ParameterSet<QizhengOptions> = {
         note: 'form.qizheng.qixian.note',
         implemented: true,
         heldBy: ['xingduzhinan'],
+      },
+      // 「命宮十五貌宮十」, 洞微百六限起例, 卷七, whose ages enter 相貌 at sixteen.
+      {
+        id: 'ming',
+        name: { hanzi: '命宮', pinyin: 'mìnggōng' },
+        says: 'form.qizheng.qixian.ming',
+        note: 'form.qizheng.qixian.note',
+        implemented: true,
+        heldBy: ['xingxuedacheng'],
       },
     ],
     default: 'du',

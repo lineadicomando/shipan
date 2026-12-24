@@ -7,7 +7,7 @@ blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
 ## Left open by the readings
 
 Each reading's errands, newest first; older ones are in the roadmaps under
-`docs/history/`. What the year and month boards left is `TODO.md`, item 3.
+`docs/history/`.
 
 - **Phase 103**, the shelf's last two lines. Where a 日家 count running at a
   solstice ends, finished at its 癸亥 or dropped on the solstice day as
@@ -71,9 +71,14 @@ the one work here printing an element by a day star, prints its gate's:
 
 ## Catalog strings owed a look by the user
 
-Read by nobody but their writer, both catalogs, none blocking. Phase 107
-(2026-12-24): `form.qimen.dayRest`, `form.qimen.monthTurn` and
-`form.qimen.monthYuan.yiqisi` with their values and notes,
-`form.qimen.dayDun.note`, `label.shensha.linri`. Those of phases 102 and 104
-are in `docs/history/roadmap-2026-12-24-phase107.md`, the older ones and the
-glosses in the roadmaps before it.
+Read by nobody but their writer, in both catalogs, none blocking, each with its
+values and note:
+
+- 0.56.0: `form.qimen.xishenHour`, `form.qizheng.qixian.ming`,
+  `form.qimen.spiritPhase.taiyinshui`;
+- 0.55.0: `form.qimen.dayRest`, `form.qimen.monthTurn`,
+  `form.qimen.monthYuan.yiqisi`, `form.qimen.dayDun.note`,
+  `label.shensha.linri`.
+
+Earlier ones are in the roadmaps under `docs/history/`, those of phases 102 and
+104 in `docs/history/roadmap-2026-12-24-phase107.md`.

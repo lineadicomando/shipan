@@ -1,11 +1,11 @@
 # What is not built yet
 
-What a session needs to resume, and nothing more. What holds is
-[`docs/`](docs/README.md); the open questions are [`docs/open.md`](docs/open.md),
+What a session needs to resume, and nothing more. The open questions are
+[`docs/open.md`](docs/open.md), with
 [`docs/open-recorded.md`](docs/open-recorded.md) and
-[`docs/open-errands.md`](docs/open-errands.md). Each cut of this file is
-archived whole in [`docs/history/`](docs/history/README.md), never normative,
-the last in `docs/history/roadmap-2026-12-24-phase107.md`.
+[`docs/open-errands.md`](docs/open-errands.md). Each cut of these four is
+archived whole in `docs/history/`, the last in
+`docs/history/roadmap-2026-12-24-phase108.md`.
 
 ## Resuming cold
 
@@ -14,53 +14,43 @@ otherwise. Read a section of a file, not the file.
 
 - **A build**: the `new-feature` skill; surface work starts from
   `docs/architecture.md` § "A board the page can point into". Put a new
-  parameter's or a lens's shape to the user first.
+  parameter's or a lens's shape to the user first, with every fact that bears
+  on it, a rule it breaks included.
 - **A reading**: the file's row in `texts/README.md` (grep the filename), the
   work's section in `docs/sources.md` (grep its title), `docs/scans.md`, and
   the `shushu` skill's `common/development.md`.
-- **Version and release**: `docs/architecture.md` § "Which term moves" and §
-  "Releasing". Tag, push and deploy only on the user's word.
-- **Do not open** `docs/sources.tsv` (grep a row, edit in place),
-  `docs/history/`, `texts/rules/`, `texts/crosswalk.tsv`, `texts/manifest.json`.
-- **Checks**: `npm ci` if there is no `node_modules`; `npm run build` first
-  (the MCP and web suites and the shelf's scripts import `dist`); then
-  `npm test`, `npm run typecheck` and `node texts/todo-check.mjs`, which holds
-  every backticked name here and in the three open-question files to the
-  code. Before ending, sweep `docs/sources.md`, `texts/README.md`, the
-  open-question files and this file for sentences the session outlived.
+- **Checks, version, release**: `docs/architecture.md` § "Running the checks",
+  § "Which term moves" and § "Releasing". Tag, push and deploy only on the
+  user's word.
+- **Do not open** `docs/sources.md` or `texts/README.md` whole,
+  `docs/sources.tsv` (grep a row, edit in place), `docs/history/`,
+  `texts/rules/`, `texts/crosswalk.tsv`, `texts/manifest.json`.
+- **Before ending**, sweep the register, the shelf's README, the art's file in
+  the `shushu` skill, the open-question files and this one for sentences the
+  session outlived.
 
 ## Where it stands, 2026-12-24
 
-**0.55.0** (phase 107), committed and pushed, **not tagged and not deployed**:
-the last tag is `v0.54.1` and https://shipan.it reads an earlier number. Build,
-typecheck and every suite pass. The day's readings are written up in
-`docs/sources.md`; none is owed.
+**0.56.0** (phase 108) is on `main` and is what https://shipan.it reads. It is
+**not tagged**: the last tag is `v0.55.0`. Every check passes. No reading is
+owed a write-up.
 
 ## What to do next, in the user's order
 
-1. **Tag and deploy 0.55.0**, on the user's word.
-2. **Five decisions the readings raised**, put off by the user to this session:
-   `docs/open.md` § "Held on the user's word" has each with what was proposed.
-   Put them again before building any.
-3. **A canonical board of a year and of a month** in
-   `packages/core/test/canonical/`: the fascicle holds the hour board only. The
-   month laid flown, by 《奇門法竅》's 論月奇法, only if `plate` is ever offered
-   on a board on a pillar.
-4. **The scan form's silent criteria**: `docs/open.md` § "Surfaces and code",
-   first line.
-5. **The shelf** names no section today: `docs/open.md` § "The shelf", and
+1. **Tag `v0.56.0`** on the commit that carries phase 108, on the user's word.
+2. **Two 奇門 boards the user asked for**, the day's with a plate of stems and
+   the month's gate of three months. Each waits on one answer about its shape:
+   `docs/open.md` § "Two boards waiting on an answer". Ask, then build.
+3. **The shelf** names no section today: `docs/open.md` § "The shelf", then
    `docs/open-errands.md` § "Left open by the readings".
-6. **Two leads**, neither file held: `docs/open.md` § "Leads from the
-   `shushu` skill".
-7. **The review of 2026-10-23**: `docs/open-errands.md` § "The review of
-   2026-10-23"; several lines are a missing row in `docs/sources.tsv`.
-8. **The lens elsewhere**: `docs/open-errands.md` § "The lens elsewhere";
-   八字 last, and only if the user wants it.
+4. **Two leads**, neither file held: `docs/open.md` § "The shelf".
+5. **The review of 2026-10-23**: `docs/open-errands.md`; several lines are a
+   missing row in `docs/sources.tsv`.
+6. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
+   user wants it.
 
-## Held on the user's word
-
-What is held open and what is answered once are `docs/open.md` § "Held on the
-user's word": read it before proposing a value, a default or a refusal.
+Before proposing a value, a default or a refusal, read `docs/open.md` § "Held
+on the user's word".
 
 ## 1. Parameters that are declared and refused
 

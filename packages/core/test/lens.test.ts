@@ -284,9 +284,23 @@ describe('the phases of the eight spirits, by `spiritPhase`', () => {
     }
   });
 
+  it('parts from `huaqi` under `taiyinshui` at 太陰, and nowhere else', () => {
+    // 「太陰水」, 九神五行, 《奇門旨歸》卷一 leaf 五.
+    for (const [date, time] of [['2024-03-15', '10:00'], ['2024-09-15', '10:00']] as const) {
+      const huaqi = spirits(castWith('huaqi', date, time));
+      const water = spirits(castWith('taiyinshui', date, time));
+      expect(water).toHaveLength(8);
+      for (const thing of water) {
+        const other = huaqi.find((one) => one.id === thing.id) as (typeof huaqi)[number];
+        if (thing.id === 'taiyin') expect([other.element, thing.element]).toEqual(['jin', 'shui']);
+        else expect(thing.element).toBe(other.element);
+      }
+    }
+  });
+
   it('moves nothing on the board', () => {
     const plain = castWith('none', '2024-06-15', '14:00');
-    for (const value of ['branch', 'huaqi'] as const) {
+    for (const value of ['branch', 'huaqi', 'taiyinshui'] as const) {
       expect(castWith(value, '2024-06-15', '14:00').palaces).toEqual(plain.palaces);
     }
   });

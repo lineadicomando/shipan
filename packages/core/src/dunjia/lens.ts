@@ -1,6 +1,6 @@
 import { STEMS, type StemId } from '../ganzhi.js';
 import { lensNames, phaseTable, type Lens, type LensLink, type LensName, type LensThing } from '../lens.js';
-import type { Element } from '../types.js';
+import type { ChartOptions, Element } from '../types.js';
 import type { QimenChart } from './index.js';
 import type { DayChart } from './rijia.js';
 import type { MonthChart, YearChart } from './nianjia.js';
@@ -54,12 +54,13 @@ const LENS_LAYERS_WITH_SPIRITS: readonly QimenLayer[] = ['heaven', 'earth', 'pal
  *
  * `branch` is the 奇門秘訣's, each spirit taking the phase of the branch or
  * trigram it is identified with, 勾陳 and 朱雀 from its edition's note;
- * `huaqi` is the 秘笈大全's 九神主論章, which parts from it at 值符 and 螣蛇.
+ * `huaqi` is the 秘笈大全's 九神主論章, which parts from it at 值符 and 螣蛇;
+ * `taiyinshui` is the 旨歸's copy of that work's list, 太陰 water in it.
  */
 // 太常, the ninth spirit of `spiritRing: nine`, has no phase of its own: the
 // 秘笈大全 gives it 「五行之化氣」, the phase of what it meets, and the 奇門秘訣
 // does not name it. A lens that phases the spirits leaves it out rather than give it one.
-export const SPIRIT_PHASES: Record<'branch' | 'huaqi', Record<Exclude<SpiritId, 'taichang'>, Element>> = {
+export const SPIRIT_PHASES: Record<Exclude<ChartOptions['spiritPhase'], 'none'>, Record<Exclude<SpiritId, 'taichang'>, Element>> = {
   branch: {
     zhifu: 'tu',
     tengshe: 'huo',
@@ -76,6 +77,18 @@ export const SPIRIT_PHASES: Record<'branch' | 'huaqi', Record<Exclude<SpiritId, 
     zhifu: 'huo',
     tengshe: 'tu',
     taiyin: 'jin',
+    liuhe: 'mu',
+    gouchen: 'tu',
+    baihu: 'jin',
+    zhuque: 'huo',
+    xuanwu: 'shui',
+    jiudi: 'tu',
+    jiutian: 'jin',
+  },
+  taiyinshui: {
+    zhifu: 'huo',
+    tengshe: 'tu',
+    taiyin: 'shui',
     liuhe: 'mu',
     gouchen: 'tu',
     baihu: 'jin',

@@ -359,6 +359,14 @@ describe('the board of a day', () => {
     }
   });
 
+  it('moves the marks of the hours and nothing else under xishenHour: wushu', () => {
+    const one = lay('2024-08-28', '12:00');
+    const all = lay('2024-08-28', '12:00', { xishenHour: 'wushu' });
+    expect(all.xishen).toEqual(one.xishen);
+    expect(all.palaces).toEqual(one.palaces);
+    expect(all.hours).not.toEqual(one.hours);
+  });
+
   it('moves the gates alone under dayRest: siqi', () => {
     // 2024-08-28 is a 甲子 under 處暑: 「甲戊壬子居震」.
     const kan = lay('2024-08-28', '12:00');
@@ -415,7 +423,7 @@ const HOUR_ROWS = readFileSync(new URL('./rijia/hours.tsv', import.meta.url), 'u
 
 /** What the table flags, which leaves 喜神 to its own column. */
 const laidHours = (day: number) =>
-  dayHoursOf(ganzhiOf(day)).map((hour) => ({
+  dayHoursOf(ganzhiOf(day), 'wuhu').map((hour) => ({
     god: hour.god.hanzi,
     marks: hour.marks.map((mark) => mark.id).filter((id) => id !== 'xishen').sort(),
   }));
@@ -479,8 +487,8 @@ describe('the twelve hours of a day', () => {
     }
   });
 
-  const hoursWith = (stem: string, mark: string): string =>
-    dayHoursOf(ganzhiOf(STEMS.findIndex((s) => s.hanzi === stem)))
+  const hoursWith = (stem: string, mark: string, rule: 'wuhu' | 'wushu' = 'wuhu'): string =>
+    dayHoursOf(ganzhiOf(STEMS.findIndex((s) => s.hanzi === stem)), rule)
       .filter((hour) => hour.marks.some((m) => m.id === mark))
       .map((hour) => hour.ganzhi.branch.hanzi)
       .join('');
@@ -519,8 +527,22 @@ describe('the twelve hours of a day', () => {
     });
   });
 
+  it('marks 喜神 on every hour of 丙 or 丁 under xishenHour: wushu', () => {
+    // 「以五鼠遁取日干遁支…得丙丁則為喜神」, worked by hand from each day's 子 hour.
+    const stated: Record<string, string> = {
+      甲: '寅卯', 己: '寅卯', 乙: '子丑戌亥', 庚: '子丑戌亥', 丙: '申酉', 辛: '申酉',
+      丁: '午未', 壬: '午未', 戊: '辰巳', 癸: '辰巳',
+    };
+    for (const [stem, hours] of Object.entries(stated)) {
+      expect(hoursWith(stem, 'xishen', 'wushu'), stem).toBe(hours);
+      for (const mark of ['guiren', 'jielu', 'wubuyu']) {
+        expect(hoursWith(stem, mark, 'wushu'), stem).toBe(hoursWith(stem, mark));
+      }
+    }
+  });
+
   it('carries the hours on the board of the day', () => {
-    const hours = dayHoursOf(ganzhiOf(0));
+    const hours = dayHoursOf(ganzhiOf(0), 'wuhu');
     expect(hours.map((hour) => hour.ganzhi.hanzi).slice(0, 3)).toEqual(['甲子', '乙丑', '丙寅']);
     expect(hours[6]?.marks.map((mark) => mark.id)).toEqual(['wubuyu']);
   });

@@ -1,6 +1,6 @@
 import {
   CHART_PARAMETERS,
-  GATES,
+  ALL_GATES,
   PALACES as ENGINE_PALACES,
   PATTERN_IDS,
   PURPOSES as ENGINE_PURPOSES,
@@ -18,6 +18,7 @@ import type { ChartOptions } from '@shipan/core';
 import {
   DIRECTIONS,
   GATE_IDS,
+  layableUnder,
   PALACES,
   PALACE_OF,
   PATTERN_IDS as FORM_PATTERN_IDS,
@@ -42,7 +43,7 @@ describe('the identifiers a form offers', () => {
   const ids = (entries: readonly { id: string }[]): string[] => entries.map((entry) => entry.id);
 
   it('are the gates the engine knows, in its order', () => {
-    expect([...GATE_IDS]).toEqual(ids(GATES));
+    expect([...GATE_IDS]).toEqual(ids(ALL_GATES));
   });
 
   it('are the stars the engine knows', () => {
@@ -70,6 +71,18 @@ describe('the identifiers a form offers', () => {
     for (const table of ['shared', 'jinhan', 'xianji'] as const) {
       expect([...STEM_PAIR_TABLES[table]].sort(), table).toEqual([...stemPairIds(table)].sort());
     }
+  });
+
+  it('offer a name only one school lays under that school alone', () => {
+    expect(layableUnder('gongpo', {})).toBe(false);
+    expect(layableUnder('gongpo', { 'qimen.menpo': 'gongzhimen' })).toBe(true);
+    for (const [id, parameter] of [['zhong', 'qimen.gateSeats'], ['taichang', 'qimen.spiritRing']] as const) {
+      expect(layableUnder(id, {}), id).toBe(false);
+      expect(layableUnder(id, { [parameter]: 'nine' }), id).toBe(false);
+      expect(layableUnder(id, { 'qimen.plate': 'fei', [parameter]: 'nine' }), id).toBe(true);
+    }
+    expect(layableUnder('kaimen', {})).toBe(true);
+    expect(layableUnder('dage', { 'qimen.stemPairs': 'xianji' })).toBe(STEM_PAIR_TABLES.xianji.has('dage'));
   });
 
   it('pair each purpose with the gate the engine gives it', () => {

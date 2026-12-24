@@ -196,3 +196,23 @@ describe('the 量天尺 under gong: ci', () => {
     expect(board.houses.every((seat) => seat.limit === null)).toBe(true);
   });
 });
+
+// 《星學大成》卷七, leaves 1–6: 「命宮十五貌宮十，福德妻宮十一詳，官祿十五最高位，
+// 遷移止有八年粮，疾厄七兮」, and the walk of the palaces that gives the ages.
+describe('the 命宮 held whole, qixian: ming', () => {
+  it('enters every palace at the age the 洞微百六限 gives, whoever is born and under either cut', () => {
+    const stated = { xiangmao: 16, fude: 26, guanlu: 37, qianyi: 52, jie: 60, fuqi: 67 };
+    for (const gong of ['zhongqi', 'ci'] as const) {
+      for (const date of ['2025-12-24', '2026-01-18', '2026-08-15']) {
+        const board = laid(at(date, '12:00'), '午', { gong, qixian: 'ming' });
+        expect(board.limitStart).toBe(15);
+        for (const [house, age] of Object.entries(stated)) {
+          // An age counts the year of the birth as one, a limit the years lived.
+          expect(board.houses.find((seat) => seat.house.id === house)?.limit?.from, house).toBe(age - 1);
+        }
+        // 奴僕 is entered at seventy-eight, which is where 夫妻 closes.
+        expect(board.houses.find((seat) => seat.house.id === 'fuqi')?.limit?.to).toBe(77);
+      }
+    }
+  });
+});

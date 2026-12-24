@@ -259,10 +259,10 @@ export const qimenSchema = {
       'Where the first of the eight spirits, the zhifu spirit, is seated; the other seven follow it round in the order spirits names. Default tianpan: where the chief stands on the heaven plate, at every hour, as the hour tables of the Yuding Qimen Daquan lay it. yinshi does the same at an hour whose stem is jia to wu, and at an hour whose stem is ji, geng, xin, ren or gui seats it where the chief stands on the earth plate, and does so too whenever the chief falls on the central palace: the commentary on the Yanbo Diaosou Ge in the Qimen Mijue, juan 47 of the Daquan. Where the two places differ every spirit stands in another palace. Both values are computed and the chart says which it stands on.',
     ),
   spirit_phase: z
-    .enum(['none', 'branch', 'huaqi'])
+    .enum(['none', 'branch', 'huaqi', 'taiyinshui'])
     .optional()
     .describe(
-      'Whether the eight spirits have a phase of the five, and which. It moves nothing on the board — no seat, no name — and only says whether a spirit can be related to the rest by generation and control. none: the spirits stand in no relation, as Yao Xuesheng\'s Qimen Dunjia Xiandai Yingyong Jishu teaches, giving each a phase and refusing it any part in generation and control. Default branch: each spirit takes the phase of the branch or trigram it is identified with, as the Qimen Mijue in juan 47 of the Yuding Qimen Daquan lists them: zhifu earth, tengshe fire, taiyin metal, liuhe wood, baihu metal, xuanwu water, jiudi earth, jiutian metal, gouchen earth, zhuque fire. huaqi is the Qimen Dunjia Miji Daquan\'s, juan 6, which agrees on eight and makes zhifu fire and tengshe earth. The chart says which it stands on.',
+      'Whether the eight spirits have a phase of the five, and which. It moves nothing on the board — no seat, no name — and only says whether a spirit can be related to the rest by generation and control. none: the spirits stand in no relation, as Yao Xuesheng\'s Qimen Dunjia Xiandai Yingyong Jishu teaches, giving each a phase and refusing it any part in generation and control. Default branch: each spirit takes the phase of the branch or trigram it is identified with, as the Qimen Mijue in juan 47 of the Yuding Qimen Daquan lists them: zhifu earth, tengshe fire, taiyin metal, liuhe wood, baihu metal, xuanwu water, jiudi earth, jiutian metal, gouchen earth, zhuque fire. huaqi is the Qimen Dunjia Miji Daquan\'s, juan 6, which agrees on eight and makes zhifu fire and tengshe earth. taiyinshui is huaqi with taiyin as water instead of metal: the copy of that work\'s list in the Qimen Zhigui prints it so, and no other text read does. The chart says which it stands on.',
     ),
   plate: z
     .enum(['zhuan', 'fei', 'xingfei'])
@@ -305,6 +305,12 @@ export const qimenSchema = {
     .optional()
     .describe(
       'Under system rijia only: the palace the count of xiumen opens from on a jiazi day. Default kan: palace 1, all year under day_gates fei; under zhuan and shun the yin half opens it at palace 9 and runs back, unless day_dun is yang. siqi: a palace for every four solar terms, 1, 7 and 4 from the winter solstice and 9, 3 and 6 from the summer solstice, counted forward all year, as the six travel verses of the Jinhan Yujing Qimen Dunjia Miji Quanshu give it. The verses place xiumen alone, so the seven other gates follow it as day_gates says; the stars do not move with this.',
+    ),
+  xishen_hour: z
+    .enum(['wuhu', 'wushu'])
+    .optional()
+    .describe(
+      'Which of the twelve hours of a day board are marked with 喜神, the spirit of joy; the palace it stands in for the day is the same under both. Default wuhu: one hour a day, the bing hour counted from yin by the rule of the months, as the entry for 喜神 in juan 7 of the Xieji Bianfang Shu gives it. wushu: every hour whose own stem is bing or ding, two to four a day, the rule of the Shensha Qili as the same juan reports it. Read under system rijia alone. The chart says which it stands on.',
     ),
   year_yuan: z
     .enum(['yisiqi', 'yiqisi'])
@@ -406,7 +412,7 @@ interface RawInput {
   leap?: 'solstice' | 'runyue' | undefined;
   spirits?: 'dun' | 'fixed' | 'baihu' | 'huwu' | undefined;
   spirit_seat?: 'tianpan' | 'yinshi' | undefined;
-  spirit_phase?: 'none' | 'branch' | 'huaqi' | undefined;
+  spirit_phase?: 'none' | 'branch' | 'huaqi' | 'taiyinshui' | undefined;
   plate?: 'zhuan' | 'fei' | 'xingfei' | undefined;
   gate_seats?: 'eight' | 'nine' | undefined;
   spirit_ring?: 'eight' | 'nine' | undefined;
@@ -414,6 +420,7 @@ interface RawInput {
   day_gates?: 'fei' | 'zhuan' | 'shun' | undefined;
   day_dun?: 'solstice' | 'yang' | undefined;
   day_rest?: 'kan' | 'siqi' | undefined;
+  xishen_hour?: 'wuhu' | 'wushu' | undefined;
   year_yuan?: 'yisiqi' | 'yiqisi' | undefined;
   month_yuan?: 'ziwu' | 'yinshen' | 'yiqisi' | undefined;
   month_turn?: 'nianzhu' | 'jiazi' | undefined;
@@ -476,6 +483,7 @@ export function resolveInput(raw: RawInput, context: ToolContext): ResolvedInput
       dayGates: raw.day_gates,
       dayDun: raw.day_dun,
       dayRest: raw.day_rest,
+      xishenHour: raw.xishen_hour,
       yearYuan: raw.year_yuan,
       monthYuan: raw.month_yuan,
       monthTurn: raw.month_turn,
@@ -509,6 +517,7 @@ export function resolveInput(raw: RawInput, context: ToolContext): ResolvedInput
   if (raw.day_gates) options.dayGates = raw.day_gates;
   if (raw.day_dun) options.dayDun = raw.day_dun;
   if (raw.day_rest) options.dayRest = raw.day_rest;
+  if (raw.xishen_hour) options.xishenHour = raw.xishen_hour;
   if (raw.year_yuan) options.yearYuan = raw.year_yuan;
   if (raw.month_yuan) options.monthYuan = raw.month_yuan;
   if (raw.month_turn) options.monthTurn = raw.month_turn;

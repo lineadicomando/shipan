@@ -151,8 +151,12 @@ export interface QizhengOptions {
    * cuts the palaces at the 中氣, where a palace and the days since its 中氣
    * are one span, and under the 次 they part by some fifteen degrees with no
    * text saying which the count follows.
+   *
+   * `ming` counts nothing. The 命宮 holds its fifteen years whole, so the 相貌宮
+   * is entered at sixteen by everybody, under either `gong`: 《星學大成》卷七
+   * 洞微百六限起例, 「命宮十五貌宮十」, whose walk of the palaces gives the ages.
    */
-  qixian: 'du' | 'ri';
+  qixian: 'du' | 'ri' | 'ming';
 }
 
 export const DEFAULT_QIZHENG_OPTIONS: QizhengOptions = Object.freeze({
@@ -366,6 +370,9 @@ export interface HouseSeat {
   limit: { from: number; to: number } | null;
 }
 
+/** The years the 命宮 holds whole, under `qixian: ming`: 「命宮十五」. */
+const MING_YEARS = 15;
+
 /** The years each 大限 holds, from 相貌, where the witnesses agree. */
 export const LIMIT_YEARS: readonly { house: HouseId; years: number }[] = [
   { house: 'xiangmao', years: 10 },
@@ -467,7 +474,7 @@ export interface QizhengBoard {
   mingdu: Standing;
   /**
    * The age the first 大限 opens at, counted as `qixian` says. A whole year
-   * under `du`, a fraction under `ri`. Null under `gong: ci` with `qixian: ri`,
+   * under `du` and `ming`, a fraction under `ri`. Null under `gong: ci` with `qixian: ri`,
    * which no text counts across the 次.
    */
   limitStart: number | null;
@@ -729,7 +736,9 @@ export function qizhengBoard(
     entries,
   );
   let limitStart: number | null = null;
-  if (options.qixian === 'du') {
+  if (options.qixian === 'ming') {
+    limitStart = MING_YEARS;
+  } else if (options.qixian === 'du') {
     limitStart = 10 + Math.max(1, Math.ceil(row / 3));
   } else if (options.gong === 'zhongqi') {
     const zhongqi = sunCrossing(sun.longitude - sun.palaceDegree, julianDay - 33, context);
