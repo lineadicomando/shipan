@@ -1669,11 +1669,11 @@ export const en = {
     'The twelve stages follow the day master from birth to decline and back to birth, one stage to each branch. A yang day master is always counted forward, so its chart is the same under both choices. The choices differ when the day master is yin: 乙 yǐ, yin wood, is at birth in 午 wǔ under the first choice and in 亥 hài under the second.',
   'form.ziwei.sihua': 'The four transformations follow',
   'form.ziwei.sihua.quanshu': '《紫微斗數全書》 zǐwēidǒushùquánshū, which gives 壬 rén its 科 kē to 天府 tiānfǔ',
-  'form.ziwei.sihua.zuofu': 'the reading two modern schools teach, which moves that 科 kē to 左輔 zuǒfǔ',
+  'form.ziwei.sihua.zuofu': 'the reading some modern schools teach, which moves that 科 kē to 左輔 zuǒfǔ',
   'form.ziwei.sihua.tianxiang':
     'the reading of the 占驗派 zhānyànpài, which moves the 忌 jì of 庚 gēng from 天同 tiāntóng to 天相 tiānxiàng',
   'form.ziwei.sihua.note':
-    'Each of the other two readings is the book’s table with one cell moved. A 中州派 zhōngzhōupài manual prints 壬 rén’s 科 kē on 左輔 zuǒfǔ, and a 北派 běipài manual draws it so twice in worked examples. The 占驗派 zhānyànpài reads 庚 gēng’s 忌 jì on 天相 tiānxiàng in a worked verdict. Both stand against a reading that the two editions of the 《全書》 quánshū carry, and the cell a reading moves is marked on the board under every one of the three.',
+    'Each of the other two readings is the book’s table with one cell moved. A 中州派 zhōngzhōupài manual prints 壬 rén’s 科 kē on 左輔 zuǒfǔ, a manual of 李子陽 Lǐ Zǐyáng prints it there too, and a 北派 běipài manual draws it so twice in worked examples. The 占驗派 zhānyànpài reads 庚 gēng’s 忌 jì on 天相 tiānxiàng in a worked verdict. Both stand against a reading that the two editions of the 《全書》 quánshū carry, and the cell a reading moves is marked on the board under every one of the three.',
   'form.taiyi.geHost': 'The condition 格 gé, a body in the palace facing 太乙 tàiyǐ, is marked',
   'form.taiyi.geHost.ke':
     'for the guest’s eye, great general and adjutant alone, as 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng has it',
@@ -2860,7 +2860,7 @@ export const en = {
     'The 四化 (化祿, 化權, 化科, 化忌) are worked by the stem of the birth year on four of the stars already seated. This board uses the table 《全書》 prints, which parts from later ones at 戊, 庚 and 壬; if you know another table, this is not it, and the divergence is the book’s rather than an error. 化忌 is not a curse and 化祿 is not a reward.',
   // The one-board rule, sharpened for the board it overlaps most.
   'prompt.ziwei.sihua.zuofu':
-    'The 四化 (化祿, 化權, 化科, 化忌) are worked by the stem of the birth year on four of the stars already seated. This board uses the table 《全書》 prints with one cell moved, as two modern schools teach it: 壬’s 化科 falls on 左輔 and not on 天府. If you know another table, this is not it, and the divergence is a school’s rather than an error. 化忌 is not a curse and 化祿 is not a reward.',
+    'The 四化 (化祿, 化權, 化科, 化忌) are worked by the stem of the birth year on four of the stars already seated. This board uses the table 《全書》 prints with one cell moved, as some modern schools teach it: 壬’s 化科 falls on 左輔 and not on 天府. If you know another table, this is not it, and the divergence is a school’s rather than an error. 化忌 is not a curse and 化祿 is not a reward.',
   'prompt.ziwei.sihua.tianxiang':
     'The 四化 (化祿, 化權, 化科, 化忌) are worked by the stem of the birth year on four of the stars already seated. This board uses the table 《全書》 prints with one cell moved, as the 占驗派 reads it: 庚’s 化忌 falls on 天相 and not on 天同. If you know another table, this is not it, and the divergence is a school’s rather than an error. 化忌 is not a curse and 化祿 is not a reward.',
   'prompt.ziwei.substrate':

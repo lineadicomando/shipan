@@ -155,6 +155,7 @@ phase.
 | 120 | [the day's half, and a third order](120-the-days-half-and-a-third-order.md) | done — `taiyi.dayTable`, `solstice` and `yang`; `shehai: depthDay` on 《大六壬心鏡》; 《壬學瑣記》 a holder of `yuejiang: zhongqi`; 0.60.0 |
 | 121 | [the two sections](121-the-two-sections.md) | done — the hours of 《太乙遁局》 found to be the 《統宗》's; the 楊公忌 a count of its own; the seven 元 of the 協紀 pin the lodge of the day; nothing built |
 | 122 | [what the review had left](122-what-the-review-had-left.md) | done — the 大運 under `yearBoundary: dongzhi` follow the turned pillar by the holder's own rule; the 入墓 row split by cell; the five phases of 紫微 to rung 4; three attributions put to the user; nothing built |
+| 123 | [three attributions](123-three-attributions.md) | done — 0.60.1: 《三命通會》 leaves `minggong: yuejiang`; 李子陽 joins `sihua: zuofu` and 《命理新論》 `luckGranularity: shichen`; no board moved |
 
 ## The rest of the record
 

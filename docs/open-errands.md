@@ -19,19 +19,10 @@ blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
   one recension, `taiyitongzong` in `packages/core/src/witnesses.ts` and the
   catalogs carrying the second title and the file on the shelf the first.
 
-## The review of 2026-10-23
+## The direction of the 大運 under 春節
 
-Read and measured 2026-12-24 (phase 122). What is left is three attributions,
-which alter what a surface prints and so want the user's word:
-
-- `minggong: yuejiang` names 《三命通會》 as a holder, and its chapter counts from
-  the month's palace and not the Sun's (`docs/sources.md`, 論坐命宮). Proposed:
-  drop it.
-- `sihua: zuofu` gains 李子陽, whose table is that value whole.
-- `luckGranularity: shichen` gains 《命理新論》, whose four births it gives.
-
-Open beside them: the direction of the 大運 under `yearBoundary: chunjie`, which
-no witness states.
+`yearBoundary: chunjie` turns it with the year pillar, and no witness states it
+(the review of 2026-10-23, otherwise closed: phases 122 and 123).
 
 ## The lens elsewhere
 

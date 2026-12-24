@@ -600,7 +600,7 @@ export function registerComputeZiwei(server: McpServer, context: ToolContext): v
           .enum(['quanshu', 'zuofu', 'tianxiang'])
           .optional()
           .describe(
-            'Which table of the four transformations. Default quanshu, the Ziwei Doushu Quanshu\'s own, which gives ren its ke to tianfu. zuofu is that table with the one cell moved to zuofu, as two modern schools teach it — tianxiang is the book\'s table with geng\'s ji moved from tiantong to tianxiang, as the Zhanyan school reads it. Each moves one cell and everything else on the table is the book\'s.',
+            'Which table of the four transformations. Default quanshu, the Ziwei Doushu Quanshu\'s own, which gives ren its ke to tianfu. zuofu is that table with the one cell moved to zuofu, as some modern schools teach it — tianxiang is the book\'s table with geng\'s ji moved from tiantong to tianxiang, as the Zhanyan school reads it. Each moves one cell and everything else on the table is the book\'s.',
           ),
         huoling: z
           .enum(['fixed', 'hour'])

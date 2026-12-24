@@ -609,7 +609,8 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
   Both were read in shelf typesettings only. The comment may be mislabelling
   李雨田's 1947 圖 as the 司令 table. If so, the table is a modern convention
   with one modern witness.
-- **`luckGranularity: shichen`** is attributed to 《三命通會》 卷二. The same
+- **`luckGranularity: shichen`** is attributed to 《三命通會》 卷二 and to
+  《命理新論》 第十三章. The first's
   chapter also states **「蓋大運重地支」 / 「在支則棄天干之物」**. That is a
   reading doctrine the prompt does not carry, and it contradicts the five-plus-
   five teaching the corpus's BZ-04 records from 中国古代算命术. Not a rung

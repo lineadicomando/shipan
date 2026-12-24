@@ -8,8 +8,8 @@ What a session needs to resume, and nothing more. The open questions are
 
 ## Resuming cold
 
-**Nothing is in progress** and no reading is owed a write-up. Three attributions
-and two old lists of strings await the user (`docs/open-errands.md`). Start at item 1 below unless
+**Nothing is in progress** no reading is owed a write-up, and no string awaits
+the user but two old lists (`docs/open-errands.md`). Start at item 1 below unless
 the user says otherwise. Read a section of a file, not the file.
 
 - **A build**: the `new-feature` skill; surface work starts from
@@ -35,13 +35,11 @@ the user says otherwise. Read a section of a file, not the file.
 ## Where it stands, 2026-12-24
 
 **0.60.0** (phase 120) is tagged `v0.60.0` and is what https://shipan.it reads.
-`main` is ahead of the tag by documentation and tests.
+`main` is at **0.60.1** (phase 123), untagged.
 
 ## What to do next, in the user's order
 
-1. **Three attributions the review found**, on the user's word:
-   `docs/open-errands.md`.
-2. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
+1. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
    user wants it.
 
 ## 1. Parameters that are declared and refused

@@ -127,6 +127,7 @@ const READINGS: Readonly<Record<string, string>> = {
   // out of it — and a school named in prose is exactly what this list is for.
   中州派: 'zhōngzhōupài',
   北派: 'běipài',
+  李子陽: 'Lǐ Zǐyáng',
   // The line that moves 庚's 忌, named where the third value of `sihua` is
   // argued, and the transformation it moves.
   占驗派: 'zhānyànpài',

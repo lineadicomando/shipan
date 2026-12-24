@@ -176,7 +176,7 @@ years and twenty days; 乙亥 七月十七卯時, a woman, to eight years, two m
 twenty days; 癸丑 九月廿四亥時, a man, to four years, ten months and twenty days;
 甲子 五月十一午時, a woman, to two years and twenty days. The engine gives the
 four under `luckGranularity: shichen`, pillars, direction and first decades
-included. An hour over is ten days and nothing is rounded to a day. The
+included, and the manual is a second holder of that value. An hour over is ten days and nothing is rounded to a day. The
 change is dated from the 節 (「芒種後廿五日交大運」) and never from the
 lunar day. On a decade divided between its stem and its branch it prints both
 customs and says 「依理大運干支不可截然分開」.
@@ -212,8 +212,8 @@ read on the plate.
 > 天輪轉出地輪上，卯上分明是命宮是也。
 
 with a worked case, 三月 at 戌 and a 戌 hour counted on to 卯. The hour is
-laid on a palace and counted forward to 卯, which is `minggong: yuejiang`, and
-this work is named for it. **Where it parts from a 七政四餘 board is in whose
+laid on a palace and counted forward to 卯, as under `minggong: yuejiang`, and
+this work is no holder of that value. **Where it parts from a 七政四餘 board is in whose
 palace the hour is laid on.** Here it is the month's, 正月 on 子 and back a
 palace a month; there it is the palace the Sun stands in, which changes at the
 中氣 in the middle of a month. The two agree for the first half of every month
@@ -10136,7 +10136,7 @@ shoushi`.
 | `xiudu: shoushi` | 《授時曆故》, 黃宗羲 | 卷二 carries the 黃道宿次 at 至元辛巳, twenty-seven lodges of twenty-eight on this print, the quadrants closing on their own sums |
 | `ziqi: yinianyisu` | 《張果星宗》, 《星度指南》 | the rate from the first's 算法, which its own 總論 contradicts by a year; the anchor from the second's one dated board, good to a palace |
 | `luohou: descending` | 《星度指南》 | the same board, 羅 in 亥 and 計 in 巳. The section calls it «the art's convention» and names no other text for it |
-| `minggong: yuejiang` | 《星學大成》, 《三命通會》, 《張果星宗》 | 起立命 in the first and 安命度法 in the third, each with a case on the Sun's palace; the second lays the hour on the month's palace |
+| `minggong: yuejiang` | 《星學大成》, 《張果星宗》 | 起立命 in the first and 安命度法 in the second, each with a case on the Sun's palace. 《三命通會》 was named here until 2026-12-24 and lays the hour on the month's palace |
 | `qixian: du` | 《張果星宗》, 《御定五星精義》, 《星學大成》 | 定限度法, 起大限法 and 起大限, each counting three degrees to a year from the 命度 with ten added |
 | `qixian: ri` | 《星度指南》 | 起大限法 and the 丙戌 case, counting three days to a year from the 中氣 with ten added |
 | `qixian: ming` | 《星學大成》 | 卷七 洞微百六限起例, 「命宮十五貌宮十」, and the ages of leaves 2–6, 相貌 entered at sixteen; the work holds `du` too, in 卷三; added 2026-12-24 |
@@ -13063,7 +13063,7 @@ as naming two lines; they are left as written.
 
 | Value | Held by | What the attribution rests on |
 |---|---|---|
-| `sihua: zuofu` | Aloysius Han's manual of declared 中州派 lineage (2014), and 《紫微斗數 北派》 in 《中國絕學》第七冊 (1986) | the first prints the table whole, the second draws 左輔 in a worked example decidable on that reading alone |
+| `sihua: zuofu` | Aloysius Han's manual of declared 中州派 lineage (2014), 《紫微斗數 北派》 in 《中國絕學》第七冊 (1986), and 李子陽's 一四四訣 (1985) in 第五冊 | the first prints the table whole, the second draws 左輔 in a worked example decidable on that reading alone; the third prints the ten stems whole, added 2026-12-24 |
 | `daxian: ming` | 《紫微斗數捷覽》 (1581), and 《中國絕學》第六冊 p. 437 (1986) | the first works it both ways off one birth, the second states it and draws two boards |
 
 **`daxian: ming` is computed, since 2026-10-07.** One rule serves both values

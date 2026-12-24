@@ -1540,11 +1540,11 @@ export const it: Record<MessageKey, string> = {
     'I dodici stadi seguono il signore del giorno dalla nascita al declino e di nuovo alla nascita, uno stadio per ogni ramo. Un signore del giorno yang si conta sempre in avanti, quindi la sua carta è la stessa con entrambe le scelte. Le scelte differiscono quando il signore del giorno è yin: 乙 yǐ, legno yin, è alla nascita in 午 wǔ con la prima scelta e in 亥 hài con la seconda.',
   'form.ziwei.sihua': 'Le quattro trasformazioni seguono',
   'form.ziwei.sihua.quanshu': 'il 《紫微斗數全書》 zǐwēidǒushùquánshū, che dà a 壬 rén il suo 科 kē a 天府 tiānfǔ',
-  'form.ziwei.sihua.zuofu': 'la lettura che insegnano due scuole moderne, che sposta quel 科 kē a 左輔 zuǒfǔ',
+  'form.ziwei.sihua.zuofu': 'la lettura che insegnano alcune scuole moderne, che sposta quel 科 kē a 左輔 zuǒfǔ',
   'form.ziwei.sihua.tianxiang':
     'la lettura della 占驗派 zhānyànpài, che sposta il 忌 jì di 庚 gēng da 天同 tiāntóng a 天相 tiānxiàng',
   'form.ziwei.sihua.note':
-    'Ciascuna delle altre due letture è la tavola del libro con una cella spostata. Un manuale 中州派 zhōngzhōupài stampa il 科 kē di 壬 rén su 左輔 zuǒfǔ, e un manuale 北派 běipài lo traccia così due volte in esempi svolti. La 占驗派 zhānyànpài legge il 忌 jì di 庚 gēng su 天相 tiānxiàng in un giudizio svolto. Entrambe stanno contro una lettura che le due edizioni del 《全書》 quánshū portano, e la cella che una lettura sposta è segnata sulla tavola sotto ciascuna delle tre.',
+    'Ciascuna delle altre due letture è la tavola del libro con una cella spostata. Un manuale 中州派 zhōngzhōupài stampa il 科 kē di 壬 rén su 左輔 zuǒfǔ, un manuale di 李子陽 Lǐ Zǐyáng lo stampa nello stesso posto, e un manuale 北派 běipài lo traccia così due volte in esempi svolti. La 占驗派 zhānyànpài legge il 忌 jì di 庚 gēng su 天相 tiānxiàng in un giudizio svolto. Entrambe stanno contro una lettura che le due edizioni del 《全書》 quánshū portano, e la cella che una lettura sposta è segnata sulla tavola sotto ciascuna delle tre.',
   'form.taiyi.geHost': 'La condizione 格 gé, un corpo nel palazzo di fronte a 太乙 tàiyǐ, è segnata',
   'form.taiyi.geHost.ke':
     'soltanto per l’occhio, il gran generale e l’aiutante di chi arriva, come nel 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng',
@@ -2549,7 +2549,7 @@ export const it: Record<MessageKey, string> = {
     'Le 四化 (化祿, 化權, 化科, 化忌) sono operate dal tronco dell’anno di nascita su quattro delle stelle già insediate. Questa tavola usa la tabella che stampa il 《全書》, che si scosta da quelle posteriori a 戊, 庚 e 壬; se conosci un’altra tabella, questa non è quella, e lo scostamento è del libro e non un errore. 化忌 non è una maledizione e 化祿 non è una ricompensa.',
   // La regola della tavola sola, affilata sulla tavola con cui si sovrappone di più.
   'prompt.ziwei.sihua.zuofu':
-    'Le 四化 (化祿, 化權, 化科, 化忌) sono operate dal tronco dell’anno di nascita su quattro delle stelle già insediate. Questa tavola usa la tabella che stampa il 《全書》 con una casella spostata, come la insegnano due scuole moderne: il 化科 di 壬 cade su 左輔 e non su 天府. Se conosci un’altra tabella, questa non è quella, e lo scostamento è di una scuola e non un errore. 化忌 non è una maledizione e 化祿 non è una ricompensa.',
+    'Le 四化 (化祿, 化權, 化科, 化忌) sono operate dal tronco dell’anno di nascita su quattro delle stelle già insediate. Questa tavola usa la tabella che stampa il 《全書》 con una casella spostata, come la insegnano alcune scuole moderne: il 化科 di 壬 cade su 左輔 e non su 天府. Se conosci un’altra tabella, questa non è quella, e lo scostamento è di una scuola e non un errore. 化忌 non è una maledizione e 化祿 non è una ricompensa.',
   'prompt.ziwei.sihua.tianxiang':
     'Le 四化 (化祿, 化權, 化科, 化忌) sono operate dal tronco dell’anno di nascita su quattro delle stelle già insediate. Questa tavola usa la tabella che stampa il 《全書》 con una casella spostata, come la legge la 占驗派: il 化忌 di 庚 cade su 天相 e non su 天同. Se conosci un’altra tabella, questa non è quella, e lo scostamento è di una scuola e non un errore. 化忌 non è una maledizione e 化祿 non è una ricompensa.',
   'prompt.ziwei.substrate':

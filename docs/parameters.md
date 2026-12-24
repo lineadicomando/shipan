@@ -426,7 +426,7 @@ almanac takes none of these at all. Both are below.
 | 太乙 | `dayouEye` | how the eye of the 大遊 is counted before it walks from 天道: `jinjing` (元法 yuánfǎ, the 金鏡's — the 大遊's 積年 by seventy-two, then eighteen), `tongzong` (盈差 yíngchā, the 《統宗》's — the 積年 太乙 is counted on, with 216 added, by 188, then eighteen). The two agree in one year in nine, and neither work dates a seat | `jinjing` |
 | 太乙 | `yearBoundary` | where the counted year begins: `lichun` (立春 lìchūn, a convention with no text behind it), `dongzhi` (冬至 dōngzhì, the 《統宗》's: its year runs from one winter solstice to the next), `chunjie` (正月初一 zhēngyuèchūyī, refused). A board laid on a named year is the same under any; the value decides which year an instant falls in | `lichun` |
 | 紫微斗數 | `leapMonth` | what a birth in an intercalary month counts as: `following` (the month after it, which is the book's), `current`, `split` | `following` |
-| 紫微斗數 | `sihua` | which table of the 四化: `quanshu` (《紫微斗數全書》 zǐwēidǒushùquánshū's own), `zuofu` (左輔 zuǒfǔ — that table with 壬's 科 moved, as two modern schools read it), `tianxiang` (天相 tiānxiàng — that table with 庚's 忌 moved, as the 占驗派 reads it) | `quanshu` |
+| 紫微斗數 | `sihua` | which table of the 四化: `quanshu` (《紫微斗數全書》 zǐwēidǒushùquánshū's own), `zuofu` (左輔 zuǒfǔ — that table with 壬's 科 moved, as some modern schools read it), `tianxiang` (天相 tiānxiàng — that table with 庚's 忌 moved, as the 占驗派 reads it) | `quanshu` |
 | 紫微斗數 | `huoling` | how 火星 and 鈴星 are placed: `fixed` (a seat apiece from the year's triplicity, which is all 卷二 states), `hour` (counted on from those seats to the hour of birth, as a manual of 1986 prints it) | `fixed` |
 | 紫微斗數 | `daxian` | where the first decade opens: `adjacent` (the palace beside the 命宮, which is the book's), `ming` (命宮 mìnggōng itself, as 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn works it) | `adjacent` |
 | 紫微斗數 | `yearBoundary` | which reckoning gives the year its stem and branch: `lichun` (立春 lìchūn), `chunjie` (正月初一 zhēngyuèchūyī) | `chunjie` |
@@ -506,7 +506,7 @@ them decidable on that reading alone. A lineage's whole ten stems was being
 asked for, and that is a completeness test rather than the one this page
 states: the board changes, two practitioners hold opposite sides, and the size
 of the disagreement is not a question. **It is named for the cell and not for
-either school**, because two of them hold it and neither's table is here.
+a school**, because more than one holds it: 李子陽's table of 1985 prints it too.
 
 `futou` used to be cited here as the precedent for that — a value named for
 the rule rather than for a school. It is a precedent for the opposite lesson

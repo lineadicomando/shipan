@@ -198,7 +198,7 @@ chúnwěi (雙女), 午 鶉火 chúnhuǒ (獅子), 未 鶉首 chúnshǒu (巨蟹
   星學大成 卷三 起立命; **張果星宗一 安命度法** 「以生時加太陽宮，順數遇卯，即是
   命宮也。如太陽在子宮，酉時生人，以酉時加在子宮，順數到午遇卯即是命宮也。蓋日出
   在卯」 (集成 卷567, read on the plate 2026-11-06). Engine: `minggong: yuejiang`
-  (`heldBy: xingxuedacheng, santong`). 星學大成 卷四 看星節要 writes 「以生時
+  (`heldBy: xingxuedacheng, xingzong`). 星學大成 卷四 看星節要 writes 「以生時
   加在太陽度上**逆數**至卯」 for the same act — the wording differs, the count
   does not; do not read it as a second rule.
 - **命度** — a degree for the 命: the Sun's degree read across the 量天尺
@@ -494,9 +494,6 @@ Western ones — the art's own 宮主 and 照 are fair to use, attributed.
 - **人事宮 direction**: 張果星宗一 十二宮例 (★ 卷567) states it with an example;
   杜牧's epitaph (樊川文集 卷六ff., not held) fixes it in 852. 星學大成 卷三
   already states it (register § 人事十二宮); 張果星宗 would be a second work.
-- **`minggong: yuejiang`, a second holder**: 張果星宗一 安命度法, read on the
-  plate 2026-11-06 and in the register; `heldBy` does not name it yet
-  (`docs/open.md` § "Surfaces and code").
 - **`minggong` third reading**: 萬民英 卷六 安命論, sunrise corrected by
   season (★ vol. 809, 卷六 first leaf). Decide whether it is a holder for
   `ascendant` or a value of its own.

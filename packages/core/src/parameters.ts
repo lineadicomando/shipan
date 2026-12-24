@@ -1400,13 +1400,13 @@ export const QIZHENG_PARAMETERS: ParameterSet<QizhengOptions> = {
   minggong: {
     board: 'qizheng',
     values: [
-      // 《三命通會》卷二 論坐命宮: 「將所生之時加於所生之月，順行十二位，逢卯即
-      // 安命宮」 — the hour laid on the month's palace and counted to 卯.
+      // Not 《三命通會》's: its 論坐命宮, 「將所生之時加於所生之月」, lays the hour
+      // on the month's palace and not on the Sun's.
       {
         id: 'yuejiang',
         name: { hanzi: '月將', pinyin: 'yuèjiàng' },
         implemented: true,
-        heldBy: ['xingxuedacheng', 'santong', 'xingzong'],
+        heldBy: ['xingxuedacheng', 'xingzong'],
       },
       { id: 'ascendant', implemented: false },
     ],
@@ -1711,7 +1711,7 @@ export const ZIWEI_PARAMETERS: ParameterSet<Omit<ZiweiOptions, 'gender'>> = {
   sihua: {
     board: 'ziwei',
     // The first value named under the standard rather than under the old
-    // reading of it: what the shelf carries is one cell, held by two modern
+    // reading of it: what the shelf carries is one cell, held by modern
     // schools against a reading both editions and the Ming recension print.
     // A lineage's whole ten stems was being asked for where the test is
     // whether two practitioners would draw different boards. See
@@ -1731,7 +1731,7 @@ export const ZIWEI_PARAMETERS: ParameterSet<Omit<ZiweiOptions, 'gender'>> = {
         says: 'form.ziwei.sihua.zuofu',
         note: 'form.ziwei.sihua.note',
         implemented: true,
-        heldBy: ['han', 'beipai'],
+        heldBy: ['han', 'beipai', 'yisisijue'],
       },
       // 庚's 忌 to 天相: the 占驗派 material of the anthology's seventh volume.
       {
@@ -1851,7 +1851,8 @@ export const BAZI_PARAMETERS: ParameterSet<Pick<BaziOptions, 'luckGranularity' |
         says: 'form.bazi.luckGranularity.shichen',
         implemented: true,
         // 《三命通會》卷二 論大運: 「正得五日三時…過六十三時折除，計六百三十日」.
-        heldBy: ['santong'],
+        // 《命理新論》 第十三章 works four births to the 時辰.
+        heldBy: ['santong', 'xinlun'],
       },
       {
         id: 'minute',

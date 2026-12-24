@@ -138,7 +138,7 @@ export const SIHUA: Record<StemId, readonly [ZiweiStarId, ZiweiStarId, ZiweiStar
 };
 
 /**
- * 壬's 科 on 左輔, which is where two modern lineages part from this book.
+ * 壬's 科 on 左輔, which is where three modern lines part from this book.
  *
  * One cell, and the whole of the divergence the shelf attests. 《全書》 prints
  * 「壬梁紫府武宿是」 — 科 to 天府 — in both editions, and the Ming 南陽堂

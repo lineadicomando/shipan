@@ -413,6 +413,12 @@ export const WITNESSES = {
     name: { hanzi: '中國絕學第七冊', pinyin: 'zhōngguójuéxuédìqīcè' },
     year: 1986,
   },
+  /** 李子陽's 《洛陽易源獨步四化紫微斗數飛星步天通會一四四訣》, which prints its 四化 table whole. */
+  yisisijue: {
+    kind: 'modern',
+    name: { hanzi: '飛星步天通會一四四訣', pinyin: 'fēixīngbùtiāntōnghuìyīsìsìjué' },
+    year: 1985,
+  },
   /** A manual of declared 中州派 lineage, which prints its 四化 table whole. */
   han: { kind: 'modern', latin: 'Aloysius Han, Zi Wei Dou Shu', year: 2014 },
 } as const satisfies Record<string, Witness>;

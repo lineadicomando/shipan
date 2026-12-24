@@ -248,7 +248,7 @@ two halves of the 子 hour, not two hours.
 
 #### The luck cycle and the age
 
-`bazi.luckGranularity` (`shichen`, held by 《三命通會》 論大運 ★, which counts
+`bazi.luckGranularity` (`shichen`, held by 《三命通會》 論大運 ★ and 《命理新論》 第十三章 ★, which count
 three days of the calendar to a year of life; `minute`, not yet attributed) and
 年命's `count` (`sui`, held by 《遁甲演義》; `turns`) are the remaining cuts.
 `docs/sources.md` § Tier 1 gives the argument for each.
@@ -542,7 +542,7 @@ as a finding aid only.
 **Chinese — primary and standards**
 
 - GB/T 33661-2017 《農曆的編算和頒行》 ★: the leap-month rule, the 120°E meridian, the year's 干支, the day anchor (via `CAL-01/02/03/06/07`).
-- 《命理新論》, 吳俊民 ★: `trueSolarTime: true`, `dayBoundary: midnight`, `yearBoundary: dongzhi` (via `docs/sources.md`).
+- 《命理新論》, 吳俊民 ★: `trueSolarTime: true`, `dayBoundary: midnight`, `yearBoundary: dongzhi`, `luckGranularity: shichen` (via `docs/sources.md`).
 - 《三命通會》, 萬民英, SKQS vol. 810 ★: `luckGranularity: shichen`, 論坐命宮; 陽生陰死 (卷二, as quoted at blog.udn.com/DejaVu/3146036, *web*).
 - 《新刊合併官板音義評註淵海子平》, 故宮珍本叢刊 422 ★: 五虎遁, 五鼠遁, 納音 (`CAL-04/05/10`).
 - 《滴天髓闡微》, 1947 ★: the three yin-yang divisions of the branches (`CAL-09`).
