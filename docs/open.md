@@ -33,12 +33,19 @@ a work already held is not a witness.
 
 ## Held on the user's word
 
-**The decisions the readings of 2026-12-24 raised and the user put off to
-another session** (the same day), each to be put again with a reasoned proposal:
-the three-month gate below; the 大限 opened at sixteen for everybody, 七政四餘;
-the 喜神 hour as every hour of 丙 or 丁; 太陰 as water among the eight spirits;
-a day board with a plate of stems. All but the fourth are in
-`docs/open-recorded.md`; the fourth is `docs/sources.md`, on `spiritPhase`.
+**Five decisions the readings of 2026-12-24 raised**, put off by the user to
+the next session, with what was proposed that day:
+
+| | proposed | because |
+|---|---|---|
+| 奇門, 休門 three months to a palace | wait | no text says whether the round restarts at each 甲子 month |
+| 七政四餘, the 大限 opened at sixteen for everybody | wait | 《星學大成》 states it and the count by degrees, and reconciles neither |
+| 曆注, the 喜神 hour as every hour of 丙 or 丁 | keep it recorded | the 神煞起例 alone has it |
+| 奇門, 太陰 as water among the eight spirits | no value | one list has it |
+| 奇門, a day board with a plate of stems | keep it recorded | a family of its own, and the 統宗's leap is not placed |
+
+The fourth is argued in `docs/sources.md`, on `spiritPhase`; the others are
+lines of `docs/open-recorded.md`.
 
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,
@@ -47,8 +54,6 @@ a day board with a plate of stems. All but the fourth are in
 - **囚 and 格 on the dated boards of 卷七: rung 5** (2026-10-14).
 - **The test of a count by its digits: not built** (2026-10-15).
 - **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26).
-- **奇門's 休門 three months to a palace: wait until the readings are done**
-  (2026-12-24), then ask again: `docs/open-recorded.md`, 奇門.
 
 **Answered once, and applied rather than asked again**:
 - A run of worked cases unanimous on a question makes a holder (2026-10-30);
@@ -73,7 +78,7 @@ a day board with a plate of stems. All but the fourth are in
 
 **In order.** Each is a named section of a held file; nothing here is a
 sweep of a book. A file's offsets and map are its row in `texts/README.md`.
-No line stands today: the last two were read on 2026-11-08 (phase 103).
+No line stands today: the last was read on 2026-12-24.
 
 **Wanted and not held**: the 《元史·曆志》; the Ming manuscript 《三垣列舍入宿去極集》 in the 《天文匯鈔》, 北京圖書館, which 潘鼐 reports opens on the 黃道十二次宿度 as the 授時曆經 gives it (a third copy of the table `gong: ci` stands on, which would settle cells and move no rung); 《太乙淘金歌》; 沈義方's
 《星平大成》, a lead for the day turned at midnight; a second dated chart with

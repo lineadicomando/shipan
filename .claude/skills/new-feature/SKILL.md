@@ -97,12 +97,10 @@ and the version, by `docs/architecture.md` § "Which term moves" and §
 
 ## The commit
 
-**One, for the whole feature.** The history up to the readings under the board
-splits a feature one stage at a time — core, then the surfaces, then the
-documentation — and that layering is over: see `CLAUDE.md` § Style for why it
-was worth having and why it no longer is. The order of the procedure above is
-still the order to *work* in, because a surface built before the calculation
-is a surface built against a guess. It is no longer the order to commit in.
+**One, for the whole feature**, on `main` (`CLAUDE.md` § Style). The order of
+the procedure above is the order to *work* in, because a surface built before
+the calculation is a surface built against a guess. It is not the order to
+commit in.
 
 English, third person present, no conventional prefix. The subject says what
 the feature does; the body takes a paragraph per surface it crossed, which is
