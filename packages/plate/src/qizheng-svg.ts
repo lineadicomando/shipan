@@ -1,4 +1,4 @@
-import { escape, fitted, round } from './fit.js';
+import { broken, escape, fitted, measure, round } from './fit.js';
 import { FONT_STACK, styleSheet } from './palette.js';
 import {
   drawReadingColumns,
@@ -30,35 +30,29 @@ import type {
  *
  * **That crowding is what settles the layout.** Every other drawing in this
  * package gives each register a fixed place and a word under it; here the
- * count per palace is not known until the sky is asked, and a gloss under
- * each of four bodies in one cell has nowhere to go. So the eleven are
- * *listed* above the ring instead — glossed, with the 宿 and the 入宿度 each
- * one fell on, and 順 or 逆 — and the ring below carries their glyphs alone.
- * A glyph may stand unglossed where it is repeated from somewhere it was
- * glossed a moment before; that is the same bargain the 六壬 ring strikes
- * with the branch of its ground, and the chart's compass ring with the eight
- * directions.
+ * count per palace is not known until the sky is asked, and a word under each
+ * of four bodies in one cell has nowhere to go. So the word stands *beside*
+ * the glyph, where a line costs the cell no height, and the 次 at the head
+ * takes its own under it. Past `GLOSSED` bodies the glyphs stand alone, in two
+ * columns: the eleven are *listed* inside the ring as well, glossed, with the
+ * 宿 and the 入宿度 each one fell on, and 順 or 逆.
  *
  * The middle of the ring holds the 命宮, which is the one thing on the board
  * that is neither a body nor a palace but an answer about one.
  *
- * **What the sheet cannot gloss, it keys.** Two registers here carry no word
- * and cannot be given one where they stand: a 宿 sits in the rows above beside
- * its 入宿度, in a slot the width of a number, and a 次 heads a palace beside
- * the branch that names it. Both take a ringed numeral instead, and the band
- * under the ring says the name, the reading and the word against that numeral
- * — the same lookup 紫微斗數 keys its seats with, at the same size, so a reader
- * carrying the habit from one board finds it works on the other. The 人事宮 in
- * the foot of a palace is keyed for the opposite reason: there the word is all
- * that is printed, and the key is how a reader gets from it back to 兄弟宮.
+ * **What the sheet cannot say whole, it keys.** A 宿 sits in the rows beside its
+ * 入宿度, in a slot the width of a number, with no word at all; the names in a
+ * palace have their word and not their reading. Each takes a ringed numeral,
+ * and the band under the ring says the name, the reading and the word against
+ * it — the same lookup 紫微斗數 keys its seats with, at the same size, so a
+ * reader carrying the habit from one board finds it works on the other. The
+ * 人事宮 in the foot of a palace is keyed for the opposite reason: there the
+ * word is all that is printed, and the key is how a reader gets from it back
+ * to 兄弟宮.
  *
- * **The eleven are keyed in the ring and not in the rows.** A key earns its
- * room where a glyph stands with no word beside it, and in the rows the word
- * is already there — while the room it would take there comes straight out of
- * that word, which is the one thing on a row that shrinks to what it is
- * given. «la testa dell'eclissi» set at two thirds of the gloss beside it
- * would be the drawing paying for a shortcut with the thing the shortcut
- * leads to. In a palace there is room and no word, so that is where it goes.
+ * **The eleven are keyed in the ring and not in the rows.** The room a key
+ * takes in a row comes straight out of the word, which is the one thing there
+ * that shrinks to what it is given, and once on the sheet is enough.
  *
  * Like the other two it holds no catalog and knows no language. Words arrive
  * already chosen.
@@ -82,6 +76,15 @@ const PHASES = ['mu', 'huo', 'tu', 'jin', 'shui'] as const;
  * four blocks a reader lands in by shape.
  */
 const COLUMNS = 3;
+
+/**
+ * How many bodies a palace holds with the word beside each.
+ *
+ * Six lines are the most that stand between the head and the foot with their
+ * words still legible; a palace fuller than that is rare, and the listing in
+ * the middle glosses what it holds.
+ */
+const GLOSSED = 6;
 
 /** Side of the square, in pixels, unless told otherwise. */
 export const DEFAULT_QIZHENG_SIZE = 900;
@@ -434,14 +437,12 @@ function ringOf(
       );
     }
 
-    // The head: the 次 with the branch that names it, and the numeral that
-    // takes the reader to the word for the 次. Keyed rather than glossed, and
-    // the whole reason this board has keys at all — a cell holding four
-    // bodies has no line to spare, and a cell holding none would then be the
-    // only one that could afford a word.
+    // The head: the 次 with the branch that names it, the word for the 次 under
+    // it, and on a keyed sheet the numeral that takes the reader to its reading.
     const ci = board.houses.find((seat) => seat.palace.index === branch)?.ci;
     const head = `${ci?.hanzi ?? ''} ${HANZI[branch] as string}`;
     const headSize = cell * 0.1;
+    const ciWord = (ci && labels.ci?.[ci.id]) ?? '';
     const ciKey = ci ? key.get(ci.hanzi) : undefined;
     cellParts.push(
       tagged(
@@ -449,11 +450,14 @@ function ringOf(
         ci,
         keyed(head, headSize, 'faint', {
           middle: middleX,
-          y: y + cell * 0.145,
+          y: y + cell * 0.13,
           index: ciKey,
           key: box.key,
           room: cell * 0.94,
-        }).join('\n'),
+        })
+          .concat(text(middleX, y + cell * 0.205, ciWord, fitted(ciWord, cell * 0.07, room), 'word'))
+          .filter(Boolean)
+          .join('\n'),
       ),
     );
 
@@ -461,29 +465,49 @@ function ringOf(
     // the room they need: an empty palace and a crowded one then begin at the
     // same height, and the ring reads as twelve of one thing.
     const here = [...board.governors, ...board.remainders].filter((one) => one.palace.index === branch);
-    // Past four they would run over the foot of the cell and out of it, so they
-    // stand in two columns, which hold eight at the same size and shrink after.
-    const crowded = here.length > 4;
-    const rows = Math.max(4, Math.ceil(here.length / 2));
-    const stepOf = 0.45 / (rows - 1);
-    const bodySize = Math.min(0.125, stepOf * 0.83);
-    here.forEach((one, index) => {
-      const row = crowded ? index % rows : index;
-      const column = crowded ? Math.floor(index / rows) : 0;
+    // Past `GLOSSED` they stand in two columns, which hold eight at one size and
+    // shrink after.
+    const crowded = here.length > GLOSSED;
+    const rows = Math.max(4, crowded ? Math.ceil(here.length / 2) : here.length);
+    const stepOf = 0.438 / (rows - 1);
+    const bodySize = cell * Math.min(0.12, stepOf * 0.86);
+    const baseline = (row: number): number => y + cell * (0.38 + row * stepOf);
+    const layerOf = (one: PlatePlacement) => (remainders.has(one) ? 'remainder' : 'governor');
+
+    if (crowded) {
+      here.forEach((one, index) => {
+        cellParts.push(
+          tagged(
+            layerOf(one),
+            one.body,
+            keyed(one.body.hanzi, bodySize, one.body.element, {
+              middle: middleX + cell * (Math.floor(index / rows) - 0.5) * 0.46,
+              y: baseline(index % rows),
+              index: key.get(one.body.hanzi),
+              key: box.key,
+              room: cell * 0.44,
+            }).join('\n'),
+          ),
+        );
+      });
+    } else {
       cellParts.push(
-        tagged(
-          remainders.has(one) ? 'remainder' : 'governor',
-          one.body,
-          keyed(one.body.hanzi, cell * bodySize, one.body.element, {
-            middle: crowded ? middleX + cell * (column - 0.5) * 0.46 : middleX,
-            y: y + cell * (0.36 + row * stepOf),
-            index: key.get(one.body.hanzi),
-            key: box.key,
-            room: crowded ? cell * 0.44 : room,
-          }).join('\n'),
-        ),
+        ...glossed(here, labels.body ?? {}, key, {
+          middle: middleX,
+          room,
+          size: bodySize,
+          // Two lines of word beside one glyph, where the rows are far enough
+          // apart to hold them.
+          word: cell * Math.min(0.068, stepOf * 0.7),
+          folds: rows === 4,
+          key: box.key,
+          baseline,
+        }).map((drawn, index) => {
+          const one = here[index] as PlatePlacement;
+          return tagged(layerOf(one), one.body, drawn);
+        }),
       );
-    });
+    }
 
     // The foot: the 人事宮 that fell here, in the reader's language alone. The
     // numeral runs the other way from every other on this sheet — from a word
@@ -511,6 +535,59 @@ function ringOf(
   }
 
   return parts;
+}
+
+/**
+ * The bodies of one palace, each with its word beside it.
+ *
+ * The glyphs share a left edge and so do the words, and the block they make is
+ * centred as one: lines centred each on its own would set the glyphs of a
+ * palace at as many places as it has words of different lengths. A word too
+ * long for the room takes two lines before it takes a smaller size.
+ */
+function glossed(
+  here: readonly PlatePlacement[],
+  words: Record<string, string>,
+  key: ReadonlyMap<string, number>,
+  at: {
+    middle: number;
+    room: number;
+    size: number;
+    word: number;
+    folds: boolean;
+    key: number;
+    baseline: (row: number) => number;
+  },
+): string[] {
+  const indent = key.size > 0 ? ringRoom(at.key) + at.key * 0.25 : 0;
+  const glyphs = at.size * Math.max(0, ...here.map((one) => measure(one.body.hanzi)));
+  const gap = at.size * 0.3;
+  const room = at.room - indent - glyphs - gap;
+
+  const set = here.map((one) => {
+    const word = words[one.body.id] ?? '';
+    const lines = at.folds ? broken(word, at.word, room) : [word];
+    const size = Math.min(...lines.map((line) => fitted(line, at.word, room)));
+    return { one, lines, size, width: Math.max(...lines.map(measure)) * size };
+  });
+  const widest = Math.max(0, ...set.map((line) => line.width));
+  const left = at.middle - (indent + glyphs + (widest > 0 ? gap + widest : 0)) / 2;
+
+  return set.map(({ one, lines, size }, row) => {
+    const y = at.baseline(row);
+    const index = key.get(one.body.hanzi);
+    // One line sits on the glyph's own baseline, two stand about its middle.
+    const first = lines.length === 1 ? y - at.size * 0.06 : y - at.size * 0.36 - size * 0.2;
+    return [
+      index === undefined ? '' : ringed(index, left, y, at.key, at.size),
+      text(left + indent, y, one.body.hanzi, at.size, one.body.element, 'start'),
+      ...lines.map((line, nth) =>
+        text(left + indent + glyphs + gap, first + size * nth, line, size, 'word', 'start'),
+      ),
+    ]
+      .filter(Boolean)
+      .join('\n');
+  });
 }
 
 /**

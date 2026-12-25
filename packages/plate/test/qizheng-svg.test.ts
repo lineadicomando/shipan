@@ -144,7 +144,7 @@ describe('the ring', () => {
 
   it('keeps every body inside its palace, however many stand in it', () => {
     const size = 800;
-    for (const count of [4, 5, 8, 11]) {
+    for (const count of [4, 5, 6, 7, 8, 11]) {
       const all = [...BOARD.governors, ...BOARD.remainders];
       const seat = (one: PlatePlacement, index: number) => (index < count ? { ...one, palace: { hanzi: '子', index: 0 } } : one);
       const drawn = renderQizhengSvg(
@@ -171,6 +171,40 @@ describe('the ring', () => {
         }
       }
     }
+  });
+
+  it('sets the word beside every body of a palace, and drops it past six', () => {
+    for (const readings of [undefined, 'Said aloud']) {
+      for (const count of [1, 4, 6, 7]) {
+        const seat = (one: PlatePlacement, index: number) => ({
+          ...one,
+          palace: index < count ? { hanzi: '子', index: 0 } : { hanzi: '午', index: 6 },
+        });
+        // The remainders first: theirs are the words long enough to overrun.
+        const order = [...BOARD.remainders, ...BOARD.governors].map(seat);
+        const drawn = renderQizhengSvg(
+          { ...BOARD, governors: order.slice(4), remainders: order.slice(0, 4) },
+          { labels: LABELS, size: 800, readings },
+        );
+        const palace = drawn.slice(drawn.indexOf('data-unit="palace" data-seat="zi"')).split('data-unit="palace"')[1] as string;
+        const [, left, , side] = (palace.match(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)"/) ?? []).map(Number) as [number, number, number, number];
+        const words = [...palace.matchAll(/<text x="([\d.]+)" y="[\d.]+" font-size="([\d.]+)" text-anchor="start" class="word">([^<]+)</g)];
+        const said = words.map((one) => one[3]).join(' ');
+        for (const one of order.slice(0, count)) {
+          const word = LABELS.body[one.body.id as keyof typeof LABELS.body];
+          expect(said.includes(word)).toBe(count <= 6);
+        }
+        for (const [, x, size, word] of words) {
+          expect(Number(size)).toBeGreaterThan(side * 0.045);
+          expect(Number(x) + (word as string).length * 0.52 * Number(size)).toBeLessThan(left + side);
+        }
+      }
+    }
+  });
+
+  it('says the word of every 次 under its name', () => {
+    const drawn = svg();
+    for (const word of Object.values(LABELS.ci)) expect(drawn).toContain(`>${word}<`);
   });
 
   it('marks the palace of the life, and only that one', () => {
@@ -212,7 +246,7 @@ describe('the sheet', () => {
 });
 
 describe('the listing over the ring', () => {
-  it('glosses all eleven names it draws, which the ring then need not', () => {
+  it('glosses all eleven names it draws', () => {
     const drawn = svg();
     for (const gloss of Object.values(LABELS.body)) expect(drawn).toContain(gloss);
   });
@@ -295,15 +329,14 @@ describe('the band of readings', () => {
     expect(drawn.match(/yì/g)).toHaveLength(1);
   });
 
-  it('carries the word beside the reading, for the two registers that have none', () => {
-    // A 宿 stands in the rows above beside a number and a 次 heads a palace
-    // beside a branch: neither has room for a word where it stands, and this
-    // is the only place on the sheet either of them is said.
+  it('carries the word beside the reading, for the lodges that have none and for the rest', () => {
+    // A 宿 stands in the rows beside a number, with no room for a word, and this
+    // is the only place on the sheet it is said.
     const drawn = svg({ readings: 'Said aloud' });
 
     expect(drawn).toContain('the willow');
     expect(drawn).toContain('the quail head');
-    // And for the two that do, because a band of half-said names is worse
+    // And for those that do, because a band of half-said names is worse
     // than either kind alone.
     expect(drawn).toContain('the lunar apogee');
     expect(drawn).toContain('wealth');

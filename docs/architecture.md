@@ -279,6 +279,10 @@ drawing keeps its numerals (`band: false`).
   lodge of 七政四餘 is said by its tip), and the table under the board says them
   all, so on screen the list was a fourth telling. A sheet cannot be pressed: its
   copy of the board is drawn with them in every scheme.
+- **A palace of 七政四餘 says its names on its face**: the word for the 次 under it,
+  and beside each body its own, up to six bodies. A palace fuller than that
+  sets them in two columns without a word, the rows in the middle glossing all
+  eleven (`GLOSSED` in `qizheng-svg.ts`).
 - **`bare` leaves out what the page sets in type**: the band, the lines naming
   the schools, 太乙's conditions and the line on how its palaces are numbered,
   七政四餘's two lines on the remainders and the frame.

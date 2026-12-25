@@ -459,11 +459,11 @@ export interface PlatePlacement {
 }
 
 export interface PlateQizhengLabels {
-  /** The eleven, which the ring writes in glyphs and the block above glosses. */
+  /** The eleven, beside each glyph in its palace and in the listing in the middle. */
   body?: Record<string, string>;
   /** The twelve 人事宮, written under the palace each fell on. */
   house?: Record<string, string>;
-  /** The twelve 次. In the band of readings only: the ring has no room for a word. */
+  /** The twelve 次, written under the name at the head of each palace. */
   ci?: Record<string, string>;
   /** The twenty-eight 宿, in the band only: the rows over the ring hold a degree there. */
   lodge?: Record<string, string>;
