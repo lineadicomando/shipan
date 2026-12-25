@@ -17,7 +17,8 @@
   — whole for 生, dashed for 剋, dotted for 比和, broken twice for 對宮,
   doubled for 五合, in long dashes for 歸垣 and dash-dot for 三方; 六壬's 支合
   is doubled and its 支沖 broken twice, as a union and a facing are on the
-  boards that name those — and the two cycles are
+  boards that name those, its 支刑 a dash and two dots with a head, its 支害 in
+  paired dots and its 支破 in short dashes far apart — and the two cycles are
   coloured as well, `--lens-sheng` and `--lens-ke`, in hues the phases do
   not use: colour on a board is the phase's, and a line in green or red
   would read as a sixth thing of wood or fire. The rest are in the page's
@@ -46,6 +47,12 @@
         return '14 4';
       case 'sanfang':
         return '6 3 1.5 3';
+      case 'zhixing':
+        return '10 3 2 3 2 3';
+      case 'zhihai':
+        return '2 3 2 9';
+      case 'zhipo':
+        return '5 8';
       default:
         return undefined;
     }
@@ -70,7 +77,7 @@
 </script>
 
 <script lang="ts">
-  import { direction } from '$lib/lens';
+  import { runs } from '$lib/lens';
   import { layArrows, pathOf } from '$lib/arrows';
 
   interface Box {
@@ -92,7 +99,7 @@
     focus: Box | undefined;
     /** The palaces of a pair, framed: the reader's own choice, like the focus. */
     seats: readonly Box[];
-    links: readonly { from: Box; box: Box; relation: ShownRelation }[];
+    links: readonly { from: Box; box: Box; relation: ShownRelation; way?: 'out' | 'in' }[];
   } = $props();
 
   /**
@@ -111,9 +118,10 @@
   const HEADS = [
     { id: 'lens-head-sheng', colour: 'var(--lens-sheng)' },
     { id: 'lens-head-ke', colour: 'var(--lens-ke)' },
+    { id: 'lens-head-own', colour: 'var(--ink)' },
   ] as const;
   const headOf = (relation: ShownRelation): string =>
-    relation === 'wosheng' || relation === 'shengwo' ? 'url(#lens-head-sheng)' : 'url(#lens-head-ke)';
+    `url(#${HEADS.find((head) => head.colour === colourOf(relation))?.id})`;
 </script>
 
 <svg class="links" {width} {height} viewBox="0 0 {width} {height}" aria-hidden="true">
@@ -134,7 +142,7 @@
 
   {#each links as link, index (index)}
     {@const d = paths[index]}
-    {@const way = direction(link.relation)}
+    {@const way = runs(link)}
     <path class="halo" {d} />
     <path
       {d}

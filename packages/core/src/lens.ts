@@ -66,7 +66,8 @@ export interface LensThing<Layer extends string = string> extends LensSpot<Layer
  *   A name pressed anywhere in one seat reaches the other.
  * - `things`: it holds between those two names only — 五合.
  *
- * Listed once per pair, in either order: a link has no direction.
+ * Listed once per pair, in either order, since a link has no direction unless
+ * the board says its relation has (`Lens.directed`): then it runs from `a` to `b`.
  */
 export interface LensLink<Layer extends string = string, Link extends string = string> {
   relation: Link;
@@ -115,6 +116,12 @@ export interface Lens<Layer extends string = string, Link extends string = strin
   phases: Record<Element, Record<Element, RelationId>>;
   /** The board's own relations, in the order a surface offers them. */
   linkIds: readonly Link[];
+  /**
+   * Those of them that run one way, from `a` to `b` of each link: 支刑 on
+   * 六壬, where 丑 punishes 戌 and 戌 does not punish 丑. Where two things hold
+   * such a relation each way, both links are listed.
+   */
+  directed: readonly Link[];
   /** Every pair those relations hold between on this board. */
   links: LensLink<Layer, Link>[];
   /**

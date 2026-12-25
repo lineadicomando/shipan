@@ -4426,6 +4426,7 @@ independent sources naming the same thing the same way**.
 | a lens on a day: 對宮 | the Luoshu, as on the hour board | the same four pairs, asserted |
 | a lens on 六壬: 生剋 | the same five relations, between any two names with a phase: the two plates, the lessons, the transmissions | the 賊剋 the board is drawn by: on every 賊剋 board the 初傳 stands over a lesson the lens names in control |
 | a lens on 六壬: 支合 · 支沖 | the six pairs summing to 子 and 丑, and the branch six apart, between any two branches on the board | 《六壬大全》卷一's six pairs and its worked days, and the six pairs its 冲破課 names one by one |
+| a lens on 六壬: 支刑 · 支害 · 支破 | 卷一's three rows of twelve, between any two branches on the board; 刑 from the branch that punishes, and none for the four that punish themselves | the same work's articles, its 刑傷課, 侵害課 and 冲破課, and the days 卷一 names by them, ten courses and no others |
 | a lens on 七政四餘: 生剋 | the same five relations, between any two of the nine bodies with a phase | 《御定五星精義》's 論恩難仇用: twenty cells, five planets by four relations, each matched |
 | a lens on 七政四餘: 歸垣 | 七政歸垣, a governor to the palaces it is at home in | 十二宮所屬 on the same page, which gives every palace the same owner |
 | a lens on 紫微斗數: 生剋 | the same five relations, between any two stars with one phase | no list; the twenty-five cells against the two cycles |
@@ -4506,9 +4507,34 @@ lessons and transmissions meet, and its worked days are the test: 「上神亦�
 on five days of 返吟, 「如甲申日，干上巳與支合，支上亥與干合，巳亥、寅申又相冲」
 for one board with both. **Left out**: the day stem, which the 交車格 joins
 through the branch it lodges in, a branch the drawing does not show there; the
-五合 between stems, which the same passage puts first of its three; 刑, 害 and 破,
-which it tabulates beside 沖; and 丁丑's case of 害合, whose words name one
+五合 between stems, which the same passage puts first of its three; and 丁丑's case of 害合, whose words name one
 branch on both sides and cannot be laid as printed.
+
+**支刑, 支害 and 支破 are three rows of the same table** (read 2026-12-25; pdf 4
+for the rows, 27–28 for the articles, and the 四庫 text of 卷一 beside them).
+Under 子 to 亥 it gives 刑 「卯戌巳子辰申午丑寅酉未亥」, 破
+「酉辰亥午丑申卯戌巳子未寅」 and 害 「未子巳辰卯寅丑子亥戌酉申」. 害 and 破 hold
+both ways and their articles, 「自戌至卯横列於下，自酉至辰横加其上」 and
+「陽日破後四辰，陰日破前四辰」, give the same pairs. Two sentences of 卷一 test
+them with 合, by naming every day they fall on: 「支干上神相合又相破，而支干自相
+害者…惟壬申、戊寅、丙寅日六課」 and 「干支相害，上神相合，無刑破者…乙卯、辛酉二日
+四課」. The engine finds those ten courses and no other.
+
+**On 刑 the work parts from itself.** The table has 未 punish 丑 and 申 punish 寅.
+The article 刑 of the same 卷一 refuses both, 「而世本有以未刑丑、申刑寅者，蓋未考
+冲首為自刑，而誤以冲為刑也」. **The lens draws the table** (the user's word,
+2026-12-25): the 刑傷課 glosses the two steps one at a time, 「申刑寅，人鬼殘賊」 and
+「未刑丑，大小不和」, the work lists 申寅巳 and 未丑戌 among the transmissions a
+board may have (pdf 262), and the 伏吟 board is drawn by the same table
+(`PUNISHES`). A lens without them would deny two steps of the board under it.
+It is one work, rung 4, and the article is not made a value of a parameter: it
+names no holder but its own reasoning. 刑 runs one way (`Lens.directed`), save
+between 子 and 卯, which the article calls 互刑. **辰, 午, 酉 and 亥 are joined to
+nothing by it**, 「是四位無所相刑」.
+
+**五合 stays out.** 卷六's 合歡課 works one, on a 戊申 day: the stem it joins to 戊
+is 癸, hidden under the 丑 that stands over the day, and the drawing shows a
+hidden stem over the transmissions alone.
 
 **On 七政四餘 the lens relates the bodies, and draws 歸垣.** The five
 planets and the four remainders have phases (§ "四餘 — four of them, and what

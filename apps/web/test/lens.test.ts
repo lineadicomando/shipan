@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Lens, QimenLens } from '@shipan/core';
-import { WHOLE, activePhases, focusOn, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState } from '../src/lib/lens';
+import { WHOLE, activePhases, focusOn, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
+import { relationKey } from '../src/lib/lens-words';
 
 /**
  * A lens is the reader's: these hold that it does nothing until somebody
@@ -35,6 +36,7 @@ const LENS: QimenLens = {
     shui: { mu: 'wosheng', huo: 'woke', tu: 'kewo', jin: 'shengwo', shui: 'bihe' },
   },
   linkIds: ['duigong', 'wuhe'],
+  directed: [],
   links: [
     ...(
       [
@@ -275,6 +277,7 @@ const CROWDED: Lens = {
   ],
   phases: LENS.phases,
   linkIds: [],
+  directed: [],
   links: [],
   names: { relations: {} as Lens['names']['relations'], elements: {} as Lens['names']['elements'] },
 };
@@ -351,6 +354,48 @@ describe('a name the board says twice', () => {
     expect(pressed(first, focusOn(TWICE, '3', 'lower', 'wu')!).focus?.seat).toBe('3');
     expect(pressed(first, focusOn(TWICE, '1', 'lower', 'wu')!).focus).toBeUndefined();
     expect(viewOf(TWICE, { ...first, focus: { layer: 'lower', id: 'wu', seat: 'zi' } }).focus).toBe('1:lower');
+  });
+});
+
+/** A relation that runs one way, as 支刑 does: 丑 punishes 戌, and 子 and 卯 punish each other. */
+describe('a relation of the board that runs one way', () => {
+  const at = (seat: string) => ({ seat, layer: 'earth' });
+  const runsTo = (a: string, b: string) => ({ relation: 'zhixing', between: 'things', a: at(a), b: at(b) });
+  const RUNNING = {
+    ...LENS,
+    board: 'liuren',
+    seats: ['zi', 'chou', 'mao', 'xu'],
+    pairSeats: ['zi', 'chou', 'mao', 'xu'],
+    layers: ['earth'],
+    phased: ['earth'],
+    things: [
+      { ...at('zi'), id: 'zi', element: 'shui' },
+      { ...at('chou'), id: 'chou', element: 'tu' },
+      { ...at('mao'), id: 'mao', element: 'mu' },
+      { ...at('xu'), id: 'xu', element: 'tu' },
+    ],
+    linkIds: ['zhixing'],
+    directed: ['zhixing'],
+    links: [runsTo('chou', 'xu'), runsTo('zi', 'mao'), runsTo('mao', 'zi')],
+  } as unknown as Lens;
+  const asked = { ...WHOLE, links: ['zhixing'], shengke: false, extended: true };
+  const from = (id: string) => viewOf(RUNNING, { ...asked, focus: { layer: 'earth', id } }).links;
+
+  it('says from the name pressed which way it runs', () => {
+    expect(from('chou')).toEqual([{ from: 'chou:earth', to: 'xu:earth', relation: 'zhixing', way: 'out' }]);
+    expect(from('xu')).toEqual([{ from: 'xu:earth', to: 'chou:earth', relation: 'zhixing', way: 'in' }]);
+    expect(from('zi').map((link) => link.way)).toEqual(['out', 'in']);
+    expect(from('chou').map(runs)).toEqual(['out']);
+    expect(relationKey(from('xu')[0]!)).toBe('lens.relation.zhixing.in');
+  });
+
+  it('draws a pair from the one that acts, whichever stands first', () => {
+    const pair = (a: string, b: string) =>
+      viewOf(RUNNING, { ...asked, pair: [a, b], chosen: [`${a}:earth`, `${b}:earth`] }).links;
+    const drawn = [{ from: 'chou:earth', to: 'xu:earth', relation: 'zhixing', way: 'out' }];
+    expect(pair('chou', 'xu')).toEqual(drawn);
+    expect(pair('xu', 'chou')).toEqual(drawn);
+    expect(pair('zi', 'mao')).toHaveLength(2);
   });
 });
 

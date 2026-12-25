@@ -43,7 +43,7 @@
 -->
 <script lang="ts">
   import { sameSpot, spotOf, type BoardSpot } from '$lib/board';
-  import { spotOfKey, type LensView, type ShownRelation, type SpotKey } from '$lib/lens';
+  import { spotOfKey, type LensView, type ShownLink, type SpotKey } from '$lib/lens';
   import LensLinks from './LensLinks.svelte';
 
   let {
@@ -197,11 +197,11 @@
       .map((seat) => seatBox(seat, origin))
       .filter((box): box is NonNullable<typeof box> => box !== undefined);
     type Box = NonNullable<ReturnType<typeof boxOf>>;
-    const links: { from: Box; box: Box; relation: ShownRelation }[] = [];
+    const links: { from: Box; box: Box; relation: ShownLink['relation']; way: ShownLink['way'] }[] = [];
     for (const link of lens.links) {
       const from = boxOf(link.from, origin);
       const box = boxOf(link.to, origin);
-      if (from && box) links.push({ from, box, relation: link.relation });
+      if (from && box) links.push({ from, box, relation: link.relation, way: link.way });
     }
     return { focus, seats, links };
   });

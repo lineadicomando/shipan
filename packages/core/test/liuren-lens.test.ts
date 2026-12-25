@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BRANCHES, ganzhiOf } from '../src/ganzhi.js';
-import { DEFAULT_LIUREN_OPTIONS, liurenBoard, type LiurenBoard } from '../src/liuren.js';
+import { BRANCHES, ganzhiOf, type Stem } from '../src/ganzhi.js';
+import { DEFAULT_LIUREN_OPTIONS, liurenBoard, lodgingOf, type LiurenBoard } from '../src/liuren.js';
 import { LIUREN_LAYERS, LIUREN_LENS_LAYERS, liurenLens } from '../src/liuren-lens.js';
 import { SOLAR_TERMS } from '../src/solar-terms.js';
 
@@ -21,7 +21,8 @@ describe('the relations a lens may show on a 六壬 board', () => {
     expect(lens.phased).toEqual(LIUREN_LENS_LAYERS);
     expect(lens.pairSeats).toEqual(BRANCHES.map((branch) => branch.id));
     expect(lens.seats).toEqual([...lens.pairSeats, '1', '2', '3', '4', 'chu', 'zhong', 'mo']);
-    expect(lens.linkIds).toEqual(['zhihe', 'zhichong']);
+    expect(lens.linkIds).toEqual(['zhihe', 'zhichong', 'zhixing', 'zhihai', 'zhipo']);
+    expect(lens.directed).toEqual(['zhixing']);
     expect(lens.names.relations.zhihe.hanzi).toBe('支合');
     expect(lens.names.relations.zhichong.hanzi).toBe('支沖');
   });
@@ -70,6 +71,12 @@ describe('the relations a lens may show on a 六壬 board', () => {
   const HE = ['子丑', '寅亥', '卯戌', '辰酉', '巳申', '午未'];
   /** 冲破課 names the six one by one: 子午, 卯酉, 寅申, 巳亥, 丑未, 辰戌. */
   const CHONG = ['子午', '卯酉', '寅申', '巳亥', '丑未', '辰戌'];
+  /** 卷一's row 支害 under 子 to 亥, 「未子巳辰卯寅丑子亥戌酉申」, six pairs. */
+  const HAI = ['子未', '丑午', '寅巳', '卯辰', '申亥', '酉戌'];
+  /** Its row 支破, 「酉辰亥午丑申卯戌巳子未寅」, six pairs. */
+  const PO = ['子酉', '丑辰', '寅亥', '卯午', '巳申', '未戌'];
+  /** Its row 支刑, 「卯戌巳子辰申午丑寅酉未亥」, each to what it punishes, bar the four that punish themselves. */
+  const XING = ['子卯', '丑戌', '寅巳', '卯子', '巳申', '未丑', '申寅', '戌未'];
   const together = (pairs: string[], a: string, b: string) => pairs.includes(a + b) || pairs.includes(b + a);
 
   /** The branch standing where a link ends, or nothing where a stem does. */
@@ -89,21 +96,24 @@ describe('the relations a lens may show on a 六壬 board', () => {
       const lens = liurenLens(board);
       // Every place a branch stands, the day stem and the covering stems left out.
       const spots = lens.things.filter((thing) => thing.layer !== 'stem' && branchAt(board, thing) !== undefined);
+      const each = spots.map((spot) => branchAt(board, spot) as string);
       if (board.courses[0].lower.hanzi === '戊') wuDays += 1;
       expect(spots.some((spot) => spot.seat === '1' && spot.layer === 'lower')).toBe(false);
-      for (const [relation, pairs] of [['zhihe', HE], ['zhichong', CHONG]] as const) {
+      for (const [relation, pairs] of [['zhihe', HE], ['zhichong', CHONG], ['zhihai', HAI], ['zhipo', PO]] as const) {
         const drawn = lens.links.filter((link) => link.relation === relation);
-        for (const link of drawn) {
-          expect(together(pairs, branchAt(board, link.a) ?? '', branchAt(board, link.b) ?? '')).toBe(true);
-        }
+        // Asserted once a board and not once a link: there are some hundred thousand.
+        const strays = drawn.filter((link) => !together(pairs, branchAt(board, link.a) ?? '', branchAt(board, link.b) ?? ''));
+        expect(strays).toEqual([]);
         let expected = 0;
-        spots.forEach((one, at) => {
-          for (const other of spots.slice(at + 1)) {
-            if (together(pairs, branchAt(board, one) as string, branchAt(board, other) as string)) expected += 1;
-          }
+        each.forEach((one, at) => {
+          for (const other of each.slice(at + 1)) if (together(pairs, one, other)) expected += 1;
         });
         expect(drawn).toHaveLength(expected);
       }
+      // 刑 runs from the branch that punishes, so it is held in its order.
+      const punished = lens.links.filter((link) => link.relation === 'zhixing');
+      expect(punished.filter((link) => !XING.includes(`${branchAt(board, link.a)}${branchAt(board, link.b)}`))).toEqual([]);
+      expect(punished).toHaveLength(each.flatMap((a) => each.filter((b) => XING.includes(a + b))).length);
     }
     // 戊 is `wu` as 午 is, and stands under the first lesson of its days.
     expect(wuDays).toBe(72);
@@ -133,5 +143,46 @@ describe('the relations a lens may show on a 六壬 board', () => {
     }
     // 沖合, 「如甲申日干上巳…支上亥…巳亥、寅申又相冲之例」.
     expect(joined(find('甲申', '巳'), 'zhichong', ['1', 'upper'], ['3', 'upper'])).toBe(true);
+  });
+
+  const between = (board: LiurenBoard, a: [string, string], b: [string, string]): string[] => {
+    const is = (spot: { seat: string; layer: string }, [seat, layer]: [string, string]) => spot.seat === seat && spot.layer === layer;
+    return liurenLens(board)
+      .links.filter((link) => (is(link.a, a) && is(link.b, b)) || (is(link.a, b) && is(link.b, a)))
+      .map((link) => link.relation);
+  };
+  const dayOf = (board: LiurenBoard): string => board.courses[0].lower.hanzi + board.courses[2].lower.hanzi;
+
+  it("finds the days 卷一 names by 合, 破, 刑 and 害 together, and no others", () => {
+    const broken: string[] = [];
+    const whole: string[] = [];
+    for (const board of boards()) {
+      const [first, , third] = board.courses;
+      // 「干支相害」: the stem by the branch it lodges in, against the day's branch.
+      const lodged = lodgingOf(first.lower as Stem);
+      if (!together(HAI, lodged.hanzi, third.lower.hanzi)) continue;
+      const over = between(board, ['1', 'upper'], ['3', 'upper']);
+      if (!over.includes('zhihe')) continue;
+      if (over.includes('zhipo')) broken.push(dayOf(board));
+      else if (!over.includes('zhixing')) whole.push(dayOf(board));
+    }
+    // 「支干上神相合又相破，而支干自相害者…惟壬申、戊寅、丙寅日六課」.
+    expect(broken.sort()).toEqual(['丙寅', '丙寅', '壬申', '壬申', '戊寅', '戊寅'].sort());
+    // 「干支相害，上神相合，無刑破者…乙卯、辛酉二日四課」.
+    expect(whole.sort()).toEqual(['乙卯', '乙卯', '辛酉', '辛酉'].sort());
+  });
+
+  it("finds the 刑, the 害 and the 破 of the worked boards", () => {
+    const find = (day: string, overDay: string): LiurenBoard => {
+      for (const board of boards()) if (dayOf(board) === day && board.courses[0].upper.hanzi === overDay) return board;
+      throw new Error(`no board of ${day} with ${overDay} over the day`);
+    };
+    // 卷一, 刑合: 「癸卯日…支上子刑支」, from 子 to 卯 and back.
+    const punished = find('癸卯', '戌');
+    expect(between(punished, ['3', 'upper'], ['3', 'lower'])).toEqual(['zhixing', 'zhixing']);
+    // 侵害課: a 丙子 day with 未 on 子.
+    expect(between(find('丙子', '子'), ['3', 'upper'], ['3', 'lower'])).toEqual(['zhihai']);
+    // 冲破課: a 庚子 day with 午 on 卯, 「卯為午破」.
+    expect(between(find('庚子', '亥'), ['4', 'upper'], ['4', 'lower'])).toEqual(['zhipo']);
   });
 });

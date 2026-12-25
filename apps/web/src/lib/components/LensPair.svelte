@@ -116,8 +116,12 @@
           {@const from = spotOfKey(link.from)}
           {@const to = spotOfKey(link.to)}
           <li>
-            {nameAt(from.seat, from.layer, from.id)} · {nameAt(to.seat, to.layer, to.id)}:
-            {t(`label.relation.${link.relation}` as MessageKey)}
+            {#if link.way}
+              {t(`lens.flow.${link.relation}.said` as MessageKey, { from: named(link.from), to: named(link.to) })}
+            {:else}
+              {nameAt(from.seat, from.layer, from.id)} · {nameAt(to.seat, to.layer, to.id)}:
+              {t(`label.relation.${link.relation}` as MessageKey)}
+            {/if}
             <span class="glyph">{glyph(said(link.relation))}</span>
           </li>
         {/each}

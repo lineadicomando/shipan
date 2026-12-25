@@ -475,7 +475,8 @@ convention matters: 大全卷二 gives 太常 「旺四季各十八日」, which
 `compute_liuren` and `draw_liuren` (MCP), the CLI `liuren`, and `/[lang]/liuren`.
 `liurenLens` (`liuren-lens.ts`) relates by 生剋 the branches of both plates,
 the halves of each lesson and the transmissions with their covering stems, and
-draws 支合 and 支沖 between any two branches of them (大全卷一); it keeps the
+draws 支合, 支沖, 支刑, 支害 and 支破 between any two branches of them (大全卷一, 刑 by
+its table and not its article, which refuses 未刑丑 and 申刑寅); it keeps the
 generals by kind, unrelated.
 
 | Field | Doctrine (§) |

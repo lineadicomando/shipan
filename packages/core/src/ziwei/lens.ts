@@ -96,6 +96,7 @@ export function ziweiLens(board: ZiweiBoard): ZiweiLens {
     things,
     phases: phaseTable(),
     linkIds: ['sanfang', 'duigong'],
+    directed: [],
     links: palaceLinks(),
     names: lensNames<ZiweiLinkId>({
       sanfang: { hanzi: '三方', pinyin: 'sānfāng' },

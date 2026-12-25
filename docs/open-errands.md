@@ -28,9 +28,10 @@ lens's leads, and strings for the user to read. None blocks anything. Part of [`
 Every board but 八字 has one; 八字 last and only if the user wants it, its
 relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
 
-- On 六壬, 五合 between stems and 刑, 害 and 破 between branches, which 卷一 of the
-  《六壬大全》 states beside the two drawn; the day stem by the branch it lodges in; a
-  general by its own phase (`docs/open-recorded.md`).
+- On 六壬, 五合 between stems, whose one worked case joins a hidden stem the
+  drawing does not show (`docs/sources.md` § "What a lens relates"); the day stem
+  by the branch it lodges in; a general by its own phase
+  (`docs/open-recorded.md`).
 - A pair on 太乙's palaces, in 太乙's numbering.
 - The 日家's nine stars and the 紫微 四化 flights, each once it has its row
   (寶鏡圖, the one work here printing an element by a day star, prints its
@@ -38,4 +39,5 @@ relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-None: every string to date was approved by the user on 2026-12-25.
+Those of 支刑, 支害 and 支破 (0.63.0): `label.relation.*`, `lens.relation.*` and
+`lens.flow.zhixing.said`. Every earlier one was approved on 2026-12-25.

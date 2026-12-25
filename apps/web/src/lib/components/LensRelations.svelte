@@ -14,6 +14,7 @@
   import type { MessageKey, Translator } from '@shipan/i18n';
   import type { Lens } from '@shipan/core';
   import { spotOfKey, type LensView } from '$lib/lens';
+  import { relationKey } from '$lib/lens-words';
 
   let {
     t,
@@ -35,7 +36,7 @@
 
   const items = $derived(
     [...view.links]
-      .map((link) => ({ ...spotOfKey(link.to), relation: link.relation }))
+      .map((link) => ({ ...spotOfKey(link.to), relation: link.relation, way: link.way }))
       .sort((a, b) => lens.seats.indexOf(a.seat) - lens.seats.indexOf(b.seat)),
   );
 </script>
@@ -47,14 +48,14 @@
       <p>{t('lens.empty')}</p>
     {:else}
       <ul>
-        {#each items as item (`${item.seat}:${item.layer}:${item.id ?? ''}:${item.relation}`)}
+        {#each items as item (`${item.seat}:${item.layer}:${item.id ?? ''}:${item.relation}:${item.way ?? ''}`)}
           <li>
             {nameAt(item.seat, item.layer, item.id)}
             <span class="where">({t('lens.at', {
               layer: t(`label.register.${lens.board}.${item.layer}` as MessageKey),
               where: seatPlace(item.seat, item.layer),
             })})</span>:
-            {t(`lens.relation.${item.relation}` as MessageKey, { thing: focusName })}
+            {t(relationKey(item), { thing: focusName })}
           </li>
         {/each}
       </ul>

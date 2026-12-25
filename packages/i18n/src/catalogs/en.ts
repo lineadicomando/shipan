@@ -497,6 +497,9 @@ export const en = {
   'label.relation.sanfang': 'palace of the triad',
   'label.relation.zhihe': 'combined branch',
   'label.relation.zhichong': 'opposite branch',
+  'label.relation.zhixing': 'punishment',
+  'label.relation.zhihai': 'harm',
+  'label.relation.zhipo': 'break',
 
   // A lens on a board: the reader keeps some names, or presses one and is
   // shown how the rest stands to it. Every line here names what the control
@@ -516,6 +519,7 @@ export const en = {
   'lens.flow.wosheng.said': '{from} generates {to}',
   'lens.flow.woke.said': '{from} controls {to}',
   'lens.flow.bihe.said': '{from} and {to} are of the same phase',
+  'lens.flow.zhixing.said': '{from} punishes {to}',
   'lens.layers': 'Keep',
   'lens.phases': 'Keep the phases',
   'lens.whole': 'Whole board',
@@ -570,6 +574,10 @@ export const en = {
   'lens.relation.sanfang': 'a palace of the triad {thing} stands in',
   'lens.relation.zhihe': 'the branch {thing} combines with',
   'lens.relation.zhichong': 'the branch opposite {thing}',
+  'lens.relation.zhixing.out': 'punishment, from {thing} to this',
+  'lens.relation.zhixing.in': 'punishment, from this to {thing}',
+  'lens.relation.zhihai': 'mutual harm with {thing}',
+  'lens.relation.zhipo': 'mutual break with {thing}',
 
   // The post horse, and which pillar's branch it was reckoned from. Both are
   // named in the tradition and neither stands for the other.

@@ -144,6 +144,8 @@ export interface ShownLink {
   from: SpotKey;
   to: SpotKey;
   relation: ShownRelation;
+  /** Which way it runs, for a relation of the board's own that runs one way (`Lens.directed`). */
+  way?: 'out' | 'in';
 }
 
 /** What a lens leaves on the board. */
@@ -170,6 +172,11 @@ export function direction(relation: ShownRelation): 'out' | 'in' | 'none' {
   if (relation === 'wosheng' || relation === 'woke') return 'out';
   if (relation === 'shengwo' || relation === 'kewo') return 'in';
   return 'none';
+}
+
+/** Which way a drawn relation runs: as the board says of its own, or as the phases have it. */
+export function runs(link: { relation: ShownRelation; way?: 'out' | 'in' }): 'out' | 'in' | 'none' {
+  return link.way ?? direction(link.relation);
 }
 
 /**
@@ -233,8 +240,11 @@ export function viewOf(lens: Lens | undefined, state: LensState): LensView {
         if (link.relation !== relation) continue;
         const reaches = (end: { seat: string; layer: string; id?: string }) =>
           link.between === 'seats' ? end.seat === start.seat : keyOfThing(lens, end) === from;
-        const other = reaches(link.a) ? link.b : reaches(link.b) ? link.a : undefined;
-        if (other) links.push({ from, to: keyOfThing(lens, other), relation });
+        const outward = reaches(link.a);
+        const other = outward ? link.b : reaches(link.b) ? link.a : undefined;
+        if (!other) continue;
+        const way = lens.directed.includes(relation) ? { way: outward ? ('out' as const) : ('in' as const) } : {};
+        links.push({ from, to: keyOfThing(lens, other), relation, ...way });
       }
     }
     return {
@@ -308,13 +318,14 @@ function pairView(lens: Lens, state: LensState): LensView {
       if (!one || !other || !meets(lens, one, other)) continue;
       if (state.shengke) links.push(flow(mine, theirs, lens.phases[one.element][other.element]));
       for (const relation of lens.linkIds) {
-        const joined = asked.some(
-          (link) =>
-            link.relation === relation &&
-            link.between === 'things' &&
-            ((same(link.a, mine) && same(link.b, theirs)) || (same(link.b, mine) && same(link.a, theirs))),
-        );
-        if (joined) links.push({ from: mine, to: theirs, relation });
+        const between = asked.filter((link) => link.relation === relation && link.between === 'things');
+        const onward = between.some((link) => same(link.a, mine) && same(link.b, theirs));
+        const back = between.some((link) => same(link.b, mine) && same(link.a, theirs));
+        if (lens.directed.includes(relation)) {
+          // Drawn as the flows of the phases are, from the one that acts.
+          if (onward) links.push({ from: mine, to: theirs, relation, way: 'out' });
+          if (back) links.push({ from: theirs, to: mine, relation, way: 'out' });
+        } else if (onward || back) links.push({ from: mine, to: theirs, relation });
       }
     }
   }

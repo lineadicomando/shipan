@@ -24,6 +24,11 @@ import type {
 } from '@shipan/core';
 import type { MessageKey, Translator } from '@shipan/i18n';
 import { glyph } from './glyph';
+import type { ShownLink } from './lens';
+
+/** The words a relation is said in from the name pressed: one sentence, or one for each way it may run. */
+export const relationKey = (link: Pick<ShownLink, 'relation' | 'way'>): MessageKey =>
+  `lens.relation.${link.relation}${link.way ? `.${link.way}` : ''}` as MessageKey;
 
 /** What a section holding a lens gives `HeldLens`, besides the lens. */
 export interface LensWords {

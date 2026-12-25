@@ -488,6 +488,9 @@ export const it: Record<MessageKey, string> = {
   'label.relation.sanfang': 'palazzo della triade',
   'label.relation.zhihe': 'ramo unito',
   'label.relation.zhichong': 'ramo opposto',
+  'label.relation.zhixing': 'punizione',
+  'label.relation.zhihai': 'danno',
+  'label.relation.zhipo': 'rottura',
 
   // Una lente sulla tavola. Ogni riga dice che cosa fa il comando, nessuna che
   // cosa significa una relazione: quello spetta a chi legge.
@@ -502,6 +505,7 @@ export const it: Record<MessageKey, string> = {
   'lens.flow.wosheng.said': '{from} genera {to}',
   'lens.flow.woke.said': '{from} domina {to}',
   'lens.flow.bihe.said': '{from} e {to} sono della stessa fase',
+  'lens.flow.zhixing.said': '{from} punisce {to}',
   'lens.layers': 'Tieni',
   'lens.phases': 'Tieni le fasi',
   'lens.whole': 'Tavola intera',
@@ -548,6 +552,10 @@ export const it: Record<MessageKey, string> = {
   'lens.relation.sanfang': 'un palazzo della triade in cui sta {thing}',
   'lens.relation.zhihe': 'il ramo con cui {thing} si unisce',
   'lens.relation.zhichong': 'il ramo che ha di fronte {thing}',
+  'lens.relation.zhixing.out': 'punizione: {thing} punisce ciò che sta qui',
+  'lens.relation.zhixing.in': 'punizione: ciò che sta qui punisce {thing}',
+  'lens.relation.zhihai': 'danno reciproco con {thing}',
+  'lens.relation.zhipo': 'rottura reciproca con {thing}',
 
   // Il cavallo di posta, e il ramo da cui è calcolato. La tradizione li nomina
   // entrambi e nessuno dei due sta per l'altro.

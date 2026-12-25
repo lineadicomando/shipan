@@ -172,7 +172,7 @@
             {:else}
               <line x1="2" y1="5" x2="36" y2="5" stroke-dasharray={dashOf(relation)} />
             {/if}
-            {#if relation === 'wosheng' || relation === 'woke'}<path d="M 36 1 L 43 5 L 36 9 Z" />{/if}
+            {#if relation === 'wosheng' || relation === 'woke' || lens.directed.includes(relation)}<path d="M 36 1 L 43 5 L 36 9 Z" />{/if}
             {#if relation === 'shengwo' || relation === 'kewo'}<path d="M 9 1 L 2 5 L 9 9 Z" />{/if}
           </svg>
           {#if flowWord(relation)}

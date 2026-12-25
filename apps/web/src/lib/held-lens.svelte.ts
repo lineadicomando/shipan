@@ -24,7 +24,7 @@ import type { Lens } from '@shipan/core';
 import type { MessageKey, Translator } from '@shipan/i18n';
 import { sayLayer, type BoardSpot } from './board';
 import { glyph } from './glyph';
-import type { LensWords } from './lens-words';
+import { relationKey, type LensWords } from './lens-words';
 import {
   WHOLE,
   focusOn,
@@ -242,7 +242,7 @@ export class HeldLens {
       const said = view.links
         .filter((link) => keys.includes(link.to) || keys.includes(link.from))
         .map((link) =>
-          link.relation === 'wosheng' || link.relation === 'woke' || link.relation === 'bihe'
+          link.relation === 'wosheng' || link.relation === 'woke' || link.relation === 'bihe' || link.way
             ? t(`lens.flow.${link.relation}.said` as MessageKey, { from: name(link.from), to: name(link.to) })
             : `${t(`label.relation.${link.relation}` as MessageKey)} ${glyph(lens.names.relations[link.relation] as { hanzi: string; pinyin: string })}`,
         );
@@ -252,7 +252,7 @@ export class HeldLens {
     if (view.focus && focusName && keys.length > 0) {
       const said = view.links
         .filter((link) => keys.includes(link.to))
-        .map((link) => t(`lens.relation.${link.relation}` as MessageKey, { thing: focusName }));
+        .map((link) => t(relationKey(link), { thing: focusName }));
       if (said.length > 0) return said.join(' · ');
     }
     return sayLayer(spot, t);
