@@ -204,7 +204,10 @@ describe('what refuses an option the engine does not compute', () => {
       expect.unreachable('a method nobody declared should be refused');
     } catch (error) {
       expect((error as { code: string }).code).toBe('METHOD_NOT_IMPLEMENTED');
-      expect((error as { params: Record<string, string> }).params).toEqual({ method });
+      expect((error as { params: Record<string, string> }).params).toEqual({
+        method,
+        implemented: 'chaibu, zhirun, maoshan',
+      });
     }
   });
 

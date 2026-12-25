@@ -450,16 +450,8 @@ export function formatDivergences(
 
   const rows = saidDivergences(board, options, layers, t).map((row) => [row.label, row.said]);
 
-  // The notes under the block, each said once however many values carry it:
-  // both methods point at the same caution, and printing it twice would be
-  // this engine saying a thing twice for the shape of the table.
-  const notes: string[] = [];
-  const said = new Set<MessageKey>();
-  for (const { parameter, value } of inForce) {
-    if (value.note === undefined || said.has(value.note)) continue;
-    said.add(value.note);
-    notes.push(`  ${t(value.note, { [parameter.id]: String(value.id) })}`);
-  }
+  // No `note` here: a note compares the readings a form lists, and this block
+  // names one of them.
 
   // Who lays the combination, last: it is about all the rows above and about
   // the parameters that have no row, so it closes the block rather than
@@ -467,7 +459,6 @@ export function formatDivergences(
   return [
     `${t('cli.heading.divergences')}`,
     ...table(rows),
-    ...(notes.length ? ['', ...notes] : []),
     ...(combination === undefined ? [] : [...(rows.length ? [''] : []), `  ${combination}`]),
   ].join('\n');
 }

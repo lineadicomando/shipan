@@ -22,12 +22,14 @@ ephemerides, not for the places, not for anything.
 
 ```
 $ shipan qimen --date 2024-06-15 --time 14:00 --tz Asia/Shanghai --lon 116.4
+…
 
 Four Pillars
   year   Yang Wood · Dragon  甲辰 jiǎchén
   month  Yang Metal · Horse  庚午 gēngwǔ
   day    Yang Metal · Dog    庚戌 gēngxū
   hour   Yin Water · Goat    癸未 guǐwèi
+…
 
 Qi Men chart
   ju                   yang dun 6 · upper yuan 上元 shàngyuán
@@ -56,8 +58,8 @@ How each of them stands
 
 The hexagram of each palace
   palace       gate                above / below  hexagram
-  1 ☵ 坎 kǎn   Life 生門 shēngmén  ☶ ☵            Inexperience ䷃ 蒙 méng
-  2 ☷ 坤 kūn   Shock 驚門 jīngmén  ☱ ☷            Gathering ䷬ 萃 cuì
+  1 ☵ 坎 kǎn   Rest 休門 xiūmén    ☵ ☵            The abyss ䷜ 坎 kǎn
+  2 ☷ 坤 kūn   Death 死門 sǐmén    ☷ ☷            The receptive ䷁ 坤 kūn
   …
 ```
 
@@ -318,7 +320,7 @@ Each other board keeps its own, because each is a board and not a view of the
 first: a saved one has to reproduce on its own terms. The full table, every
 board, is [`docs/parameters.md`](docs/parameters.md).
 
-Two of these are worth knowing before reading any chart from here.
+One of these is worth knowing before reading any chart from here.
 
 **The three methods are three schools, not approximations of one another.**
 拆補 reads the ju off the term in force and the yuan off the day, by where the

@@ -43,11 +43,11 @@ export const it: Record<MessageKey, string> = {
   'core.error.DATE_OUT_OF_RANGE':
     'La data {date} cade fuori dall’intervallo coperto dalle effemeridi (dal {from} al {to}).',
   'core.error.METHOD_NOT_IMPLEMENTED':
-    'Il metodo {method} per la determinazione del ju non è implementato. Lo è soltanto chaibu, e nessun altro metodo viene messo al suo posto: una carta posta con il metodo sbagliato sembra giusta e non lo è.',
+    'Il metodo {method} per la determinazione del ju non è implementato. Il motore calcola: {implemented}. Nessun altro metodo viene messo al suo posto: una carta posta con il metodo sbagliato sembra giusta e non lo è.',
   'core.error.OPTION_NOT_IMPLEMENTED':
-    '"{value}" per {option} non è implementato. Lo è soltanto {implemented}, e nessun altro valore viene messo al suo posto: una carta posta con l’opzione sbagliata sembra giusta e non lo è.',
+    '"{value}" per {option} non è implementato. Il motore calcola: {implemented}. Nessun altro valore viene messo al suo posto: una carta posta con l’opzione sbagliata sembra giusta e non lo è.',
   'core.error.OPTION_NOT_READ':
-    'Una tavola {system} si posa senza l’opzione {option}, che appartiene all’altra famiglia di tavole 奇門 qímén. Per questo viene rifiutata anziché messa da parte: una tavola che l’avesse lasciata cadere sembrerebbe averla rispettata.',
+    'Una tavola {system} si posa senza l’opzione {option}, che appartiene a un’altra famiglia di tavole 奇門 qímén. Per questo viene rifiutata anziché messa da parte: una tavola che l’avesse lasciata cadere sembrerebbe averla rispettata.',
   'core.error.FAMILY_WANTED':
     'Ciò che è stato chiesto si legge su una tavola {wanted}, mentre system indica una tavola {system}. Ogni famiglia di 奇門 qímén è una tavola a sé: imposta system su {wanted}, oppure togli ciò che appartiene soltanto a quella tavola.',
   'core.error.OPTION_NOT_READ_BY_REGISTER':
@@ -1309,7 +1309,7 @@ export const it: Record<MessageKey, string> = {
   'meta.description.consult':
     'Una domanda, una nascita o un anno: sei tavole divinatorie cinesi, calcolate da un’effemeride, in un prompt da incollare nel tuo assistente IA.',
   'meta.intro.consult.a':
-    'Il termine 式盤 shìpán indica la tavola del divinatore: la rappresentazione simbolica del Cielo rotondo che ruota sulla Terra quadrata. shipan.it calcola con precisione astronomica le strutture tradizionali della cosmologia e della divinazione cinese, dai Tre Sistemi 三式 sānshì all’astrologia dei pilastri e delle stelle.',
+    'Il termine 式盤 shìpán indica la tavola del divinatore: la rappresentazione simbolica del Cielo rotondo che ruota sulla Terra quadrata. shipan calcola con precisione astronomica le strutture tradizionali della cosmologia e della divinazione cinese, dai Tre Sistemi 三式 sānshì all’astrologia dei pilastri e delle stelle.',
   // **L'assistente è qualcosa che usa il lettore, non qualcuno con cui questo
   // sito parla.** Qui c'era «la tavola arriva a ChatGPT», sbagliato nell'unico
   // modo che questo progetto non può permettersi: descrive un sito che manda
@@ -1404,7 +1404,7 @@ export const it: Record<MessageKey, string> = {
   // sono le parole della sezione 奇門遁甲 e della riga «cielo sopra terra» che
   // il quadro stampa, e un piatto sarebbe la terza parola per la stessa cosa.
   'meta.intro.liuren.a':
-    'Appartenente alla triade dei Tre Sistemi 三式 sānshì, il 大六壬 dà liùrén è la disciplina dedicata alla comprensione dettagliata delle vicende umane e della vita quotidiana. Attraverso la lettura della tavola di cielo girata su quella di terra, delle quattro lezioni e delle tre trasmissioni, mostra la genesi, lo sviluppo e l’esito finale di una situazione.',
+    'Appartenente alla triade dei Tre Sistemi 三式 sānshì, il 大六壬 dà liùrén è la disciplina dedicata alla comprensione dettagliata delle vicende umane e della vita quotidiana. Il suo quadro è composto dalla tavola di cielo girata su quella di terra, dalle quattro lezioni e dalle tre trasmissioni, e la tradizione legge nelle tre trasmissioni l’inizio, lo svolgimento e la fine di una vicenda.',
   // Quel che non dice più è che non si chiede nessuna nascita. Il modulo non
   // la chiede, quindi niente sulla pagina lascia intendere l'innesto che
   // quella frase rifiutava, e l'argomento sta in `docs/refusals.md` e nelle
@@ -1469,7 +1469,7 @@ export const it: Record<MessageKey, string> = {
   // il nome popolare dell'una e la glossa di `label.ziwei.ziwei` per l'altra
   // sono giuste tutte e due, e non sono lo stesso oggetto.
   'meta.intro.ziwei.a':
-    'Lo 紫微斗數 zǐwēi dǒushù, o astrologia della stella viola, è uno dei metodi più precisi per l’analisi di una nascita e del percorso personale. Disponendo le stelle nei dodici seggi, traccia una mappa del potenziale individuale e del decennio che ciascun seggio tiene.',
+    'Lo 紫微斗數 zǐwēi dǒushù, o astrologia della stella viola, è un metodo per l’analisi di una nascita e del percorso personale. Disponendo le stelle nei dodici seggi, traccia una mappa del potenziale individuale e del decennio che ciascun seggio tiene.',
   // Quel che il modulo chiede è una nascita, che è un istante *e un luogo*: la
   // frase è arrivata chiedendo la data. Quel che non dice più è che il sesso
   // lo leggono i grandi limiti e nient'altro, e che il calendario lunare
@@ -1662,7 +1662,7 @@ export const it: Record<MessageKey, string> = {
     '關 guān, il nome sotto cui lo elenca il 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn, citando un maestro precedente',
   'form.taiyi.wenchangTaiyi.yan': '掩 yǎn, come lo chiama il 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn dove spiega quella condizione',
   'form.taiyi.wenchangTaiyi.note':
-    'Una sola disposizione porta tre nomi nei testi. La tavola è la stessa sotto ciascuno di essi. Cambia la condizione sotto cui la disposizione è registrata, e con essa le parole che il testo attribuisce a quella condizione.',
+    'Una sola disposizione porta tre nomi nei testi. La tavola è la stessa sotto ciascuno di essi. Cambia il nome della condizione, e con il nome la frase stampata accanto, che per la condizione chiamata così è sempre quella del 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng.',
   'form.taiyi.dayouEye': 'L’occhio del 大遊 dàyóu si conta',
   'form.taiyi.dayouEye.jinjing':
     'riducendo gli anni per il 元法 yuánfǎ, settantadue, come lo conta il 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng',
@@ -2320,7 +2320,7 @@ export const it: Record<MessageKey, string> = {
   'notes.refusals.latitude.title': 'La latitudine, in qualunque calcolo',
   'notes.refusals.latitude.asks': 'chi dà per scontato che una carta usi entrambe le coordinate.',
   'notes.refusals.latitude.body':
-    'È la longitudine a spostare una tavola. La latitudine viene portata e stampata, e non entra in nessun calcolo. L’unico metodo che la leggerebbe è del 七政四餘 qīzhèng sìyú: prende il palazzo della vita 命宮 mìnggōng dal grado che sorge all’orizzonte. È un valore dichiarato, e il motore lo rifiuta. Il limite è detto qui e non nel modulo: un controllo che si apre apposta per digitarci una longitudine lo apre chi sa che cosa sia.',
+    'È la longitudine a spostare una tavola. La latitudine viene portata e stampata, e non entra in nessun calcolo. L’unico metodo che la leggerebbe è del 七政四餘 qīzhèng sìyú: prende il palazzo della vita 命宮 mìnggōng dal grado che sorge all’orizzonte. È un valore dichiarato, e il motore lo rifiuta. Il limite è detto qui e non nel modulo, perché il modulo chiede le coordinate solo a chi apre apposta quel campo, e chi lo apre sa già che cosa sia una longitudine.',
   'notes.refusals.twoBoards.title': 'Due tavole di uno stesso istante, in un solo prompt',
   'notes.refusals.twoBoards.asks': 'la richiesta di funzionalità più ovvia.',
   'notes.refusals.twoBoards.body':
@@ -2477,7 +2477,7 @@ export const it: Record<MessageKey, string> = {
 
   'privacy.inputs.title': 'A. Ciò da cui si calcola una carta: date, ore e luoghi',
   'privacy.inputs.lead':
-    'Tutto quello che inserisci perché una carta venga posata (la data, l’ora e il minuto, e il luogo in coordinate):',
+    'Tutto quello che inserisci perché una carta venga posata (la data, l’ora e il minuto, il luogo, l’anno di nascita e il sesso dove una carta li legge, e le opzioni che scegli):',
   // **Non «elaborazione locale», che qui sarebbe falso.** Il motore sta sul
   // server: i parametri ci arrivano nella query string, e senza connessione
   // questo sito non posa nessuna carta — la pagina offline lo dice in due
@@ -2493,7 +2493,7 @@ export const it: Record<MessageKey, string> = {
     'Niente di tutto ciò viene scritto in una base di dati, in un registro di sistema o su un altro server.',
   'privacy.inputs.address': 'Sta nell’indirizzo',
   'privacy.inputs.address.means':
-    'I parametri sono codificati nell’URL perché una carta si possa mettere fra i segnalibri o condividere: condividere il collegamento significa quindi condividere le coordinate e l’ora che l’hanno prodotta; e delle coordinate nominano una soglia di casa, non una città. Passalo solo a qualcuno a cui diresti quelle cose.',
+    'I parametri sono codificati nell’URL perché una carta si possa mettere fra i segnalibri o condividere: condividere il collegamento significa quindi condividere tutto ciò che ha prodotto la carta: la data, l’ora, il luogo e, dove lo hai indicato, il sesso. Il luogo è la località che hai scelto, a meno che tu non abbia digitato delle coordinate, e quelle possono indicare la soglia di una casa. Passalo solo a qualcuno a cui diresti quelle cose.',
 
   'privacy.prompt.title': 'B. La domanda che scrivi per un prompt',
   'privacy.prompt.device':
@@ -2708,7 +2708,7 @@ export const it: Record<MessageKey, string> = {
     'Dove guardare per tutto questo (l’ordine in cui guardi, mai l’ordine in cui scrivi): procedi all’infuori dal signore del giorno; quali dei dieci dèi stanno nei quattro pilastri e quali non stanno da nessuna parte; che cosa i rami celano contro ciò che i tronchi mostrano; quali rami sono vuoti e se qualcosa della nascita cade in uno di essi; dove il signore del giorno si trovi nel ciclo dei dodici a ciascun pilastro; le quattro immagini 納音 nàyīn; il conteggio dei cinque elementi; e i decenni, dove sono stampati, come la direzione in cui i pilastri camminano. Di’ che cosa la tradizione ritiene che sia ciascuna cosa che usi, e usala dove porta un tema.',
   'prompt.taiyi.heading': 'Leggere un quadro Tai Yi',
   'prompt.taiyi.role':
-    'Qui sotto è disposto un quadro 太乙神數 tàiyǐshénshù, nel registro dell’anno: 歲計 suìjì. Colloca 太乙 tàiyǐ stesso, che cammina otto palazzi e mai il centro; i due occhi, 文昌 wénchāng in basso e 始擊 shǐjī in alto; 計神 jìshén e 合神 héshén; i due conti e i generali che insediano; la porta di turno; e i circuiti più lunghi. È stato calcolato dal 太乙金鏡式經 tàiyǐ jīnjìngshìjīng (王希明 Wáng Xīmíng, 唐 Táng, c. 730), non da te: leggilo esattamente come sta e non aggiungere nulla. Nessuna posizione, nessun conto, nessuna condizione che non sia scritta lì. Se manca qualcosa che ti serve, di’ che manca.',
+    'Qui sotto è disposto un quadro 太乙神數 tàiyǐshénshù, nel registro dell’anno: 歲計 suìjì. Colloca 太乙 tàiyǐ stesso, che cammina otto palazzi e mai il centro; i due occhi, 文昌 wénchāng in basso e 始擊 shǐjī in alto; 計神 jìshén e 合神 héshén; i due conti e i generali che insediano; la porta di turno; e i circuiti più lunghi. È stato calcolato con le regole del 太乙金鏡式經 tàiyǐ jīnjìngshìjīng (王希明 Wáng Xīmíng, 唐 Táng, c. 730) e, dove una riga qui sotto nomina un’altra opera, con quelle di quell’opera; non è stato calcolato da te: leggilo esattamente come sta e non aggiungere nulla. Nessuna posizione, nessun conto, nessuna condizione che non sia scritta lì. Se manca qualcosa che ti serve, di’ che manca.',
   'prompt.taiyi.subject':
     'Ciò che hai davanti è **un anno**, non una persona e non una domanda. 太乙主天 tàiyǐ zhǔ tiān: questo quadro è steso sull’anno in cui il mondo si trova, e nessuna nascita, ora o luogo di qualcuno vi è entrato; è una pura funzione di un numero. Non c’è dunque nessun consultante qui e nessun nativo. Leggi la figura: di’ come sta quest’anno, attorno a che cosa è organizzato, dove è equilibrato e dove è sotto sforzo. I significati sono trasmessi, e le fonti dicono che cosa sia per 太乙 stare in un dato palazzo, per un occhio cadere dove cade, per un conto essere un dato numero. Leggerli su quest’anno è la lettura.',
   'prompt.taiyi.hostguest':
@@ -3101,8 +3101,8 @@ export const it: Record<MessageKey, string> = {
   'cli.note.hexagrams':
     'Il trigramma della porta sopra, quello del palazzo sotto. 《奇門探索錄》 qíméntànsuǒlù, «registro d’esplorazione del Qi Men», libro undicesimo, 八門三合 bāménsānhé, «le otto porte in triplice combinazione».',
 
-  'cli.error.unknownCommand': 'Comando "{command}" sconosciuto. Prova `qimen --help`.',
-  'cli.error.unknownOption': 'Opzione "{option}" sconosciuta. Prova `qimen --help`.',
+  'cli.error.unknownCommand': 'Comando "{command}" sconosciuto. Prova `shipan --help`.',
+  'cli.error.unknownOption': 'Opzione "{option}" sconosciuta. Prova `shipan --help`.',
   'cli.error.optionNotRead':
     'L’opzione "{option}" appartiene a un’altra tavola, e `{command}` non la legge.',
   'cli.error.missingValue': 'L’opzione "{option}" richiede un valore.',
@@ -3116,12 +3116,12 @@ export const it: Record<MessageKey, string> = {
   'cli.error.genderRequired':
     'I cicli decennali richiedono --gender, perché la tradizione ne trae la direzione. Senza, i pilastri restano comunque completi.',
   'cli.error.notAsked':
-    'Il comando "{command}" stende un quadro su una nascita, e ad esso non si chiede nulla, quindi "--ask" non ha dove andare. Per quale parte di una vita si legga un quadro di 命 mìng lo sceglie il lettore, ad alta voce, dopo che è stato steso. Togli la domanda, oppure ponila a `chart` o a `liuren`, che sono posti per una.',
+    'Il comando "{command}" stende un quadro su una nascita, e ad esso non si chiede nulla, quindi "--ask" non ha dove andare. Per quale parte di una vita si legga un quadro di 命 mìng lo sceglie il lettore, ad alta voce, dopo che è stato steso. Togli la domanda, oppure ponila a `qimen` o a `liuren`, che sono posti per una.',
   'cli.error.notAbout':
     'Il comando "{command}" non prende "--about". Una faccenda è il campo visivo dentro cui si legge un quadro 太乙 tàiyǐ di un anno (ciò che si sta guardando, che è quanto dice chi è 主 zhǔ e chi è 客 kè), e `taiyi` è il comando che stende quel quadro. Un quadro di 卜 bǔ si pone invece per una domanda ("--ask"), e un quadro di 命 mìng si stende su una persona e non chiede nulla.',
   'cli.error.notCarried': 'Il comando "{command}" non prende "{option}".',
   'cli.error.notAskedYear':
-    'Il comando "{command}" stende un quadro su un anno, e ad esso non si chiede nulla, quindi "--ask" non ha dove andare. Su questo quadro non c’è nessuno: il suo soggetto è l’anno in cui tutti si trovano, e una domanda è il modo in cui chi legge finisce dentro una figura in cui non è. Quello che questo quadro prende è "--about": la faccenda che stai guardando, che è un campo visivo e non una domanda, ed è ciò che dice chi è 主 zhǔ e chi è 客 kè. Usa quello, oppure poni la domanda a `chart` o a `liuren`, che sono posti per una.',
+    'Il comando "{command}" stende un quadro su un anno, e ad esso non si chiede nulla, quindi "--ask" non ha dove andare. Su questo quadro non c’è nessuno: il suo soggetto è l’anno in cui tutti si trovano, e una domanda è il modo in cui chi legge finisce dentro una figura in cui non è. Quello che questo quadro prende è "--about": la faccenda che stai guardando, che è un campo visivo e non una domanda, ed è ciò che dice chi è 主 zhǔ e chi è 客 kè. Usa quello, oppure poni la domanda a `qimen` o a `liuren`, che sono posti per una.',
 
   'search.none': 'Nessun luogo trovato per "{query}".',
   'search.coverage':

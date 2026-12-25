@@ -340,14 +340,14 @@ describe('compute_qimen_chart', () => {
   });
 
   it('says which method cast it', async () => {
-    expect(await call('compute_qimen_chart', BEIJING)).toContain('chaibu');
+    expect(await call('compute_qimen_chart', BEIJING)).toContain('拆補 chāibǔ');
   });
 
   it('casts by the method it is asked for', async () => {
     const zhirun = await call('compute_qimen_chart', { ...BEIJING, method: 'zhirun' });
 
-    expect(zhirun).toContain('zhirun');
-    expect(zhirun).not.toContain('chaibu');
+    expect(zhirun).toContain('置閏 zhìrùn');
+    expect(zhirun).not.toContain('拆補');
   });
 
   it('reads a date given without a time as noon, not as the hour it is asked in', async () => {

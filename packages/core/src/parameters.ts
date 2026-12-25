@@ -101,13 +101,11 @@ export interface ParameterValue<V> {
    */
   readonly says?: MessageKey;
   /**
-   * A line printed under the block when this value is the one in force.
+   * A line a form prints under the control, when this value is chosen.
    *
-   * The three methods carry one between them, because which of them is in
-   * force moves the ju on most days and a reader weighing a board needs that
-   * said wherever the board is. Most values need none: the words above say
-   * what was followed, and what a school *means* is doctrine this engine does
-   * not hold.
+   * It weighs the readings against each other, «the first» and «the second»,
+   * so it is read where the options stand listed and nowhere else. A
+   * transcript carries the value in force alone, and leaves the note out.
    */
   readonly note?: MessageKey;
   readonly name?: { readonly hanzi: string; readonly pinyin: string };
@@ -2029,7 +2027,10 @@ export function requireImplemented<O extends object, K extends keyof O & string>
     }
 
     if (parameter.refusal === 'METHOD_NOT_IMPLEMENTED') {
-      throw new ChartError('METHOD_NOT_IMPLEMENTED', { method: String(value) });
+      throw new ChartError('METHOD_NOT_IMPLEMENTED', {
+        method: String(value),
+        implemented: implementedValues(parameter).map(String).join(', '),
+      });
     }
     throw new ChartError('OPTION_NOT_IMPLEMENTED', {
       option: id,

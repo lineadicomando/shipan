@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { translate } from '@shipan/i18n';
@@ -76,7 +76,7 @@ describe('qimen', () => {
   it('says which method it used', async () => {
     await run(['qimen', ...MOMENT, '--lang', 'en']);
 
-    expect(out).toContain('chaibu');
+    expect(out).toContain('拆補 chāibǔ');
   });
 
   it('casts by the method it is asked for', async () => {
@@ -84,8 +84,8 @@ describe('qimen', () => {
     // zhirun chart says which term its ju was taken from.
     await run(['qimen', ...MOMENT, '--method', 'zhirun', '--lang', 'en']);
 
-    expect(out).toContain('zhirun');
-    expect(out).not.toContain('chaibu');
+    expect(out).toContain('置閏 zhìrùn');
+    expect(out).not.toContain('拆補');
   });
 
   it('refuses a method it has never heard of', async () => {
@@ -768,6 +768,60 @@ describe('failing', () => {
 
   it('prints help and fails when given nothing', async () => {
     expect(await run([])).toBe(2);
+  });
+});
+
+/**
+ * The first thing somebody arriving reads is an answer of this program, and an
+ * answer pasted by hand goes on standing after the program stops giving it: the
+ * sample once carried the hexagrams of another board under this one's gates.
+ */
+describe('the sample in the README', () => {
+  it('is what the command printed over it answers, line by line and in order', async () => {
+    const readme = readFileSync(fileURLToPath(new URL('../../../README.md', import.meta.url)), 'utf8');
+    const [, command, sample] = /```\n\$ shipan (.+)\n([\s\S]*?)```/.exec(readme)!;
+    expect(await run([...command!.split(' '), '--lang', 'en'])).toBe(0);
+
+    // The columns of a table are as wide as its longest cell, and the sample
+    // leaves rows out: the words are held, not the spaces between them.
+    const words = (line: string) => line.trim().replace(/\s+/g, ' ');
+    const answered = out.split('\n').map(words);
+    let from = 0;
+    for (const line of sample!.split('\n').map(words)) {
+      if (line === '' || line === '…') continue;
+      const at = answered.indexOf(line, from);
+      expect(at, line).toBeGreaterThanOrEqual(from);
+      from = at + 1;
+    }
+  });
+});
+
+/**
+ * A note weighs «the first reading» against «the second», which a form lists
+ * and a transcript does not.
+ */
+describe('the schools a transcript names', () => {
+  it('carries the value in force and never the note that compares the values', async () => {
+    const boards = [
+      ['qimen', ...MOMENT],
+      ['liuren', ...MOMENT],
+      ['qizheng', ...MOMENT],
+      ['ziwei', ...MOMENT],
+      ['bazi', ...MOMENT, '--gender', 'male'],
+      ['taiyi', '--year', '2024'],
+      ['taiyi', '--year', '2024', '--prompt'],
+    ];
+    const notes = PARAMETERS.flatMap((parameter) =>
+      parameter.values.flatMap((value) => (value.note?.startsWith('form.') ? [value.note] : [])),
+    );
+    expect(notes.length).toBeGreaterThan(0);
+
+    for (const board of boards) {
+      out = '';
+      expect(await run([...board, '--lang', 'en']), board.join(' ')).toBe(0);
+      expect(out).toContain(translate('en', 'cli.heading.divergences'));
+      for (const note of notes) expect(out, note).not.toContain(translate('en', note));
+    }
   });
 });
 

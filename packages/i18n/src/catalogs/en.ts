@@ -35,11 +35,11 @@ export const en = {
   'core.error.DATE_OUT_OF_RANGE':
     'Date {date} falls outside the range the ephemeris covers ({from} to {to}).',
   'core.error.METHOD_NOT_IMPLEMENTED':
-    'The {method} method for determining the ju is not implemented. Only chaibu is, and no other method is substituted for it: a chart cast by the wrong method looks right and is not.',
+    'The {method} method for determining the ju is not implemented. The engine computes: {implemented}. No other method is substituted for it: a chart cast by the wrong method looks right and is not.',
   'core.error.OPTION_NOT_IMPLEMENTED':
-    '"{value}" for {option} is not implemented. Only {implemented} is, and no other value is substituted for it: a chart cast under the wrong option looks right and is not.',
+    '"{value}" for {option} is not implemented. The engine computes: {implemented}. No other value is substituted for it: a chart cast under the wrong option looks right and is not.',
   'core.error.OPTION_NOT_READ':
-    'A {system} board is laid without the option {option}, which belongs to the other family of 奇門 qímén board. It is refused rather than set aside, because a board that had dropped it would look as though it had honoured it.',
+    'A {system} board is laid without the option {option}, which belongs to another family of 奇門 qímén board. It is refused rather than set aside, because a board that had dropped it would look as though it had honoured it.',
   'core.error.FAMILY_WANTED':
     'What was asked is read on a {wanted} board, and system names a {system} one. Each family of 奇門 qímén is a board of its own: set system to {wanted}, or leave out what only that board carries.',
   'core.error.OPTION_NOT_READ_BY_REGISTER':
@@ -1420,14 +1420,10 @@ export const en = {
   'meta.title.consult': 'The Chinese divinatory boards, computed',
   'meta.description.consult':
     'Ask a question, give a birth or name a year. Six Chinese divinatory boards, cast from an ephemeris and handed to an AI as a prompt you can paste.',
-  // **The one line that names the deployment, and it names it as a word
-  // rather than as an address.** Nothing else here writes where this copy is
-  // served from — the source link reads `PUBLIC_SOURCE_URL` so a fork points
-  // at itself — and a sentence saying which site the reader is on is not that
-  // link. It is the word somebody typed to arrive, answered in the first
-  // place they look.
+  // The project is named and never an address: nothing in this repository
+  // holds a domain, and a copy served elsewhere prints this line too.
   'meta.intro.consult.a':
-    'The term 式盤 shìpán refers to the diviner’s board: a symbolic representation of the round Heaven rotating above the square Earth. shipan.it computes traditional structures of Chinese cosmology and divination with astronomical precision — from the Three Arts 三式 sānshì to stellar and pillar-based astrology systems.',
+    'The term 式盤 shìpán refers to the diviner’s board: a symbolic representation of the round Heaven rotating above the square Earth. shipan computes traditional structures of Chinese cosmology and divination with astronomical precision — from the Three Arts 三式 sānshì to stellar and pillar-based astrology systems.',
   // **The assistant is something the reader uses, never something this site
   // talks to.** This once said «the board travels to ChatGPT» and was wrong
   // in the one way this project cannot afford: it describes a site that sends
@@ -1504,7 +1500,7 @@ export const en = {
   // and another on the board has been handed two arts folded into one, which
   // is the error this project names in every other place it could occur.
   'meta.intro.liuren.a':
-    'Belonging to the triad of the Three Arts 三式 sānshì, 大六壬 dà liùrén is the discipline for understanding human affairs and everyday matters in fine detail. By reading the heaven plate turned over the earth, the four lessons and the three transmissions, it shows the origin, the development and the final outcome of a situation.',
+    'Belonging to the triad of the Three Arts 三式 sānshì, 大六壬 dà liùrén is the discipline for understanding human affairs and everyday matters in fine detail. Its board is made of the heaven plate turned over the earth, the four lessons and the three transmissions, and the tradition reads the three transmissions as the beginning, the middle and the end of a matter.',
   // What it no longer says is that no birth is asked for. The form does not
   // ask for one, so nothing on the page implies the graft the sentence was
   // declining — and `docs/refusals.md` and the notes are where the argument
@@ -1573,7 +1569,7 @@ export const en = {
   // page — `meta.test.ts` fails on it — and what the runs do is put a stretch
   // of a life on the board, which is not the same as saying what falls in it.
   'meta.intro.ziwei.a':
-    '紫微斗數 zǐwēi dǒushù, or Purple Star astrology, is one of the most precise methods for reading a birth and the course of a life. Distributing the stars across the twelve seats, it maps an individual’s potential and the ten-year run each seat holds.',
+    '紫微斗數 zǐwēi dǒushù, or Purple Star astrology, is a method for reading a birth and the course of a life. Distributing the stars across the twelve seats, it maps an individual’s potential and the ten-year run each seat holds.',
   // What the form asks for is a birth, which is an instant *and a place* — the
   // paragraph arrived asking for a date. What it no longer says is that the
   // sex is read by the runs and by nothing else, and that the lunar calendar
@@ -1794,7 +1790,7 @@ export const en = {
     '關 guān, the name 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn lists it under, quoting an earlier master',
   'form.taiyi.wenchangTaiyi.yan': '掩 yǎn, as 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn has it where it explains that condition',
   'form.taiyi.wenchangTaiyi.note':
-    'One arrangement carries three names in the texts. The board is the same under each of them. What changes is the condition the arrangement is filed under, and with it the words the naming text attaches to that condition.',
+    'One arrangement carries three names in the texts. The board is the same under each of them. What changes is the name of the condition, and with it the sentence printed beside the name, which is always the one 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng gives for the condition so named.',
   'form.taiyi.dayouEye': 'The eye of the 大遊 dàyóu is counted',
   'form.taiyi.dayouEye.jinjing':
     'by reducing the years by the 元法 yuánfǎ, seventy-two, as 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng counts it',
@@ -2575,7 +2571,7 @@ export const en = {
   'notes.refusals.latitude.title': 'The latitude, in any calculation',
   'notes.refusals.latitude.asks': 'anyone who assumes a chart uses both coordinates.',
   'notes.refusals.latitude.body':
-    'The longitude is what moves a board. The latitude is carried and printed and enters no calculation. The one method that would read it belongs to 七政四餘 qīzhèng sìyú: it takes the palace of the life 命宮 mìnggōng from the degree rising on the horizon. It is a declared value, and the engine refuses it. The bound is stated here and not in the form: a control somebody opens on purpose to type a longitude into is opened by somebody who knows what one is.',
+    'The longitude is what moves a board. The latitude is carried and printed and enters no calculation. The one method that would read it belongs to 七政四餘 qīzhèng sìyú: it takes the palace of the life 命宮 mìnggōng from the degree rising on the horizon. It is a declared value, and the engine refuses it. The limit is stated here and not in the form, because the form asks for coordinates only from a reader who opens that control on purpose, and such a reader already knows what a longitude is.',
   'notes.refusals.twoBoards.title': 'Two boards of one instant, in one prompt',
   'notes.refusals.twoBoards.asks': 'the obvious feature request.',
   'notes.refusals.twoBoards.body':
@@ -2721,7 +2717,7 @@ export const en = {
 
   'privacy.inputs.title': 'A. What a board is cast from: dates, times and places',
   'privacy.inputs.lead':
-    'Everything you enter for a board to be laid — the date, the hour and the minute, and the place as coordinates:',
+    'Everything you enter for a board to be laid — the date, the hour and the minute, the place, the year of birth and the sex where a board reads them, and the options you choose:',
   // **Not «processed locally», which would be false here.** The engine is on
   // the server: the parameters reach it in the query string, and this site
   // cannot lay a board without a connection — the offline page says so in two
@@ -2737,7 +2733,7 @@ export const en = {
     'None of it is written to a database, to a system log, or to any other server.',
   'privacy.inputs.address': 'It is in the address',
   'privacy.inputs.address.means':
-    'The parameters are encoded in the URL so that a board can be bookmarked or shared, which means that sharing the link shares the coordinates and the hour that produced it — and coordinates name a doorstep rather than a town. Share one only with someone you would tell those things to.',
+    'The parameters are encoded in the URL so that a board can be bookmarked or shared, which means that sharing the link shares everything that produced the board: the date, the hour, the place and, where you gave it, the sex. The place is the town you chose, unless you typed coordinates of your own, and those can name a doorstep. Share one only with someone you would tell those things to.',
 
   'privacy.prompt.title': 'B. The question you write for a prompt',
   'privacy.prompt.device':
@@ -3050,7 +3046,7 @@ export const en = {
   // doctrine — which state falls, which year an army breaks — stays out.
   'prompt.taiyi.heading': 'Reading a Tai Yi board',
   'prompt.taiyi.role':
-    'A 太乙神數 tàiyǐshénshù board is set out below, in the register of the year: 歲計 suìjì. It places 太乙 tàiyǐ itself, which walks eight palaces and never the centre; the two eyes, 文昌 wénchāng below and 始擊 shǐjī above; 計神 jìshén and 合神 héshén; the two counts and the generals they seat; the gate on duty; and the longer circuits. It was computed from the 太乙金鏡式經 tàiyǐ jīnjìngshìjīng (王希明 Wáng Xīmíng, 唐 Táng, c. 730), not by you: read it exactly as it stands and add nothing. No position, no count, no condition that is not written there. If something you need is missing, say it is missing.',
+    'A 太乙神數 tàiyǐshénshù board is set out below, in the register of the year: 歲計 suìjì. It places 太乙 tàiyǐ itself, which walks eight palaces and never the centre; the two eyes, 文昌 wénchāng below and 始擊 shǐjī above; 計神 jìshén and 合神 héshén; the two counts and the generals they seat; the gate on duty; and the longer circuits. It was computed by the rules of the 太乙金鏡式經 tàiyǐ jīnjìngshìjīng (王希明 Wáng Xīmíng, 唐 Táng, c. 730) and, wherever a line below names another work, by that work’s; it was not computed by you: read it exactly as it stands and add nothing. No position, no count, no condition that is not written there. If something you need is missing, say it is missing.',
   // The subject first, as it is first under both boards of 命: a list of
   // bounds with nothing above it reads as an instruction to say nothing.
   'prompt.taiyi.subject':
@@ -3514,8 +3510,8 @@ export const en = {
   'cli.note.hexagrams':
     'The gate’s trigram above, the palace’s below. 《奇門探索錄》 qíméntànsuǒlù, “a record of enquiry into Qi Men”, book eleven, 八門三合 bāménsānhé, “the eight gates in threefold combination”.',
 
-  'cli.error.unknownCommand': 'Unknown command "{command}". Try `qimen --help`.',
-  'cli.error.unknownOption': 'Unknown option "{option}". Try `qimen --help`.',
+  'cli.error.unknownCommand': 'Unknown command "{command}". Try `shipan --help`.',
+  'cli.error.unknownOption': 'Unknown option "{option}". Try `shipan --help`.',
   'cli.error.optionNotRead':
     'Option "{option}" belongs to another board, and `{command}` does not read it.',
   'cli.error.missingValue': 'Option "{option}" needs a value.',
@@ -3537,7 +3533,7 @@ export const en = {
   // the seats the board prints, and the reading would arrive at it without ever
   // having chosen it.
   'cli.error.notAsked':
-    'The command "{command}" lays a board on a birth, and nothing is asked of it — so "--ask" has nowhere to go. Which part of a life a board of 命 mìng is read for is chosen by the reader, out loud, after it is laid. Drop the question, or ask it of `chart` or `liuren`, which are cast for one.',
+    'The command "{command}" lays a board on a birth, and nothing is asked of it — so "--ask" has nowhere to go. Which part of a life a board of 命 mìng is read for is chosen by the reader, out loud, after it is laid. Drop the question, or ask it of `qimen` or `liuren`, which are cast for one.',
   // The same refusal for a third reason. Under 命 the question would name a
   // seat the board already prints; here there is nobody to ask on behalf of —
   // the subject is a year and the reader is not on the board at all.
@@ -3550,7 +3546,7 @@ export const en = {
   // the board: `terms` prints a table of the sky and `scan` searches hours.
   'cli.error.notCarried': 'The command "{command}" does not take "{option}".',
   'cli.error.notAskedYear':
-    'The command "{command}" lays a board on a year, and nothing is asked of it — so "--ask" has nowhere to go. Nobody is on this board: its subject is the year everybody is standing in, and a question is how a reader ends up in a figure they are not in. What this board does take is "--about": the matter you are looking at, which is a field of view and not a question, and which is what says who is 主 zhǔ and who is 客 kè. Use that, or ask the question of `chart` or `liuren`, which are cast for one.',
+    'The command "{command}" lays a board on a year, and nothing is asked of it — so "--ask" has nowhere to go. Nobody is on this board: its subject is the year everybody is standing in, and a question is how a reader ends up in a figure they are not in. What this board does take is "--about": the matter you are looking at, which is a field of view and not a question, and which is what says who is 主 zhǔ and who is 客 kè. Use that, or ask the question of `qimen` or `liuren`, which are cast for one.',
 
   // The place search, as the MCP server words it. The reader here is a model
   // relaying an answer to somebody, so `lang` has to reach the prose too: a
