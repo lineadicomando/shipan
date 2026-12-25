@@ -39,10 +39,17 @@
     groups,
     inView = new Set<string>(),
   }: { t: Translator; groups: readonly (readonly Said[])[]; inView?: ReadonlySet<string> } = $props();
+
+  /**
+   * Whether a numbered key outruns the foot of a sheet: 紫微斗數's does, at 57
+   * names, and no other comes near fifty. 奇門's is as long, in short pairs with
+   * no numerals, and runs on from under its board.
+   */
+  const long = $derived(groups.flat().filter((one) => one.index !== undefined).length > 50);
 </script>
 
 {#if groups.length > 0}
-  <section class="key" aria-label={t('cli.heading.readings')}>
+  <section class="key" class:long aria-label={t('cli.heading.readings')}>
     <p class="heading">{t('cli.heading.readings')}</p>
     {#each groups as group, index (index)}
       <ul class:plain={group.every((one) => one.index === undefined)}>
@@ -83,8 +90,12 @@
     /* Blocks, since a grid is broken across sheets by its tracks and cuts an
        entry in two. */
     .key { break-inside: auto; display: block; }
-    .heading { break-after: avoid; }
-    .heading, ul { margin-block-end: 0.6rem; }
+    /* A key too long for what a board leaves of its sheet starts on the next:
+       begun under the board, it could leave its heading there alone, Firefox
+       not honouring `break-after: avoid`. */
+    .long { break-before: page; }
+    .heading { margin-block-end: 0.6rem; }
+    ul { margin-block-end: 0.6rem; }
     .receded { opacity: 1; }
     ul { columns: 3; display: block; }
     li { break-inside: avoid; }

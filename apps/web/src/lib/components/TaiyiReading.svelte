@@ -85,57 +85,59 @@
     <span class="glyph">{board.liuji.year}/60</span>
   </p>
 
-  <h2>{t('cli.field.taiyiEyes')}</h2>
-  <div class="scroller">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col"></th>
-          <th scope="col">{t('cli.field.taiyiEyes')}</th>
-          <th scope="col">{t('cli.field.taiyiCounts')}</th>
-          <th scope="col">{t('label.taiyi.accord')}</th>
-          <th scope="col">{t('label.taiyi.general')}</th>
-          <th scope="col">{t('label.taiyi.assistant')}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each sides as one}
+  <section class="whole">
+    <h2>{t('cli.field.taiyiEyes')}</h2>
+    <div class="scroller">
+      <table>
+        <thead>
           <tr>
-            <th scope="row">{t(one.eyeWord as MessageKey)}</th>
-            <td>
-              {t(`label.taiyishen.${one.eye.id}` as MessageKey)}
-              <span class="glyph">{glyph(one.eye)}</span>
-            </td>
-            <td class="count">{one.side.count}</td>
-            <!-- Guarded: a board cached before the field existed has none. -->
-            <td>
-              {#if one.side.accord}
-                {t(`label.taiyiaccord.${one.side.accord.id}` as MessageKey)}
-                <span class="glyph">{glyph(one.side.accord)}</span>
-              {/if}
-            </td>
-            <td>{seat(one.side.general)}</td>
-            <td>{seat(one.side.assistant)}</td>
+            <th scope="col"></th>
+            <th scope="col">{t('cli.field.taiyiEyes')}</th>
+            <th scope="col">{t('cli.field.taiyiCounts')}</th>
+            <th scope="col">{t('label.taiyi.accord')}</th>
+            <th scope="col">{t('label.taiyi.general')}</th>
+            <th scope="col">{t('label.taiyi.assistant')}</th>
           </tr>
-        {/each}
-        <!-- The 統宗's third count. No accord, which no source states for it.
-             Guarded for a board cached before it, and before its generals. -->
-        {#if board.ding}
-          <tr>
-            <th scope="row">{t('label.taiyi.dingEye')}</th>
-            <td>
-              {t(`label.taiyishen.${board.ding.eye.id}` as MessageKey)}
-              <span class="glyph">{glyph(board.ding.eye)}</span>
-            </td>
-            <td class="count">{board.ding.count}</td>
-            <td></td>
-            <td>{#if board.ding.general}{seat(board.ding.general)}{/if}</td>
-            <td>{#if board.ding.assistant}{seat(board.ding.assistant)}{/if}</td>
-          </tr>
-        {/if}
-      </tbody>
-    </table>
-  </div>
+        </thead>
+        <tbody>
+          {#each sides as one}
+            <tr>
+              <th scope="row">{t(one.eyeWord as MessageKey)}</th>
+              <td>
+                {t(`label.taiyishen.${one.eye.id}` as MessageKey)}
+                <span class="glyph">{glyph(one.eye)}</span>
+              </td>
+              <td class="count">{one.side.count}</td>
+              <!-- Guarded: a board cached before the field existed has none. -->
+              <td>
+                {#if one.side.accord}
+                  {t(`label.taiyiaccord.${one.side.accord.id}` as MessageKey)}
+                  <span class="glyph">{glyph(one.side.accord)}</span>
+                {/if}
+              </td>
+              <td>{seat(one.side.general)}</td>
+              <td>{seat(one.side.assistant)}</td>
+            </tr>
+          {/each}
+          <!-- The 統宗's third count. No accord, which no source states for it.
+               Guarded for a board cached before it, and before its generals. -->
+          {#if board.ding}
+            <tr>
+              <th scope="row">{t('label.taiyi.dingEye')}</th>
+              <td>
+                {t(`label.taiyishen.${board.ding.eye.id}` as MessageKey)}
+                <span class="glyph">{glyph(board.ding.eye)}</span>
+              </td>
+              <td class="count">{board.ding.count}</td>
+              <td></td>
+              <td>{#if board.ding.general}{seat(board.ding.general)}{/if}</td>
+              <td>{#if board.ding.assistant}{seat(board.ding.assistant)}{/if}</td>
+            </tr>
+          {/if}
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <p class="caption">
     {t('label.taiyi.jishen')} <span class="glyph">{glyph(board.jishen)}</span>
@@ -143,68 +145,72 @@
   </p>
 
   {#if board.patterns.length > 0}
-    <h2>{t('cli.field.taiyiConditions')}</h2>
-    <div class="scroller">
-      <table>
-        <tbody>
-          <!-- In the order the engine found them, never sorted by fortune: a
-               board with six adverse conditions is not a worse board, because
-               worse is a word about somebody's undertaking and no undertaking
-               is known here. -->
-          {#each board.patterns as pattern}
-            <tr>
-              <th scope="row">
-                {t(`label.taiyipattern.${pattern.id}` as MessageKey)}
-                <span class="glyph">{glyph(pattern)}</span>
-              </th>
-              <td class="glyph">{pattern.valence ? glyph(pattern.valence) : ''}</td>
-              <td>{t(`label.taiyi.${pattern.subject}` as MessageKey)}</td>
-              <td>
-                {#if pattern.kind}{t(`label.taiyikind.${pattern.kind}` as MessageKey)}{/if}
-                {#if pattern.partner}· {t(`label.taiyi.${pattern.partner}` as MessageKey)}{/if}
-              </td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-    </div>
+    <section class="whole">
+      <h2>{t('cli.field.taiyiConditions')}</h2>
+      <div class="scroller">
+        <table>
+          <tbody>
+            <!-- In the order the engine found them, never sorted by fortune: a
+                 board with six adverse conditions is not a worse board, because
+                 worse is a word about somebody's undertaking and no undertaking
+                 is known here. -->
+            {#each board.patterns as pattern}
+              <tr>
+                <th scope="row">
+                  {t(`label.taiyipattern.${pattern.id}` as MessageKey)}
+                  <span class="glyph">{glyph(pattern)}</span>
+                </th>
+                <td class="glyph">{pattern.valence ? glyph(pattern.valence) : ''}</td>
+                <td>{t(`label.taiyi.${pattern.subject}` as MessageKey)}</td>
+                <td>
+                  {#if pattern.kind}{t(`label.taiyikind.${pattern.kind}` as MessageKey)}{/if}
+                  {#if pattern.partner}· {t(`label.taiyi.${pattern.partner}` as MessageKey)}{/if}
+                </td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    </section>
   {/if}
 
   {#if ofYear}
-    <h2>{t('cli.field.taiyiCircuits')}</h2>
-    <div class="scroller">
-      <table>
-        <tbody>
-          <tr>
-            <th scope="row">{t('label.taiyi.zhishi')}</th>
-            <td>{t(`label.gate.${ofYear.gate.gate.id}` as MessageKey)}
-              <span class="glyph">{glyph(ofYear.gate.gate)}</span></td>
-            <td class="count">{ofYear.gate.year}/30</td>
-          </tr>
-          <tr>
-            <th scope="row">{t('label.taiyi.wufu')}</th>
-            <td>
-              {t(`label.taiyiwufu.${ofYear.wufu.palace.id}` as MessageKey)}
-              <span class="glyph">{glyph(ofYear.wufu.palace)} · {glyph(ofYear.wufu.palace.palace)}</span>
-            </td>
-            <td class="count">{ofYear.wufu.year}/45</td>
-          </tr>
-          <tr>
-            <th scope="row">{t('label.taiyi.dayou')}</th>
-            <td>{seat(ofYear.dayou.station.palace)}
-              <span class="glyph">{glyph(ofYear.dayou.wenchang)}</span></td>
-            <td class="count">{ofYear.dayou.station.year}/36</td>
-          </tr>
-          {#each bases as [word, fief]}
+    <section class="whole">
+      <h2>{t('cli.field.taiyiCircuits')}</h2>
+      <div class="scroller">
+        <table>
+          <tbody>
             <tr>
-              <th scope="row">{t(word)}</th>
-              <td class="glyph">{glyph(fief.branch)}</td>
-              <td class="count">{fief.year}/{fief.period}</td>
+              <th scope="row">{t('label.taiyi.zhishi')}</th>
+              <td>{t(`label.gate.${ofYear.gate.gate.id}` as MessageKey)}
+                <span class="glyph">{glyph(ofYear.gate.gate)}</span></td>
+              <td class="count">{ofYear.gate.year}/30</td>
             </tr>
-          {/each}
-        </tbody>
-      </table>
-    </div>
+            <tr>
+              <th scope="row">{t('label.taiyi.wufu')}</th>
+              <td>
+                {t(`label.taiyiwufu.${ofYear.wufu.palace.id}` as MessageKey)}
+                <span class="glyph">{glyph(ofYear.wufu.palace)} · {glyph(ofYear.wufu.palace.palace)}</span>
+              </td>
+              <td class="count">{ofYear.wufu.year}/45</td>
+            </tr>
+            <tr>
+              <th scope="row">{t('label.taiyi.dayou')}</th>
+              <td>{seat(ofYear.dayou.station.palace)}
+                <span class="glyph">{glyph(ofYear.dayou.wenchang)}</span></td>
+              <td class="count">{ofYear.dayou.station.year}/36</td>
+            </tr>
+            {#each bases as [word, fief]}
+              <tr>
+                <th scope="row">{t(word)}</th>
+                <td class="glyph">{glyph(fief.branch)}</td>
+                <td class="count">{fief.year}/{fief.period}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    </section>
   {/if}
 
   <!--
@@ -231,4 +237,9 @@
   th, td { white-space: nowrap; }
   .glyph { color: var(--faint); font-size: 0.85em; }
   .count { font-variant-numeric: tabular-nums; }
+  @media print {
+    /* A heading and its table on one sheet. Each is a few rows long, so it goes
+       whole to the next where it does not fit. */
+    .whole { break-inside: avoid; }
+  }
 </style>

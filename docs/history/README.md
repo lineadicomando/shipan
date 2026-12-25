@@ -175,6 +175,7 @@ phase.
 | 140 | [words in the palaces of 七政四餘](140-words-in-the-palaces.md) | done — 0.73.0: each 次 has its word under it and each body its own beside it, on screen and on paper; a palace of more than six bodies stays in glyphs |
 | 141 | [the pillars over 奇門 under the lens](141-the-pillars-over-qimen.md) | done — 0.73.1: the Four Pillars set over the 奇門 board answer the lens, which is on one of the two boards at a time |
 | 142 | [太乙's numerals for the sheet](142-taiyi-numerals-for-the-sheet.md) | done — 0.73.2: the 太乙 board on screen carries no numeral beside its sixteen gods and no numbered list, and the tip says their readings; the printed one keeps both |
+| 143 | [a heading with its table](143-a-heading-with-its-table.md) | done — 0.73.3: on paper each table of a 太乙 board stays on one sheet with its heading, and no seat of 紫微斗數's table is cut between two |
 
 ## The rest of the record
 

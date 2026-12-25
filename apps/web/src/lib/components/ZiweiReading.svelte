@@ -62,7 +62,7 @@
     </dd>
   </dl>
 
-  <h2>{t('cli.field.ziweiPalaces')}</h2>
+  <h2 class="opening">{t('cli.field.ziweiPalaces')}</h2>
   <div class="scroller">
     <table class="seats">
       <thead>
@@ -322,5 +322,18 @@
 
   @media (prefers-reduced-motion: reduce) {
     tbody tr { transition: none; }
+  }
+
+  /* The table on paper: every seat whole on one sheet. It opens on a sheet of
+     its own, since a first row that did not fit left the heading and the column
+     names alone at the foot of the last; and it is set smaller, with room for a
+     ring to a line, which wins back the sheet that costs. Last, so that it
+     overrides the measures above. */
+  @media print {
+    .opening { break-before: page; }
+    .seats { font-size: 0.8em; }
+    .seats tr { break-inside: avoid; }
+    .seats :is(th, td) { padding-block: 0.2rem; }
+    .seats .rings { min-inline-size: 14rem; }
   }
 </style>
