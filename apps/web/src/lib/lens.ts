@@ -30,10 +30,22 @@ export const ELEMENTS: readonly Element[] = ['mu', 'huo', 'tu', 'jin', 'shui'];
  * A thing the reader started from, named by what it is and not where it
  * stands: stepped to the next hour, 丙 on the heaven plate is still 丙 on the
  * heaven plate, wherever the turn has carried it.
+ *
+ * Where the board says one name twice in a layer — a branch over two lessons
+ * of 六壬, or 戊 and 午 under two, which are both `wu` — the seat pressed says
+ * which, and the name is looked for elsewhere only when it has left it.
  */
 export interface Focus {
   layer: string;
   id: string;
+  seat?: string;
+}
+
+/** The focus a press on this name gives: its seat only where the board says the name more than once. */
+export function focusOn(lens: Lens, seat: string | undefined, layer: string, id: string): Focus | undefined {
+  const named = lens.things.filter((thing) => thing.layer === layer && thing.id === id);
+  if (named.length === 0) return undefined;
+  return named.length > 1 && seat ? { layer, id, seat } : { layer, id };
 }
 
 export interface LensState {
@@ -163,7 +175,8 @@ export function direction(relation: ShownRelation): 'out' | 'in' | 'none' {
 /** The things a focus is, on this board: none if it is not on it. */
 function find(lens: Lens, focus: Focus | undefined) {
   if (!focus) return undefined;
-  return lens.things.find((thing) => thing.layer === focus.layer && thing.id === focus.id);
+  const named = lens.things.filter((thing) => thing.layer === focus.layer && thing.id === focus.id);
+  return named.find((thing) => thing.seat === focus.seat) ?? named[0];
 }
 
 /** The thing standing where a key says, if one with a phase does. */
@@ -427,7 +440,8 @@ export function writeLens(state: LensState): string {
   if (state.layers.length > 0) parts.push(`layers=${state.layers.join(',')}`);
   if (state.phases.length > 0) parts.push(`phases=${state.phases.join(',')}`);
   if (state.focus) {
-    parts.push(`focus=${state.focus.layer}.${state.focus.id}`);
+    const { layer, id, seat } = state.focus;
+    parts.push(`focus=${layer}.${id}${seat ? `.${seat}` : ''}`);
     parts.push(`toward=${state.toward.join(',')}`);
     if (!state.shengke) parts.push('shengke=0');
     if (state.links.length > 0) parts.push(`links=${state.links.join(',')}`);
@@ -460,9 +474,10 @@ export function readLens(fragment: string, lens?: Lens): LensState {
     links: list('links', known(lens?.linkIds)),
     extended: fields.get('extended') === '1',
   };
-  const [layer, id] = (fields.get('focus') ?? '').split('.');
+  const [layer, id, seat] = (fields.get('focus') ?? '').split('.');
   if (layer && id && isPhased(layer) && WORD.test(id)) {
-    state.focus = { layer, id };
+    const stands = seat !== undefined && WORD.test(seat) && (!lens || lens.seats.includes(seat));
+    state.focus = stands ? { layer, id, seat } : { layer, id };
   } else {
     const pair = [...new Set((fields.get('pair') ?? '').split(','))].filter((seat) => seat !== '' && isSeat(seat)).slice(0, 2);
     if (pair.length > 0) {
@@ -485,7 +500,8 @@ export function readLens(fragment: string, lens?: Lens): LensState {
  * chosen for them.
  */
 export function pressed(state: LensState, thing: Focus): LensState {
-  if (state.focus?.layer === thing.layer && state.focus.id === thing.id) {
+  const held = state.focus;
+  if (held && held.layer === thing.layer && held.id === thing.id && held.seat === thing.seat) {
     return { ...state, focus: undefined };
   }
   const toward = state.focus ? state.toward : [thing.layer];
@@ -500,7 +516,7 @@ export function pressed(state: LensState, thing: Focus): LensState {
 export function activePhases(lens: Lens | undefined, state: LensState): Element[] {
   if (!lens) return [];
   if (state.focus) {
-    const thing = lens.things.find((one) => one.layer === state.focus?.layer && one.id === state.focus?.id);
+    const thing = find(lens, state.focus);
     return thing ? [thing.element] : [];
   }
   if (state.pair?.length === 2 && state.chosen?.length) {

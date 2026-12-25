@@ -27,6 +27,7 @@ import { glyph } from './glyph';
 import type { LensWords } from './lens-words';
 import {
   WHOLE,
+  focusOn,
   inPair,
   keyOf,
   pressed,
@@ -196,8 +197,9 @@ export class HeldLens {
     // Only a name with a phase can be started from: on 七政四餘 the Sun and
     // the Moon stand in a layer that has phases and have none themselves.
     const { layer, id } = spot;
-    if (!lens.things.some((thing) => thing.layer === layer && thing.id === id)) return;
-    this.state = pressed(this.state, { layer, id });
+    const focus = focusOn(lens, spot.seat, layer, id);
+    if (!focus) return;
+    this.state = pressed(this.state, focus);
     this.way = 'focus';
   };
 

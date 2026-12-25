@@ -378,7 +378,8 @@ picks**, named for what each offers and not for who might use it — «Base» an
 rest, or what is kept — and the page opens in the basic one, which keeps one
 kind or one phase at a time and draws the five relations of the phases alone.
 The extended one keeps and combines as many as are pressed, kinds of name as
-well as phases, and adds 對宮 and 五合. The circle of the five phases (`FiveWheel`)
+well as phases, and adds the board's own relations: 對宮 and 五合 on 奇門, 支合
+and 支沖 on 六壬. The circle of the five phases (`FiveWheel`)
 stands over the controls in both, its sentence its accessible name and not a
 caption, and under it the mode and «whole board» (`LensMode`), at the head of
 the column. **Putting the lens away is always at hand**: that button, which
@@ -410,7 +411,11 @@ each seat of the rim holding one god, and the page then offers two ways and
 not three. Where a seat holds
 several names in one layer — the bodies in a palace of the 七政四餘 ring — the
 descriptor says so (`crowded`) and a name is keyed by its identifier as well
-as its seat and layer. On 紫微斗數 a press on the board also goes to the row
+as its seat and layer. **A name pressed is held by what it is**, so a
+step of the hour follows it; where the board says it twice in one layer, as
+六壬 does a branch over two lessons or 戊 and 午 under two (both `wu`), the seat
+pressed is held with it (`focusOn`) and is the third part of `focus=` in the
+fragment. On 紫微斗數 a press on the board also goes to the row
 that says what is in the seat, and it stays the row's until the reader takes
 up the lens — a way chosen in the column, or a lens laid — and is the lens's
 after; the buttons the keyboard reaches go to the row either way. **The lens is drawn in the browser and never by `plate`**:

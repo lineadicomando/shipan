@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Lens, QimenLens } from '@shipan/core';
-import { WHOLE, activePhases, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, viewOf, writeLens, type LensState } from '../src/lib/lens';
+import { WHOLE, activePhases, focusOn, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, viewOf, writeLens, type LensState } from '../src/lib/lens';
 
 /**
  * A lens is the reader's: these hold that it does nothing until somebody
@@ -304,5 +304,50 @@ describe('a lens on a board whose seats hold several names in one layer', () => 
       { row: 'zi:governor:jinxing', column: 'wu:governor:tuxing', way: 'in', relation: 'wosheng' },
     ]);
     expect(readLens(`#${writeLens(chosen)}`, CROWDED)).toEqual(chosen);
+  });
+});
+
+/**
+ * A layer that says one name twice: on a 戊午 day of 六壬, 戊 stands under the
+ * first lesson and 午 under the third, and both are `wu`.
+ */
+describe('a name the board says twice', () => {
+  const TWICE = {
+    ...LENS,
+    board: 'liuren',
+    seats: ['1', '3', 'zi'],
+    pairSeats: ['zi'],
+    layers: ['earth', 'lower'],
+    phased: ['earth', 'lower'],
+    things: [
+      { seat: '1', layer: 'lower', id: 'wu', element: 'tu' },
+      { seat: '3', layer: 'lower', id: 'wu', element: 'huo' },
+      { seat: 'zi', layer: 'earth', id: 'zi', element: 'shui' },
+    ],
+    linkIds: ['zhichong'],
+    links: [{ relation: 'zhichong', between: 'things', a: { seat: '3', layer: 'lower' }, b: { seat: 'zi', layer: 'earth' } }],
+  } as unknown as Lens;
+
+  it('starts from the one pressed, and says the seat only there', () => {
+    expect(focusOn(TWICE, 'zi', 'earth', 'zi')).toEqual({ layer: 'earth', id: 'zi' });
+    expect(focusOn(TWICE, '3', 'lower', 'nothing')).toBeUndefined();
+    const third = focusOn(TWICE, '3', 'lower', 'wu');
+    expect(third).toEqual({ layer: 'lower', id: 'wu', seat: '3' });
+    const state = { ...pressed(WHOLE, third!), toward: ['earth'], links: ['zhichong'], extended: true };
+    const view = viewOf(TWICE, state);
+    expect(view.focus).toBe('3:lower');
+    expect(view.links).toEqual([
+      { from: '3:lower', to: 'zi:earth', relation: 'kewo' },
+      { from: '3:lower', to: 'zi:earth', relation: 'zhichong' },
+    ]);
+    expect(activePhases(TWICE, state)).toEqual(['huo']);
+    expect(readLens(writeLens(state), TWICE)).toEqual(state);
+  });
+
+  it('takes a press on the other one as another start, and falls back when the seat is empty', () => {
+    const first = pressed(WHOLE, focusOn(TWICE, '1', 'lower', 'wu')!);
+    expect(pressed(first, focusOn(TWICE, '3', 'lower', 'wu')!).focus?.seat).toBe('3');
+    expect(pressed(first, focusOn(TWICE, '1', 'lower', 'wu')!).focus).toBeUndefined();
+    expect(viewOf(TWICE, { ...first, focus: { layer: 'lower', id: 'wu', seat: 'zi' } }).focus).toBe('1:lower');
   });
 });

@@ -250,7 +250,8 @@ function upperBlock(
   // 四課, right to left: the first lesson takes the rightmost column, which is
   // where a reader of the tradition looks for it. What stands over, what it
   // stands on, and a word under each — the lower of the first lesson is the
-  // day stem and takes a stem's word, which is why the two maps are separate.
+  // day stem and takes a stem's word, which is why the two maps are separate,
+  // and why the lesson chooses between them: 戊 and 午 are both `wu`.
   board.courses.forEach((course: PlateCourse, index) => {
     const x = size - margin - column * (index + 0.5);
     parts.push(
@@ -271,7 +272,7 @@ function upperBlock(
             worded(
               x,
               top + height * 0.73,
-              labels.branch?.[course.lower.id] ?? labels.stem?.[course.lower.id],
+              (course.number === 1 ? labels.stem : labels.branch)?.[course.lower.id],
               small,
               column * 0.95,
             ),

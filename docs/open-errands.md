@@ -28,13 +28,19 @@ blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
 
 Every board but 八字 has one; 八字 last and only if the user wants it, its
 relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
-論星辰生尅制化 (全書 卷之三, PDF 162–163) gives a 紫微 palace's ground its
-branch's phase, rung 4, its last clause odd on the plate (「土入金鄉」, the
-transcription 木鄉); a pair on 太乙's palaces, in 太乙's numbering; 六壬's
-六沖 and 六合, a general by its own phase (`docs/open-recorded.md`), the
-日家's nine stars and the 紫微 四化 flights, each once it has its row (寶鏡圖,
-the one work here printing an element by a day star, prints its gate's:
-`docs/sources.md` § "《御定奇門大全》卷六十–六十四").
+
+- A star against the palace it stands in, on 紫微斗數. Which phase a palace has is
+  a divergence first: the 《捷覽》 tabulates twelve that part from the branches' at
+  six, and the 全書 works one, 寅, which fits both (`docs/sources.md` § "The five
+  phases, which this board reads and does not merely file"). A parameter, whose
+  shape and default are the user's.
+- On 六壬, 五合 between stems and 刑, 害 and 破 between branches, which 卷一 of the
+  《六壬大全》 states beside the two drawn; the day stem by the branch it lodges in; a
+  general by its own phase (`docs/open-recorded.md`).
+- A pair on 太乙's palaces, in 太乙's numbering.
+- The 日家's nine stars and the 紫微 四化 flights, each once it has its row
+  (寶鏡圖, the one work here printing an element by a day star, prints its
+  gate's: `docs/sources.md` § "《御定奇門大全》卷六十–六十四").
 
 ## Catalog strings owed a look by the user
 
@@ -42,3 +48,5 @@ Those of phases 102 and 104, listed in
 `docs/history/roadmap-2026-12-24-phase107.md`. The user approved those of
 0.55.0 to 0.60.0 on 2026-12-24. Those of 0.60.1, the `sihua` strings that say
 «alcune scuole moderne» and name 李子陽, were described to the user and not read.
+Those of 0.61.0, the names of 支合 and 支沖 in the lens of 六壬, four a catalog,
+were not read either.

@@ -362,7 +362,7 @@ As checked on 2026-10-25:
 | `qimen` | heaven, earth, palace, spirit, star, gate | the palaces `1`–`9` | duigong, wuhe |
 | `qimen` with `qimen.system=rijia` | palace, star, gate | the palaces `1`–`9` | duigong |
 | `qimen` with `qimen.system=nianjia` or `yuejia` | as the hour's, checked 2026-11-08 | the palaces `1`–`9` | duigong, wuhe |
-| `liuren` | general, heaven, earth, upper, lower, branch, stem | the twelve branches `zi`…`hai` | none |
+| `liuren` | general, heaven, earth, upper, lower, branch, stem | the twelve branches `zi`…`hai` | zhihe, zhichong (checked 2026-12-25) |
 | `qizheng` | palace, governor, remainder, house, lodge, motion | the twelve branches | guiyuan |
 | `ziwei` | rings, star, minor, ground, house | the twelve branches | sanfang, duigong |
 | `taiyi` | eye, number, taiyi, general, seat, god | none: no pair way | none |

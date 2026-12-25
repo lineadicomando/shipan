@@ -21,9 +21,9 @@ describe('the relations a lens may show on a 六壬 board', () => {
     expect(lens.phased).toEqual(LIUREN_LENS_LAYERS);
     expect(lens.pairSeats).toEqual(BRANCHES.map((branch) => branch.id));
     expect(lens.seats).toEqual([...lens.pairSeats, '1', '2', '3', '4', 'chu', 'zhong', 'mo']);
-    // No relation of the board's own has a row yet.
-    expect(lens.linkIds).toEqual([]);
-    expect(Object.keys(lens.names.relations)).toHaveLength(5);
+    expect(lens.linkIds).toEqual(['zhihe', 'zhichong']);
+    expect(lens.names.relations.zhihe.hanzi).toBe('支合');
+    expect(lens.names.relations.zhichong.hanzi).toBe('支沖');
   });
 
   it('lists every name with a phase as the board places it, and no general', () => {
@@ -64,5 +64,74 @@ describe('the relations a lens may show on a 六壬 board', () => {
       checked += 1;
     }
     expect(checked).toBeGreaterThan(100);
+  });
+
+  /** 卷一, 「子與丑合，寅與亥合，卯與戌合，辰與酉合，巳與申合，午與未合」. */
+  const HE = ['子丑', '寅亥', '卯戌', '辰酉', '巳申', '午未'];
+  /** 冲破課 names the six one by one: 子午, 卯酉, 寅申, 巳亥, 丑未, 辰戌. */
+  const CHONG = ['子午', '卯酉', '寅申', '巳亥', '丑未', '辰戌'];
+  const together = (pairs: string[], a: string, b: string) => pairs.includes(a + b) || pairs.includes(b + a);
+
+  /** The branch standing where a link ends, or nothing where a stem does. */
+  function branchAt(board: LiurenBoard, spot: { seat: string; layer: string }): string | undefined {
+    const ring = BRANCHES.findIndex((branch) => branch.id === spot.seat);
+    if (spot.layer === 'heaven') return board.heaven[ring]?.hanzi;
+    if (spot.layer === 'earth') return BRANCHES[ring]?.hanzi;
+    if (spot.layer === 'branch') return board.transmissions.find((one) => one.position === spot.seat)?.branch.hanzi;
+    const course = board.courses.find((one) => String(one.number) === spot.seat);
+    if (spot.layer === 'upper') return course?.upper.hanzi;
+    return course?.lowerIsStem ? undefined : course?.lower.hanzi;
+  }
+
+  it('joins every two branches on the board that the text joins, and nothing else', () => {
+    let wuDays = 0;
+    for (const board of boards()) {
+      const lens = liurenLens(board);
+      // Every place a branch stands, the day stem and the covering stems left out.
+      const spots = lens.things.filter((thing) => thing.layer !== 'stem' && branchAt(board, thing) !== undefined);
+      if (board.courses[0].lower.hanzi === '戊') wuDays += 1;
+      expect(spots.some((spot) => spot.seat === '1' && spot.layer === 'lower')).toBe(false);
+      for (const [relation, pairs] of [['zhihe', HE], ['zhichong', CHONG]] as const) {
+        const drawn = lens.links.filter((link) => link.relation === relation);
+        for (const link of drawn) {
+          expect(together(pairs, branchAt(board, link.a) ?? '', branchAt(board, link.b) ?? '')).toBe(true);
+        }
+        let expected = 0;
+        spots.forEach((one, at) => {
+          for (const other of spots.slice(at + 1)) {
+            if (together(pairs, branchAt(board, one) as string, branchAt(board, other) as string)) expected += 1;
+          }
+        });
+        expect(drawn).toHaveLength(expected);
+      }
+    }
+    // 戊 is `wu` as 午 is, and stands under the first lesson of its days.
+    expect(wuDays).toBe(72);
+  });
+
+  it("finds the 合 and the 沖 of 卷一's own examples", () => {
+    const find = (day: string, overDay: string): LiurenBoard => {
+      for (const board of boards()) {
+        const [first, , third] = board.courses;
+        if (first.lower.hanzi + third.lower.hanzi === day && first.upper.hanzi === overDay) return board;
+      }
+      throw new Error(`no board of ${day} with ${overDay} over the day`);
+    };
+    const joined = (board: LiurenBoard, relation: string, a: [string, string], b: [string, string]) => {
+      const is = (spot: { seat: string; layer: string }, [seat, layer]: [string, string]) => spot.seat === seat && spot.layer === layer;
+      return liurenLens(board).links.some(
+        (link) => link.relation === relation && ((is(link.a, a) && is(link.b, b)) || (is(link.a, b) && is(link.b, a))),
+      );
+    };
+    // 「如乙酉、丙申、戊申、辛卯、壬寅五日返吟…上神亦相合」, and 「乙亥日卯加干，上神自相合」.
+    for (const [day, over] of [['乙酉', '戌'], ['丙申', '亥'], ['戊申', '亥'], ['辛卯', '辰'], ['壬寅', '巳'], ['乙亥', '卯']] as const) {
+      expect(joined(find(day, over), 'zhihe', ['1', 'upper'], ['3', 'upper'])).toBe(true);
+    }
+    // 交車: what stands over the day is joined to the day's branch.
+    for (const [day, over] of [['甲申', '巳'], ['辛丑', '子'], ['戊辰', '酉'], ['辛亥', '寅'], ['癸卯', '戌'], ['庚子', '丑'], ['乙丑', '子']] as const) {
+      expect(joined(find(day, over), 'zhihe', ['1', 'upper'], ['3', 'lower'])).toBe(true);
+    }
+    // 沖合, 「如甲申日干上巳…支上亥…巳亥、寅申又相冲之例」.
+    expect(joined(find('甲申', '巳'), 'zhichong', ['1', 'upper'], ['3', 'upper'])).toBe(true);
   });
 });

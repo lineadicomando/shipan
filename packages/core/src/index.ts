@@ -185,6 +185,7 @@ export {
   liurenLens,
   type LiurenLayer,
   type LiurenLens,
+  type LiurenLinkId,
 } from './liuren-lens.js';
 export {
   QIZHENG_LAYERS,

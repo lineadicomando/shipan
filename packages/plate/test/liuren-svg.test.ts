@@ -237,6 +237,17 @@ function heightOf(svg: string): number {
   return Number(/height="([\d.]+)"/.exec(svg)?.[1]);
 }
 
+describe('the word under the day stem', () => {
+  it('is a stem\'s, where a branch has the same identifier', () => {
+    const wu = { hanzi: '戊', id: 'wu', element: 'tu' };
+    const courses = BOARD.courses.map((course) => (course.number === 1 ? { ...course, lower: wu } : course));
+    const svg = renderLiurenSvg({ ...BOARD, courses }, { labels: { stem: { wu: 'Earth' }, branch: { wu: 'Horse' } } });
+    const first = svg.slice(svg.indexOf('data-unit="course" data-seat="1"'), svg.indexOf('data-unit="course" data-seat="2"'));
+    expect(first).toContain('>Earth<');
+    expect(first).not.toContain('Horse');
+  });
+});
+
 describe('the band of readings', () => {
   const ALOUD = { readings: 'Said aloud' };
   const bandOf = (svg: string): string => svg.slice(svg.indexOf('>Said aloud<'));

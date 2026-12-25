@@ -4425,6 +4425,7 @@ independent sources naming the same thing the same way**.
 | a lens on a day: 生剋 | the same five relations, between the day's palaces and gates, a gate taking its home palace's phase as on the hour board | no 日家 text sets a gate against a palace; a test holds each gate's phase to the hour board's |
 | a lens on a day: 對宮 | the Luoshu, as on the hour board | the same four pairs, asserted |
 | a lens on 六壬: 生剋 | the same five relations, between any two names with a phase: the two plates, the lessons, the transmissions | the 賊剋 the board is drawn by: on every 賊剋 board the 初傳 stands over a lesson the lens names in control |
+| a lens on 六壬: 支合 · 支沖 | the six pairs summing to 子 and 丑, and the branch six apart, between any two branches on the board | 《六壬大全》卷一's six pairs and its worked days, and the six pairs its 冲破課 names one by one |
 | a lens on 七政四餘: 生剋 | the same five relations, between any two of the nine bodies with a phase | 《御定五星精義》's 論恩難仇用: twenty cells, five planets by four relations, each matched |
 | a lens on 七政四餘: 歸垣 | 七政歸垣, a governor to the palaces it is at home in | 十二宮所屬 on the same page, which gives every palace the same owner |
 | a lens on 紫微斗數: 生剋 | the same five relations, between any two stars with one phase | no list; the twenty-five cells against the two cycles |
@@ -4467,8 +4468,30 @@ have a phase. The twelve generals have phases registered since 2026-10-30,
 and the text that gives them says a general is judged by the branch it rides
 (§ "The phases of the twelve generals, read in 《六壬大全》卷二"), so a lens
 keeps them by their kind and relates the heaven-plate branch each rides.
-六沖 and 六合 between branches are the art's too, and a lens draws
-neither until each has its row.
+
+**支合 and 支沖 are the art's own links between branches, read 2026-12-25 in
+《六壬大全》.** 卷一 states the first whole, 「一支合，即六合也。子與丑合，寅與亥合，
+卯與戌合，辰與酉合，巳與申合，午與未合」, and the second by its geometry, 「支沖　即
+對宮」; 卷六's 冲破課 names the six pairs of the second one at a time, 子午, 卯酉,
+寅申, 巳亥, 丑未, 辰戌. Read on the page of `liuren-daquan-jingjiao.pdf` (pdf 4
+and 25) and in its text layer (pdf 179), with the 四庫 text of 卷一 and the
+other typesetting beside it, which are copies of one work: rung 4. The
+anthology 《大六壬精解》 prints 卷一's paragraph again at its p. 321, which is no
+second witness, and at p. 286 a verse on the 支煞, 「對位支沖散事良」, whose notes
+name the same six pairs; which of its nine works the verse is from was not
+traced.
+
+`liurenLens` draws both between any two branches on the board: the two plates,
+the upper half of each lesson and the ground of the second to the fourth, and
+the transmissions. **They go by 支合 and 支沖 and not 六合 and 六沖**, 六合 being
+one of the twelve generals on the same board. 卷一 reads the 合 where the
+lessons and transmissions meet, and its worked days are the test: 「上神亦相合」
+on five days of 返吟, 「如甲申日，干上巳與支合，支上亥與干合，巳亥、寅申又相冲」
+for one board with both. **Left out**: the day stem, which the 交車格 joins
+through the branch it lodges in, a branch the drawing does not show there; the
+五合 between stems, which the same passage puts first of its three; 刑, 害 and 破,
+which it tabulates beside 沖; and 丁丑's case of 害合, whose words name one
+branch on both sides and cannot be laid as printed.
 
 **On 七政四餘 the lens relates the bodies, and draws 歸垣.** The five
 planets and the four remainders have phases (§ "四餘 — four of them, and what
@@ -12997,7 +13020,9 @@ mere filing:
 > 金入火鄉，火入水鄉，水入土鄉，土入木鄉，俱為受制。
 
 A star's phase is read against the phase of **the palace it fell in**, and the
-palace's phase is its branch's — 寅宮乃木鄉, 寅 is wood country. The word is
+book's one example is 寅宮乃木鄉, 寅 is wood country. That the other eleven take
+their branch's phase is the drawing's reading and not a sentence of the book:
+《捷覽》 gives them otherwise (below). The word is
 鄉, a country, which is what a tint depicts rather than what a legend lists.
 卷一 works the same relation between two stars in one seat
 (「廉貞屬火，七殺屬金，是火能制金」, where it treats 七殺 as metal alone), and
@@ -13013,6 +13038,29 @@ list passes over, which is the book being silent rather than the star being
 phaseless. **Nothing computes the relation.** That 太陰 is water in an earth
 palace is visible on the sheet and is not summed, scored, or reported as a
 verdict: 受制 is the text's own word for it and stays the reader's to say.
+
+**《捷覽》 has the passage at greater length, and a table of the palaces that is
+not the branches'** (read 2026-12-25: the Ming leaf at pdf 56, the 點校本 at pdf
+262, which agree). Its 十二宮諸星生尅制化論 opens:
+
+> 寅卯辰屬木，巳申屬土，午未屬火，酉戌屬金，亥子丑屬水，宮分各有所屬。
+
+辰, 巳, 未, 申, 戌 and 丑 part from the phase of their branch, six palaces of
+twelve, and 寅, the one the 《全書》 works, is wood in both. Then the rule, whole:
+
+> 金入火鄉，木入金鄉，水入土鄉，火入水鄉，土入木鄉，是爲受制
+
+and its converse, which the 《全書》 lacks: 金入土鄉, 木入水鄉, 水入金鄉, 火入木鄉,
+土入火鄉, 「是爲得地，雖陷有用」. **This settles a clause.** The 南陽堂 plate of
+the 《全書》 prints 「土入金鄉為受制」 (卷之三, PDF 163), which is no control; the
+transcription above has 木鄉, and so has the 《捷覽》, by the block. The 《全書》's 金
+is a slip of its plate. The 《捷覽》 is of the same transmission, so the text is
+settled and no rung moves.
+
+**A relation between a star and its palace is therefore a divergence before it
+is a lens**: which phase a palace has would be a parameter, and neither table
+is implemented as one. The drawing's tint is the branch's phase and says no
+more than that.
 
 The list also gives phases to the 四化 (化祿屬土, 化權屬木, 化科屬水,
 化忌屬水) and to the 博士 ring. Neither is carried yet: those ride on a star

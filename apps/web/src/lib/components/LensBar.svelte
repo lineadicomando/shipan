@@ -32,7 +32,7 @@
     type ShownRelation,
     type Way,
   } from '$lib/lens';
-  import { colourOf, dashOf } from './LensLinks.svelte';
+  import { colourOf, dashOf, doubled } from './LensLinks.svelte';
 
   let {
     t,
@@ -165,7 +165,12 @@
       {#each KEYED as relation (relation)}
         <li>
           <svg width="44" height="10" aria-hidden="true" style:color={colourOf(relation)}>
-            <line x1="2" y1="5" x2="36" y2="5" stroke-dasharray={dashOf(relation)} />
+            {#if doubled(relation)}
+              <line x1="2" y1="3.5" x2="36" y2="3.5" />
+              <line x1="2" y1="6.5" x2="36" y2="6.5" />
+            {:else}
+              <line x1="2" y1="5" x2="36" y2="5" stroke-dasharray={dashOf(relation)} />
+            {/if}
             {#if relation === 'wosheng' || relation === 'woke'}<path d="M 36 1 L 43 5 L 36 9 Z" />{/if}
             {#if relation === 'shengwo' || relation === 'kewo'}<path d="M 9 1 L 2 5 L 9 9 Z" />{/if}
           </svg>

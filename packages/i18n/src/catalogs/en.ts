@@ -488,13 +488,15 @@ export const en = {
   'label.relation.kewo': 'controlled',
   'label.relation.woke': 'controlling',
 
-  // The two relations a lens shows besides the five of the phases, said the
+  // The relations a lens shows besides the five of the phases, said the
   // way the five are said beside them: one word or two, from the side of the
   // thing the reader started from.
   'label.relation.duigong': 'facing palace',
   'label.relation.wuhe': 'combined stem',
   'label.relation.guiyuan': 'home palace',
   'label.relation.sanfang': 'palace of the triad',
+  'label.relation.zhihe': 'combined branch',
+  'label.relation.zhichong': 'opposite branch',
 
   // A lens on a board: the reader keeps some names, or presses one and is
   // shown how the rest stands to it. Every line here names what the control
@@ -566,6 +568,8 @@ export const en = {
   'lens.relation.wuhe': 'the stem {thing} combines with',
   'lens.relation.guiyuan': 'the palace {thing} is at home in',
   'lens.relation.sanfang': 'a palace of the triad {thing} stands in',
+  'lens.relation.zhihe': 'the branch {thing} combines with',
+  'lens.relation.zhichong': 'the branch opposite {thing}',
 
   // The post horse, and which pillar's branch it was reckoned from. Both are
   // named in the tradition and neither stands for the other.

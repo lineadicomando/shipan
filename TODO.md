@@ -32,9 +32,10 @@ the user says otherwise. Read a section of a file, not the file.
   the `shushu` skill, the open-question files and this one for sentences the
   session outlived.
 
-## Where it stands, 2026-12-24
+## Where it stands, 2026-12-25
 
-**0.60.1** (phase 123) is tagged `v0.60.1` and is what https://shipan.it reads.
+**0.61.0** (phase 124) is on `main`, neither tagged nor deployed.
+https://shipan.it reads **0.60.1**.
 
 ## What to do next, in the user's order
 

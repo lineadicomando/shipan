@@ -15,7 +15,9 @@
 
   **Two carriers, so that neither is the only one.** The stroke says the kind
   — whole for 生, dashed for 剋, dotted for 比和, broken twice for 對宮,
-  doubled for 五合, in long dashes for 歸垣 and dash-dot for 三方 — and the two cycles are
+  doubled for 五合, in long dashes for 歸垣 and dash-dot for 三方; 六壬's 支合
+  is doubled and its 支沖 broken twice, as a union and a facing are on the
+  boards that name those — and the two cycles are
   coloured as well, `--lens-sheng` and `--lens-ke`, in hues the phases do
   not use: colour on a board is the phase's, and a line in green or red
   would read as a sixth thing of wood or fire. The rest are in the page's
@@ -38,6 +40,7 @@
       case 'bihe':
         return '1.5 3.5';
       case 'duigong':
+      case 'zhichong':
         return '10 3 2 3';
       case 'guiyuan':
         return '14 4';
@@ -47,6 +50,9 @@
         return undefined;
     }
   }
+
+  /** Whether a relation is drawn as two lines: a union is. Shared with the key to them. */
+  export const doubled = (relation: ShownRelation): boolean => relation === 'wuhe' || relation === 'zhihe';
 
   /** The colour each relation is drawn in. Shared with the key to them. */
   export function colourOf(relation: ShownRelation): string {
@@ -137,7 +143,7 @@
       marker-end={way === 'out' ? headOf(link.relation) : undefined}
       marker-start={way === 'in' ? headOf(link.relation) : undefined}
     />
-    {#if link.relation === 'wuhe'}
+    {#if doubled(link.relation)}
       <path {d} class="inner" />
     {/if}
   {/each}
@@ -164,7 +170,7 @@
     stroke-width: 5;
     opacity: 0.85;
   }
-  /* 五合's second line: the one relation drawn double, as a pair is. */
+  /* The second line of 五合 and 支合: a union is drawn double. */
   .inner {
     stroke: var(--ground);
     stroke-width: 0.8;
