@@ -326,7 +326,7 @@ that is longer than a sheet, by a `break-before: page` on the heading:
 under the board (`.long` in `NameKey`).
 A picture is sliced by Firefox, which does not read `break-inside` on it either:
 a board that does not open its sheet stands in a box that has it (`.paper` on
-奇門's section).
+奇門's section and in the consultation).
 
 **The consultation prints from the page and never from a route of its own**,
 because a route would have to be told the question. See `docs/readings.md`.

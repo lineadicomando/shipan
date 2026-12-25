@@ -94,6 +94,7 @@
   import SubmitButton from '$lib/components/SubmitButton.svelte';
   import LensReading from '$lib/components/LensReading.svelte';
   import LensSide from '$lib/components/LensSide.svelte';
+  import CalendarAndAlmanac from '$lib/components/CalendarAndAlmanac.svelte';
   import NameKey from '$lib/components/NameKey.svelte';
   import { HeldLens } from '$lib/held-lens.svelte';
   import { WHOLE } from '$lib/lens';
@@ -1288,13 +1289,9 @@
             <!-- The same board in the light scheme, for paper and nothing else.
                  Only drawn when the two differ — see `onPaper`. -->
             {#if onPaper}
-              <img
-                src={paper}
-                alt=""
-                width={shown.plate.width}
-                height={shown.plate.height}
-                class="paper"
-              />
+              <div class="paper">
+                <img src={paper} alt="" width={shown.plate.width} height={shown.plate.height} />
+              </div>
             {/if}
             {#if isMarkedBoard(chart.id)}<LayerLegend {t} board={chart.id} />{/if}
             {#if shown.strengths}<StrengthLegend {t} />{/if}
@@ -1336,9 +1333,12 @@
         {#if chart.id === 'liuren'}
           <LiurenReading board={chart.board} {t} moment={castMoment} />
         {:else if chart.id === 'qizheng'}
-          <QizhengReading board={chart.board} {t} />
+          <QizhengReading board={chart.board} {t} moment={castMoment} />
         {:else if chart.id === 'bazi'}
           <BaziReading bazi={chart.board} {t} />
+          <!-- The calendar and not the almanac, as in the section: see
+               `CalendarAndAlmanac`. -->
+          <CalendarAndAlmanac moment={castMoment ?? null} {t} almanac={false} />
         {:else if chart.id === 'taiyi'}
           <TaiyiReading board={chart.board} {t} />
         {:else if chart.id === 'ziwei'}
@@ -1353,7 +1353,7 @@
           {t}
           board={chart.id}
           options={(chart.board as { options?: object }).options ?? {}}
-          layers={castMoment?.options ?? {}}
+          layers={castMoment?.options}
           laidBy={castLaidBy}
         />
       </div>
@@ -1584,6 +1584,8 @@
        turned into a width through the drawing's ratio instead. */
     .screen { inline-size: min(100%, 17cm, calc(21cm * var(--ratio))); }
     .swapped .screen { display: none; }
-    .paper { display: block; }
+    /* Boxed, since Firefox slices a picture where the sheet ends and does not
+       read `break-inside` on it: a long question can push the board there. */
+    .paper { display: block; break-inside: avoid; }
   }
 </style>

@@ -90,6 +90,7 @@
     </table>
   </div>
 
+  <section class="whole">
   <h2>{t('cli.field.houses')}</h2>
   <div class="scroller">
     <table class="palaces">
@@ -125,6 +126,7 @@
       </tbody>
     </table>
   </div>
+  </section>
 
   <!-- The calendar this board was laid from and the almanac page it is read
        beside, named apart. One component with the chart's and the 六壬
@@ -171,4 +173,7 @@
      sake of the one row in twelve that needed the room. This column takes the
      lines it takes, and being the last one it takes the page's slack with them. */
   .palaces .standing { white-space: normal; min-inline-size: 10rem; }
+  /* A heading goes to the next sheet with what it heads: Firefox ignores
+     `break-after: avoid`. */
+  @media print { .whole { break-inside: avoid; } }
 </style>

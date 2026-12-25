@@ -112,6 +112,7 @@
     {/each}
   </ol>
 
+  <section class="whole">
   <h2>{t('cli.field.plate')}</h2>
   <!-- Twelve rows that do not break: on a narrow screen it is the table
        that scrolls, not the page — and on paper it does not scroll at
@@ -143,6 +144,7 @@
       </tbody>
     </table>
   </div>
+  </section>
 
   <p class="drawn">
     {t('cli.field.drawnBy')}:
@@ -196,4 +198,7 @@
      keeps the table from being squeezed under its own content. */
   th, td { white-space: nowrap; }
   .drawn { margin-top: 1.4rem; }
+  /* A heading goes to the next sheet with what it heads: Firefox ignores
+     `break-after: avoid`. */
+  @media print { .whole { break-inside: avoid; } }
 </style>

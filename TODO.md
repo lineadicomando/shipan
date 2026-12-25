@@ -36,13 +36,13 @@ the direction from § "What to do next". Read a section of a file, not the file.
 ## Where it stands, 2026-12-25
 
 **0.75.1** (phases 146 and 147) is what https://shipan.it reads, tagged `v0.75.1`.
+**0.75.2** (phase 148) is built and tested, and neither tagged nor deployed.
 
 ## What to do next, in the user's order
 
 **The next direction is not chosen.** Ask. What is left of the lens's leads
 (`docs/open-errands.md` § "The lens elsewhere") waits on a text. The review by
-levels was made on 2026-12-25; it did not reach the rung of every row, nor the
-consultation on paper.
+levels was made on 2026-12-25; it did not reach the rung of every row.
 
 ## 1. Parameters that are declared and refused
 
