@@ -1,9 +1,7 @@
 # Errands
 
 Small doubts the readings left, cells and characters to look at again, the
-review of 2026-10-23, the lens's leads, a wrong string, and strings for the
-user to read. None
-blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
+lens's leads, and strings for the user to read. None blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
 
 ## Left open by the readings
 

@@ -38,8 +38,10 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## What to do next, in the user's order
 
-1. **The lens elsewhere**: the leads left are in `docs/open-errands.md` § "The
-   lens elsewhere", none decided.
+1. **The lens elsewhere**: the leads are in `docs/open-errands.md` § "The lens
+   elsewhere", none decided. The one recommended to the user on 2026-12-25 is
+   六壬's 五合, 刑, 害 and 破, whose text, 《六壬大全》 卷一, is already read for the
+   two relations drawn: put its shape to them first.
 
 ## 1. Parameters that are declared and refused
 

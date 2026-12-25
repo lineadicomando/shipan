@@ -19,7 +19,7 @@ or an agent — must be able to tell at a glance whether a page binds them.
 | [`sources.tsv`](sources.tsv) | the register as a table: one row a quantity, the rung it stands on, what it was checked against, and the section of `sources.md` that argues it |
 | [`open.md`](open.md) | every question standing open — what each refused value waits on, the shelf's lines, the leads, surfaces and code — with what would answer it. `TODO.md` orders it |
 | [`open-recorded.md`](open-recorded.md) | the divergences the register carries and nothing exposes, and what was asked of a work and not found there. Part of `open.md` |
-| [`open-errands.md`](open-errands.md) | the small errands: cells and characters to look at again, the review of 2026-10-23, the lens's leads, a string that is wrong, and catalog strings for the user to read. Part of `open.md` |
+| [`open-errands.md`](open-errands.md) | small doubts in a text, the lens's leads, catalog strings for the user to read. Part of `open.md` |
 | [`provenance.tsv`](provenance.tsv) | every file this project was read off that came from the network: URL, revision, date taken, sha256 |
 
 `CLAUDE.md` at the root holds the rules that bind any change, one line each,
@@ -33,24 +33,20 @@ live in `parameters.md` and nowhere else, the prompt discipline in
 `readings.md` and nowhere else. `CLAUDE.md` carries the imperative and a line
 of reason, never the argument.
 
-Counts written by hand — how many tools, how many endpoints — drift too, and
-one of them had. They are asserted against the code by
-`apps/web/test/docs.test.ts`.
+Counts written by hand drift too: `apps/web/test/docs.test.ts` asserts them
+against the code.
 
 ## Where a new document belongs
 
 Here, when it is **reference**: something a reader returns to and looks things
-up in. `sources.md` is consulted whenever a number's provenance is in
-question; `agent-prompt.md` is read once before writing a prompt and again
-when something goes wrong.
+up in.
 
 In [`history/`](history/README.md) when it is the **record of a decision** —
 what a phase set out to do, what it found, what it got wrong. Those files are
 never rewritten to match the present; a phase that reverses an earlier one
 says so, and the earlier one stands.
 
-In a comment when it justifies **one piece of code** and nothing else. This
-project keeps its arguments next to what they justify.
+In a comment when it justifies **one piece of code** and nothing else.
 
 ## The sources themselves are not here
 

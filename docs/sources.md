@@ -4429,6 +4429,7 @@ independent sources naming the same thing the same way**.
 | a lens on 七政四餘: 生剋 | the same five relations, between any two of the nine bodies with a phase | 《御定五星精義》's 論恩難仇用: twenty cells, five planets by four relations, each matched |
 | a lens on 七政四餘: 歸垣 | 七政歸垣, a governor to the palaces it is at home in | 十二宮所屬 on the same page, which gives every palace the same owner |
 | a lens on 紫微斗數: 生剋 | the same five relations, between any two stars with one phase | no list; the twenty-five cells against the two cycles |
+| a lens on 紫微斗數: a star and its palace | the same five relations, between a star with one phase and the phase `palacePhase` gives the palace it fell in | the texts' own clauses: five of 受制 and, in the 《捷覽》, five of 得地 |
 | a lens on 紫微斗數: 三方 · 對宮 | the triad four apart, the facing palace six apart | the 全書's 譚星要論 by palace name and 安流祿流羊流陀訣 by branches, which agree |
 | a lens on 太乙: 生剋 | the same five relations, between any two of the sixteen gods of the rim, 太乙 and the generals | 卷六's sentence naming thirteen gods by how each stands to 高叢 |
 
@@ -13043,14 +13044,14 @@ its 斗數準繩 makes it the means of the judgement: 「辨生尅制化以定�
 the 南陽堂 plate, 卷之一 leaf 六, 2026-12-24.
 
 **What the engine does with it, and what it does not.** `ZiweiStar.elements`
-carries the phases; the drawing tints a cell by its branch and inks a name in
-its phase where there is exactly one. Sixteen names are inked; the three
+carries the phases; the drawing tints a cell by the palace's phase
+(`palacePhase`, below) and inks a name in its phase where there is exactly one. Sixteen names are inked; the three
 dual-phase stars are not, because a glyph has one colour and picking one would
 be this engine choosing where the book gives two; nor are the thirteen the
 list passes over, which is the book being silent rather than the star being
-phaseless. **Nothing computes the relation.** That 太陰 is water in an earth
-palace is visible on the sheet and is not summed, scored, or reported as a
-verdict: 受制 is the text's own word for it and stays the reader's to say.
+phaseless. **The relation is named and never weighed.** That 太陰 is water in an
+earth palace is visible on the sheet, the lens says it as 剋 when a reader asks,
+and it is not summed, scored, or reported as a verdict: 受制 is the text's own word for it and stays the reader's to say.
 
 **《捷覽》 has the passage at greater length, and a table of the palaces that is
 not the branches'** (read 2026-12-25: the Ming leaf at pdf 56, the 點校本 at pdf

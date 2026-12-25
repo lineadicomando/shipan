@@ -15,7 +15,8 @@ these arts knows, organised so a model can load one art at a time.
 | task | load |
 |---|---|
 | reading a board for somebody | `common/consulting.md`, `common/foundations.md` § 5, then the art's file |
-| teaching an art, answering a learner, or writing a handout, notes or a manual | `common/teaching.md` (§ 9 for documents), then `common/foundations.md` and the art's file one section at a time, as the lesson reaches them |
+| teaching an art, answering a learner | `common/teaching.md`, with `common/teaching-interface.md` when a board is opened, then `common/foundations.md` and the art's file one section at a time, as the lesson reaches them |
+| writing a handout, notes or a manual | `common/teaching-documents.md`, and `common/teaching.md` § 2 and § 8 |
 | choosing which art fits a question | `common/consulting.md` § 1 |
 | a calendar question: boundaries, terms, 干支, true solar time | `common/foundations.md` |
 | a term or a concept shared by the arts (五行, 九宮, 納音, 空亡…) | `common/foundations.md` |
@@ -100,7 +101,7 @@ When a reading lands that changes what an art file says — a value built, a
 refusal lifted, a witness found — correct the file's section 3, 6 or 7 in the
 same commit, and move a lead that the plate settled out of section 8. The
 files carry no counts the code can give; where one is unavoidable it shows the
-date it was checked. The table of lens names in `common/teaching.md` § 6.3
-is one of those: when a board's lens gains a layer, a seat or a link, or a
+date it was checked. The table of lens names in
+`common/teaching-interface.md` § 6.3 is one of those: when a board's lens gains a layer, a seat or a link, or a
 board gains a lens, correct it in the same commit. To redo an art's survey,
 `research-brief.md` is the brief its researcher worked to.

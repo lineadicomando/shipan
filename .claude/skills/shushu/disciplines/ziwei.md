@@ -346,8 +346,8 @@ it does it on their own account, naming the school.
 - **Polarity of the year** decides 大限 direction; iztro reads the branch, the
   engine the stem — equivalent, but a hand calculation from the 立春 year under
   a 正月初一 board is not.
-- **«The» 四化 table** does not exist: say whose. The prompt text currently
-  says 《全書》's table regardless of `sihua` (§ 7).
+- **«The» 四化 table** does not exist: say whose. The prompt says the one
+  `sihua` laid.
 - **Brightness tables** differ by school; quoting a modern grade against the
   engine's is comparing two books.
 
@@ -362,7 +362,7 @@ for a birth, no question.
 |---|---|
 | `lunar`, `countedMonth`, `hourBranch`, `yearPillar` | the inputs, with the leap month as counted |
 | `minggongPillar`, `nayin`, `bureau` | 五行局 and the 大限's opening age |
-| `palaces[].house / branch / stem` | the twelve palaces; the stem is what 飛星 lines fly — the engine does not fly it |
+| `palaces[].house / branch / element / stem` | the twelve palaces; `element` is the palace's phase under `palacePhase`; the stem is what 飛星 lines fly — the engine does not fly it |
 | `palaces[].stars[].star` (`elements`, `zhengyao`) | the fourteen, 六吉六煞, 卷二's 雜曜; phase per 卷二's list |
 | `.brightness` | 卷二's seven grades, 21 stars |
 | `.transform`, `.contested` | 生年四化 under `sihua`; `contested` marks the cell the declared tables part over |

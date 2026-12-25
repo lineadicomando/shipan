@@ -96,7 +96,8 @@ at once pass vitest's five seconds a test and read as failures. **Keep
 `npm run typecheck` apart from any suite**: it rebuilds `i18n`, and a suite
 reading a half-written `dist` fails on missing Italian. With everything built,
 `npm run typecheck --workspaces --if-present` writes nothing and can run beside
-them.
+them. On twelve cores, 3 workers each to `core` and `web`, 2 to `mcp` and
+`plate` and 1 to `i18n` and `geo` end in half a minute.
 
 ### What a value added to the engine has to reach
 
@@ -104,7 +105,10 @@ Three lists are written by hand and held to the declaration by tests, which
 fail until the value is there: the MCP schemas in `packages/mcp/src/`,
 `apps/web/src/lib/parameters.ts`, and `PATTERN_IDS` with `STEM_PAIR_TABLES`. A
 criterion only one school can lay goes in `layableUnder`, or the scan form
-offers it in silence. A configuration may carry no fortune (`Pattern.valence`
+offers it in silence. **A field added to a board** reaches `packages/plate`'s own
+types and the boards its tests write by hand, and the canonical boards: read the
+diff, then rewrite them with `npx vitest run test/canonical.test.ts -u` in
+`packages/core`. A configuration may carry no fortune (`Pattern.valence`
 is optional), and a surface prints its mark without one. 太乙's board of a year is cached
 `public` for a week, and its board of a day `private`, so a change to its shape reaches a returning reader late.
 
@@ -374,6 +378,8 @@ compares the names pressed inside them. The rule it carries out is
   five relations of the phases alone. «Estesa» combines them and adds the
   board's own relations: 對宮 and 五合 on 奇門, 支合 and 支沖 on 六壬, 歸垣 on
   七政四餘, 三方 and 對宮 on 紫微斗數.
+- **On 紫微斗數 a star is related to the ground of its own palace**, by the phase
+  `palacePhase` gives it, and to no other ground (`Lens.seatbound`).
 - **The two cycles are coloured**, `--lens-sheng` and `--lens-ke` in `app.css`,
   hues the phases do not use, since colour on a board is the phase's. Each
   relation keeps its stroke as well (`dashOf`, `doubled` in `LensLinks`, shared
@@ -429,7 +435,7 @@ After its row in `docs/sources.tsv` and its line in `docs/sources.md` § "What a
 lens relates": the board's descriptor (`linkIds`, `links`, `names`) and its
 test, against the text's own cases; `label.relation.<id>` and
 `lens.relation.<id>` in both catalogs; a stroke in `LensLinks`; the table in the
-`shushu` skill's `common/teaching.md` and the art's file there. The panel, the
+`shushu` skill's `common/teaching-interface.md` and the art's file there. The panel, the
 key, the arrows and the words under the board follow from the descriptor. The
 endpoint answers differently, so the second term of the version moves.
 

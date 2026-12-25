@@ -21,6 +21,12 @@ it claiming the 《全書》 throughout, whatever the options. It now says that 
 book is followed except where a school named under the pillars says otherwise,
 and the list of four tables is gone from it.
 
+## The pages, at the close
+
+`common/teaching.md` of the `shushu` skill was cut in three, the interface and
+the documents each in a file a task can load alone. The register's sentences on
+the tint and on a relation nothing computed were brought to what the engine does.
+
 ## Which term moved
 
 `/api/ziwei` answers with a phase to each palace, an option and a lens it did not
