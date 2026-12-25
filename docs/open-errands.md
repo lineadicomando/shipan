@@ -37,7 +37,4 @@ Every board has one. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-The lens of 八字 (phase 131), in both catalogs: `label.relation.` and
-`lens.relation.` of `liuhe`, `sanhe`, `liuchong`, `sanxing`, `zixing` and `liuhai`;
-`label.register.bazi.*`; `lens.where.pillar.*`; `lens.weighed.bazi`. Every earlier
-string was approved by the user on 2026-12-25.
+None: every string to date was approved by the user on 2026-12-25.
