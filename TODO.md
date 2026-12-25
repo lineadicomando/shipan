@@ -34,8 +34,7 @@ the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.61.0** (phase 124) is on `main`, neither tagged nor deployed.
-https://shipan.it reads **0.60.1**.
+**0.61.0** (phase 124) is tagged `v0.61.0` and is what https://shipan.it reads.
 
 ## What to do next, in the user's order
 
