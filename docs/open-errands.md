@@ -32,7 +32,10 @@ relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
   drawing does not show (`docs/sources.md` § "What a lens relates"); a general by
   its own phase, which waits on a text (`docs/open-recorded.md`).
 - A pair on 太乙's palaces, in 太乙's numbering.
-- The 日家's nine stars and the 紫微 四化 flights, each once it has its row
+- The 紫微 四化 flights, whose rule and drawn cases were read on 2026-12-25
+  (`docs/sources.md` § "The 四化 a palace's stem sends out"): a school's method,
+  so its shape waits on the user's word.
+- The 日家's nine stars, once they have a row
   (寶鏡圖, the one work here printing an element by a day star, prints its
   gate's: `docs/sources.md` § "《御定奇門大全》卷六十–六十四").
 

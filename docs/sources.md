@@ -12499,7 +12499,8 @@ the rest handwriting on squared paper: the break falls exactly where the second
 of its four works reaches its 擂台第二階段, so a searchable eighth stands in front
 of a plate errand. What it states of the 四化 it
 states in worked examples rather than in a table — it prints no ten-stem table
-at all, the doctrine being 生年四化 flying into the twelve palaces — and nine
+at all, the doctrine being the 四化 of a palace's stem flying into the other
+palaces (§ "The 四化 a palace's stem sends out") — and nine
 cells over seven stems can be read out of it: 丁祿太陰, 戊忌天機, 己科天梁,
 庚祿太陽, 庚科太陰, 庚忌天同, 辛忌文昌, 壬忌武曲, 癸科太陰. **Every one of them
 is this book's**, and the two that matter are typeset: 「命宮庚使天同化忌入官祿
@@ -12742,6 +12743,65 @@ produced each of them.
 a seven-juan recension carries is the class this project declines, and the
 flow-year layer is postponed rather than open. Nothing in § 紫微斗數 now waits
 on a plate.
+
+
+### The 四化 a palace's stem sends out
+
+Read on the plate 2026-12-25, in three volumes of 《中國絕學》 (1986) already
+held, for the lens's lead on the flights. **Nothing here is computed yet.** The
+renders and the two scripts are `texts/ziwei/feihua/`.
+
+**The rule is stated whole.** Each palace has a stem, and that stem transforms
+four stars as a year's does; each of the four falls in the palace its star
+stands in. 白衣秀士's 《斗數闡微》 (第六冊, pp. 14–16, sheets 11–12) names the two
+ends:
+
+> 【發射宮位】：四化飛化出的宮位。【接收宮位】：四化飛入的宮位。〈例〉命宮化忌入夫妻宮，則命宮為發射宮位，夫妻宮為接收宮位。
+
+and works the stem in 「大限命宮宮干為庚干，使天同化忌入本命盤遷移宮」. **自化** is the
+flight that lands where it left, 「即發射宮與接收宮為同一宮位」. 李子陽, in the 一〇〇問
+(第五冊, sheet 211, 問 039), says it by the stem: 「所謂自化，乃是本命盤宮干四化之一
+為本宮坐星所化者即是」. 方外人's 同步斷訣 (第一冊, p. 1, sheet 6) takes the 官祿
+palace, 「以其宮干所化出的祿權科忌」. The 《紫微斗數 北派》 (第七冊, pp. 四—一五七
+and 四—一五八, sheets 622–623) draws one palace's 忌 into each of the twelve and
+sorts the three: 「本宮自化——本易」, 「命宮化出：交易」, 「他宮飛入：變易」.
+
+**Three drawn boards were laid by the engine, and the flights are the printed
+ones** (`scripts/cases.mjs`, `sihua: quanshu`). Stems, palaces and the stars
+printed agree on all three.
+
+| board | what is printed | the engine |
+|---|---|---|
+| 李子陽 039: 辛丑年五月寅時, 命 in 壬辰 | 癸 of 父母 on 破軍 祿, 甲 of 福德 on 太陽 忌, 丙 of 官祿 on 天機 權 and 文昌 科, 「其他宮位無自化」 | those four 自化 and no fifth |
+| 第一冊 p. 103: 民國四十年十二月十六日丑時, 命 in 庚子 | 壬 of 官祿: 天梁 祿 into 命, 武曲 忌 into 交友; 庚 of 命: 天同 忌 into 官祿; 辛 of 父母, an arrow to 文昌 in 子女 | the same |
+| 第一冊 p. 39: 戊年二月卯時, 命 in 甲子 | 甲 of 命: 太陽 忌 into 官祿 | the same |
+
+The day of the third is not printed: 5 March 1928 is the first in the 戊 years
+from 1928 that puts 巨門 in 命, and the whole of the printed board follows. The first gives no day
+either, and 28 June 1961 was found the same way. 《斗數闡微》 p. 24 gives two more
+without a board: 巨門 and 天機 in 丁卯 are 自化科 and 自化忌, 武曲, 貪狼 and 文曲 in
+己丑 自化祿, 權 and 忌, which is the table of the 四化 at 丁 and 己.
+
+**Its count of the 自化 is close and not exact.** The same page says some boards
+have none and some as many as seven palaces. Over the twelve hours of every day
+in five years, one of each pair of year stems, the engine finds from one to
+eight, eight on seventeen boards of about twenty thousand, and none without any.
+
+**Whose it is.** Four teachers of one Taiwanese anthology, who call it 河洛, 四化
+飛星 or 北派. The transcriptions of 《全書》 and the 捷覽 were searched for 宮干, 自化 and
+飛入 and give only the 將軍 and 直符 of a year, which says where to look and is no
+negative; the Ming block was not read for it. The passages of theirs read so far
+transform by the year's stem. So it
+is a school's method, attributed and transcribed, and it would travel under a
+school's name. The four are not four independent witnesses.
+
+**What each reads into it is theirs**: 沖, the palace facing where a 忌 lands;
+退馬忌 and 反彈忌; what a 祿 or a 忌 in a given palace means for a life. None of it
+is a relation the board has, bar the first, which `duigong` already draws.
+
+**Which table it flies by is `sihua`.** 《斗數闡微》 p. 98 argues 庚's 忌 to be 天同
+「不是天相化忌」; 李子陽 flies by a table that is `zuofu` whole. The three drawn
+boards do not turn on the two cells the tables part over.
 
 ### 《紫微斗數捷覽》, which was filed on the wrong side and states the 大限 this engine refuses
 

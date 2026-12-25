@@ -39,7 +39,8 @@ below unless the user says otherwise. Read a section of a file, not the file.
 ## What to do next, in the user's order
 
 1. **The lens elsewhere**: the leads are in `docs/open-errands.md` § "The lens
-   elsewhere", none decided. Put a lead and its shape to the user first.
+   elsewhere", none decided. Put a lead and its shape to the user first. The next is the
+   flights of the 四化 on 紫微斗數, read on 2026-12-25 and not built.
 
 ## 1. Parameters that are declared and refused
 

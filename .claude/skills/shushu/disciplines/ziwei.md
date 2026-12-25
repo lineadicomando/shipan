@@ -302,7 +302,9 @@ The engine stops at the board. What follows is what the sources teach; give it
 - 生年四化 is the 先天 frame; **each palace's stem flies its own 四化** into
   other palaces (宮干四化), and the reading is the traffic: which palace sends
   祿 or 忌 to which. 自化 (a palace's stem transforming a star in itself) is read
-  as leaking. 化忌 is the axis: where it lands and what it 沖.
+  as leaking. 化忌 is the axis: where it lands and what it 沖. ★ Stated and drawn in
+  中國絕學 第一, 五, 六 and 七冊, and three boards laid against the engine:
+  `docs/sources.md` § "The 四化 a palace's stem sends out".
 - ★ 中國絕學第五冊 (sheet 9, finding aid): 「南派重星之本質，北派重星之化氣」 —
   the 北派 counts about twenty-five stars, 「以主星為體，以化星為用」, against a 南派
   of 112.
