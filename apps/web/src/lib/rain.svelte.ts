@@ -34,6 +34,28 @@ const TURN = 7000;
 /** The six lit settings, in the order the turning rain goes through them. */
 const LIT: readonly RainMode[] = ['ink', ...PHASES];
 
+/**
+ * Whether the snow has been left on, which is how it starts.
+ *
+ * Whether it *falls* is this and the season together (`lib/season.ts`), and
+ * the layout is what puts the two together: this object is one for the whole
+ * server, so nothing about a day or a reader may be written into it there.
+ *
+ * **One thing falls at a time.** Lighting the snow puts the rain away, and any
+ * press on the rain puts the snow away, so that the rain's round ends on a
+ * clear page and not on snow coming back. Kept no more than the rain is: a
+ * reload in season starts it again.
+ */
+export const snow = $state<{ on: boolean }>({ on: true });
+
+/** A press on the flake. */
+export function toggleSnow(): void {
+  snow.on = !snow.on;
+  if (!snow.on) return;
+  stopTurning();
+  rain.mode = 'off';
+}
+
 let timer: ReturnType<typeof setInterval> | null = null;
 
 function stopTurning(): void {
@@ -54,6 +76,7 @@ export function nextRainMode(mode: RainMode, turning = false): RainMode {
 
 /** A press on the button; `turn` is whether Ctrl or ⌘ was held. */
 export function cycleRain(turn = false): void {
+  snow.on = false;
   if (rain.turning) {
     stopTurning();
     rain.mode = 'off';

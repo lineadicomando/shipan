@@ -70,6 +70,7 @@
   --element-ink-tu: #8a6620;
   --element-ink-jin: #556170;
   --element-ink-shui: #2a4c7d;
+  --snow: var(--element-ink-shui);
   color-scheme: light;
 }
 
@@ -97,6 +98,7 @@
     --element-ink-tu: #d0af66;
     --element-ink-jin: #a6b3c0;
     --element-ink-shui: #86a9d6;
+    --snow: var(--ink);
     color-scheme: dark;
   }
 }
@@ -121,6 +123,7 @@
   --element-ink-tu: #8a6620;
   --element-ink-jin: #556170;
   --element-ink-shui: #2a4c7d;
+  --snow: var(--element-ink-shui);
   color-scheme: light;
 }
 
@@ -144,6 +147,7 @@
   --element-ink-tu: #d0af66;
   --element-ink-jin: #a6b3c0;
   --element-ink-shui: #86a9d6;
+  --snow: var(--ink);
   color-scheme: dark;
 }
 

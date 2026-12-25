@@ -655,6 +655,29 @@ own — and the shell takes a ground twenty per cent short of opaque while it
 falls, which leaves the glyphs perceptible under the text and plainly visible
 in the margins outside it.
 
+### The snow, for the days around the new year
+
+From 21 December to 6 January, both included, snow falls behind the page in the
+rain's place, and a flake stands to the left of 雨 to put it away
+(`Snow.svelte`, `SnowToggle.svelte`). **It starts lit**, where the rain waits
+for a press; outside those days neither it nor its button is rendered.
+
+The two days are `PUBLIC_SNOW_FROM` and `PUBLIC_SNOW_TO`, `MM-DD`, read per
+request like the address of the source, and passed to the container by
+`compose.yaml`. `lib/season.ts` decides, in `Europe/Rome` for every reader: the
+server and the browser each render the page, and on two clocks they would
+disagree at either end of the season.
+
+**One thing falls at a time.** Lighting the snow puts the rain away, its turning
+included, and any press on 雨 puts the snow away (`lib/rain.svelte.ts`). It is
+not remembered, for the rain's reason, and what that costs is larger here: a
+reader who put it away meets it again on a reload.
+
+The rest is the rain's: no print, one still picture under
+`prefers-reduced-motion`, the same veil under the text. Its colour is `--snow`,
+which is water's ink on a light page and the page's own ink on a dark one,
+white on warm paper being no colour at all.
+
 ## `geo`, and the dataset it stands on
 
 Location search matches by **range, never with `LIKE`**: SQLite cannot use an

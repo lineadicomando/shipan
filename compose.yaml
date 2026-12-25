@@ -16,6 +16,10 @@ x-runtime: &runtime
     # site telling search engines it lives somewhere it does not. Override it
     # for a real deployment; the default is what `npm start` answers at.
     ORIGIN: "${WEB_ORIGIN:-http://localhost:3000}"
+    # The first and the last day of the snow, MM-DD. Read when the page is
+    # served, so changing them takes a restart and not a build.
+    PUBLIC_SNOW_FROM: "${PUBLIC_SNOW_FROM:-12-21}"
+    PUBLIC_SNOW_TO: "${PUBLIC_SNOW_TO:-01-06}"
 
 services:
   # The interface and the REST API. http://localhost:3000

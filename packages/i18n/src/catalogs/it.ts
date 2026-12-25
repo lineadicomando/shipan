@@ -1573,6 +1573,11 @@ export const it: Record<MessageKey, string> = {
   'rain.phase': 'color {phase}',
   'rain.switch': 'Pioggia di glifi: {current}. Passa a {next}.',
 
+  'snow.label': 'Neve dietro la pagina',
+  'snow.on': 'accesa',
+  'snow.off': 'spenta',
+  'snow.switch': 'Neve: {current}. Premi per averla {next}.',
+
   'lang.en': 'Inglese',
   'lang.it': 'Italiano',
   'lang.switch': 'Leggi questa pagina in {language}',

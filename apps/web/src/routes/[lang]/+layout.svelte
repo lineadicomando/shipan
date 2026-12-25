@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { env } from '$env/dynamic/public';
   import { AUTHOR } from '$lib/author';
   import BackToTop from '$lib/components/BackToTop.svelte';
   import ColorSchemeToggle from '$lib/components/ColorSchemeToggle.svelte';
@@ -6,13 +7,21 @@
   import LanguageSwitch from '$lib/components/LanguageSwitch.svelte';
   import RainToggle from '$lib/components/RainToggle.svelte';
   import SectionsNav from '$lib/components/SectionsNav.svelte';
+  import Snow from '$lib/components/Snow.svelte';
+  import SnowToggle from '$lib/components/SnowToggle.svelte';
   import { EXTERNAL } from '$lib/external';
-  import { isPhase, rain } from '$lib/rain.svelte';
+  import { isPhase, rain, snow } from '$lib/rain.svelte';
+  import { inSnowSeason } from '$lib/season';
   import { SOURCE_URL } from '$lib/source';
   import { NAME, PRERELEASE, VERSION } from '$lib/version';
 
   let { data, children } = $props();
   const t = $derived(data.t);
+
+  // Asked once a page load, on the server and again in the browser, of a
+  // clock both read alike.
+  const season = inSnowSeason(new Date(), env.PUBLIC_SNOW_FROM, env.PUBLIC_SNOW_TO);
+  const snowing = $derived(season && snow.on);
 </script>
 
 <!--
@@ -31,12 +40,16 @@
 </svelte:head>
 
 <!-- Mounted only while it falls, so that the page ships with no canvas, no
-     loop and no listeners until somebody presses for them. -->
+     loop and no listeners until somebody presses for them. The snow is the
+     exception: in its season it falls until a press puts it away, and out of
+     it neither it nor its button is here at all. -->
 {#if rain.mode !== 'off'}
   <GlyphRain phase={isPhase(rain.mode) ? rain.mode : null} />
+{:else if snowing}
+  <Snow />
 {/if}
 
-<div class="shell" class:veiled={rain.mode !== 'off'}>
+<div class="shell" class:veiled={rain.mode !== 'off' || snowing}>
   <header>
     <!-- The wordmark is not the page's title: each section carries its own
          `h1`, so the mark can stay the same on all of them. -->
@@ -57,13 +70,15 @@
          appearance buried behind a press is harder to reach than it is now.
 
          The rain sits between the language and the appearance, on the side
-         the appearance button used to hide it behind. -->
-    <div class="bar">
+         the appearance button used to hide it behind. The snow's button joins
+         it on the left for the days it is in season. -->
+    <div class="bar" class:four={season}>
       <SectionsNav {t} />
 
       <div class="controls">
         <LanguageSwitch {t} />
         <div class="switches">
+          {#if season}<SnowToggle {t} />{/if}
           <RainToggle {t} />
           <ColorSchemeToggle {t} />
         </div>
@@ -132,7 +147,7 @@
   .shell { max-width: var(--shell); margin: 0 auto; padding: 1rem clamp(0.75rem, 4vw, 1.25rem) 3rem; }
 
   /*
-   * What the page is read off while the rain falls behind it.
+   * What the page is read off while the rain or the snow falls behind it.
    *
    * Not a panel with an edge — a ground laid over the weather, twenty per cent
    * short of opaque, so the glyphs are perceptible under the text without
@@ -241,6 +256,13 @@
    * change of kind is.
    */
   .controls { display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; }
+  /* In season there is one mark more, and between the fold and the width where
+     the sections fit on one line its room comes out of the gaps, not out of
+     the nav, which would answer with a third row. */
+  @media (max-width: 60rem) {
+    .bar.four { column-gap: 0.75rem; }
+    .bar.four .controls { gap: 0.75rem; }
+  }
   /* Each button carries 0.25rem of its own padding, so the gap here is half
      of what stands between the glyph and the circle. */
   .switches { display: flex; align-items: center; gap: 0.15rem; }

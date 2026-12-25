@@ -1660,6 +1660,12 @@ export const en = {
   'rain.phase': '{phase} colour',
   'rain.switch': 'Glyph rain: {current}. Switch to {next}.',
 
+  // The flake to the left of it, there only around the new year.
+  'snow.label': 'Snow behind the page',
+  'snow.on': 'on',
+  'snow.off': 'off',
+  'snow.switch': 'Snow: {current}. Switch it {next}.',
+
   'lang.en': 'English',
   'lang.it': 'Italian',
   'lang.switch': 'Read this page in {language}',
