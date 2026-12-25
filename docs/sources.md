@@ -4432,7 +4432,23 @@ independent sources naming the same thing the same way**.
 | a lens on 紫微斗數: 三方 · 對宮 | the triad four apart, the facing palace six apart | the 全書's 譚星要論 by palace name and 安流祿流羊流陀訣 by branches, which agree |
 | a lens on 太乙: 生剋 | the same five relations, between any two of the sixteen gods of the rim, 太乙 and the generals | 卷六's sentence naming thirteen gods by how each stands to 高叢 |
 
-**The three a lens shows are relations and never readings of them.** A reader
+**The list that tests 門迫 is two cells shorter than the rule.** 《統宗》卷一
+迫 — ctext, and 故宮珍本叢刊 第426冊 page 13 — prints eight lines — 開門臨三四宮（金克木）· 休門臨九宮 · 生門臨一宮 ·
+傷門臨八宮 · 景門臨六宮 · 死門臨一宮 · 驚門臨三四宮 · 杜門臨二八宮 — which is
+eleven cells, where the derivation yields thirteen. The two it does not print
+are 傷門臨二宮 and 景門臨七宮. **Neither is a doctrine the list holds against
+the rule**, and the list says so itself: it gives 杜門, the other gate of wood,
+both earth palaces, and it gives 開門 and 驚門, the two gates of metal, both
+palaces of wood. A compiler who knew wood oppresses 二 and 八 under 杜門, and
+that metal oppresses 三 and 四 twice over, has dropped two lines rather than
+excluded two cells. The parenthesised reasons in his own list are the argument.
+
+### What a lens relates
+
+The rows «a lens» of the table above, argued board by board. How one is built is
+`docs/architecture.md` § "A board the page can point into".
+
+**What a lens shows are relations and never readings of them.** A reader
 who picks a thing on a board is shown how everything else stands to it
 (`qimenLens` in `dunjia/lens.ts`, and `docs/refusals.md` § "Where to look
 first"); the engine hands over the tables and the page looks a relation up.
@@ -4551,17 +4567,6 @@ stars they are the essence of (§ "What is not here", the 五將). No pair is
 laid on this board: the palaces are numbered one seat off the 洛書, an order a
 pair would have to be held in, and a name pressed already relates every role
 to every other.
-
-**The list that tests 門迫 is two cells shorter than the rule.** 《統宗》卷一
-迫 — ctext, and 故宮珍本叢刊 第426冊 page 13 — prints eight lines — 開門臨三四宮（金克木）· 休門臨九宮 · 生門臨一宮 ·
-傷門臨八宮 · 景門臨六宮 · 死門臨一宮 · 驚門臨三四宮 · 杜門臨二八宮 — which is
-eleven cells, where the derivation yields thirteen. The two it does not print
-are 傷門臨二宮 and 景門臨七宮. **Neither is a doctrine the list holds against
-the rule**, and the list says so itself: it gives 杜門, the other gate of wood,
-both earth palaces, and it gives 開門 and 驚門, the two gates of metal, both
-palaces of wood. A compiler who knew wood oppresses 二 and 八 under 杜門, and
-that metal oppresses 三 and 四 twice over, has dropped two lines rather than
-excluded two cells. The parenthesised reasons in his own list are the argument.
 
 ### The phases of the eight spirits
 

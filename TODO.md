@@ -8,12 +8,12 @@ What a session needs to resume, and nothing more. The open questions are
 
 ## Resuming cold
 
-**Nothing is in progress** no reading is owed a write-up, and no string awaits
-the user but two old lists (`docs/open-errands.md`). Start at item 1 below unless
-the user says otherwise. Read a section of a file, not the file.
+**Nothing is in progress**, and no reading is owed a write-up. Start at item 1
+below unless the user says otherwise. Read a section of a file, not the file.
 
-- **A build**: the `new-feature` skill; surface work starts from
-  `docs/architecture.md` § "A board the page can point into". Put a new
+- **A build**: the `new-feature` skill. For the lens, `docs/architecture.md` §
+  "What the lens does", § "Where the lens lives" and § "What a new relation
+  reaches", and `docs/sources.md` § "What a lens relates". Put a new
   parameter's or a lens's shape to the user first, with every fact that bears
   on it, a rule it breaks included.
 - **A reading**: the file's row in `texts/README.md` (grep the filename), the
@@ -38,8 +38,10 @@ the user says otherwise. Read a section of a file, not the file.
 
 ## What to do next, in the user's order
 
-1. **The lens elsewhere**: `docs/open-errands.md`; 八字 last, and only if the
-   user wants it.
+1. **One wrong string**: `docs/open-errands.md` § "A string that is wrong".
+2. **The lens elsewhere**: the leads are in `docs/open-errands.md` § "The lens
+   elsewhere". Offered to the user on 2026-12-25 and not answered: a star against
+   its palace on 紫微斗數, which wants a parameter and its default first.
 
 ## 1. Parameters that are declared and refused
 

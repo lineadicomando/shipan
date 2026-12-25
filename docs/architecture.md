@@ -317,6 +317,8 @@ because a route would have to be told the question. See `docs/readings.md`.
 
 ## A board the page can point into
 
+### The marks on a drawing
+
 The drawing marks what it draws and does nothing with it, in one vocabulary
 for every board (`packages/plate/src/marks.ts`): the `<svg>` carries
 `data-board`; each seat — a palace, a lesson, a row — is a group carrying
@@ -328,104 +330,106 @@ else.
 
 **A seat is named in its board's terms**, and the unit travels beside it
 because one identifier can name two kinds of seat on one board. A Qi Men
-palace is its Luoshu number; a board whose palaces are numbered otherwise —
-太乙's, one seat off the 洛書 — names them by an identifier rather than lend a
-number a reader would take for the Luoshu's. No mark carries hanzi or pinyin.
+palace is its Luoshu number; 太乙's palaces, numbered one seat off the 洛書, go
+by an identifier rather than a number a reader would take for the Luoshu's. No
+mark carries hanzi or pinyin.
 
-A page that wants to answer a pointer on the board holds it with
+**An identifier is unique in its kind and not across kinds**: 戊 and 午 are
+both `wu`. Where a layer holds a stem or a branch, as the ground of a 六壬
+lesson does, the board says which (`lowerIsStem`, or the first lesson), and
+the identifier alone never does.
+
+### How the page holds the drawing
+
 `InlineBoard.svelte`: the server sends the `<img>`, so the board is there
 before any script runs, and the same address is then fetched as text — out of
-the cache the picture just filled — and set in a **shadow root**. A root of its
-own because the drawing carries its sheet, and two copies of one board in two
-schemes on one page would otherwise colour each other; which is also why the
-palette is declared on `svg` and not on `:root`, which matches nothing in a
-shadow root. `spotOf` in `lib/board.ts` reads the marks back off an event and is
-the one place that knows their names; what is done with a spot is the page's.
-The copy for paper stays a picture, since nobody points at a sheet.
+the cache the picture just filled — and set in a **shadow root**, because the
+drawing carries its sheet and two boards in two schemes on one page would
+colour each other. That is also why the palette is declared on `svg` and not
+on `:root`, which matches nothing in a shadow root. `spotOf` in `lib/board.ts`
+reads the marks back off an event and is the one place that knows their names;
+what is done with a spot is the page's. The copy for paper stays a picture.
 
-The first thing done with one is saying which layer a name is in —
-`label.register.<board>.<layer>`, through `sayLayer`, set over the name while a
-mouse rests on it or after a tap — because the drawing says it by position
+**The first thing done with a spot is saying its layer**
+(`label.register.<board>.<layer>`, through `sayLayer`), over the name while a
+mouse rests on it or after a tap, because the drawing says it by position
 alone. The keys are scoped by board because one word names different things on
-two boards. The cursor is the only announcement it gets, and it is a link's
-hand, since a name is pressed to lay the lens from it; a question mark over
-every name read as a doubt about the board. A sheet has no
-pointer, so in print the same words are set once instead, as an empty seat
-under the board (`LayerLegend`).
+two boards. The cursor is a link's hand, since a name is pressed to lay the
+lens from it; a question mark read as a doubt about the board. In print the
+same words are set once, as an empty seat under the board (`LayerLegend`).
 
-The second is **a lens**, on every drawn board — 奇門's of an hour and of a day, 六壬's, 七政四餘's, 紫微斗數's and 太乙's — in its section and in the consultation alike: the reader keeps a kind of
-name or a phase and the rest of each seat recedes, presses a name and is
-shown how the rest stands to it, or presses the ground of two palaces and is
-shown how they stand to each other — the five relations of the phases, 對宮
-and 五合 (`lib/lens.ts`, `LensBar`, `LensLinks`, `LensRelations`,
-`LensPair`). **A pair is held in Luoshu order and drawn as a flow**, from
-what generates or controls to what is generated or controlled, so every
-relation is said both ways round and neither palace is made the asker's; and
-it compares only the names the reader presses inside the two palaces once
-both are laid, every one in one against every one in the other, and nothing
-until a name is pressed in each.
-**The relations are arrows, and the two cycles are coloured** —
-`--lens-sheng` and `--lens-ke` in `app.css`, a violet and a magenta, hues the
-phases do not use, since colour on a board is the phase's. Each relation
-keeps its stroke as well, so colour is never the only thing telling two
-apart. **An arrow is straight where a straight line is clear and curved where
-it is not** — where it would cross a name another arrow points at, or lie on
-one already laid (`layArrows` in `lib/arrows.ts`): the gentlest clear bend is
-kept, the shortest arrows are laid first, and arrows leaving one name may
-meet at it, since a fan reads as a fan. **Two modes, and the reader
-picks**, named for what each offers and not for who might use it — «Base» and
-«Estesa». Both lay the lens one way at a time — two palaces, one name and the
-rest, or what is kept — and the page opens in the basic one, which keeps one
-kind or one phase at a time and draws the five relations of the phases alone.
-The extended one keeps and combines as many as are pressed, kinds of name as
-well as phases, and adds the board's own relations: 對宮 and 五合 on 奇門, 支合
-and 支沖 on 六壬. The circle of the five phases (`FiveWheel`)
-stands over the controls in both, its sentence its accessible name and not a
-caption, and under it the mode and «whole board» (`LensMode`), at the head of
-the column. **Putting the lens away is always at hand**: that button, which
-stays in its place and is disabled when there is nothing to put away; a press
-on the board outside its nine palaces; a press on the page's own ground; and
-Escape. A press in the bar the moment is stepped from, in the column, in what
-is read off the board, or on anything that does something of its own keeps
-the lens — a lens is kept across a step of the hour, and a press that selects
-text is not a request for the whole board.
-The mode is in the fragment with the rest of the lens and in no storage, so
-the privacy note's inventory of what the browser keeps does not move. The rule it
-carries out is `docs/refusals.md` § "Where to look first". Three things
-follow from where it runs. **The relations are the engine's**: `/api/qimen`
-answers with `lens` beside the chart — `qimenLens`, every thing with a phase
-and the tables a relation is looked up in, on the boards of the hour, the year
-and the month alike, and `dayLens` on the day's — because the client imports
-only types from `core`. **The lens knows no board**: what it is handed is a `Lens`
-(`packages/core/src/lens.ts`), the one descriptor every board fills — its
-seats in its own terms and order, its layers as the drawing marks them, every
-thing with a phase, the five relations, and the board's own relations as
-links between two seats (對宮) or two things (五合) — and a section holds the
-lens through `HeldLens` (`lib/held-lens.svelte.ts`), with `LensSide` in the
-column and `LensReading` under the board; how a name, a seat and where a
-name stands are said is `lib/lens-words.ts`, one function a board, shared by
-the section and the consultation. A pair is laid on the seats the descriptor names for it
-(`pairSeats`): on 六壬 the twelve palaces of the ring, and not the lessons or
-the transmissions, whose names a lens still keeps and relates; on 太乙 none,
-each seat of the rim holding one god, and the page then offers two ways and
-not three. Where a seat holds
-several names in one layer — the bodies in a palace of the 七政四餘 ring — the
-descriptor says so (`crowded`) and a name is keyed by its identifier as well
-as its seat and layer. **A name pressed is held by what it is**, so a
-step of the hour follows it; where the board says it twice in one layer, as
-六壬 does a branch over two lessons or 戊 and 午 under two (both `wu`), the seat
-pressed is held with it (`focusOn`) and is the third part of `focus=` in the
-fragment. On 紫微斗數 a press on the board also goes to the row
-that says what is in the seat, and it stays the row's until the reader takes
-up the lens — a way chosen in the column, or a lens laid — and is the lens's
-after; the buttons the keyboard reaches go to the row either way. **The lens is drawn in the browser and never by `plate`**:
-a drawing is made on the server, and which name somebody pressed is not
-something the server is told, so the receding is an attribute set on the
-marks in the shadow root and the relations are a layer of the page's laid
-over them, in the page's ink. **It lives in the fragment**, `#focus=…`, which
-no request carries; the query string stays what the board is a function of.
-Paper gets the whole board, and the relations drawn are said in words under
-it for a reader who does not see them.
+### What the lens does
+
+On every drawn board, in its section and in the consultation alike, the reader
+keeps a kind of name or a phase and the rest recedes, presses a name and is
+shown how the rest stands to it, or presses the ground of two palaces and
+compares the names pressed inside them. The rule it carries out is
+`docs/refusals.md` § "Where to look first".
+
+- **A pair is held in the board's order and drawn as a flow**, from what
+  generates or controls to what is generated or controlled, so neither palace
+  is made the asker's. Nothing is compared until a name is pressed in each.
+- **Two modes, named for what each offers and not for who might use it.**
+  «Base», which the page opens in, keeps one kind or one phase and draws the
+  five relations of the phases alone. «Estesa» combines them and adds the
+  board's own relations: 對宮 and 五合 on 奇門, 支合 and 支沖 on 六壬, 歸垣 on
+  七政四餘, 三方 and 對宮 on 紫微斗數.
+- **The two cycles are coloured**, `--lens-sheng` and `--lens-ke` in `app.css`,
+  hues the phases do not use, since colour on a board is the phase's. Each
+  relation keeps its stroke as well (`dashOf`, `doubled` in `LensLinks`, shared
+  with the key).
+- **An arrow is straight where a straight line is clear and curved where it is
+  not** (`layArrows` in `lib/arrows.ts`): the gentlest clear bend, the shortest
+  arrows first; arrows leaving one name may meet at it.
+- **Putting it away is always at hand**: «whole board», which stays in its place
+  and is disabled when there is nothing to put away; a press outside the seats
+  or on the page's own ground; Escape. A press in the bar, in the column, in
+  what is read off the board or on anything that does something of its own
+  keeps it, and so does a step of the hour.
+- The circle of the phases (`FiveWheel`) stands over the controls, its sentence
+  its accessible name, and under it the mode (`LensMode`).
+- Paper gets the whole board, and the relations drawn are said in words under
+  it for a reader who does not see them.
+
+### Where the lens lives
+
+**The relations are the engine's.** Each board's endpoint answers with `lens`
+beside the chart, because the client imports only types from `core`: a `Lens`
+(`packages/core/src/lens.ts`), the one descriptor every board fills. Its fields
+are documented there; two are easy to miss. `pairSeats` are the seats a pair
+may be laid on: on 六壬 the ring and not the lessons, on 太乙 none, and the page
+then offers two ways and not three. `crowded` are the layers in which a seat
+holds several names, keyed by identifier as well.
+
+| | |
+|---|---|
+| the descriptors | `qimenLens` (hour, year, month) and `dayLens` in `dunjia/lens.ts`; `liuren-lens.ts`, `qizheng-lens.ts`, `taiyi-lens.ts`, `ziwei/lens.ts` |
+| the state and what it leaves lit | `lib/lens.ts`, which knows no board |
+| the press, the fragment, the tip | `HeldLens` in `lib/held-lens.svelte.ts` |
+| the panel, and what is read under the board | `LensSide` (`LensBar`, `LensMode`, `FiveWheel`); `LensReading` (`LensRelations`, `LensPair`) |
+| the arrows | `LensLinks` |
+| how a name and a seat are said | `lib/lens-words.ts`, one function a board |
+
+**It is drawn in the browser and never by `plate`**, which name somebody pressed
+being nothing the server is told: the receding is an attribute on the marks and
+the relations a layer over them. **It lives in the fragment**, `#focus=…`, the
+mode with it, and in no storage.
+
+**A name pressed is held by what it is**, so a step of the hour follows it;
+where the board says it twice in one layer, the seat pressed is held too
+(`focusOn`) and is the third part of `focus=`. On 紫微斗數 a press on the board
+also goes to the row that says what is in the seat, until the reader takes up
+the lens; the buttons the keyboard reaches go to the row either way.
+
+### What a new relation reaches
+
+After its row in `docs/sources.tsv` and its line in `docs/sources.md` § "What a
+lens relates": the board's descriptor (`linkIds`, `links`, `names`) and its
+test, against the text's own cases; `label.relation.<id>` and
+`lens.relation.<id>` in both catalogs; a stroke in `LensLinks`; the table in the
+`shushu` skill's `common/teaching.md` and the art's file there. The panel, the
+key, the arrows and the words under the board follow from the descriptor. The
+endpoint answers differently, so the second term of the version moves.
 
 ## Found by a search, and what may never be found
 

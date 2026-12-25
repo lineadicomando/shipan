@@ -32,6 +32,14 @@ too, and wrote «Horse» under 戊: the first lesson's ground is given a stem's 
 where a layer says a name twice, and only there. **And the key drew 五合 as one
 line** where the board draws two.
 
+## The pages, at the close
+
+The lens's section of `docs/architecture.md` was cut into parts that can be read
+alone, with a list of what a new relation reaches, and its argument in
+`docs/sources.md` was given a heading, § "What a lens relates". A string that
+puts the 《捷覽》 on the eighteen-star line was found and left for the next
+session.
+
 ## Which term moved
 
 `/api/liuren` answers with links it did not carry, and the drawing of a 戊 day

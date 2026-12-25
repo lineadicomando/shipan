@@ -13,8 +13,8 @@
   the circle, beside the button that puts the lens away. Both lay the lens
   one way at a time. The basic mode keeps one kind or one phase at a time and
   draws the five relations of the phases alone; the extended mode lets kinds,
-  phases and relations be combined, and adds 對宮 and 五合. The circle of the five phases is not here: it stands over
-  this panel in both modes, where nothing pressed below it can move it. Which
+  phases and relations be combined, and adds the board's own relations. The
+  circle of the five phases is not here: it stands over this panel in both modes, where nothing pressed below it can move it. Which
   mode is in force travels in the fragment with the rest of the lens.
 
   The key to the arrows is here and not on the board, for the reason the

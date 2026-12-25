@@ -266,7 +266,10 @@ The engine stops at the board. What follows is what the sources teach; give it
   opposite (三合 and 中州 alike; 中州 calls it 借星安宮).
 - **Seat and grade.** 「入廟為奇，失度為虛」. A 廟旺 star does its work; a 落陷
   one does it poorly or turns: 斗數準繩 「貪狼為善宿入廟不凶，巨門為惡曜得垣尤美」.
-- **生剋.** The star's phase against the palace's branch phase:
+- **生剋.** The star's phase against its palace's. ★ Which phase a palace has is
+  a divergence: the 全書 works one, 寅 wood; the 捷覽 (Ming leaf, pdf 56) gives
+  寅卯辰 木, 巳申 土, 午未 火, 酉戌 金, 亥子丑 水, six of twelve off the branch's.
+  The board's tint is the branch's; the lens relates no star to a palace.
   「辨生剋制化以定窮通，看好惡正偏以言禍福」 (斗數準繩), 卷二's 「金入火鄉…俱為
   受制」.
 - **格局 géjú.** 卷一 defines them in one clause each. 富: 財蔭夾印, 日月夾財,

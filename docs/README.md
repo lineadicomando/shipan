@@ -19,7 +19,7 @@ or an agent — must be able to tell at a glance whether a page binds them.
 | [`sources.tsv`](sources.tsv) | the register as a table: one row a quantity, the rung it stands on, what it was checked against, and the section of `sources.md` that argues it |
 | [`open.md`](open.md) | every question standing open — what each refused value waits on, the shelf's lines, the leads, surfaces and code — with what would answer it. `TODO.md` orders it |
 | [`open-recorded.md`](open-recorded.md) | the divergences the register carries and nothing exposes, and what was asked of a work and not found there. Part of `open.md` |
-| [`open-errands.md`](open-errands.md) | the small errands: cells and characters to look at again, the review of 2026-10-23, the lens's leads, and catalog strings for the user to read. Part of `open.md` |
+| [`open-errands.md`](open-errands.md) | the small errands: cells and characters to look at again, the review of 2026-10-23, the lens's leads, a string that is wrong, and catalog strings for the user to read. Part of `open.md` |
 | [`provenance.tsv`](provenance.tsv) | every file this project was read off that came from the network: URL, revision, date taken, sha256 |
 
 `CLAUDE.md` at the root holds the rules that bind any change, one line each,
@@ -54,63 +54,36 @@ project keeps its arguments next to what they justify.
 
 ## The sources themselves are not here
 
-The scans `sources.md` was read off are **not in the repository**. Most were
-bought and cannot be redistributed, so they are held locally in `texts/`,
-which `.gitignore` excludes and whose own README lists what is on the shelf.
-`sources.md` therefore cites by title, edition and chapter — never by path —
-and every claim in it has to stand for a reader who has only the citation.
+The scans `sources.md` was read off are **not in the repository**: most were
+bought and cannot be redistributed. They are held in `texts/`, which
+`.gitignore` excludes and whose own README lists the shelf. So `sources.md`
+cites by title, edition and chapter, never by path, and every claim in it has
+to stand for a reader who has only the citation.
 
-**That shelf carries transcriptions as well as paper, and they are a finding
-aid.** Passages taken out of the scans and filed by the question they answer
-say which texts speak to which rule and how firmly each was established. They
-weigh nothing: a rung moves when `sources.md` argues it and `sources.tsv`
-records it, and not before. [`notes.md`](notes.md) § "The corpus, which is not
-the register" is that boundary, and it is where a divergence found in a text
-stops being a text's and starts being a parameter — or does not.
+**The shelf's transcriptions are a finding aid and weigh nothing**: a rung moves
+when `sources.md` argues it and `sources.tsv` records it ([`notes.md`](notes.md)
+§ "The corpus, which is not the register"). `sources.tsv` states nothing
+`sources.md` does not; what it adds is the rung, and
+`apps/web/test/docs.test.ts` holds each row's `section` to a heading that
+exists.
 
-**`sources.tsv` is that file read the other way.** `sources.md` argues one
-quantity at a time, at whatever length the argument takes; the register is the
-same claims as a table a reader can sort, count and print, with a `section`
-column joining each row back to its argument. It states nothing `sources.md`
-does not, and `apps/web/test/docs.test.ts` holds every row's pointer to a
-heading that exists. What it adds is the rung, and what a rung means is
-[`notes.md`](notes.md).
-
-**`provenance.tsv` is the exception, and it is here because it is the one part
-of that shelf worth sharing.** It holds no source and reproduces nothing: it
-says which URL each retrieved file came from, at which revision, on which day,
-and what its bytes hash to. Enough to let somebody else assemble the
-same shelf and know they got the same bytes — which is exactly what the
-gitignored copies cannot do for them. Paths are relative to the repository
-root and point into `texts/`, so a clone that has fetched the files can check
-the lot:
+**`provenance.tsv` is the part of the shelf worth sharing.** It reproduces
+nothing: it says which URL each retrieved file came from, at which revision, on
+which day, and what its bytes hash to, so that somebody else can assemble the
+same shelf. Paths point into `texts/`, and a clone that has the files checks
+them with:
 
 ```sh
 awk -F'\t' 'NR>1 && $3 !~ /no longer held/ {print $5 "  " $1}' docs/provenance.tsv | sha256sum -c
 ```
 
-**The clause is not tidiness.** A row whose `revision` says the copy was
-discarded is a deliberate non-holding — it stays so that the same upload is not
-fetched a second time — and without the clause the check reports it as a failed
-file and reads as a hole in the shelf. It is not one. There are no such rows
-today; the clause is there because the shelf has had them and will again.
+- A row whose `revision` says the copy is no longer held is a deliberate
+  non-holding, kept so that the same upload is not fetched twice; the clause
+  keeps it from reading as a hole.
+- Volumes that came inside RAR anthologies never had a URL of their own: their
+  rows carry the host, the archive member, the file's date and the hash.
+- A handful of files have no row, having reached the shelf with no origin
+  recorded. `texts/README.md` names them.
 
-It covers what came off the network — Wikisource wikitext at its `oldid`,
-the ctext pages, three smaller sites, and the reference implementations this
-engine measures itself against, pinned to a version or a commit.
-
-**And it covers a fund that never had a per-file URL, which is what the
-`revision` column is for.** The volumes out of a personal archive of 術數 texts
-arrived inside RAR anthologies, so no address ever pointed at one of them:
-their rows carry the host, the archive member, the day the file itself is
-stamped and the hash, and say in that column that a reader can confirm the
-bytes and cannot follow a link. **A handful of files have no row at all** —
-they reached the shelf with no origin recorded, and a row giving the day they
-were filed would say they were fetched on a day nobody fetched them. Those are
-named in `texts/README.md`, which says of each that its origin is not
-recorded, and cited by edition in `sources.md`.
-
-
-None of it displaces the rule at the foot of `sources.md`: a link is not the
-evidence, the extract is. This is provenance for the copies, not a substitute
-for quoting.
+A link is not the evidence, the extract is: this is provenance for the copies
+and not a substitute for quoting.
