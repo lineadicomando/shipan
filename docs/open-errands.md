@@ -38,5 +38,4 @@ Every board has one. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-`lens.joined.guiyuan`, in both catalogs (phase 138). Every string before it was
-approved by the user on 2026-12-25.
+None: every string to date was approved by the user on 2026-12-25.
