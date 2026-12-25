@@ -25,16 +25,20 @@
   const seat = $derived(held.state.open ?? '');
 
   /**
-   * The palaces this one is joined to, kind by kind: what the lines on the board
+   * What this palace is joined to, kind by kind, a palace or a name in one: what the lines on the board
    * say, for whoever does not see them, and the key to their strokes.
    */
   const joined = $derived(
     [...new Set(held.view.links.map((link) => link.relation))].map((relation) => ({
       relation,
       name: held.lens?.names.relations[relation] as { hanzi: string; pinyin: string },
-      palaces: held.view.links
+      ends: held.view.links
         .filter((link) => link.relation === relation)
-        .map((link) => held.seatName(spotOfKey(link.to).seat)),
+        .map((link) => {
+          const to = spotOfKey(link.to);
+          if (!held.lens?.phased.includes(to.layer)) return held.seatName(to.seat);
+          return t('lens.at', { layer: held.nameAt(to.seat, to.layer, to.id) ?? '', where: held.seatPlace(to.seat, to.layer) });
+        }),
     })),
   );
 </script>
@@ -48,6 +52,7 @@
   {#if held.opened}
     {@const opened = held.opened}
     <p class="name">{@render said(opened.name)} <span class="glyph">· {opened.ground}</span></p>
+    {#if opened.role}<p>{@render said(opened.role)}</p>{/if}
     {#if opened.names.length > 0}
       <ul>
         {#each opened.names as one (`${one.layer}:${one.id}`)}
@@ -58,24 +63,24 @@
               {@render said(one)}
             {/if}
             {#each one.notes as note, index (index)}
-              <span class="note">· {@render said(note)}</span>
+              {' '}<span class="note">· {@render said(note)}</span>
             {/each}
           </li>
         {/each}
       </ul>
     {:else}
-      <p class="hint">{t('lens.seat.empty')}</p>
+      <p class="hint">{opened.empty}</p>
     {/if}
     {#if opened.lines.length > 0}
       <p class="lines">
         {#each opened.lines as line, index (index)}{#if index > 0}{' · '}{/if}{@render said(line)}{/each}
       </p>
     {/if}
-    {#each joined as { relation, name, palaces } (relation)}
+    {#each joined as { relation, name, ends } (relation)}
       <p class="joined">
         <LensStroke {relation} />
         {t(`label.relation.${relation}` as MessageKey)} <span class="glyph">{glyph(name)}</span>:
-        {#each palaces as palace, index (palace)}{#if index > 0}{', '}{/if}<span class="palace">{palace}</span>{/each}
+        {#each ends as end, index (end)}{#if index > 0}{', '}{/if}<span class="end">{end}</span>{/each}
       </p>
     {/each}
     {#if opened.names.some((one) => held.starts(seat, one.layer, one.id))}
@@ -100,7 +105,8 @@
   p { margin: 0; }
   .name { font-size: 1rem; }
   .glyph { color: var(--faint); font-size: 0.85em; }
-  .palace, .note .glyph { white-space: nowrap; }
+  .note .glyph { white-space: nowrap; }
+  .end { display: inline-block; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.12rem; }
   li { line-height: 1.35; }
   .note, .hint, .lines { color: var(--faint); font-size: 0.88em; }

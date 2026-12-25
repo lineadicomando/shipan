@@ -170,6 +170,7 @@ phase.
 | 135 | [two palaces of 太乙](135-two-palaces-of-taiyi.md) | done — 0.70.0: 太乙's lens takes a pair on its nine palaces, in the board's own numbering; an empty palace is said to be empty |
 | 136 | [every board a square](136-every-board-a-square.md) | done — 0.71.0: the five drawn boards come out one width, with larger words, and the page grows for them |
 | 137 | [a palace read beside the board](137-a-palace-read-beside-the-board.md) | done — 0.71.1: a press on a 紫微斗數 palace says what it holds in the column of the lens, where it scrolled the page to a table |
+| 138 | [a palace of 七政四餘 read beside the board](138-a-palace-of-qizheng-read-beside-the-board.md) | done — 0.72.0: the way «one palace» on 七政四餘, with each body's lodge, degrees and motion, and 歸垣 to the governor at home in it; a palace of five bodies or more drawn in two columns |
 
 ## The rest of the record
 

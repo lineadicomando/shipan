@@ -25,10 +25,10 @@ import type { Element } from './types.js';
  * **歸垣, whose palace a governor is at home in**, is the one relation of the
  * art's own a lens draws here: 七政歸垣 — 「木躔寅亥二宮。火躔卯戌二宮。金躔辰酉
  * 二宮。水躔巳申二宮。土躔子丑二宮。日躔午宮。月躔未宮」 — a link from each
- * governor with a phase to the palace or palaces it is at home in, wherever it
- * stands. The 十二宮所屬 on the same page gives the palaces the same owners,
+ * governor to the palace or palaces it is at home in, wherever it stands, and
+ * read from either end: a palace asks who is at home in it. The 十二宮所屬 on the same page gives the palaces the same owners,
  * which is the check. The remainders have no 垣; the Sun has one and, having
- * no phase, cannot be started from.
+ * no phase, cannot be started from, so its link is reached from 午 alone.
  *
  * **The palaces of the ring have no phase here.** What the art reads between
  * a body and the palace it stands in is 歸垣 and 廟旺 — whose palace it is,
@@ -89,15 +89,14 @@ export function qizhengLens(board: QizhengBoard): QizhengLens {
   add('governor', board.governors);
   add('remainder', board.remainders);
 
-  // 歸垣: from each governor a lens can start from to its home palaces.
+  // 歸垣: from each governor to its home palaces, the Sun's with the rest.
   const links: LensLink<QizhengLayer, QizhengLinkId>[] = [];
-  for (const thing of things) {
-    if (thing.layer !== 'governor') continue;
-    for (const home of GUIYUAN[thing.id as GovernorId] ?? []) {
+  for (const { body, palace } of board.governors) {
+    for (const home of GUIYUAN[body.id as GovernorId] ?? []) {
       links.push({
         relation: 'guiyuan',
         between: 'things',
-        a: { seat: thing.seat, layer: 'governor', id: thing.id },
+        a: { seat: palace.id, layer: 'governor', id: body.id },
         b: { seat: home, layer: 'palace' },
       });
     }

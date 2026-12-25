@@ -24,6 +24,7 @@ import type {
   ZiweiBoard,
 } from '@shipan/core';
 import type { MessageKey, Translator } from '@shipan/i18n';
+import { age, degrees } from './figures';
 import { glyph } from './glyph';
 import { spotOfKey, type ShownLink } from './lens';
 import { PALACES, TRIGRAMS } from './vocabulary';
@@ -93,8 +94,12 @@ export interface SeatContents {
   name: SaidName;
   /** The ground of the seat, as it is written and read. */
   ground: string;
+  /** What the seat is asked about, where that is not its name: the 人事宮 of a 七政四餘 palace. */
+  role?: SaidName;
   /** Every name in the seat in the board's order, by its marks, with what the board hangs on it. */
   names: readonly (SaidName & { layer: string; id: string; notes: readonly SaidName[] })[];
+  /** What is said where no name stands in the seat. */
+  empty: string;
   /** What is true of the whole seat, a line each. */
   lines: readonly SaidName[];
 }
@@ -120,7 +125,8 @@ export interface LensWords {
   /** Why a name of another seat stands in this one, where it does: 奇門's centre in its host. */
   lodgedAt?: (seat: string, layer: string, id?: string) => string | undefined;
   /**
-   * What stands in a seat. Only a board whose seats hold more than their
+   * What stands in a seat, or nothing for a seat that is not one of those: the
+   * rows of a 七政四餘 board name one body each. Only a board whose seats hold more than their
    * drawing can say gives it, and it is what offers the way «one palace».
    */
   contents?: (seat: string) => SeatContents | undefined;
@@ -129,6 +135,10 @@ export interface LensWords {
 }
 
 type Named = { id: string; hanzi: string; pinyin?: string; symbol?: string };
+
+/** A name with what the board hangs on it, in one line: what a pointer is told over it. */
+const sayWhole = (one: SeatContents['names'][number] | undefined): string | undefined =>
+  one && [one, ...one.notes].map(({ word, glyph }) => (glyph ? `${word} ${glyph}` : word)).join(' · ');
 
 /** A name in words: its gloss from the catalog, then its hanzi and reading. */
 const said = (t: Translator, key: string, thing: Named): string => `${t(key as MessageKey)} ${glyph(thing)}`;
@@ -240,11 +250,53 @@ export function qizhengWords(board: QizhengBoard | undefined, t: Translator): Le
     return at && said(t, `label.${at.prefix}.${at.thing.id}`, at.thing);
   };
   const seatName = (seat: string): string => nameAt(seat, 'palace') ?? seat;
+  const word = (key: string): string => t(key as MessageKey);
+  const contents = (seat: string): SeatContents | undefined => {
+    const palace = board?.houses.find((one) => one.palace.id === seat);
+    if (!board || !palace) return undefined;
+    const standing = (layer: string, placed: QizhengBoard['governors']) =>
+      placed
+        .filter((one) => one.palace.id === seat)
+        .map((one) => ({
+          layer,
+          id: one.body.id,
+          word: word(`label.qizheng.${one.body.id}`),
+          glyph: glyph(one.body),
+          notes: [
+            // 紫氣 is placed to a palace and to no degree, and none is made up for it.
+            ...(one.resolution === 'palace'
+              ? []
+              : [
+                  { word: word(`label.lodge.${one.lodge.id}`), glyph: `${glyph(one.lodge)} ${degrees(one.lodgeDegree)}` },
+                  { word: t('lens.seat.inPalace', { degrees: degrees(one.palaceDegree) }) },
+                ]),
+            { word: word(`label.motion.${one.motion}`), glyph: one.motion === 'ni' ? '逆 nì' : '順 shùn' },
+          ],
+        }));
+    return {
+      name: { word: word(`label.ci.${palace.ci.id}`), glyph: glyph(palace.ci) },
+      ground: glyph(palace.palace),
+      role: { word: word(`label.house.${palace.house.id}`), glyph: glyph(palace.house) },
+      names: [...standing('governor', board.governors), ...standing('remainder', board.remainders)],
+      empty: t('lens.seat.empty.qizheng'),
+      lines: palace.limit
+        ? [{ word: `${t('cli.column.qizhengLimit')} ${age(palace.limit.from)}–${age(palace.limit.to)}` }]
+        : [],
+    };
+  };
   return {
     nameAt,
     hanziAt: (seat, layer, id) => thingAt(seat, layer, id)?.thing.hanzi,
     seatName,
     seatPlace: (seat) => t('lens.where.palace', { palace: seatName(seat) }),
+    contents,
+    // The drawing writes the word for what a palace is asked about, and in the
+    // rows the word for the body: there the layer is what is still to be said.
+    tipAt: (seat, layer, id) => {
+      const opened = contents(seat);
+      if (opened && layer === 'palace') return nameAt(seat, layer);
+      return sayWhole(opened?.names.find((one) => one.layer === layer && one.id === id));
+    },
   };
 }
 
@@ -285,6 +337,7 @@ export function ziweiWords(board: ZiweiBoard | undefined, t: Translator): LensWo
           ...(contested ? [{ word: t('label.contested') }] : []),
         ],
       })),
+      empty: t('lens.seat.empty'),
       lines: [
         ...(palace.body ? [{ word: t('cli.field.shengong'), glyph: '身 shēn' }] : []),
         ...(changsheng ? [{ word: word(`label.stage.${changsheng.id}`), glyph: glyph(changsheng) }] : []),
@@ -301,8 +354,7 @@ export function ziweiWords(board: ZiweiBoard | undefined, t: Translator): LensWo
     contents,
     tipAt: (seat, layer, id) => {
       if (layer === 'house') return nameAt(seat, layer);
-      const star = contents(seat)?.names.find((one) => one.layer === layer && one.id === id);
-      return star && [star, ...star.notes].map((one) => (one.glyph ? `${one.word} ${one.glyph}` : one.word)).join(' · ');
+      return sayWhole(contents(seat)?.names.find((one) => one.layer === layer && one.id === id));
     },
   };
 }

@@ -4584,9 +4584,10 @@ the fourth is worth"), the Moon takes water's in the lens alone, and the
 between a body and its palace is 歸垣 and 廟旺 — whose palace it is and how
 the body fares there — and a 生剋 drawn from a body to its palace's owner's
 phase would be a reading the art does not make. **歸垣 is drawn instead**, as
-the board's own link: from each governor with a phase to the palace or
-palaces 七政歸垣 gives it, wherever it stands. The remainders have no 垣, and
-the Sun, having no phase, cannot be started from. A palace may hold
+the board's own link: from each governor to the palace or palaces 七政歸垣
+gives it, wherever it stands, and from a palace being read to the governor at
+home in it. The remainders have no 垣, and the Sun, having no phase, cannot be
+started from and is reached from 午. A palace may hold
 several bodies, which is why the descriptor tells names apart by identifier
 on this board (`crowded`).
 

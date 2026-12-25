@@ -205,7 +205,7 @@ export class HeldLens {
     // Where a seat can be read, that is what a press does until the reader
     // chooses another way; inside the seat being read, a name is pressed to
     // start from it, as inside a pair it is pressed to be compared.
-    if (this.opens && spot.seat && (this.way ?? 'seat') === 'seat') {
+    if (this.reads(spot) && spot.seat && (this.way ?? 'seat') === 'seat') {
       if (this.opened && this.state.open === spot.seat && spot.layer && spot.id) this.start(spot.seat, spot.layer, spot.id);
       else this.open(spot.seat);
       return;
@@ -237,6 +237,10 @@ export class HeldLens {
     // the Moon stand in a layer that has phases and have none themselves.
     this.start(spot.seat, spot.layer, spot.id);
   };
+
+  /** Whether what stands at a spot is said in the column, so that a tap there pins no tip over it. */
+  reads = (spot: BoardSpot | undefined): boolean =>
+    this.opens && spot?.seat !== undefined && this.#options.words().contents?.(spot.seat) !== undefined;
 
   /** Whether a name can be started from: it has one phase on this board. */
   starts = (seat: string, layer: string, id: string): boolean => {
@@ -330,7 +334,12 @@ export class HeldLens {
       this.opened && this.state.open
         ? view.links
             .filter((link) => keys.includes(link.to))
-            .map((link) => sayRelation(t, link, this.seatName(this.state.open as string), this))
+            .map((link) =>
+              // A relation that ends on a name is said of the name, and the palace is its other end.
+              lens?.phased.includes(spotOfKey(link.to).layer)
+                ? t(`lens.joined.${link.relation}` as MessageKey, { palace: this.seatName(this.state.open as string) })
+                : sayRelation(t, link, this.seatName(this.state.open as string), this),
+            )
         : [];
     if (joined.length > 0) return [own, ...joined].filter(Boolean).join(' · ');
     return lodged || own || sayLayer(spot, t);

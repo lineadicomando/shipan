@@ -460,17 +460,25 @@ function ringOf(
     // the room they need: an empty palace and a crowded one then begin at the
     // same height, and the ring reads as twelve of one thing.
     const here = [...board.governors, ...board.remainders].filter((one) => one.palace.index === branch);
+    // Past four they would run over the foot of the cell and out of it, so they
+    // stand in two columns, which hold eight at the same size and shrink after.
+    const crowded = here.length > 4;
+    const rows = Math.max(4, Math.ceil(here.length / 2));
+    const stepOf = 0.45 / (rows - 1);
+    const bodySize = Math.min(0.125, stepOf * 0.83);
     here.forEach((one, index) => {
+      const row = crowded ? index % rows : index;
+      const column = crowded ? Math.floor(index / rows) : 0;
       cellParts.push(
         tagged(
           remainders.has(one) ? 'remainder' : 'governor',
           one.body,
-          keyed(one.body.hanzi, cell * 0.125, one.body.element, {
-            middle: middleX,
-            y: y + cell * (0.36 + index * 0.15),
+          keyed(one.body.hanzi, cell * bodySize, one.body.element, {
+            middle: crowded ? middleX + cell * (column - 0.5) * 0.46 : middleX,
+            y: y + cell * (0.36 + row * stepOf),
             index: key.get(one.body.hanzi),
             key: box.key,
-            room,
+            room: crowded ? cell * 0.44 : room,
           }).join('\n'),
         ),
       );

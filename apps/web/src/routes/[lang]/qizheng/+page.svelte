@@ -169,6 +169,7 @@
             width={900}
             height={900}
             tip={held.tip}
+            pin={(spot) => !held.reads(spot)}
             onpick={held.pick}
             lens={held.view}
             ondrawn={(drawing) => (aspect = drawing.height / drawing.width)}

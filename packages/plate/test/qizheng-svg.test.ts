@@ -142,6 +142,37 @@ describe('the ring', () => {
     expect(new Set(heights).size).toBe(3);
   });
 
+  it('keeps every body inside its palace, however many stand in it', () => {
+    const size = 800;
+    for (const count of [4, 5, 8, 11]) {
+      const all = [...BOARD.governors, ...BOARD.remainders];
+      const seat = (one: PlatePlacement, index: number) => (index < count ? { ...one, palace: { hanzi: '子', index: 0 } } : one);
+      const drawn = renderQizhengSvg(
+        { ...BOARD, governors: BOARD.governors.map(seat), remainders: BOARD.remainders.map((one, at) => seat(one, at + BOARD.governors.length)) },
+        { size },
+      );
+      const palace = drawn.slice(drawn.indexOf('data-unit="palace" data-seat="zi"'));
+      const [, left, top, side] = (palace.match(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)"/) ?? []).map(Number) as [number, number, number, number];
+      const at = all.slice(0, count).map(({ body }) => {
+        const found = palace.match(new RegExp(`<text x="([\\d.]+)" y="([\\d.]+)" font-size="([\\d.]+)" text-anchor="(\\w+)"[^>]*>${body.hanzi}<`));
+        const [x, y, glyph] = (found ?? []).slice(1, 4).map(Number) as [number, number, number];
+        const start = found?.[4] === 'middle' ? x - glyph : x;
+        expect(start).toBeGreaterThan(left);
+        expect(start + glyph * 2).toBeLessThan(left + side);
+        // Over the word at the foot of the palace.
+        expect(y).toBeLessThan(top + side * 0.86);
+        return { x: start, y, right: start + glyph * 2, glyph };
+      });
+      for (const one of at) {
+        for (const other of at) {
+          if (one === other) continue;
+          const apart = Math.abs(one.y - other.y) >= one.glyph || one.right < other.x || other.right < one.x;
+          expect(apart).toBe(true);
+        }
+      }
+    }
+  });
+
   it('marks the palace of the life, and only that one', () => {
     expect(svg().match(/<rect [^>]*class="rule"/g)).toHaveLength(1);
   });

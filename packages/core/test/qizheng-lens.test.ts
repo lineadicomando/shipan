@@ -108,18 +108,21 @@ describe('歸垣 on a 七政四餘 board', () => {
     }
   });
 
-  it('links each governor with a phase to its home palaces, wherever it stands', () => {
+  it('links each governor to its home palaces, wherever it stands, and every palace to one', () => {
     const board = lay('2024-06-15', '午');
     const lens = qizhengLens(board);
-    const governors = lens.things.filter((thing) => thing.layer === 'governor');
-    expect(lens.links).toHaveLength(governors.reduce((n, thing) => n + (GUIYUAN[thing.id as keyof typeof GUIYUAN]?.length ?? 0), 0));
+    expect(lens.links).toHaveLength(12);
+    expect(new Set(lens.links.map((link) => link.b.seat)).size).toBe(12);
     for (const link of lens.links) {
       expect(link.relation).toBe('guiyuan');
       expect(link.between).toBe('things');
+      expect(link.a.layer).toBe('governor');
       expect(link.b.layer).toBe('palace');
       expect(GUIYUAN[link.a.id as keyof typeof GUIYUAN]).toContain(link.b.seat);
+      expect(board.governors.find((one) => one.body.id === link.a.id)?.palace.id).toBe(link.a.seat);
     }
-    // No remainder has a 垣, and the Sun cannot be started from.
-    expect(lens.links.some((link) => link.a.layer === 'remainder' || link.a.id === 'taiyang')).toBe(false);
+    // The Sun is reached from 午, though nothing can be started from it.
+    expect(lens.links.find((link) => link.b.seat === 'wu')?.a.id).toBe('taiyang');
+    expect(lens.things.some((thing) => thing.id === 'taiyang')).toBe(false);
   });
 });

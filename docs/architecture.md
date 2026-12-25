@@ -351,8 +351,8 @@ reads the marks back off an event and is the one place that knows their names;
 what is done with a spot is the page's. The copy for paper stays a picture.
 
 **The first thing done with a spot is saying its layer**
-(`label.register.<board>.<layer>`, through `sayLayer`), or on 紫微斗數 a star's
-or a palace's own name (`tipAt` in `LensWords`), over the name while a
+(`label.register.<board>.<layer>`, through `sayLayer`), or where the drawing
+leaves more to say, the name whole (`tipAt` in `LensWords`), over the name while a
 mouse rests on it or after a tap, because the drawing says it by position
 alone. The keys are scoped by board because one word names different things on
 two boards. The cursor is a link's hand, since a name is pressed to lay the
@@ -370,8 +370,8 @@ length. Over the 奇門 board the same plate is laid without a lens.
 On every board, in its section and in the consultation alike, the reader
 keeps a kind of name or a phase and the rest recedes, presses a name and is
 shown how the rest stands to it, or presses the ground of two palaces and
-compares the names pressed inside them. On 紫微斗數 the reader also presses a
-palace and reads all it holds. The rule it carries out is
+compares the names pressed inside them. On 紫微斗數 and 七政四餘 the reader also
+presses a palace and reads all it holds. The rule it carries out is
 `docs/refusals.md` § "Where to look first".
 
 - **A pair is held in the board's order and drawn as a flow**, from what
@@ -379,14 +379,16 @@ palace and reads all it holds. The rule it carries out is
   is made the asker's. Nothing is compared until a name is pressed in each, and
   a palace with nothing to compare is said to be so (`emptySeats`).
 - **A palace is read beside the board** where its drawing cannot say all it holds:
-  on 紫微斗數 alone, whose words give `contents` (`LensWords`). It is framed and
+  on 紫微斗數 and 七政四餘, whose words give `contents` (`LensWords`). The rows of a
+  七政四餘 board are no palaces, and a press there starts from the body. It is framed and
   nothing recedes, since a palace is read against the others. It is what a press
   does there until another way is chosen. In the column a name with a phase
   starts the lens, which gives the palace back when the name is let go, and
   «compare with another palace» makes it the first of a pair. In the extended
-  mode it is joined to other palaces by what holds between seats (`offeredToSeat`:
-  三方 and 對宮), whatever stands in it, and the column names them; still nothing
-  recedes.
+  mode it is joined by the relations with a seat at one end (`offeredToSeat`: 三方
+  and 對宮 to other palaces on 紫微斗數, 歸垣 to the governor at home in it on
+  七政四餘), whatever stands in it, and the column names what it reaches; still
+  nothing recedes.
 - **Two modes, named for what each offers and not for who might use it.**
   «Base», which the page opens in, keeps one kind or one phase and draws the
   five relations of the phases alone. «Estesa» combines them and adds the

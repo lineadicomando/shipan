@@ -1278,7 +1278,7 @@
                 width={shown.plate.width}
                 height={shown.plate.height}
                 tip={held.tip}
-                pin={!held.opens}
+                pin={(spot) => !held.reads(spot)}
                 onpick={held.pick}
                 lens={held.view}
                 ondrawn={(drawing) => (drawnAspect = drawing.height / drawing.width)}

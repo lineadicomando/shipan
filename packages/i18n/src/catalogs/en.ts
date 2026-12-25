@@ -561,6 +561,8 @@ export const en = {
   // is one with a phase, which the lens can be laid from.
   'lens.seat.pick': 'Press an underlined name to relate it to the rest of the board.',
   'lens.seat.empty': 'No star stands in this palace.',
+  'lens.seat.empty.qizheng': 'No celestial body stands in this palace.',
+  'lens.seat.inPalace': '{degrees} from the start of the palace',
   'lens.seat.compare': 'Compare with another palace',
   'lens.way.pair.said': 'Press two palaces on the board, then press in each of them the names to compare.',
   'lens.way.focus.said': 'Press a name on the board, then choose which names to relate it to.',
@@ -592,6 +594,8 @@ export const en = {
   'lens.relation.bihe': 'same phase as {thing}',
   'lens.relation.duigong': 'the palace facing {thing}',
   'lens.relation.wuhe': 'the stem {thing} combines with',
+  // Said over the name, from a palace being read: its other end.
+  'lens.joined.guiyuan': 'at home in this palace: {palace}',
   'lens.relation.guiyuan': 'the palace {thing} is at home in',
   'lens.relation.sanfang': 'a palace of the triad {thing} stands in',
   'lens.relation.zhihe': 'the branch {thing} combines with',

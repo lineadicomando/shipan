@@ -235,21 +235,33 @@ export function offered(lens: Lens, pair: boolean): readonly string[] {
   return lens.linkIds.filter((id) => paired.has(id) && !bound.has(id));
 }
 
-/** The relations of the board's own that hold between whole seats: what a seat being read can be joined by. */
+/**
+ * Whether an end of a link is a seat itself and not a name standing in one: any
+ * end of a link between seats, and in a link between things the end in a layer
+ * with no phase, as the palace a governor of 七政四餘 is at home in.
+ */
+const isSeat = (lens: Lens, link: Lens['links'][number], end: { layer: string }): boolean =>
+  link.between === 'seats' || !lens.phased.includes(end.layer);
+
+/** The relations of the board's own a seat being read can be joined by: those with a seat at one end. */
 export function offeredToSeat(lens: Lens): readonly string[] {
-  return lens.linkIds.filter((id) => lens.links.some((link) => link.relation === id && link.between === 'seats'));
+  return lens.linkIds.filter((id) =>
+    lens.links.some((link) => link.relation === id && (isSeat(lens, link, link.a) || isSeat(lens, link, link.b))),
+  );
 }
 
-/** The relations asked for from a seat to other seats, kind by kind, whatever stands in them. */
+/** The relations asked for from a seat, to other seats or to names, kind by kind, whatever stands in it. */
 function seatLinks(lens: Lens, state: LensState, seat: string): ShownLink[] {
   return offeredToSeat(lens)
     .filter((relation) => state.links.includes(relation))
     .flatMap((relation) =>
       lens.links
-        .filter((link) => link.relation === relation && link.between === 'seats')
+        .filter((link) => link.relation === relation)
         .flatMap((link) => {
-          const [mine, other] = link.a.seat === seat ? [link.a, link.b] : [link.b, link.a];
-          return mine.seat === seat ? [{ from: keyOfThing(lens, mine), to: keyOfThing(lens, other), relation }] : [];
+          const here = (end: { seat: string; layer: string }) => end.seat === seat && isSeat(lens, link, end);
+          const ends = here(link.a) ? [link.a, link.b] : here(link.b) ? [link.b, link.a] : undefined;
+          const [mine, other] = ends ?? [];
+          return mine && other ? [{ from: keyOfThing(lens, mine), to: keyOfThing(lens, other), relation }] : [];
         }),
     );
 }

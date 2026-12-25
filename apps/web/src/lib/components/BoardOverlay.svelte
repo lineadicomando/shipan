@@ -35,7 +35,8 @@
     /** The ground of a seat, whose box a pair is framed by. */
     seatAt: (seat: string, unit?: string) => Element | null;
     tip?: (spot: BoardSpot) => string | undefined;
-    pin?: boolean;
+    /** Whether a tap pins the tip, everywhere or by the spot tapped. */
+    pin?: boolean | ((spot: BoardSpot | undefined) => boolean);
     onhover?: (spot: BoardSpot | undefined) => void;
     onpick?: (spot: BoardSpot | undefined) => void;
     lens?: LensView;
@@ -113,7 +114,11 @@
     const spot = spotOf(event);
     onpick?.(spot);
     // A mouse has its tip already; a click is not asked to pin it.
-    if (!pin || (event as PointerEvent).pointerType === 'mouse') return;
+    if ((event as PointerEvent).pointerType === 'mouse') return;
+    if (!(typeof pin === 'function' ? pin(spot) : pin)) {
+      picked = undefined;
+      return;
+    }
     picked = sameSpot(spot, picked) ? undefined : spot;
   }
 

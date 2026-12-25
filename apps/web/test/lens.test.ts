@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_OPTIONS, DEFAULT_TAIYI_OPTIONS, DEFAULT_ZIWEI_OPTIONS, computeZiwei, initEphemeris, resolveMoment, ziweiLens, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
+import { DEFAULT_OPTIONS, DEFAULT_TAIYI_OPTIONS, DEFAULT_ZIWEI_OPTIONS, qizhengBoard, DEFAULT_QIZHENG_OPTIONS, qizhengLens, computeZiwei, initEphemeris, resolveMoment, ziweiLens, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
-import { WHOLE, activePhases, emptySeats, focusOn, offered, offeredToSeat, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, pressedOpen, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
-import { baziWords, qimenWords, relationKey, sayRelation, taiyiWords, ziweiWords } from '../src/lib/lens-words';
+import { WHOLE, activePhases, emptySeats, focusOn, offered, offeredToSeat, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, pressedOpen, wayOf, pressed, pressedSeat, readLens, spotOfKey, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
+import { baziWords, qimenWords, relationKey, sayRelation, qizhengWords, taiyiWords, ziweiWords } from '../src/lib/lens-words';
 
 /**
  * A lens is the reader's: these hold that it does nothing until somebody
@@ -825,5 +825,51 @@ describe('what a 紫微斗數 palace holds, said beside the board', () => {
 
   it('is offered by no board that does not say what a seat holds', () => {
     expect(qimenWords(undefined, createTranslator('it')).contents).toBeUndefined();
+  });
+});
+
+describe('what a 七政四餘 palace holds, said beside the board', () => {
+  const ephemeris = initEphemeris();
+  const moment = resolveMoment(
+    { date: '1962-02-05', time: '03:30', timezone: 'Europe/Rome' },
+    { latitude: 41.89, longitude: 12.48, timezone: 'Europe/Rome' },
+    DEFAULT_OPTIONS,
+    ephemeris,
+  );
+  const board = qizhengBoard({ julianDay: moment.julianDayUT, hour: moment.hourBranch }, DEFAULT_QIZHENG_OPTIONS, ephemeris);
+  const words = qizhengWords(board, createTranslator('it'));
+  const placed = [...board.governors, ...board.remainders];
+  const read = board.houses.map(({ palace }) => words.contents?.(palace.id));
+
+  it('says each of the bodies once, in the palace it stands in', () => {
+    board.houses.forEach(({ palace }, at) => {
+      expect(read[at]?.names.map((one) => one.id)).toEqual(placed.filter((one) => one.palace.id === palace.id).map((one) => one.body.id));
+    });
+    expect(read.flatMap((one) => one?.names ?? [])).toHaveLength(placed.length);
+  });
+
+  it('gives the lens every body it can start from, and leaves the Sun as text', () => {
+    const lens = qizhengLens(board);
+    for (const one of read.flatMap((seat) => seat?.names ?? [])) {
+      expect(focusOn(lens, undefined, one.layer, one.id) !== undefined).toBe(one.id !== 'taiyang');
+    }
+  });
+
+  it('says no degree of 紫氣, which is placed to a palace alone', () => {
+    const ziqi = read.flatMap((seat) => seat?.names ?? []).find((one) => one.id === 'ziqi');
+    expect(ziqi?.notes).toHaveLength(1);
+  });
+
+  it('reads no row as a palace, and joins a palace to the governor at home in it, the Sun included', () => {
+    for (const { body } of placed) expect(words.contents?.(body.id)).toBeUndefined();
+    const lens = qizhengLens(board);
+    expect(offeredToSeat(lens)).toEqual(['guiyuan']);
+    for (const { palace } of board.houses) {
+      const { links } = viewOf(lens, { ...pressedOpen(WHOLE, palace.id), links: ['guiyuan'], extended: true });
+      expect(links).toHaveLength(1);
+      expect(links[0]?.from).toBe(`${palace.id}:palace`);
+      expect(words.nameAt(...(Object.values(spotOfKey(links[0]!.to)) as [string, string, string]))).toBeDefined();
+      if (palace.id === 'wu') expect(links[0]?.to).toMatch(/:governor:taiyang$/);
+    }
   });
 });

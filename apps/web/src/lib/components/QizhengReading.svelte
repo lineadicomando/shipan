@@ -3,6 +3,7 @@
   import type { MessageKey, Translator } from '@shipan/i18n';
   import type { Moment, QizhengBoard } from '@shipan/core';
   import CalendarAndAlmanac from './CalendarAndAlmanac.svelte';
+  import { age, degrees } from '$lib/figures';
   import { glyph } from '$lib/glyph';
 
   /**
@@ -34,11 +35,6 @@
   /** Whether the fourth remainder is on this board, which decides the note. */
   const carriesZiqi = $derived(board.remainders.some((one) => one.body.id === 'ziqi'));
 
-  const degrees = (value: number): string => `${value.toFixed(2)}°`;
-
-  /** An age in years: whole where the count gave a whole year, else to a tenth. */
-  const age = (years: number): string =>
-    Number.isInteger(years) ? String(years) : years.toFixed(1);
 </script>
 
 <div class="reading">

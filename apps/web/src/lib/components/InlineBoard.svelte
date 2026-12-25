@@ -24,8 +24,8 @@
   spot, in words the caller chose. A mouse shows it by resting and hides it by
   leaving; a finger has no resting, so a tap shows it and a tap anywhere else,
   or Escape, puts it away. Nothing else on the page moves for it. A page whose
-  board already answers a press with something else says `pin={false}`, and
-  then a tap is the caller's alone and only a mouse is told the layer.
+  board already answers a press with something else says `pin={false}`, or where
+  on the board it does, and then a tap is the caller's alone and only a mouse is told the layer.
 
   `ondrawn` reports the size of what is on screen, the picture's or the
   drawing's, and whether it is the drawing yet: a page laying anything over
@@ -62,7 +62,7 @@
     width: number;
     height: number;
     tip?: (spot: BoardSpot) => string | undefined;
-    pin?: boolean;
+    pin?: boolean | ((spot: BoardSpot | undefined) => boolean);
     onhover?: (spot: BoardSpot | undefined) => void;
     onpick?: (spot: BoardSpot | undefined) => void;
     ondrawn?: (drawing: { width: number; height: number; inline: boolean }) => void;
