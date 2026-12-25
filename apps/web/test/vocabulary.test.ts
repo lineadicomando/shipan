@@ -28,6 +28,7 @@ import {
   STEM_PAIR_TABLES,
   STRENGTHS,
   STRENGTH_KEY,
+  TRIGRAMS,
 } from '../src/lib/vocabulary';
 
 /**
@@ -120,6 +121,12 @@ describe('the identifiers a form offers', () => {
         pinyin,
         direction,
       })),
+    );
+  });
+
+  it('draw each palace with the engine’s trigram', () => {
+    expect(TRIGRAMS).toEqual(
+      Object.fromEntries(ENGINE_PALACES.flatMap(({ id, symbol }) => (symbol ? [[id, symbol]] : []))),
     );
   });
 

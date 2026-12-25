@@ -42,6 +42,7 @@
     state,
     focusName,
     pairSaid,
+    emptySaid,
     way,
     onchange,
     onway,
@@ -53,6 +54,8 @@
     focusName: string | undefined;
     /** The seats of a pair in words, where one or two are pressed. */
     pairSaid: string | undefined;
+    /** A sentence for each seat of the pair with nothing in it to compare. */
+    emptySaid: readonly string[];
     /** The way a lens is being laid one at a time, where one was chosen. */
     way: Way | undefined;
     onchange: (next: LensState) => void;
@@ -92,7 +95,7 @@
   /**
    * The ways this board offers: all three, bar the pair on a board whose
    * seats hold one name each, where a pair would say again what a name
-   * pressed says (`pairSeats` empty, as on 太乙).
+   * pressed says (`pairSeats` empty, as on 八字).
    */
   const ways = $derived(WAYS.filter((one) => one !== 'pair' || lens.pairSeats.length > 0));
 
@@ -219,7 +222,13 @@
         <button type="button" onclick={() => onchange({ ...state, pair: undefined })}>{t('lens.release')}</button>
       </div>
       {#if state.pair?.length === 2}
-        <p class="hint">{t('lens.pair.pick')}</p>
+        <!-- Where a palace has nothing to compare, that and not an
+             invitation to press what is not there. -->
+        {#each emptySaid as said (said)}
+          <p class="hint">{said}</p>
+        {:else}
+          <p class="hint">{t('lens.pair.pick')}</p>
+        {/each}
         {#if state.extended}{@render relations()}{/if}
       {/if}
     {:else if way === 'focus' && focused}

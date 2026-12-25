@@ -32,7 +32,6 @@ Every board has one. Leads, none decided:
 - On 六壬, a general by its own phase, which waits on a text
   (`docs/open-recorded.md`); 五合 by the covering stems of the transmissions,
   which waits on a text working one (`docs/sources.md` § "What a lens relates").
-- A pair on 太乙's palaces, in 太乙's numbering.
 - The 日家's nine stars, once they have a row
   (寶鏡圖, the one work here printing an element by a day star, prints its
   gate's: `docs/sources.md` § "《御定奇門大全》卷六十–六十四").

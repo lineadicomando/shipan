@@ -4688,10 +4688,12 @@ row of the sixteen above), and the sentence that states thirteen of them —
 武、太陽、天道為囚；大神、大威為休」 — names each god by how its phase stands to
 高叢's, which is the five relations read from one god: the test `taiyiLens`
 is held to. 太乙 and the four generals take the phases 推五將所主法 gives the
-stars they are the essence of (§ "What is not here", the 五將). No pair is
-laid on this board: the palaces are numbered one seat off the 洛書, an order a
-pair would have to be held in, and a name pressed already relates every role
-to every other.
+stars they are the essence of (§ "What is not here", the 五將). **A pair is laid
+on two of the nine palaces** (the user's word, 2026-12-25), held in the order 卷二
+numbers them, one seat off the 洛書. It adds no relation: a name pressed relates
+every role to every other, and a pair shows those of two palaces alone. No text
+read reads a 生剋 between two palaces of this board, and the page draws it
+between the roles pressed in them and not between the palaces.
 
 ### The phases of the eight spirits
 

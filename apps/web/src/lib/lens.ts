@@ -164,6 +164,8 @@ export interface LensView {
   focus?: SpotKey;
   /** The seats of a pair, in the board's order, where a pair is being laid. */
   seats: readonly string[];
+  /** The kind of seat they are, on a board where two kinds share a name (`Lens.pairOn`). */
+  unit?: string;
   links: readonly ShownLink[];
 }
 
@@ -258,8 +260,31 @@ function settledChosen(lens: Lens, state: LensState): SpotKey[] {
   return [...new Set((state.chosen ?? []).flatMap((key) => settled(lens, key) ?? []))];
 }
 
-/** The board's order of its seats, for sorting by it. */
-const seatIndex = (lens: Lens, seat: string): number => lens.seats.indexOf(seat);
+/** The order a pair holds its seats in, for sorting by it. */
+const seatIndex = (lens: Lens, seat: string): number => lens.pairSeats.indexOf(seat);
+
+/** Whether a layer is inside the seats a pair is laid on, and not in another kind of seat of the same name. */
+const isInPair = (lens: Lens, layer: string): boolean => !lens.pairOn || lens.pairOn.layers.includes(layer);
+
+/** Whether a pair may compare this layer's names: inside its seats, and read against other seats. */
+const compares = (lens: Lens, layer: string): boolean => isInPair(lens, layer) && !lens.seatbound.includes(layer);
+
+/** The seat a press lays in a pair, where it is one a pair is laid on. */
+export function pairSeatOf(lens: Lens, spot: { unit?: string; seat?: string }): string | undefined {
+  if (spot.seat === undefined || !lens.pairSeats.includes(spot.seat)) return undefined;
+  return lens.pairOn && lens.pairOn.unit !== spot.unit ? undefined : spot.seat;
+}
+
+/**
+ * The seats of a whole pair that hold no name a pair compares, on this board:
+ * a 太乙 palace nobody stands in this year, or one of a 七政四餘 ring no body
+ * is in. None until both seats are chosen.
+ */
+export function emptySeats(lens: Lens, state: LensState): string[] {
+  const seats = pairSeats(lens, state);
+  if (seats.length < 2) return [];
+  return seats.filter((seat) => !lens.things.some((thing) => thing.seat === seat && compares(lens, thing.layer)));
+}
 
 /** What the lens leaves lit, and which relations it draws. */
 export function viewOf(lens: Lens | undefined, state: LensState): LensView {
@@ -352,9 +377,10 @@ function pairView(lens: Lens, state: LensState): LensView {
   const lit = new Set<SpotKey>(chosen);
   for (const seat of seats) {
     if (chosen.some((key) => seatOfKey(key) === seat)) continue;
-    for (const layer of lens.layers) lit.add(keyOf(seat, layer));
+    for (const layer of lens.layers) if (isInPair(lens, layer)) lit.add(keyOf(seat, layer));
   }
-  if (seats.length < 2) return { active: true, lit, seats, links: [] };
+  const unit = lens.pairOn ? { unit: lens.pairOn.unit } : {};
+  if (seats.length < 2) return { active: true, lit, seats, ...unit, links: [] };
 
   const [a, b] = seats as [string, string];
   const ones = chosen.filter((key) => seatOfKey(key) === a);
@@ -389,7 +415,7 @@ function pairView(lens: Lens, state: LensState): LensView {
       links.push({ from: keyOfThing(lens, first), to: keyOfThing(lens, second), relation });
     }
   }
-  return { active: true, lit, seats, links };
+  return { active: true, lit, seats, ...unit, links };
 }
 
 /** The seats of the pair, in the board's order. */
@@ -469,7 +495,7 @@ export function pressedInPair(lens: Lens, state: LensState, seat: string, layer:
   const thing = lens.things.find(
     (one) => one.seat === seat && one.layer === layer && (!crowded || one.id === id),
   );
-  if (!thing || lens.seatbound.includes(layer)) return state;
+  if (!thing || !compares(lens, layer)) return state;
   const key = keyOfThing(lens, thing);
   const chosen = settledChosen(lens, state);
   const next = chosen.includes(key) ? chosen.filter((one) => one !== key) : [...chosen, key];
@@ -566,7 +592,7 @@ export function readLens(fragment: string, lens?: Lens): LensState {
       const chosen = list('chosen', (key) => {
         if (!/^[a-z0-9]+:[a-z]+(:[A-Za-z0-9]+)?$/.test(key)) return false;
         const { seat, layer: at } = spotOfKey(key as SpotKey);
-        return pair.includes(seat) && isPhased(at) && !lens?.seatbound.includes(at);
+        return pair.includes(seat) && isPhased(at) && (!lens || compares(lens, at));
       }).map((key) => key as SpotKey);
       if (chosen.length > 0) state.chosen = [...new Set(chosen)];
     }

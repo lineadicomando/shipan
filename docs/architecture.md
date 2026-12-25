@@ -364,7 +364,8 @@ compares the names pressed inside them. The rule it carries out is
 
 - **A pair is held in the board's order and drawn as a flow**, from what
   generates or controls to what is generated or controlled, so neither palace
-  is made the asker's. Nothing is compared until a name is pressed in each.
+  is made the asker's. Nothing is compared until a name is pressed in each, and
+  a palace with nothing to compare is said to be so (`emptySeats`).
 - **Two modes, named for what each offers and not for who might use it.**
   «Base», which the page opens in, keeps one kind or one phase and draws the
   five relations of the phases alone. «Estesa» combines them and adds the
@@ -399,7 +400,8 @@ are documented there; these are easy to miss:
 
 | field | |
 |---|---|
-| `pairSeats` | the seats a pair may be laid on: on 六壬 the ring and not the lessons, on 太乙 and 八字 none, and the page then offers two ways and not three |
+| `pairSeats` | the seats a pair may be laid on: on 六壬 the ring and not the lessons, on 八字 none, and the page then offers two ways and not three. Their order is the one a pair is held in: on 太乙 the board's own numbering |
+| `pairOn` | the kind of seat and the layers a pair is laid on, where two kinds share a name: 太乙's palaces, four of them named as the corners of the rim are |
 | `crowded` | the layers in which a seat holds several names, keyed by identifier as well: on 奇門 the plates that carry the centre's stem to its host |
 | `lodged`, on a thing | a name of another seat read here too, 奇門's centre in the palace that hosts it. Its relations are drawn to both places, and it has none with itself |
 | `seatbound` | the layers related only to what shares their seat, which no pair compares: the ground of a 紫微斗數 palace |

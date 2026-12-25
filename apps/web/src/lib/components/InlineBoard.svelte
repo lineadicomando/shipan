@@ -164,7 +164,8 @@
   }
 
   /** The ground of a whole palace, for framing the palaces of a pair. */
-  const seatAt = (seat: string): Element | null => root?.querySelector(`[data-seat="${seat}"] > rect`) ?? null;
+  const seatAt = (seat: string, unit?: string): Element | null =>
+    root?.querySelector(`${unit ? `[data-unit="${unit}"]` : ''}[data-seat="${seat}"] > rect`) ?? null;
 </script>
 
 <div class="frame" bind:this={frame}>

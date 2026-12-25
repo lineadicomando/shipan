@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { Bazi, Lens, QimenChart, QimenLens } from '@shipan/core';
+import { DEFAULT_TAIYI_OPTIONS, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
-import { WHOLE, activePhases, focusOn, offered, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
-import { baziWords, qimenWords, relationKey, sayRelation } from '../src/lib/lens-words';
+import { WHOLE, activePhases, emptySeats, focusOn, offered, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
+import { baziWords, qimenWords, relationKey, sayRelation, taiyiWords } from '../src/lib/lens-words';
 
 /**
  * A lens is the reader's: these hold that it does nothing until somebody
@@ -665,5 +665,64 @@ describe('the four pillars, said by a lens', () => {
     expect(words.nameAt('year', 'hidden', 'gui')).toBeUndefined();
     expect(words.nameAt('hour', 'stem')).toBeUndefined();
     expect(words.seatPlace('year')).toBe('year pillar');
+  });
+});
+
+describe('a pair on the palaces of 太乙', () => {
+  // 1984: 太乙 and the four generals stand where the board says, and the
+  // rest of the nine palaces hold nobody.
+  const board = taiyiBoard({ year: 1984 }, DEFAULT_TAIYI_OPTIONS);
+  const lens = taiyiLens(board) as unknown as Lens;
+  const home = board.taiyi.palace.id;
+  const general = [board.host.general.id, board.guest.general.id].find((id) => id !== home) as string;
+  const role = board.host.general.id === general ? 'hostGeneral' : 'guestGeneral';
+  const held = new Set(
+    lens.things.filter((thing) => thing.layer !== 'god').map((thing) => thing.seat),
+  );
+  const empty = lens.pairSeats.filter((seat) => !held.has(seat));
+
+  it('is laid on a palace, and not on the corner of the rim that shares its name', () => {
+    expect(pairSeatOf(lens, { unit: 'palace', seat: 'qian' })).toBe('qian');
+    expect(pairSeatOf(lens, { unit: 'rim', seat: 'qian' })).toBeUndefined();
+    expect(pairSeatOf(lens, { unit: 'rim', seat: 'zi' })).toBeUndefined();
+    // A board whose seats are all of one kind of name is not asked the kind.
+    expect(pairSeatOf(LENS, { unit: 'palace', seat: '1' })).toBe('1');
+  });
+
+  it('holds two palaces in the numbering of the board, whichever was pressed first', () => {
+    // 巽 is nine here and stands before 乾, one, on the rim.
+    const state = pressedSeat(pressedSeat(WHOLE, 'xun'), 'qian');
+    expect(viewOf(lens, state).seats).toEqual(['qian', 'xun']);
+    expect(viewOf(lens, state).unit).toBe('palace');
+  });
+
+  it('leaves the gods of the corners out of the light, the comparison and the address', () => {
+    const state: LensState = { ...WHOLE, pair: ['qian', 'xun'] };
+    const { lit } = viewOf(lens, state);
+    expect(lit.has(keyOf('qian', 'general'))).toBe(true);
+    expect(lit.has(keyOf('qian', 'god'))).toBe(false);
+    expect(pressedInPair(lens, state, 'qian', 'god', 'yinde')).toBe(state);
+    expect(readLens('pair=qian,xun&chosen=qian:god', lens).chosen).toBeUndefined();
+  });
+
+  it('compares the roles pressed in each, once from the one that acts', () => {
+    let state = pressedSeat(pressedSeat(WHOLE, home), general);
+    state = pressedInPair(lens, state, home, 'taiyi', 'taiyi');
+    state = pressedInPair(lens, state, general, 'general', role);
+    expect(pairTable(lens, state)).toHaveLength(1);
+    expect(viewOf(lens, state).links).toHaveLength(1);
+    expect(readLens(writeLens(state), lens)).toEqual(state);
+  });
+
+  it('says which of the two holds nobody, and names every palace with its reading', () => {
+    expect(empty.length).toBeGreaterThan(0);
+    const vacant = empty[0] as string;
+    expect(emptySeats(lens, { ...WHOLE, pair: [vacant] })).toEqual([]);
+    expect(emptySeats(lens, { ...WHOLE, pair: [vacant, home] })).toEqual([vacant]);
+    const words = taiyiWords(board, createTranslator('en'));
+    expect(words.seatName('li')).toBe('south ☲ 離 lí');
+    expect(words.seatName('zhong')).toBe('centre 中 zhōng');
+    expect(words.seatName('qian')).toBe('northwest ☰ 乾 qián');
+    expect(words.seatPlace('li', 'general')).toBe('palace south ☲ 離 lí');
   });
 });

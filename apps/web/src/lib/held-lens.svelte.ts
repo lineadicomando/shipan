@@ -27,9 +27,11 @@ import { glyph } from './glyph';
 import { sayRelation, type LensWords } from './lens-words';
 import {
   WHOLE,
+  emptySeats,
   focusOn,
   inPair,
   keyOf,
+  pairSeatOf,
   pressed,
   pressedInPair,
   pressedSeat,
@@ -74,6 +76,8 @@ export class HeldLens {
   readonly focusName: string | undefined;
   /** The seats of a pair in words, where one or two are pressed. */
   readonly pairSaid: string | undefined;
+  /** One sentence for each seat of a whole pair that holds nothing to compare. */
+  readonly emptySaid: readonly string[];
   /**
    * The hanzi of every name the lens keeps in view, where it keeps any: what
    * the key under the board is matched on, so its entries recede with the
@@ -101,6 +105,11 @@ export class HeldLens {
         return t('lens.pair', { a: seatName(seats[0] as string), b: seatName(seats[1] as string) });
       }
       return undefined;
+    });
+    this.emptySaid = $derived.by(() => {
+      const lens = options.lens();
+      if (!lens) return [];
+      return emptySeats(lens, this.state).map((seat) => options.t()('lens.pair.empty', { a: options.words().seatName(seat) }));
     });
     this.inView = $derived.by(() => {
       const view = this.view;
@@ -179,8 +188,9 @@ export class HeldLens {
       return;
     }
     // A seat a pair may be laid on: on 六壬 a palace of the ring, and not a
-    // lesson or a transmission.
-    const seat = spot.seat !== undefined && lens.pairSeats.includes(spot.seat) ? spot.seat : undefined;
+    // lesson or a transmission; on 太乙 a palace, and not the corner of the
+    // rim that shares its name.
+    const seat = pairSeatOf(lens, spot);
     // Inside the two seats of a pair, a name is pressed to be compared and
     // the ground lets the seat go — in either mode.
     if (seat && inPair(this.state, seat)) {

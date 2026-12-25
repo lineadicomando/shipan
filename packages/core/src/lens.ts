@@ -102,14 +102,23 @@ export interface LensLink<Layer extends string = string, Link extends string = s
 export interface Lens<Layer extends string = string, Link extends string = string> {
   /** The board, as the drawing names itself (`data-board`). */
   board: string;
-  /** Every seat a name stands in, in the board's order: the order a pair is held in. */
+  /** Every seat a name stands in, in the board's order. */
   seats: readonly string[];
   /**
    * The seats a pair may be laid on, by pressing their ground: on 奇門 all
    * nine palaces, on 六壬 the twelve of the ring and not the lessons or the
-   * transmissions, which are rows read off it.
+   * transmissions, which are rows read off it. Their order is the one a pair
+   * is held in.
    */
   pairSeats: readonly string[];
+  /**
+   * The kind of seat a pair is laid on and the layers inside it, on a board
+   * where two kinds of seat share a name: 太乙's palaces, four of which are
+   * named as the corners of the rim are. A seat of another kind lays no pair
+   * whatever its name, and a layer not listed is in neither seat. Absent where
+   * a seat's name is enough.
+   */
+  pairOn?: { readonly unit: string; readonly layers: readonly Layer[] };
   /** Every layer the drawing marks, in the order the board is read. */
   layers: readonly Layer[];
   /** The layers whose things have a phase, and can stand in a relation. */

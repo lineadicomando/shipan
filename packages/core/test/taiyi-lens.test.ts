@@ -1,16 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_TAIYI_OPTIONS, taiyiBoard } from '../src/taiyi.js';
+import { DEFAULT_TAIYI_OPTIONS, TAIYI_PALACES, taiyiBoard } from '../src/taiyi.js';
 import { ROLE_PHASES, TAIYI_LAYERS, TAIYI_LENS_LAYERS, rimSeatOf, taiyiLens } from '../src/taiyi-lens.js';
 
 const lay = (year: number) => taiyiBoard({ year }, DEFAULT_TAIYI_OPTIONS);
 
 describe('the relations a lens may show on a 太乙 board', () => {
-  it('describes the board as the drawing marks it, gods and roles with a phase, and no pair', () => {
+  it('describes the board as the drawing marks it, gods and roles with a phase', () => {
     const lens = taiyiLens(lay(724));
     expect(lens.board).toBe('taiyi');
     expect(lens.layers).toEqual(TAIYI_LAYERS);
     expect(lens.phased).toEqual(TAIYI_LENS_LAYERS);
-    expect(lens.pairSeats).toEqual([]);
     expect(lens.linkIds).toEqual([]);
     // Sixteen seats of the rim and the palaces, the four corners named once.
     expect(lens.seats).toHaveLength(16 + 5);
@@ -29,6 +28,18 @@ describe('the relations a lens may show on a 太乙 board', () => {
       expect(things).toContainEqual({ seat: board.host.general.id, layer: 'general', id: 'hostGeneral', element: 'jin' });
       expect(things).toContainEqual({ seat: board.guest.general.id, layer: 'general', id: 'guestGeneral', element: 'shui' });
     }
+  });
+
+  it('lays a pair on the nine palaces in the numbering of this board, and not on the rim', () => {
+    const lens = taiyiLens(lay(724));
+    // 一 at 乾, one seat off the 洛書: 卷二, 「所以差一宫以就乾位」.
+    expect(lens.pairSeats).toEqual(['qian', 'li', 'gen', 'zhen', 'zhong', 'dui', 'kun', 'kan', 'xun']);
+    expect(lens.pairSeats).toEqual(TAIYI_PALACES.map((palace) => palace.id));
+    // Four corners of the rim have the names of four palaces: the kind of
+    // seat and its layers tell them apart, and leave the gods out.
+    expect(lens.pairOn).toEqual({ unit: 'palace', layers: ['number', 'taiyi', 'general'] });
+    const gods = lens.things.filter((thing) => thing.layer === 'god').map((thing) => thing.seat);
+    expect(gods.filter((seat) => lens.pairSeats.includes(seat)).sort()).toEqual(['gen', 'kun', 'qian', 'xun']);
   });
 
   it('gives the roles the phases of the stars 推五將所主法 makes them the essence of', () => {

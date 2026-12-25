@@ -539,6 +539,7 @@ export const en = {
   'lens.kinds': 'Relations',
   'lens.shengke': 'generation and control',
   'lens.pair.pick': 'Now press, in each of the two palaces, the names to compare. Pressing a name again takes it out of the comparison.',
+  'lens.pair.empty': 'On this board, palace {a} holds no names to compare.',
   // The two modes of a lens, named for what each offers and not for who
   // might use it: a mode called «expert» tells everybody else the board is
   // not theirs, which is the prejudice the lens is meant to lift. The basic

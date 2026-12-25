@@ -89,7 +89,7 @@ As checked on 2026-10-25, 紫微斗數 and 八字 on 2026-12-25:
 | `liuren` | general, heaven, earth, upper, lower, branch, stem | the twelve branches `zi`…`hai` | wuhe, from `1:upper` to `1:lower` on one board of each day's twelve and never in a pair; zhihe, zhichong, zhixing, zhihai, zhipo, of which zhihe, zhichong and zhihai from the day stem too, `1:lower`, by its lodging (checked 2026-12-25) |
 | `qizheng` | palace, governor, remainder, house, lodge, motion | the twelve branches | guiyuan |
 | `ziwei` | rings, star, minor, ground, house | the twelve branches | sanfang, duigong; hualu, huaquan, huake, huaji, from `ground` to a star, a school's and not in a pair |
-| `taiyi` | eye, number, taiyi, general, seat, god | none: no pair way | none |
+| `taiyi` | eye, number, taiyi, general, seat, god | the nine palaces, `qian li gen zhen zhong dui kun kan xun`, and not the rim; `chosen` takes `taiyi` and `general`, as `gen:taiyi` and `dui:general:hostGeneral` (checked 2026-12-25) | none |
 | `bazi` | stem, branch, hidden; the seats are `year`, `month`, `day`, `hour` | none: no pair way | wuhe, liuhe, sanhe (whole triads only), liuchong, sanxing, zixing, liuhai: every pair, none weighed |
 
 Only the phased layers can be a focus, be `toward`, or be `chosen` (`phased`

@@ -30,6 +30,7 @@
     state={held.state}
     focusName={held.focusName}
     pairSaid={held.pairSaid}
+    emptySaid={held.emptySaid}
     way={held.way}
     onchange={(next) => (held.state = next)}
     onway={(next) => (held.way = next)}

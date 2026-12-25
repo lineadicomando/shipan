@@ -33,7 +33,7 @@
     /** The element of a name, whose box a relation is drawn to. */
     nameAt: (key: SpotKey) => Element | null;
     /** The ground of a seat, whose box a pair is framed by. */
-    seatAt: (seat: string) => Element | null;
+    seatAt: (seat: string, unit?: string) => Element | null;
     tip?: (spot: BoardSpot) => string | undefined;
     pin?: boolean;
     onhover?: (spot: BoardSpot | undefined) => void;
@@ -75,7 +75,7 @@
     const origin = frame.getBoundingClientRect();
     const focus = lens.focus ? boxIn(nameAt(lens.focus), origin) : undefined;
     const seats = lens.seats
-      .map((seat) => boxIn(seatAt(seat), origin))
+      .map((seat) => boxIn(seatAt(seat, lens.unit), origin))
       .filter((box): box is Box => box !== undefined);
     const links: { from: Box; box: Box; relation: ShownLink['relation']; way: ShownLink['way'] }[] = [];
     for (const link of lens.links) {

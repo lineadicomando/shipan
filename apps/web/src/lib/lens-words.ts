@@ -26,6 +26,7 @@ import type {
 import type { MessageKey, Translator } from '@shipan/i18n';
 import { glyph } from './glyph';
 import { spotOfKey, type ShownLink } from './lens';
+import { PALACES, TRIGRAMS } from './vocabulary';
 
 /** The words a relation is said in from the name pressed: one sentence, or one for each way it may run. */
 export const relationKey = (link: Pick<ShownLink, 'relation' | 'way'>): MessageKey =>
@@ -103,7 +104,7 @@ export interface LensWords {
   lodgedAt?: (seat: string, layer: string, id?: string) => string | undefined;
 }
 
-type Named = { id: string; hanzi: string; pinyin?: string };
+type Named = { id: string; hanzi: string; pinyin?: string; symbol?: string };
 
 /** A name in words: its gloss from the catalog, then its hanzi and reading. */
 const said = (t: Translator, key: string, thing: Named): string => `${t(key as MessageKey)} ${glyph(thing)}`;
@@ -287,18 +288,16 @@ const ROLE_NAMES: Record<string, Named> = {
  * seat off the 洛書's; the page says so beside the board.
  */
 export function taiyiWords(board: TaiyiBoard | TaiyiDayBoard | undefined, t: Translator): LensWords {
-  const palaces = board
-    ? [board.taiyi.palace, board.host.general, board.host.assistant, board.guest.general, board.guest.assistant]
-    : [];
   const palaceName = (seat: string): string => {
-    const palace = palaces.find((one) => one.id === seat);
-    return palace ? said(t, `label.palace.${seat}`, palace) : t(`label.palace.${seat}` as MessageKey);
+    const palace = PALACES.find((one) => one.id === seat);
+    return palace ? said(t, `label.palace.${seat}`, { ...palace, symbol: TRIGRAMS[seat] }) : t(`label.palace.${seat}` as MessageKey);
   };
   const godAt = (seat: string) =>
     board?.gods.find((god) => (god.seat.kind === 'branch' ? god.seat.branch.id === seat : god.seat.palace.id === seat));
   const seatName = (seat: string): string => {
     const god = godAt(seat);
-    if (!god) return seat;
+    // A palace off the corners, whose name no seat of the rim carries.
+    if (!god) return PALACES.some((one) => one.id === seat) ? palaceName(seat) : seat;
     return god.seat.kind === 'branch'
       ? said(t, `label.branch.${god.seat.branch.id}`, god.seat.branch)
       : said(t, `label.palace.${god.seat.palace.id}`, god.seat.palace);

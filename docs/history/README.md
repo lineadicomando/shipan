@@ -167,6 +167,7 @@ phase.
 | 132 | [the stems a branch hides](132-the-stems-a-branch-hides.md) | done — 0.67.0: 《淵海子平》 prints the engine's list and the table of 人元司令 as two things, so no parameter; in the four tombs the 餘氣 is the stem of the season that closes, and `rank` says so |
 | 133 | [what the drawings left out](133-what-the-drawings-left-out.md) | done — 0.68.0: 奇門's palace that hosts the centre draws its stem and the lens starts from it there; 太乙's accords and 定's column stand above the grid |
 | 134 | [the union over the day](134-the-union-over-the-day.md) | done — 0.69.0: 六壬's lens joins the day stem to the stem hidden over it by 五合, from the 合歡課; the drawing unchanged |
+| 135 | [two palaces of 太乙](135-two-palaces-of-taiyi.md) | done — 0.70.0: 太乙's lens takes a pair on its nine palaces, in the board's own numbering; an empty palace is said to be empty |
 
 ## The rest of the record
 

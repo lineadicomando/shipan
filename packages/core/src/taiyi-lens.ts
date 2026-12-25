@@ -1,5 +1,5 @@
 import { lensNames, phaseTable, type Lens, type LensThing } from './lens.js';
-import type { TaiyiBoard, TaiyiDayBoard, TaiyiGod } from './taiyi.js';
+import { TAIYI_PALACES, type TaiyiBoard, type TaiyiDayBoard, type TaiyiGod } from './taiyi.js';
 import type { Element } from './types.js';
 
 /**
@@ -24,14 +24,18 @@ import type { Element } from './types.js';
  * phase; the drawing sets them apart from the palaces, and a lens relates
  * the god.
  *
- * No pair is laid on this board. Each seat of the rim holds one god, and the
- * palaces are numbered one seat off the 洛書, an order a pair would have to
- * be held in; a name pressed already relates every role to every other.
+ * **A pair is laid on two of the nine palaces, held in 太乙's own numbering**
+ * (`TAIYI_PALACES`), one seat off the 洛書. It relates nothing a name pressed
+ * does not: it shows the roles of two palaces apart from the rest. Every
+ * palace takes one, those nobody stands in this year included, so that a pair
+ * stays where it is across a step. No pair is laid on the rim, where a seat
+ * holds one god.
  *
  * A seat of the rim is named as the drawing names it, by its branch or its
  * corner trigram; the four corners share their names with four palaces, and
  * the layers of the two kinds of seat do not meet, so a seat and a layer still
- * name one place.
+ * name one place. A pair, which is laid on a seat before any layer is pressed,
+ * is told the kind (`pairOn`).
  */
 
 /** The layers of a 太乙 board, as the drawing marks them. */
@@ -41,6 +45,9 @@ export const TAIYI_LAYERS: readonly TaiyiLayer[] = ['eye', 'number', 'taiyi', 'g
 
 /** The layers whose names have a phase: the gods of the rim, 太乙 and the generals. */
 export const TAIYI_LENS_LAYERS: readonly TaiyiLayer[] = ['taiyi', 'general', 'god'];
+
+/** The layers drawn inside a palace: its number, 太乙 and the generals. */
+const PALACE_LAYERS: readonly TaiyiLayer[] = ['number', 'taiyi', 'general'];
 
 /** A role standing in a palace, as the drawing names it. */
 export type TaiyiRole = 'taiyi' | 'hostGeneral' | 'hostAssistant' | 'guestGeneral' | 'guestAssistant';
@@ -79,13 +86,14 @@ export function taiyiLens(board: TaiyiBoard | TaiyiDayBoard): TaiyiLens {
   role('guestGeneral', board.guest.general);
   role('guestAssistant', board.guest.assistant);
   const rim = board.gods.map(rimSeatOf);
-  const palaces = ['qian', 'li', 'gen', 'zhen', 'zhong', 'dui', 'kun', 'kan', 'xun'];
+  const palaces: readonly string[] = TAIYI_PALACES.map((palace) => palace.id);
   return {
     board: 'taiyi',
     // The palaces too, so a kind kept lights what stands in them; four of
     // their names are four corners of the rim as well, and listed once.
     seats: [...rim, ...palaces.filter((palace) => !rim.includes(palace))],
-    pairSeats: [],
+    pairSeats: palaces,
+    pairOn: { unit: 'palace', layers: PALACE_LAYERS },
     layers: TAIYI_LAYERS,
     phased: TAIYI_LENS_LAYERS,
     // A palace may hold several generals; 太乙 stands alone in its layer.

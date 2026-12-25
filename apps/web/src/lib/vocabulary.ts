@@ -394,6 +394,11 @@ export const PALACES = [
   { number: 9, id: 'li', hanzi: '離', pinyin: 'lí', direction: 's' },
 ] as const;
 
+/** The trigram each palace is drawn with, beside its name. The centre has none. */
+export const TRIGRAMS: Readonly<Record<string, string>> = {
+  kan: '☵', kun: '☷', zhen: '☳', xun: '☴', qian: '☰', dui: '☱', gen: '☶', li: '☲',
+};
+
 /** The palace facing a given way, which is what the address carries. */
 export const PALACE_OF: Record<string, string> = Object.fromEntries(
   PALACES.filter((palace) => palace.direction).map((palace) => [palace.direction, palace.id]),

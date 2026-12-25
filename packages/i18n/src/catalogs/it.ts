@@ -525,6 +525,7 @@ export const it: Record<MessageKey, string> = {
   'lens.kinds': 'Relazioni',
   'lens.shengke': 'generazione e dominio',
   'lens.pair.pick': 'Ora premi, in ciascuno dei due palazzi, i nomi da confrontare. Premendo di nuovo un nome lo togli dal confronto.',
+  'lens.pair.empty': 'Su questa tavola il palazzo {a} non contiene nomi da confrontare.',
   'lens.mode': 'Modalità',
   'lens.mode.basic': 'Base',
   'lens.mode.extended': 'Estesa',
