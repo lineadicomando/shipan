@@ -10,14 +10,19 @@ import {
   DEFAULT_ZIWEI_OPTIONS,
   PARAMETERS,
   WITNESSES,
+  almanacAt,
   computeBazi,
+  computeDayChart,
+  computeMonthChart,
   computeQimenChart,
+  computeYearChart,
   computeZiwei,
   initEphemeris,
   liurenBoard,
   qizhengBoard,
   resolveMoment,
   taiyiBoard,
+  taiyiDayBoard,
   type Witness,
 } from '@shipan/core';
 import { LOCALES } from '@shipan/i18n';
@@ -645,7 +650,60 @@ describe('the register weighs what a board hands out', () => {
         "the 大限's opening age by days from the 中氣",
       ],
     },
+    rijia: {
+      yang: ['the board of a day: 休門 three days to a palace, the eight gates flown over eight, the nine stars from 太乙 one palace a day'],
+      term: ['the twenty-four solar terms'],
+      rest: ['the board of a day: 休門 three days to a palace, the eight gates flown over eight, the nine stars from 太乙 one palace a day', 'where 休門 opens on a day board, a palace for every four terms: 坎 兌 巽 from 冬至, 離 震 乾 from 夏至, forward all year'],
+      taiyi: ['the board of a day: 休門 three days to a palace, the eight gates flown over eight, the nine stars from 太乙 one palace a day'],
+      palaces: ['the board of a day: 休門 three days to a palace, the eight gates flown over eight, the nine stars from 太乙 one palace a day'],
+      hours: ['the god each hour of a day treads', '截路空亡, the hours of a day whose stem is 壬 or 癸', '天乙貴人 on the hours of a day, both seats and neither named', '五不遇時'],
+      xishen: ['喜神, its bearing and its hour'],
+    },
+    yuejia: {
+      month: ['the four pillars'],
+      year: ['the four pillars'],
+      yuan: ["the board of a month: the year board's procedure laid on the month pillar, cut at the 節, 陰遁 always, its 局 taken from the five years opened by a 甲 or 己 year: 子午卯酉 on 一, 寅申巳亥 on 四, 辰戌丑未 on 七"],
+      monthStem: ["the board of a month: the year board's procedure laid on the month pillar, cut at the 節, 陰遁 always, its 局 taken from the five years opened by a 甲 or 己 year: 子午卯酉 on 一, 寅申巳亥 on 四, 辰戌丑未 on 七"],
+      ju: ["the board of a month: the year board's procedure laid on the month pillar, cut at the 節, 陰遁 always, its 局 taken from the five years opened by a 甲 or 己 year: 子午卯酉 on 一, 寅申巳亥 on 四, 辰戌丑未 on 七"],
+      instrument: ["the board of a month: the year board's procedure laid on the month pillar, cut at the 節, 陰遁 always, its 局 taken from the five years opened by a 甲 or 己 year: 子午卯酉 on 一, 寅申巳亥 on 四, 辰戌丑未 on 七"],
+      chief: ["the board of a month: the year board's procedure laid on the month pillar, cut at the 節, 陰遁 always, its 局 taken from the five years opened by a 甲 or 己 year: 子午卯酉 on 一, 寅申巳亥 on 四, 辰戌丑未 on 七"],
+      chiefGate: ["the board of a month: the year board's procedure laid on the month pillar, cut at the 節, 陰遁 always, its 局 taken from the five years opened by a 甲 or 己 year: 子午卯酉 on 一, 寅申巳亥 on 四, 辰戌丑未 on 七"],
+      palaces: ['the earth plate', "the board of a month: the year board's procedure laid on the month pillar, cut at the 節, 陰遁 always, its 局 taken from the five years opened by a 甲 or 己 year: 子午卯酉 on 一, 寅申巳亥 on 四, 辰戌丑未 on 七"],
+    },
+    nianjia: {
+      year: ['the four pillars'],
+      yuan: ["the board of a year: the hour board's procedure laid on the year pillar, 陰遁 always, the heaven plate turned to the year's stem and the 直使 counted back by its branch, the three 元 of sixty years on 一, 四, 七 from a 上元 opened in 1684"],
+      yearStem: ["the board of a year: the hour board's procedure laid on the year pillar, 陰遁 always, the heaven plate turned to the year's stem and the 直使 counted back by its branch, the three 元 of sixty years on 一, 四, 七 from a 上元 opened in 1684"],
+      ju: ["the board of a year: the hour board's procedure laid on the year pillar, 陰遁 always, the heaven plate turned to the year's stem and the 直使 counted back by its branch, the three 元 of sixty years on 一, 四, 七 from a 上元 opened in 1684"],
+      instrument: ["the board of a year: the hour board's procedure laid on the year pillar, 陰遁 always, the heaven plate turned to the year's stem and the 直使 counted back by its branch, the three 元 of sixty years on 一, 四, 七 from a 上元 opened in 1684"],
+      chief: ["the board of a year: the hour board's procedure laid on the year pillar, 陰遁 always, the heaven plate turned to the year's stem and the 直使 counted back by its branch, the three 元 of sixty years on 一, 四, 七 from a 上元 opened in 1684"],
+      chiefGate: ["the board of a year: the hour board's procedure laid on the year pillar, 陰遁 always, the heaven plate turned to the year's stem and the 直使 counted back by its branch, the three 元 of sixty years on 一, 四, 七 from a 上元 opened in 1684"],
+      palaces: ['the earth plate', "the board of a year: the hour board's procedure laid on the year pillar, 陰遁 always, the heaven plate turned to the year's stem and the 直使 counted back by its branch, the three 元 of sixty years on 一, 四, 七 from a 上元 opened in 1684"],
+    },
+    almanac: {
+      officer: ['建除十二直 — the officer of the day'],
+      doubled: ['建除十二直 — the officer of the day'],
+      lodge: ['二十八宿值日'],
+      god: ['十二神 — the 黃黑道'],
+      monthBranch: ['the twenty-four solar terms'],
+      jie: ['the twenty-four solar terms'],
+      year: ['the four pillars'],
+      yearGods: ['年神 — twenty-six bearings'],
+      monthGods: ['四德 — 天德, 月德 and their 合'],
+      shensha: ['神煞 — what a day carries or does not'],
+    },
   };
+
+  // The placements are one table for a year and for a day; what the day adds is
+  // which row of it, and in which half.
+  const { ju: _ju, year: _year, sui: _sui, ...placed } = WEIGHED.taiyi as Record<string, readonly string[]>;
+  const counted = [
+    'the board of a day: one 局 a day unbroken from a dated 甲子',
+  ];
+  WEIGHED.taiyiDay = { ...placed, ju: counted, liuji: counted, yuan: counted, dun: [
+    'the 陰 table for a day, from the day after the summer solstice to the winter one',
+    'the 陽 table for a day all year',
+  ] };
 
   /** Not a quantity, and why. A blank does not pass for a reason. */
   const NOT_WEIGHED: Record<string, string> = {
@@ -656,6 +714,7 @@ describe('the register weighs what a board hands out', () => {
     hourBranch: 'the hour of the moment, which the pillars carry',
     day: 'the day pillar, weighed under the pillars',
     hour: 'the hour branch, weighed under the pillars',
+    date: 'the date the board was asked for',
     julianDay: 'the instant itself, in the scale the ephemeris answers in',
   };
 
@@ -669,6 +728,11 @@ describe('the register weighs what a board hands out', () => {
     );
     return {
       qimen: computeQimenChart(moment, moment.options),
+      rijia: computeDayChart(moment, { ...moment.options, system: 'rijia' }),
+      yuejia: computeMonthChart(moment, { ...moment.options, system: 'yuejia' }),
+      nianjia: computeYearChart(moment, { ...moment.options, system: 'nianjia' }),
+      almanac: almanacAt(moment.julianDayUT, moment.options, ephemeris),
+      taiyiDay: taiyiDayBoard({ date: '2026-12-24' }, { ...DEFAULT_TAIYI_OPTIONS, ji: 'riji' }, ephemeris),
       bazi: computeBazi(moment, {}, ephemeris),
       ziwei: computeZiwei(moment, DEFAULT_ZIWEI_OPTIONS),
       taiyi: taiyiBoard({ year: 2026 }, DEFAULT_TAIYI_OPTIONS),

@@ -48,8 +48,16 @@ export const it: Record<MessageKey, string> = {
     '"{value}" per {option} non è implementato. Lo è soltanto {implemented}, e nessun altro valore viene messo al suo posto: una carta posta con l’opzione sbagliata sembra giusta e non lo è.',
   'core.error.OPTION_NOT_READ':
     'Una tavola {system} si posa senza l’opzione {option}, che appartiene all’altra famiglia di tavole 奇門 qímén. Per questo viene rifiutata anziché messa da parte: una tavola che l’avesse lasciata cadere sembrerebbe averla rispettata.',
+  'core.error.FAMILY_WANTED':
+    'Ciò che è stato chiesto si legge su una tavola {wanted}, mentre system indica una tavola {system}. Ogni famiglia di 奇門 qímén è una tavola a sé: imposta system su {wanted}, oppure togli ciò che appartiene soltanto a quella tavola.',
+  'core.error.OPTION_NOT_READ_BY_REGISTER':
+    'Una tavola {register} non legge l’opzione {option}, che appartiene all’altro registro di 太乙 tàiyǐ. Per questo viene rifiutata anziché messa da parte: una tavola che l’avesse lasciata cadere sembrerebbe averla rispettata.',
   'core.error.REGISTER_WANTS_DATE':
     'Una tavola {register} si posa su un giorno. Indica una data al posto dell’anno.',
+  'core.error.REGISTER_WANTS_YEAR':
+    'Una tavola {register} si posa su un anno. Indica un anno al posto della data.',
+  'core.error.SUN_LODGE_NEEDED':
+    'Con yuejiang impostato su true, il generale del mese si colloca secondo la dimora in cui si trova il Sole: indica quella dimora.',
   'core.error.YEAR_NEEDED': 'La tavola di un anno si posa su un anno: indicane uno.',
   'core.error.EPHEMERIS_FAILURE':
     'Calcolo delle effemeridi fallito al giorno giuliano {julianDay}: {reason}',
@@ -74,6 +82,8 @@ export const it: Record<MessageKey, string> = {
     'File di effemeridi non trovati in {path}: si usano le effemeridi Moshier, che non richiedono file e sono accurate a circa un decimo di secondo d’arco. Esegui `npm run ephe:download -w @shipan/core` per i file completi.',
 
   'web.error.UNKNOWN_LOCATION': 'Nessun luogo ha l’identificatore {id}.',
+  'web.error.INCOMPLETE_COORDINATES':
+    'Un luogo vuole entrambe le coordinate: indica insieme la latitudine e la longitudine.',
   'web.error.INVALID_NUMBER': '"{value}" non è un numero valido per {parameter}.',
 
   'mcp.error.UNKNOWN_LOCATION':
@@ -1588,6 +1598,9 @@ export const it: Record<MessageKey, string> = {
   'form.group.board': 'Come si stende questo quadro',
   'form.group.instant': 'Come si legge l’istante',
   'form.trueSolarTime': 'Correggi all’ora solare vera',
+  'form.pillars.trueSolarTime': 'L’ora si legge',
+  'form.pillars.trueSolarTime.true': 'sul Sole: l’orologio è corretto all’ora solare vera',
+  'form.pillars.trueSolarTime.false': 'sull’orologio, senza correzione',
   'form.pillars.yearBoundary': 'L’anno dei pilastri comincia',
   'form.pillars.yearBoundary.lichun': 'a 立春 lìchūn, dove gira l’anno solare',
   'form.pillars.yearBoundary.chunjie':

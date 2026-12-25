@@ -166,9 +166,7 @@ export interface Parameter<V> {
    * the declaration and not to one of them.
    *
    * A key and not a string, because the engine does not localise: the catalogs
-   * hold the wording and this holds which wording. `trueSolarTime` is the one
-   * contested parameter with no words here — it is a boolean, and what it
-   * moves is already said in the correction printed under the hour.
+   * hold the wording and this holds which wording.
    */
   readonly label?: MessageKey;
   /**
@@ -718,13 +716,18 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
   },
   trueSolarTime: {
     board: 'pillars',
-    // The one parameter here whose values are not identifiers. They carry no
-    // name, a correction being applied or not; that one of them is taught is
-    // said by who holds it.
+    label: 'form.pillars.trueSolarTime',
+    // The one parameter here whose values are not identifiers: a correction is
+    // applied or it is not. That one of them is taught is said by who holds it.
     values: [
       // 「定時應以出生地點的真正太陽時為準」, 《命理新論》 第九章.
-      { id: true, implemented: true, heldBy: ['xinlun'] },
-      { id: false, implemented: true },
+      {
+        id: true,
+        implemented: true,
+        says: 'form.pillars.trueSolarTime.true',
+        heldBy: ['xinlun'],
+      },
+      { id: false, implemented: true, says: 'form.pillars.trueSolarTime.false' },
     ],
     default: true,
   },
@@ -2063,6 +2066,27 @@ export function refuseOtherFamily(
     if (parameter.board !== 'qimen' || parameter.family === undefined) continue;
     if (readsOn(parameter, system) || given[parameter.id] === undefined) continue;
     throw new ChartError('OPTION_NOT_READ', { option: name(parameter), system });
+  }
+}
+
+/**
+ * Refuses a 太乙 option given beside a register that does not read it.
+ *
+ * `refuseOtherFamily`'s bargain for the other board that has two of itself: the
+ * board of a year has one table and the board of a day cuts no year, and an
+ * option laid without looks like one that was honoured. Read off `inside`,
+ * which is where the declaration says whose each is, and off what the caller
+ * gave.
+ */
+export function refuseOtherRegister(
+  given: Readonly<Record<string, unknown>>,
+  name: (parameter: ParameterEntry) => string = (parameter) => parameter.id,
+): void {
+  const register = String(given.ji ?? TAIYI_PARAMETERS.ji.default);
+  for (const parameter of PARAMETERS) {
+    if (parameter.board !== 'taiyi' || parameter.inside?.id !== 'ji') continue;
+    if (given[parameter.id] === undefined || insideHolds(parameter, { ji: register })) continue;
+    throw new ChartError('OPTION_NOT_READ_BY_REGISTER', { option: name(parameter), register });
   }
 }
 

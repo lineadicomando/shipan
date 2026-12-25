@@ -127,6 +127,11 @@ describe('the 太乙 page', () => {
     // What was asked stays, so the field can be corrected rather than retyped.
     expect(data.asked).toBe('16444');
   });
+
+  it('carries the schools the address names to the endpoint', async () => {
+    const { urls } = await open(taiyi, '/en?year=724&taiyi.geHost=zhuke');
+    expect(urls).toEqual(['/api/taiyi?taiyi.geHost=zhuke&year=724']);
+  });
 });
 
 describe('the Qi Men page', () => {

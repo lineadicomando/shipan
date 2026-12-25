@@ -42,6 +42,7 @@ import {
   PARAMETERS,
   implementedValues,
   refuseOtherFamily,
+  refuseOtherRegister,
   type ParameterEntry,
 } from './parameters.js';
 import { STEMS, type StemId } from './ganzhi.js';
@@ -256,12 +257,16 @@ function refuseStrays(command: Command, options: Options): void {
 
   // A family of 奇門 is a board of its own, so a flag of the other family is
   // refused as a flag of another board is, and by the word it was asked by.
-  const given: Record<string, string> = {};
-  for (const [flag, value] of Object.entries(options.declared)) {
-    const parameter = DECLARED_FLAGS.get(flag) as ParameterEntry;
-    if (parameter.board === 'qimen') given[parameter.id] = value;
-  }
-  refuseOtherFamily(given, flagOf);
+  const given = (board: string): Record<string, string> =>
+    Object.fromEntries(
+      Object.entries(options.declared)
+        .map(([flag, value]) => [DECLARED_FLAGS.get(flag) as ParameterEntry, value] as const)
+        .filter(([parameter]) => parameter.board === board)
+        .map(([parameter, value]) => [parameter.id, value]),
+    );
+  refuseOtherFamily(given('qimen'), flagOf);
+  // And a register of 太乙 is one too.
+  refuseOtherRegister(given('taiyi'), flagOf);
 }
 
 /**

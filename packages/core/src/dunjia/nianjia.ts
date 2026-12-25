@@ -236,11 +236,7 @@ export function requireOnPillar(options: ChartOptions, own: 'yearYuan' | 'monthY
  */
 export function computeYearChart(moment: Moment, options: ChartOptions): YearChart {
   if (options.system !== 'nianjia') {
-    throw new ChartError('OPTION_NOT_IMPLEMENTED', {
-      option: 'system',
-      value: options.system,
-      implemented: 'nianjia',
-    });
+    throw new ChartError('FAMILY_WANTED', { system: options.system, wanted: 'nianjia' });
   }
   requireOnPillar(options);
 
@@ -372,11 +368,7 @@ export function monthYearOf(
  */
 export function computeMonthChart(moment: Moment, options: ChartOptions): MonthChart {
   if (options.system !== 'yuejia') {
-    throw new ChartError('OPTION_NOT_IMPLEMENTED', {
-      option: 'system',
-      value: options.system,
-      implemented: 'yuejia',
-    });
+    throw new ChartError('FAMILY_WANTED', { system: options.system, wanted: 'yuejia' });
   }
   requireOnPillar(options, 'monthYuan');
   requireImplemented(CHART_PARAMETERS, options, 'monthTurn');

@@ -13,6 +13,7 @@ import {
   initEphemeris,
   julianDayFromMillis,
   refuseOtherFamily,
+  refuseOtherRegister,
   resolveMoment,
   systemTimezone,
   taiyiBoard,
@@ -173,6 +174,7 @@ export function readTaiyi(params: URLSearchParams): ReadTaiyi {
       cacheControl: asked === null ? 'no-store' : 'private, max-age=86400',
     };
   }
+  refuseDate(params, options);
   const { year, named } = readTaiyiYear(params);
   return {
     board: taiyiBoard({ year }, options),
@@ -180,6 +182,16 @@ export function readTaiyi(params: URLSearchParams): ReadTaiyi {
     named,
     cacheControl: taiyiCacheControl(named),
   };
+}
+
+/**
+ * Refuses a date beside the register of the year, which takes none.
+ *
+ * Passed over, it is answered with the board of the year being lived, and an
+ * address naming a day of 1561 comes back as this year's with nothing said.
+ */
+export function refuseDate(params: URLSearchParams, { ji }: Pick<TaiyiOptions, 'ji'>): void {
+  if (ji === 'nianji' && params.has('date')) throw new ChartError('REGISTER_WANTS_YEAR', { register: ji });
 }
 
 /**
@@ -393,7 +405,12 @@ function readCoordinates(params: URLSearchParams): { latitude: number; longitude
     };
   }
   if (latitude !== null || longitude !== null) {
-    throw new ChartError('INVALID_COORDINATES', { longitude: longitude ?? '—' });
+    error(400, {
+      message: 'A place takes both of its coordinates.',
+      code: 'INCOMPLETE_COORDINATES',
+      messageKey: 'web.error.INCOMPLETE_COORDINATES',
+      params: {},
+    });
   }
   return undefined;
 }
@@ -438,7 +455,12 @@ export function readPlace(params: URLSearchParams): {
   if (locationId) {
     const found = getLocation(Number(locationId));
     if (!found) {
-      throw new ChartError('INVALID_COORDINATES', { longitude: locationId });
+      error(400, {
+        message: `No location has the identifier ${locationId}.`,
+        code: 'UNKNOWN_LOCATION',
+        messageKey: 'web.error.UNKNOWN_LOCATION',
+        params: { id: locationId },
+      });
     }
     const place: Place = {
       latitude: coordinates?.latitude ?? found.latitude,
@@ -650,7 +672,13 @@ export function readQizhengOptions(params: URLSearchParams): QizhengOptions {
  * come back a 501.
  */
 export function readTaiyiOptions(params: URLSearchParams): TaiyiOptions {
-  return readDeclared('taiyi', params, { ...DEFAULT_TAIYI_OPTIONS });
+  const options = readDeclared('taiyi', params, { ...DEFAULT_TAIYI_OPTIONS });
+  const given: Record<string, string> = {};
+  for (const [name, value] of params) {
+    if (name.startsWith('taiyi.')) given[name.slice('taiyi.'.length)] = value;
+  }
+  refuseOtherRegister(given, (parameter) => `taiyi.${parameter.id}`);
+  return options;
 }
 
 export interface ReadMoment {

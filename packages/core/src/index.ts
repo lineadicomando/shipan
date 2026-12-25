@@ -554,6 +554,7 @@ export {
   familiesOf,
   readsOn,
   refuseOtherFamily,
+  refuseOtherRegister,
   requireImplemented,
   type Combination,
   type Parameter,

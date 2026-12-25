@@ -100,6 +100,7 @@ describe('the divergences in force', () => {
     );
 
     expect(named).toEqual([
+      'pillars.trueSolarTime',
       'pillars.yearBoundary',
       'pillars.dayBoundary',
       'liuren.yuejiang',

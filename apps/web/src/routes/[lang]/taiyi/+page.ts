@@ -35,6 +35,12 @@ export const load: PageLoad = async ({ url, fetch }) => {
   const asked = url.searchParams.get(field);
   const params = new URLSearchParams();
   if (register !== 'nianji') params.set('taiyi.ji', register);
+  // The schools travel as the address wrote them, and one the register does
+  // not read comes back refused. Left behind, an address citing a board laid
+  // under one value opened on the board of the default.
+  for (const [name, value] of url.searchParams) {
+    if (name.startsWith('taiyi.') && name !== 'taiyi.ji') params.set(name, value);
+  }
   if (asked !== null && asked !== '') params.set(field, asked);
   else if (register === 'riji') params.set('date', today());
   const query = params.size > 0 ? `?${params}` : '';

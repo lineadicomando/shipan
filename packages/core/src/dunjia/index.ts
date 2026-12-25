@@ -198,11 +198,7 @@ export function computeQimenChart(moment: Moment, options: ChartOptions): QimenC
   // A family is a board of its own, and this one is the hour's: a day board
   // has no plate of stems for anything below to stand on. `computeDayChart`.
   if (options.system !== 'shijia') {
-    throw new ChartError('OPTION_NOT_IMPLEMENTED', {
-      option: 'system',
-      value: options.system,
-      implemented: 'shijia',
-    });
+    throw new ChartError('FAMILY_WANTED', { system: options.system, wanted: 'shijia' });
   }
 
   const ju = determineJu(moment, options);

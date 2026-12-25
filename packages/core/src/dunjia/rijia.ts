@@ -215,11 +215,7 @@ export interface DayChart {
  */
 export function computeDayChart(moment: Moment, options: ChartOptions): DayChart {
   if (options.system !== 'rijia') {
-    throw new ChartError('OPTION_NOT_IMPLEMENTED', {
-      option: 'system',
-      value: options.system,
-      implemented: 'rijia',
-    });
+    throw new ChartError('FAMILY_WANTED', { system: options.system, wanted: 'rijia' });
   }
   requireImplemented(CHART_PARAMETERS, options, 'dayGates', 'dayDun', 'dayRest', 'xishenHour');
 

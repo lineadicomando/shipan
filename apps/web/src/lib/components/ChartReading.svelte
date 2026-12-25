@@ -274,6 +274,9 @@
    */
   @media print {
     .wide { inline-size: min(100%, 17cm); break-inside: avoid; }
+    /* Nine rows fit a sheet, and Firefox leaves the heads of the columns alone
+       at the foot of one and sets the first row on the next. */
+    .scroller { break-inside: avoid; }
   }
   /* Under the ju and above the board: they qualify the whole chart, as the ju
      does, and neither belongs to any one palace of it. */

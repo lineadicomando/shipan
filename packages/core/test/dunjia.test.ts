@@ -436,7 +436,7 @@ describe('no school is implicit', () => {
     expect(ju('zhirun')).toMatchObject({ yang: false, number: 9, yuan: 'shang' });
   });
 
-  it('refuses a strength and a system it does not implement', () => {
+  it('refuses a strength it does not implement, and a family that is not the hour\'s', () => {
     // These exist in the type before they exist in the engine, so that
     // adding them will not break the input model. Ignoring them instead of
     // refusing would hand back a zhuan shijia chart under another name.
@@ -459,10 +459,14 @@ describe('no school is implicit', () => {
       try {
         computeQimenChart(moment, options);
       } catch (error) {
-        expect((error as ChartError).code).toBe('OPTION_NOT_IMPLEMENTED');
         const [option, value] = Object.entries(overrides)[0] as [string, string];
-        expect((error as ChartError).params['option']).toBe(option);
-        expect((error as ChartError).params['value']).toBe(value);
+        // A family has a board, laid by a function of its own: what is refused
+        // is asking this one for it.
+        expect(error).toMatchObject(
+          option === 'system'
+            ? { code: 'FAMILY_WANTED', params: { system: value, wanted: 'shijia' } }
+            : { code: 'OPTION_NOT_IMPLEMENTED', params: { option, value } },
+        );
       }
     }
   });

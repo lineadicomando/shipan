@@ -388,10 +388,10 @@ describe('the board of a day', () => {
       context,
     );
     expect(() => computeQimenChart(moment, DAY)).toThrowError(
-      expect.objectContaining({ code: 'OPTION_NOT_IMPLEMENTED' }),
+      expect.objectContaining({ code: 'FAMILY_WANTED' }),
     );
     expect(() => computeDayChart(moment, { ...DAY, system: 'shijia' })).toThrowError(
-      expect.objectContaining({ code: 'OPTION_NOT_IMPLEMENTED' }),
+      expect.objectContaining({ code: 'FAMILY_WANTED' }),
     );
   });
 });

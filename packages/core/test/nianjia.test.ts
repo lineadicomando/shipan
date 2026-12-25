@@ -165,10 +165,10 @@ describe('the board of a year', () => {
       context,
     );
     expect(() => computeQimenChart(moment, YEAR)).toThrowError(
-      expect.objectContaining({ code: 'OPTION_NOT_IMPLEMENTED' }),
+      expect.objectContaining({ code: 'FAMILY_WANTED' }),
     );
     expect(() => computeYearChart(moment, DEFAULT_OPTIONS)).toThrowError(
-      expect.objectContaining({ code: 'OPTION_NOT_IMPLEMENTED' }),
+      expect.objectContaining({ code: 'FAMILY_WANTED' }),
     );
   });
 });

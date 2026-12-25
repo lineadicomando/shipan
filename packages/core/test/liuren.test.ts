@@ -352,6 +352,12 @@ describe('yuejiang: true, the general by the lodge the Sun is in', () => {
   const context = initEphemeris();
   const bySun = { ...DEFAULT_LIUREN_OPTIONS, yuejiang: 'true' } as const;
 
+  it('refuses to seat the general without the lodge it is read off', () => {
+    expect(() => yuejiangOf(term('dongzhi'), bySun)).toThrowError(
+      expect.objectContaining({ code: 'SUN_LODGE_NEEDED' }),
+    );
+  });
+
   // 《景祐六壬神定經》, 「釋月將」: 「自南斗十二度至須女七度」 and the other eleven.
   // The end of each stretch is the 度 before the next begins.
   it('stands the twelve on the stretches the work tabulates', () => {

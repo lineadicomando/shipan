@@ -37,6 +37,7 @@ import {
   liurenBoard,
   qizhengBoard,
   refuseOtherFamily,
+  refuseOtherRegister,
   requireImplemented,
   taiyiBoard,
   taiyiDayBoard,
@@ -481,5 +482,26 @@ describe('the readings the values carry', () => {
     // where a decade may open. An empty run would mean the values had lost
     // their names and this test had stopped saying anything.
     expect([...new Set(checked)].sort()).toEqual(['丑', '冬至', '命宮', '未', '立春']);
+  });
+});
+
+describe('an option of the other register of 太乙', () => {
+  const code = (given: Record<string, unknown>): string | undefined => {
+    try {
+      refuseOtherRegister(given);
+      return undefined;
+    } catch (error) {
+      return (error as { code: string }).code;
+    }
+  };
+
+  it('is refused under the register that does not read it, and read under its own', () => {
+    expect(code({ dayTable: 'yang' })).toBe('OPTION_NOT_READ_BY_REGISTER');
+    expect(code({ ji: 'riji', dayTable: 'yang' })).toBeUndefined();
+    for (const id of ['yearBoundary', 'dayouEye']) {
+      expect(code({ ji: 'riji', [id]: 'any' }), id).toBe('OPTION_NOT_READ_BY_REGISTER');
+      expect(code({ [id]: 'any' }), id).toBeUndefined();
+    }
+    expect(code({ ji: 'riji', geHost: 'zhuke' })).toBeUndefined();
   });
 });

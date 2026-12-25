@@ -817,7 +817,7 @@ export function taiyiDayBoard(
   context: EphemerisContext,
 ): TaiyiDayBoard {
   requireImplemented(TAIYI_PARAMETERS, options, 'ji', 'dayTable', 'geHost', 'geChong', 'wenchangTaiyi');
-  if (options.ji !== 'riji') throw new Error(`the board of a day is laid under riji, not ${options.ji}`);
+  if (options.ji !== 'riji') throw new ChartError('REGISTER_WANTS_YEAR', { register: options.ji });
 
   // The noon of the date, by its calendar fields and not by an instant: the
   // zone is UTC only so that no clock change can touch it.
@@ -866,9 +866,8 @@ export function taiyiDateAt(julianDayUT: number): string {
 export function taiyiJu(
   ju: number,
   dun: 'yang' | 'yin',
-  // The conditions are named as the options say, and the 立成 this is checked
-  // against is the 金鏡's, so its readings are what a caller gets by default.
-  options: TaiyiOptions = DEFAULT_TAIYI_OPTIONS,
+  // The conditions are named as the options say, and a caller always says.
+  options: TaiyiOptions,
 ): Pick<
   TaiyiBoard,
   'taiyi' | 'gods' | 'yang' | 'wenchang' | 'shiji' | 'jishen' | 'host' | 'guest' | 'ding' | 'patterns'

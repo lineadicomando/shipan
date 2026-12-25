@@ -127,7 +127,8 @@ export function readsOn(row: Pick<Divergence, 'family'>, system: string): boolea
  *
  * `trueSolarTime` is the one that does not and is absent: it is a boolean, it
  * is a checkbox rather than a list, and it is written `trueSolarTime=false`
- * when it is written at all. The test knows it is the exception.
+ * when it is written at all. The test knows it is the exception. A board
+ * stands on it all the same, so it is `SOLAR` below and `inForce` reads it.
  */
 export const DIVERGENCES: readonly Divergence[] = [
   {
@@ -1057,6 +1058,25 @@ export function carried(chosen: Chosen, board?: string): Chosen {
   return kept;
 }
 
+/** The one divergence no list offers, as a laid board says it. */
+export const SOLAR: Divergence = {
+  id: 'trueSolarTime',
+  board: 'pillars',
+  values: ['true', 'false'],
+  implemented: ['true', 'false'],
+  fallback: 'true',
+  label: 'form.pillars.trueSolarTime',
+  says: {
+    true: 'form.pillars.trueSolarTime.true',
+    false: 'form.pillars.trueSolarTime.false',
+  },
+};
+
+/** Every divergence a board can stand on, in the engine's order: the hour opens the pillars'. */
+const STANDING: readonly Divergence[] = DIVERGENCES.flatMap((row) =>
+  row.board === 'pillars' && row.id === 'yearBoundary' ? [SOLAR, row] : [row],
+);
+
 /**
  * The divergences a laid board stands on, for the page that shows it.
  *
@@ -1088,7 +1108,7 @@ export function inForce(
   const under = layers as Record<string, unknown> | undefined;
 
   const standing: { row: Divergence; value: string }[] = [];
-  for (const row of DIVERGENCES) {
+  for (const row of STANDING) {
     if (row.label === undefined) continue;
     if (row.board !== board && !LAYERS.includes(row.board)) continue;
     if (LAYERS.includes(row.board) && under === undefined) continue;

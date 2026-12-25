@@ -38,6 +38,7 @@ import {
   lunarDate,
   matchRuns,
   qizhengBoard,
+  refuseOtherRegister,
   sayGanzhi,
   scanCharts,
   solarTermsOfYear,
@@ -767,6 +768,21 @@ export function registerComputeTaiyi(server: McpServer, context: ToolContext): v
         if (args.dayou_eye) options.dayouEye = args.dayou_eye;
         if (args.ji) options.ji = args.ji;
         if (args.day_table) options.dayTable = args.day_table;
+        refuseOtherRegister(
+          {
+            ji: args.ji,
+            dayTable: args.day_table,
+            yearBoundary: args.taiyi_year_boundary,
+            dayouEye: args.dayou_eye,
+          },
+          (parameter) =>
+            parameter.id === 'yearBoundary'
+              ? 'taiyi_year_boundary'
+              : parameter.id.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`),
+        );
+        if (options.ji === 'nianji' && args.date !== undefined) {
+          throw new ChartError('REGISTER_WANTS_YEAR', { register: options.ji });
+        }
         if (options.ji === 'riji' && args.year === undefined) {
           const date = args.date ?? taiyiDateAt(julianDayFromMillis(Date.now()));
           return ok(formatTaiyi(taiyiDayBoard({ date }, options, ephemerisOf(context)), t));
@@ -867,7 +883,7 @@ export function registerDrawQimenChart(server: McpServer, context: ToolContext):
         'the picture says which way it faces. Every name on it is said aloud in a band ' +
         'underneath, so it can be read by somebody who does not read Chinese. ' +
         'CALL THIS AFTER compute_qimen_chart, not instead of it: a picture carries the glyphs ' +
-        'and their readings but not the warnings, and not the note about which method cast it. ' +
+        'and their readings and names the schools that laid the board, but not the warnings. ' +
         'Show the person both, or show them the data alone. ' +
         'With system rijia it draws the board of the day on the same grid and inside the same ' +
         'frame: a gate, a star of the day\'s own nine and the palace in each of the nine, the ' +

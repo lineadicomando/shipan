@@ -287,7 +287,7 @@ describe('the 立成 of seventy-two', () => {
       });
 
       const produced = printed.map((row) => {
-        const board = taiyiJu(row.ju, dun);
+        const board = taiyiJu(row.ju, dun, options);
         return {
           ju: row.ju,
           palace: board.taiyi.palace.hanzi,
@@ -306,7 +306,7 @@ describe('the 立成 of seventy-two', () => {
   it('diverges from the printed tables in those cells and no others', () => {
     const diverging = (['yang', 'yin'] as const).flatMap((dun) =>
       rows(dun === 'yang' ? YANG_JU : YIN_JU).flatMap((row) => {
-        const board = taiyiJu(row.ju, dun);
+        const board = taiyiJu(row.ju, dun, options);
         const produced: Record<string, string | number> = {
           palace: board.taiyi.palace.hanzi,
           wenchang: board.wenchang.hanzi,
@@ -327,7 +327,7 @@ describe('the 立成 of seventy-two', () => {
   });
 
   it('walks three years to a palace and twenty-four to the circuit', () => {
-    const walked = Array.from({ length: 24 }, (_, index) => taiyiJu(index + 1, 'yang'));
+    const walked = Array.from({ length: 24 }, (_, index) => taiyiJu(index + 1, 'yang', options));
     expect(walked.map((board) => board.taiyi.palace.number)).toEqual([
       1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9,
     ]);
@@ -374,7 +374,7 @@ describe('the worked boards', () => {
 
   for (const board of worked) {
     it(`agrees with the ${board.dun} board at 局 ${board.ju}`, () => {
-      const cast = taiyiJu(board.ju, board.dun);
+      const cast = taiyiJu(board.ju, board.dun, options);
       for (const [side, expected] of [
         ['host', 'host' in board ? board.host : undefined],
         ['guest', 'guest' in board ? board.guest : undefined],
@@ -389,7 +389,7 @@ describe('the worked boards', () => {
   it('reads the guest count of 卷九 第八局 off the board', () => {
     // 「陽遁第一紀第八局…太乙在三宫…陽徳為天目，未為計神，始擊將在大武，
     // 客筭二十二」.
-    const cast = taiyiJu(8, 'yang');
+    const cast = taiyiJu(8, 'yang', options);
     expect(cast.taiyi.palace.number).toBe(3);
     expect(cast.wenchang.hanzi).toBe('陽德');
     expect(cast.jishen.hanzi).toBe('未');
@@ -854,7 +854,7 @@ describe('the checks that come from outside the text', () => {
     let centred = 0;
     for (const dun of ['yang', 'yin'] as const) {
       for (let ju = 1; ju <= 72; ju += 1) {
-        const board = taiyiJu(ju, dun);
+        const board = taiyiJu(ju, dun, options);
         for (const side of [board.host, board.guest]) {
           expect(side.assistant.number, `${dun} ${ju}`).toBe((side.general.number * 3) % 10);
           if (side.general.number !== 5) continue;
@@ -1134,7 +1134,7 @@ describe('the count against the seat of its eye', () => {
     const seen = new Set<string>();
     for (const dun of ['yang', 'yin'] as const) {
       for (let ju = 1; ju <= 72; ju += 1) {
-        const board = taiyiJu(ju, dun);
+        const board = taiyiJu(ju, dun, options);
         for (const side of [board.host, board.guest]) {
           // 「下目立正宫為陽，立間神為隂」.
           const onPalace = side.from.palace !== undefined;
@@ -1151,7 +1151,7 @@ describe('the count against the seat of its eye', () => {
   it('reads the first 局 of the 立成 as the table seats it', () => {
     // 陽局 1: 文昌 on 武德, between palaces, 主算 七 — 陰 with an odd count.
     // 始擊 on 大武, which is 坤 and a palace, 客算 十三 — 陽 with an odd count.
-    const board = taiyiJu(1, 'yang');
+    const board = taiyiJu(1, 'yang', options);
     expect(board.host.from.hanzi).toBe('武德');
     expect(board.host.count).toBe(7);
     expect(board.host.accord.hanzi).toBe('和');
@@ -1189,7 +1189,7 @@ describe('the named conditions', () => {
   it('finds 掩 where the guest eye stands on 太乙', () => {
     // 卷三: 「始擊將臨太乙宫謂之掩」.
     const found = [...Array(72).keys()]
-      .map((index) => taiyiJu(index + 1, 'yang'))
+      .map((index) => taiyiJu(index + 1, 'yang', options))
       .filter((board) => board.patterns.some((pattern) => pattern.id === 'yan'));
     for (const board of found) {
       expect(board.shiji.palace).toBe(board.taiyi.palace.number);
@@ -1200,7 +1200,7 @@ describe('the named conditions', () => {
   it('names 撃 and 迫 by the four distances 卷三 separates', () => {
     const kinds = new Set(
       [...Array(72).keys()]
-        .flatMap((index) => taiyiJu(index + 1, 'yang').patterns)
+        .flatMap((index) => taiyiJu(index + 1, 'yang', options).patterns)
         .filter((pattern) => pattern.id === 'ji' || pattern.id === 'po')
         .map((pattern) => pattern.kind),
     );
@@ -1215,7 +1215,7 @@ describe('the named conditions', () => {
     const subjects = new Set(
       (['yang', 'yin'] as const).flatMap((dun) =>
         [...Array(72).keys()]
-          .flatMap((index) => taiyiJu(index + 1, dun).patterns)
+          .flatMap((index) => taiyiJu(index + 1, dun, options).patterns)
           .filter((pattern) => pattern.id === 'ge')
           .map((pattern) => pattern.subject),
       ),
@@ -1228,7 +1228,7 @@ describe('the named conditions', () => {
 
   it('weighs every condition 卷三 states, because 卷三 does', () => {
     const patterns = [...Array(72).keys()]
-      .flatMap((index) => taiyiJu(index + 1, 'yang').patterns)
+      .flatMap((index) => taiyiJu(index + 1, 'yang', options).patterns)
       .filter((pattern) => pattern.id !== 'du');
     expect(patterns.length).toBeGreaterThan(0);
     for (const pattern of patterns) {
@@ -1248,7 +1248,7 @@ describe('the named conditions', () => {
     let marked = 0;
     for (const dun of ['yang', 'yin'] as const) {
       for (let ju = 1; ju <= 72; ju++) {
-        const board = taiyiJu(ju, dun);
+        const board = taiyiJu(ju, dun, options);
         for (const [side, subject, partner] of [
           [board.host, 'hostGeneral', 'hostAssistant'],
           [board.guest, 'guestGeneral', 'guestAssistant'],
@@ -1436,7 +1436,7 @@ describe('the 定算 of the 《統宗》', () => {
       const boards = read(table);
       expect(boards.map((board) => board.ju)).toEqual(Array.from({ length: 72 }, (_, i) => i + 1));
       for (const board of boards) {
-        const { ding } = taiyiJu(board.ju, dun);
+        const { ding } = taiyiJu(board.ju, dun, options);
         if (seat(ding.eye) !== board.eye) parting.push(`${dun} ${board.ju} eye`);
         if (ding.count !== board.count) parting.push(`${dun} ${board.ju} count`);
       }
@@ -1521,7 +1521,7 @@ describe('the 定算 of the 《統宗》', () => {
       expect(boards).toHaveLength(72);
       for (const [number, general, assistant] of boards) {
         const ju = Number(number);
-        const { ding } = taiyiJu(ju, dun);
+        const { ding } = taiyiJu(ju, dun, options);
         expect(ding.assistant.number).toBe((ding.general.number * 3) % 10);
         if (PALACE_SEAT[ding.general.number] !== general) parting.push(`${dun} ${ju} general`);
         if (PALACE_SEAT[ding.assistant.number] !== assistant) parting.push(`${dun} ${ju} assistant`);
@@ -1559,7 +1559,7 @@ describe('日計, the board of a day', () => {
     ['yin', 27, [9, '午', '大武', 29, 9, 7, '高叢', 4, 4, 2]],
     ['yin', 72, [1, '酉', '和德', 31, 1, 3, '大威', 15, 5, 5]],
   ] as const)('agrees with the page drawn for %s %i', (dun, ju, page) => {
-    const one = taiyiJu(ju, dun);
+    const one = taiyiJu(ju, dun, options);
     expect([
       one.taiyi.palace.number,
       one.jishen.hanzi,
@@ -1628,6 +1628,9 @@ describe('日計, the board of a day', () => {
       expect(board).not.toHaveProperty(absent);
     expect(() => taiyiBoard({ year: 2026 }, ofDay)).toThrow(
       expect.objectContaining({ code: 'REGISTER_WANTS_DATE' }),
+    );
+    expect(() => taiyiDayBoard({ date: '2026-12-24' }, options, context)).toThrow(
+      expect.objectContaining({ code: 'REGISTER_WANTS_YEAR' }),
     );
     expect(() => lay('2026-13-01')).toThrow(expect.objectContaining({ code: 'INVALID_DATE' }));
   });

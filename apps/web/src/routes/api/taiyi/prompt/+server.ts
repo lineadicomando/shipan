@@ -3,6 +3,7 @@ import { createTranslator } from '@shipan/i18n';
 import {
   localeVary,
   pageAddress,
+  refuseDate,
   readLocale,
   readTaiyiOptions,
   readTaiyiYear,
@@ -63,6 +64,7 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
     // would be the two surfaces disagreeing inside one conversation.
     const options = readTaiyiOptions(url.searchParams);
     requirePromptRegister(options);
+    refuseDate(url.searchParams, options);
     const { year, named } = readTaiyiYear(url.searchParams);
 
     const t = createTranslator(locale);

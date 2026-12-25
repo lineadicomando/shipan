@@ -8,6 +8,7 @@
   import LensReading from '$lib/components/LensReading.svelte';
   import LensSide from '$lib/components/LensSide.svelte';
   import { sayFailure } from '$lib/moment';
+  import { DIVERGENCES, shown, wire } from '$lib/parameters';
   import { step, type Unit } from '$lib/step';
   import InlineBoard from '$lib/components/InlineBoard.svelte';
   import LayerLegend from '$lib/components/LayerLegend.svelte';
@@ -67,6 +68,18 @@
 
   let busy = $state(false);
 
+  /** The schools the address names, which every address built here goes on naming. */
+  const schools = $derived(
+    [...page.url.searchParams].filter(([name]) => name.startsWith('taiyi.') && name !== 'taiyi.ji'),
+  );
+
+  /** Those of them the other register reads as well, for the step across. */
+  const readUnder = (ji: string) =>
+    schools.filter(([name]) => {
+      const row = DIVERGENCES.find((one) => wire(one) === name);
+      return row === undefined || shown(row, { 'taiyi.ji': ji });
+    });
+
   /**
    * The year the drawing and the transcript are asked for.
    *
@@ -77,7 +90,13 @@
    * and could get a different answer across the boundary.
    */
   const address = $derived(
-    `${ofDay ? `taiyi.ji=riji&date=${ofDay.date}` : `year=${ofYear?.year}`}&lang=${t.locale}`,
+    new URLSearchParams([
+      ...(ofDay
+        ? [['taiyi.ji', 'riji'], ['date', ofDay.date]]
+        : [['year', String(ofYear?.year)]]),
+      ...schools,
+      ['lang', t.locale],
+    ]).toString(),
   );
   const plate = $derived(`/api/taiyi/plate?${address}&scheme=${appearance.current}&bare=true&numerals=false`);
 
@@ -126,7 +145,10 @@
       // The lens goes with it: it is in the fragment, and a step of the year
       // is a new board looked at the same way.
       const fragment = held.fragment;
-      const query = new URLSearchParams(to).toString();
+      const query = new URLSearchParams([
+        ...Object.entries(to),
+        ...readUnder(to['taiyi.ji'] ?? 'nianji'),
+      ]).toString();
       await goto(`${page.url.pathname}${query ? `?${query}` : ''}${fragment ? `#${fragment}` : ''}`, {
         replaceState: true,
         noScroll: true,

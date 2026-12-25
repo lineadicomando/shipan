@@ -448,6 +448,21 @@ describe('compute_qimen_chart', () => {
     expect(italian).toContain('休門');
   });
 
+  it('names the zone alone where the zone alone was given', async () => {
+    const text = await call('compute_qimen_chart', {
+      date: '2024-06-15',
+      time: '14:00',
+      timezone: 'Asia/Shanghai',
+    });
+    expect(text).toMatch(/^place: Asia\/Shanghai$/m);
+    expect(text).toContain('The hour is read');
+  });
+
+  it('refuses a date, and the table of a day, beside the 太乙 board of a year', async () => {
+    expect(await failing('compute_taiyi', { year: 2024, date: '2024-02-02' })).toMatch(/laid on a year/);
+    expect(await failing('compute_taiyi', { year: 2024, day_table: 'yang' })).toMatch(/day_table/);
+  });
+
   it('refuses half a set of coordinates rather than filling it in', async () => {
     const text = await failing('compute_qimen_chart', { latitude: 39.9, date: '2024-06-15' });
 

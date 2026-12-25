@@ -40,8 +40,16 @@ export const en = {
     '"{value}" for {option} is not implemented. Only {implemented} is, and no other value is substituted for it: a chart cast under the wrong option looks right and is not.',
   'core.error.OPTION_NOT_READ':
     'A {system} board is laid without the option {option}, which belongs to the other family of 奇門 qímén board. It is refused rather than set aside, because a board that had dropped it would look as though it had honoured it.',
+  'core.error.FAMILY_WANTED':
+    'What was asked is read on a {wanted} board, and system names a {system} one. Each family of 奇門 qímén is a board of its own: set system to {wanted}, or leave out what only that board carries.',
+  'core.error.OPTION_NOT_READ_BY_REGISTER':
+    'A {register} board does not read the option {option}, which belongs to the other register of 太乙 tàiyǐ. It is refused rather than set aside, because a board that had dropped it would look as though it had honoured it.',
   'core.error.REGISTER_WANTS_DATE':
     'A {register} board is laid on a day. Give it a date in place of the year.',
+  'core.error.REGISTER_WANTS_YEAR':
+    'A {register} board is laid on a year. Give it a year in place of the date.',
+  'core.error.SUN_LODGE_NEEDED':
+    'With yuejiang on true, the general of the month is seated by the lodge the Sun stands in: give the board that lodge.',
   'core.error.YEAR_NEEDED': 'The board of a year is laid on a year: name one.',
   'core.error.EPHEMERIS_FAILURE': 'Ephemeris calculation failed at Julian Day {julianDay}: {reason}',
   'core.error.EMPTY_INTERVAL': 'The interval from {from} to {to} contains no time: it must end after it begins.',
@@ -64,6 +72,8 @@ export const en = {
     'Ephemeris files not found in {path}: using the Moshier ephemeris, which needs no files and is accurate to about a tenth of an arc second. Run `npm run ephe:download -w @shipan/core` for the full files.',
 
   'web.error.UNKNOWN_LOCATION': 'No place has the identifier {id}.',
+  'web.error.INCOMPLETE_COORDINATES':
+    'A place takes both of its coordinates: give the latitude and the longitude together.',
   // Refused rather than clamped: `Number('abc')` is NaN, and NaN slides
   // through a min/max clamp to be served as garbage that looks like an answer.
   'web.error.INVALID_NUMBER': '"{value}" is not a valid number for {parameter}.',
@@ -1712,6 +1722,9 @@ export const en = {
   // The year the pillars are cut at, and the year *this* board is cut at, which
   // are two questions with one word. Both labels name whose year it is, since
   // on `/ziwei` the two controls stand one above the other.
+  'form.pillars.trueSolarTime': 'The hour is read',
+  'form.pillars.trueSolarTime.true': 'off the Sun: the clock is corrected to true solar time',
+  'form.pillars.trueSolarTime.false': 'off the clock, uncorrected',
   'form.pillars.yearBoundary': 'The year of the pillars begins',
   'form.pillars.yearBoundary.lichun': 'at 立春 lìchūn, where the solar year turns',
   'form.pillars.yearBoundary.chunjie':

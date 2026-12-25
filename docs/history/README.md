@@ -182,6 +182,7 @@ phase.
 | 147 | [what the review left in words](147-what-the-review-left-in-words.md) | done — 0.75.1: the MCP references and the notes brought to what the engine does, two rows for `shehaiFrom`, and no printed heading or row parted from its own |
 | 148 | [the consultation on paper](148-the-consultation-on-paper.md) | done — 0.75.2: the calendar of 七政四餘 and 八字 and 太乙's schools set right in the consultation, and its sheets kept whole |
 | 149 | [the rungs read row by row](149-the-rungs-read-row-by-row.md) | done — 0.76.0: every row of the register against the check it names, two rungs up and two down; then the parameters, ten of which laid a value nobody declared, and an uncorrected hour that now says so |
+| 150 | [the engine refuses in its own words](150-the-engine-refuses-in-its-own-words.md) | done — 0.77.0: two refusals given a code and two defaults nobody had passed taken away; then the surfaces, where the reckoning of the hour is said on every board and an option of 太乙 is refused rather than dropped |
 
 ## The rest of the record
 

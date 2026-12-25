@@ -46,6 +46,14 @@ describe('the relations a lens may show on a 奇門 board', () => {
     expect(phases.tu.tu).toBe('bihe');
   });
 
+  it('refuses a chart that names no reading of the spirits, rather than choose one', () => {
+    const chart = cast('2024-06-15', '14:00');
+    const { spiritPhase: _, ...options } = chart.options;
+    expect(() => qimenLens({ ...chart, options } as typeof chart)).toThrowError(
+      expect.objectContaining({ code: 'OPTION_NOT_IMPLEMENTED' }),
+    );
+  });
+
   it('describes the board as the drawing marks it: nine seats, six layers, five with a phase', () => {
     const lens = qimenLens(cast('2024-06-15', '14:00'));
     expect(lens.board).toBe('qimen');

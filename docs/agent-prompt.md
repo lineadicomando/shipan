@@ -176,9 +176,9 @@ neither disputed.
 ## What the answers do not contain
 
 - **A drawing carries no warnings.** `draw_qimen_chart` and
-  `/api/qimen/plate` return a picture with the glyphs and the note that it is
-  not a reading. It does not carry the note about an ambiguous local hour, or
-  about the method. Call the drawing **after** the calculation and show both,
+  `/api/qimen/plate` return a picture with the glyphs, the schools that laid
+  the board and the note that it is not a reading. It does not carry the note
+  about an ambiguous local hour. Call the drawing **after** the calculation and show both,
   or show the data alone.
 - **Three methods are implemented, and they are three schools.** Charts are
   cast by 拆補, which reads the yuan off the day's 符頭, unless `method`

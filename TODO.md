@@ -36,13 +36,14 @@ the direction from § "What to do next". Read a section of a file, not the file.
 ## Where it stands, 2026-12-25
 
 **0.76.0** (phase 149) is what https://shipan.it reads, tagged `v0.76.0`.
+**0.77.0** (phase 150) is in the tree, neither tagged nor deployed.
 
 ## What to do next, in the user's order
 
 **The next direction is not chosen.** Ask. What is left of the lens's leads
 (`docs/open-errands.md` § "The lens elsewhere") waits on a text. The review by
 levels was made on 2026-12-25. A second pass the same day read the rung of every
-row and closed levels 1 and 2; level 3, the engine, is where it goes on.
+row and closed levels 1 to 4; level 5, copy and prompts, is where it goes on.
 
 ## 1. Parameters that are declared and refused
 

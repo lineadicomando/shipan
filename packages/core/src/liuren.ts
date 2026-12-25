@@ -4,6 +4,7 @@ import { horseBranch } from './dunjia/horse.js';
 import { rightAscensions, type EphemerisContext } from './ephemeris.js';
 import { PUNISHES } from './branch-relations.js';
 import { BRANCHES, STEMS, decade, type Branch, type Ganzhi, type Stem } from './ganzhi.js';
+import { ChartError } from './errors.js';
 import { LIUREN_PARAMETERS, requireImplemented } from './parameters.js';
 import type { Moment } from './pillars.js';
 import { DETERMINATIVE_STARS } from './qizheng.js';
@@ -247,7 +248,7 @@ export function yuejiangOf(
 ): Yuejiang {
   requireImplemented(LIUREN_PARAMETERS, options, 'yuejiang');
   if (options.yuejiang === 'true') {
-    if (!seated) throw new Error('yuejiang: true is laid from the lodge of the Sun, which was not given');
+    if (!seated) throw new ChartError('SUN_LODGE_NEEDED');
     const { id, hanzi, pinyin } = Object.values(YUEJIANG).find(
       (general) => general.branch === seated.branch.index,
     ) as (typeof YUEJIANG)[string];

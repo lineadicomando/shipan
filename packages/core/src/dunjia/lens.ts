@@ -1,5 +1,6 @@
 import { STEMS, type StemId } from '../ganzhi.js';
 import { lensNames, phaseTable, type Lens, type LensLink, type LensName, type LensThing } from '../lens.js';
+import { CHART_PARAMETERS, requireImplemented } from '../parameters.js';
 import type { ChartOptions, Element } from '../types.js';
 import type { QimenChart } from './index.js';
 import type { DayChart, DayStarId } from './rijia.js';
@@ -190,7 +191,10 @@ function wuheLinks(things: readonly LensThing<QimenLayer>[]): LensLink<QimenLaye
  */
 export function qimenLens(chart: QimenChart | YearChart | MonthChart): QimenLens {
   const things: LensThing<QimenLayer>[] = [];
-  const spiritPhase = chart.options.spiritPhase ?? 'branch';
+  // A saved chart from before the parameter names no reading of the phases, and
+  // is refused rather than related under one nobody chose for it.
+  requireImplemented(CHART_PARAMETERS, chart.options, 'spiritPhase');
+  const { spiritPhase } = chart.options;
   const phasedSpirits = spiritPhase === 'none' ? undefined : SPIRIT_PHASES[spiritPhase];
   for (const contents of chart.palaces) {
     const seat = String(contents.palace.number);

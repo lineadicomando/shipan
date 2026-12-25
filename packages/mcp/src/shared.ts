@@ -537,7 +537,7 @@ export function resolveInput(raw: RawInput, context: ToolContext): ResolvedInput
   return {
     moment: resolveMoment(input, place, options, ephemeris),
     place,
-    label: labelFor(raw, place, context),
+    label: meridianAssumed ? place.timezone : labelFor(raw, place, context),
   };
 }
 
@@ -654,6 +654,10 @@ function resolvePlace(
 
 /**
  * What the answer says it was cast at.
+ *
+ * A zone on its own is answered with the zone and never asked of this: the
+ * meridian it is read on is the engine's, and printing it as a pair would name
+ * a point nobody gave.
  *
  * A refined identifier carries both halves: the name says which town's clock
  * the hour was read on and the coordinates say where the board was actually

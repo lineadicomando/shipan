@@ -127,6 +127,15 @@ describe('GET /api/taiyi', () => {
       body: { code: 'OPTION_NOT_IMPLEMENTED' },
     });
     expect((await call(taiyi, 'taiyi.ji=yueji')).status).toBe(501);
+    for (const surface of [taiyi, taiyiPrompt])
+      expect(await call(surface, 'year=2026&date=2026-12-24')).toMatchObject({
+        status: 400,
+        body: { code: 'REGISTER_WANTS_YEAR' },
+      });
+    expect(await call(taiyi, 'year=2026&taiyi.dayTable=yang')).toMatchObject({
+      status: 400,
+      body: { code: 'OPTION_NOT_READ_BY_REGISTER', params: { option: 'taiyi.dayTable' } },
+    });
   });
 
   it('is the one board here that may be cached in public', async () => {
@@ -964,10 +973,10 @@ describe('GET /api/qimen', () => {
   it('keeps a birth for the hour board, and says the family when asked for both', async () => {
     const { status, body } = await call(qimen, `${MOMENT}&qimen.system=rijia&born=1990-06-01`);
 
-    expect(status).toBe(501);
+    expect(status).toBe(400);
     expect(body).toMatchObject({
-      code: 'OPTION_NOT_IMPLEMENTED',
-      params: { option: 'system', value: 'rijia' },
+      code: 'FAMILY_WANTED',
+      params: { system: 'rijia', wanted: 'shijia' },
     });
   });
 
@@ -2025,5 +2034,24 @@ describe('every value the form offers is the one the board is laid on', () => {
     const { status, body } = await call(bazi, `date=2024-06-15&timezone=Asia/Shanghai&${parameter}=bogus`);
     expect(status).toBe(400);
     expect(body).toMatchObject({ code: 'UNKNOWN_IDENTIFIER', params: { parameter, value: 'bogus' } });
+  });
+});
+
+describe('a place the address half names', () => {
+  const at = 'date=2024-06-15&time=14:00';
+  it.each([
+    ['longitude=9', 'INCOMPLETE_COORDINATES'],
+    ['latitude=45', 'INCOMPLETE_COORDINATES'],
+    ['longitude=9&locationId=1816670', 'INCOMPLETE_COORDINATES'],
+    ['locationId=999999999', 'UNKNOWN_LOCATION'],
+  ])('refuses %s as what it is', async (place, code) => {
+    expect(await call(qimen, `${at}&${place}`)).toMatchObject({ status: 400, body: { code } });
+  });
+
+  it('says a birth wants the board of the hour, and not that a year has no board', async () => {
+    expect(await call(qimen, `${at}&qimen.system=nianjia&born=1980-01-01`)).toMatchObject({
+      status: 400,
+      body: { code: 'FAMILY_WANTED', params: { system: 'nianjia', wanted: 'shijia' } },
+    });
   });
 });

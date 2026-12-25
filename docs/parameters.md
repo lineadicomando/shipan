@@ -327,7 +327,10 @@ the other family is refused, never dropped**: `refuseOtherFamily` reads what a
 surface was given, not the options with their defaults filled in, and throws
 `OPTION_NOT_READ` under the name it was asked by — `--method` on the command
 line, `qimen.method` in an address, `method` on the MCP tool. The layers under
-both are the same pillars. `dayGates` has three values because three works lay
+both are the same pillars. **太乙's registers keep the same bargain**
+(`refuseOtherRegister`): `dayTable` beside the board of a year, `yearBoundary` or
+`dayouEye` beside the board of a day, and a date beside a year's board are refused
+by name. `dayGates` has three values because three works lay
 the gates and part: the 金函玉鏡's 定局 flies them and names no half of the
 year, 《日家奇門》, which says it is drawn from that work, turns them and
 mirrors the count after 夏至, and 《寶鏡圖》 turns them with the sun every day

@@ -273,6 +273,7 @@ describe('what a laid board stands on', () => {
       'dayTable',
     ]);
     expect(inForce('taiyi', {}, {}).map(({ row }) => row.id)).toEqual([
+      'trueSolarTime',
       'yearBoundary',
       'dayBoundary',
       'geHost',
@@ -298,6 +299,7 @@ describe('what a laid board stands on', () => {
       {},
       { yearBoundary: 'chunjie' },
       { dayBoundary: 'midnight' },
+      { trueSolarTime: false },
     ];
 
     for (const board of boards)
