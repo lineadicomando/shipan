@@ -273,6 +273,12 @@ drawing keeps its numerals (`band: false`).
   its year is cached publicly; so does 奇門's (`qimenKeyOf`), whose key numbers
   nothing. Such a key is set several pairs to a line, never a name parted from
   its reading.
+- **On 紫微斗數 and 七政四餘 the numerals and their key are for the sheet**
+  (`numerals=false` on screen, `keyOnPaper` in `instruments.ts`, `.on-paper` in
+  `app.css`). A press says every name of a palace whole, a pointer says one (a
+  lodge of 七政四餘 is said by its tip), and the table under the board says them
+  all, so on screen the list was a fourth telling. A sheet cannot be pressed: its
+  copy of the board is drawn with them in every scheme.
 - **`bare` leaves out what the page sets in type**: the band, the lines naming
   the schools, 太乙's conditions and the line on how its palaces are numbered,
   七政四餘's two lines on the remainders and the frame.

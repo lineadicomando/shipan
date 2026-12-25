@@ -237,10 +237,18 @@ export function readPlateOptions(params: URLSearchParams): {
    * so that nothing is said twice a hand's width apart.
    */
   bare: boolean;
+  /**
+   * Whether the names carry the numerals that key them to their list. A page
+   * that says a name where it is pressed asks for the board without them, and
+   * for the copy it prints with them. Read by 紫微斗數 and
+   * 七政四餘.
+   */
+  numerals: boolean;
 } {
   const asked = params.get('scheme');
   return {
     bare: params.get('bare') === 'true',
+    numerals: params.get('numerals') !== 'false',
     size: Math.min(2048, Math.max(240, readInteger(params, 'size') ?? 900)),
     scheme: asked === 'light' || asked === 'dark' ? asked : 'auto',
   };

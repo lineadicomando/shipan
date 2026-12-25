@@ -283,7 +283,8 @@ function listing(
   const step = cell * 0.135;
   const glyph = size * 0.026;
   const small = size * 0.0185;
-  const indent = ringRoom(box.key);
+  // No numerals on the board, no room kept for them.
+  const indent = key.size > 0 ? ringRoom(box.key) : 0;
 
   // Where a row's four slots start, as fractions of the column.
   //

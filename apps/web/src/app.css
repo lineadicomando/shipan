@@ -240,6 +240,10 @@
 .bench > .side { display: grid; gap: 1.25rem; align-content: start; min-inline-size: 0; }
 .bench > .under { min-inline-size: 0; }
 .bench > .under:empty { display: none; }
+/* A key the printed board needs and the board on screen does not. */
+@media not print {
+  .bench > .under.on-paper { display: none; }
+}
 @media (min-width: 64rem) and (orientation: landscape) {
   .bench {
     grid-template-columns: minmax(0, 1fr) var(--side);

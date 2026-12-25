@@ -171,6 +171,7 @@ phase.
 | 136 | [every board a square](136-every-board-a-square.md) | done — 0.71.0: the five drawn boards come out one width, with larger words, and the page grows for them |
 | 137 | [a palace read beside the board](137-a-palace-read-beside-the-board.md) | done — 0.71.1: a press on a 紫微斗數 palace says what it holds in the column of the lens, where it scrolled the page to a table |
 | 138 | [a palace of 七政四餘 read beside the board](138-a-palace-of-qizheng-read-beside-the-board.md) | done — 0.72.0: the way «one palace» on 七政四餘, with each body's lodge, degrees and motion, and 歸垣 to the governor at home in it; a palace of five bodies or more drawn in two columns |
+| 139 | [numerals for the sheet](139-numerals-for-the-sheet.md) | done — 0.72.1: the 紫微斗數 and 七政四餘 boards on screen carry no numerals and no numbered list; the printed ones keep both, and 紫微斗數 prints from its first page |
 
 ## The rest of the record
 

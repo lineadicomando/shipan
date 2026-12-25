@@ -39,7 +39,7 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
     const options = readZiweiOptions(url.searchParams);
 
     const board = computeZiwei(moment, options);
-    const { size, scheme, bare } = readPlateOptions(url.searchParams);
+    const { size, scheme, bare, numerals } = readPlateOptions(url.searchParams);
 
     const svg = renderZiweiSvg(board, {
       schools: bare ? [] : divergenceLines('ziwei', options, moment.options, t),
@@ -54,7 +54,8 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
       heading: bare
         ? undefined
         : `${moment.input.date} ${moment.input.time} · ${moment.input.timezone}`,
-      readings: t('cli.heading.readings'),
+      // No numerals, no key: a numeral with nothing to point at is noise.
+      readings: numerals ? t('cli.heading.readings') : undefined,
       // Bare, the numerals stay in the board and the key to them is set by
       // the page beside it, read off the same numbering — see `lib/key.ts`.
       band: !bare,

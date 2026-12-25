@@ -724,7 +724,7 @@
   // `readPlateOptions` and `docs/architecture.md` § "The bench".
   const bare = '&bare=true';
   const plate = $derived(
-    `/api/${shown.api}/plate?${address}&scheme=${appearance.current}${bare}`,
+    `/api/${shown.api}/plate?${address}&scheme=${appearance.current}${bare}${shown.keyOnPaper ? '&numerals=false' : ''}`,
   );
 
   /**
@@ -737,9 +737,10 @@
    * only in print.
    *
    * Not asked for at all when the reader is already reading in light, since
-   * then the board on screen is the board for paper.
+   * then the board on screen is the board for paper — unless the sheet carries
+   * numerals the screen does not (`keyOnPaper`).
    */
-  const onPaper = $derived(appearance.current !== 'light' && shown.plate !== undefined);
+  const onPaper = $derived((appearance.current !== 'light' || shown.keyOnPaper === true) && shown.plate !== undefined);
   const paper = $derived(`/api/${shown.api}/plate?${address}&scheme=light${bare}`);
 
   /**
@@ -1303,7 +1304,7 @@
           </div>
           <!-- The key to the names, under the board and outside the column: what
                grows in the column as the lens is used must move nothing under it. -->
-          <div class="under"><NameKey {t} groups={key} inView={held.inView} /></div>
+          <div class="under" class:on-paper={shown.keyOnPaper}><NameKey {t} groups={key} inView={held.inView} /></div>
         </div>
         <!-- What the lens draws, said in words, at the page's measure. -->
         <LensReading {t} {held} />

@@ -91,7 +91,7 @@
     ),
   );
 
-  const plate = $derived(`/api/ziwei/plate?${address}&scheme=${appearance.current}&bare=true`);
+  const plate = $derived(`/api/ziwei/plate?${address}&scheme=${appearance.current}&bare=true&numerals=false`);
 
   /**
    * The same board, drawn for paper.
@@ -99,10 +99,12 @@
    * An `<img>` carries its colours in its address, so no stylesheet here can
    * turn a dark board light on its way to a printer. A second copy in the
    * light scheme, hidden on screen, warmed as soon as the board is cast —
-   * `beforeprint` is synchronous and cannot wait for a picture. The same pair
-   * every other drawn board keeps.
+   * `beforeprint` is synchronous and cannot wait for a picture.
+   *
+   * Two copies in every scheme, where the other boards need one in the light:
+   * a sheet cannot be pressed, so the printed board alone has the numerals and
+   * the list they point to. On screen a press says all of it.
    */
-  const onPaper = $derived(appearance.current !== 'light');
   const paper = $derived(`/api/ziwei/plate?${address}&scheme=light&bare=true`);
 
   /**
@@ -175,7 +177,7 @@
       .filter((one: { box?: unknown }) => one.box),
   );
   $effect(() => {
-    if (!result || !onPaper) return;
+    if (!result) return;
     const warm = new Image();
     warm.src = paper;
     void warm.decode().catch(() => {});
@@ -279,7 +281,7 @@
     <!-- The bench: the board, and beside it the key to its names. See
          `docs/architecture.md` § "The bench". -->
     <div class="bench">
-      <div class="board" class:swapped={onPaper}>
+      <div class="board">
         <!-- A press opens the seat in the column, so a tap pins no tip here:
              what it would say is said there. -->
         <div class="screen" bind:this={screen}>
@@ -336,7 +338,7 @@
             ></button>
           {/each}
         </div>
-        {#if onPaper}<img src={paper} alt="" width="900" height="900" class="paper" />{/if}
+        <img src={paper} alt="" width="900" height="900" class="paper" />
         {#if result.moment}
           <p class="laid">
             {result.moment.input.date} {result.moment.input.time} · {result.moment.input.timezone}
@@ -348,9 +350,8 @@
         <!-- The circle, the mode and the lens. -->
         <LensSide {t} {held} />
       </div>
-      <!-- The key to the names, under the board and outside the column: what
-           grows in the column as the lens is used must move nothing under it. -->
-      <div class="under"><NameKey {t} groups={result.key ?? []} inView={held.inView} /></div>
+      <!-- The key to the numerals of the printed board, on the sheet alone. -->
+      <div class="under on-paper"><NameKey {t} groups={result.key ?? []} /></div>
     </div>
 
     <!-- What the lens draws, said in words, at the page's measure. -->
@@ -476,14 +477,16 @@
   .board .paper { display: none; }
 
   @media print {
+    /* A grid is carried whole to the next page where it does not fit, and left
+       the first sheet blank under the heading. */
+    .result { display: block; }
+    .result > :global(* + *) { margin-block-start: 1.5rem; }
     /* Nothing to point with on paper. */
     .seat { display: none; }
-    /* Only where there is a copy to swap in: in the light scheme there is
-       none, and hiding the board would print a sheet with a hole in it. */
-    .swapped .screen { display: none; }
+    .screen { display: none; }
     .board .paper { display: block; }
     /* The frame is measured against a window, which a sheet has not. */
     .board { inline-size: auto; }
-    .board img, .screen { inline-size: min(100%, 17cm); margin-inline: auto; }
+    .board img { inline-size: min(100%, 17cm); margin-inline: auto; }
   }
 </style>

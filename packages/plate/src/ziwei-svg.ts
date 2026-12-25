@@ -488,7 +488,8 @@ function inside(
     // closer together than a ring of the band's size is wide, and rings that
     // touch are worse than rings that are small.
     const keySize = Math.min(at.key, starSize);
-    const indent = keyed ? ringRoom(keySize) : 0;
+    // No numerals on the board, no room kept for them.
+    const indent = keyed && key.size > 0 ? ringRoom(keySize) : 0;
 
     // One line, and its word under it if it has one; where the next starts.
     const draw = (line: (typeof lines)[number], left: number, y: number, head = false): number => {

@@ -239,6 +239,11 @@ export function qizhengWords(board: QizhengBoard | undefined, t: Translator): Le
       const body = [...board.governors, ...board.remainders].find((one) => one.body.id === id)?.body;
       return body && { thing: body, prefix: 'qizheng' };
     }
+    // A row names a body, and the lodge that body is in.
+    if (layer === 'lodge') {
+      const row = [...board.governors, ...board.remainders].find((one) => one.body.id === seat);
+      return row?.resolution === 'degree' ? { thing: row.lodge, prefix: 'lodge' } : undefined;
+    }
     const house = board.houses.find((one) => one.palace.id === seat);
     if (!house) return undefined;
     if (layer === 'palace') return { thing: house.ci, prefix: 'ci' };
@@ -290,12 +295,13 @@ export function qizhengWords(board: QizhengBoard | undefined, t: Translator): Le
     seatName,
     seatPlace: (seat) => t('lens.where.palace', { palace: seatName(seat) }),
     contents,
-    // The drawing writes the word for what a palace is asked about, and in the
-    // rows the word for the body: there the layer is what is still to be said.
+    // A body on the ring, whole. Any other name with its layer, since the drawing
+    // writes a lodge and a 次 without their word, and the other two without
+    // their reading.
     tipAt: (seat, layer, id) => {
-      const opened = contents(seat);
-      if (opened && layer === 'palace') return nameAt(seat, layer);
-      return sayWhole(opened?.names.find((one) => one.layer === layer && one.id === id));
+      const body = sayWhole(contents(seat)?.names.find((one) => one.layer === layer && one.id === id));
+      const name = body ?? nameAt(seat, layer, id);
+      return body || !name ? name : `${name} · ${t(`label.register.qizheng.${layer}` as MessageKey)}`;
     },
   };
 }

@@ -1382,6 +1382,21 @@ describe('a board drawn bare', () => {
   });
 });
 
+describe('a board without its numerals', () => {
+  it.each([
+    ['ziwei', ziweiPlate],
+    ['qizheng', qizhengPlate],
+  ])('leaves out the rings alone, and keeps every name and mark: %s', async (_, endpoint) => {
+    const query = `${MOMENT}&gender=male&lang=it&bare=true`;
+    const sheet = (await call(endpoint, query)).text;
+    const screen = (await call(endpoint, `${query}&numerals=false`)).text;
+    const marks = (svg: string) => svg.match(/data-(?:seat|layer|id)="[^"]+"/g);
+    expect(sheet).toContain('class="ring"');
+    expect(screen).not.toContain('<circle');
+    expect(marks(screen)).toEqual(marks(sheet));
+  });
+});
+
 describe('GET /api/qimen/plate', () => {
   it('returns an SVG', async () => {
     const { status, headers, text } = await call(plate, `${MOMENT}&size=400`);

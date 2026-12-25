@@ -80,7 +80,11 @@
   .plain .entry { display: inline; }
   .plain .glyph { white-space: nowrap; }
   @media print {
-    .key { break-inside: auto; }
+    /* Blocks, since a grid is broken across sheets by its tracks and cuts an
+       entry in two. */
+    .key { break-inside: auto; display: block; }
+    .heading { break-after: avoid; }
+    .heading, ul { margin-block-end: 0.6rem; }
     .receded { opacity: 1; }
     ul { columns: 3; display: block; }
     li { break-inside: avoid; }

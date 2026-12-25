@@ -385,6 +385,17 @@ describe('renderZiweiSvg', () => {
   });
 });
 
+describe('the 紫微斗數 drawing without numerals', () => {
+  it('sets the names where the line over them starts, no room kept for a ring', () => {
+    const left = (svg: string, layer: string) =>
+      Number(svg.match(new RegExp(`data-layer="${layer}"[^>]*>\\s*(?:<circle[^>]*>\\s*<text[^>]*>\\d+</text>\\s*)?<text x="([\\d.]+)"`))?.[1]);
+    const plain = renderZiweiSvg(board());
+    const numbered = renderZiweiSvg(board(), { readings: 'Said aloud', band: false });
+    expect(plain).not.toContain('<circle');
+    expect(left(plain, 'star')).toBeLessThan(left(numbered, 'star'));
+  });
+});
+
 describe('the 紫微斗數 drawing without its band', () => {
   it('keeps its numerals, and the key the page sets beside it is the band it left out', () => {
     const labels = { star: { 天府: 'the celestial treasury', 陀羅: 'the spinning top' }, house: { ming: 'the life' } };

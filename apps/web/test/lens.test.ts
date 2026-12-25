@@ -860,6 +860,16 @@ describe('what a 七政四餘 palace holds, said beside the board', () => {
     expect(ziqi?.notes).toHaveLength(1);
   });
 
+  it('says over a row the lodge the drawing writes without its word, and nothing for 紫氣', () => {
+    for (const one of placed) {
+      const tip = words.tipAt?.(one.body.id, 'lodge', one.resolution === 'degree' ? one.lodge.id : undefined);
+      if (one.resolution === 'degree') {
+        expect(tip).toContain(`${one.lodge.hanzi} ${one.lodge.pinyin}`);
+        expect(tip).not.toContain('label.lodge');
+      } else expect(tip).toBeUndefined();
+    }
+  });
+
   it('reads no row as a palace, and joins a palace to the governor at home in it, the Sun included', () => {
     for (const { body } of placed) expect(words.contents?.(body.id)).toBeUndefined();
     const lens = qizhengLens(board);

@@ -143,6 +143,11 @@ export interface Instrument {
     readonly height: number;
   };
   /**
+   * Whether the numerals on the board and the list they point to are the printed
+   * sheet's alone, a press saying on screen what the list says.
+   */
+  readonly keyOnPaper?: true;
+  /**
    * What the option says it is **for**, never what it is called.
    *
    * Somebody arriving with a question recognises the shape of their own, where
@@ -271,6 +276,7 @@ export const INSTRUMENTS: readonly Instrument[] = [
     takesGender: false,
     strengths: false,
     plate: { width: 900, height: 900 },
+    keyOnPaper: true,
     option: 'form.instrument.qizheng',
     name: { hanzi: '七政四餘', pinyin: 'Qī Zhèng Sì Yú' },
   },
@@ -285,9 +291,8 @@ export const INSTRUMENTS: readonly Instrument[] = [
     takesBirth: false,
     takesGender: true,
     strengths: false,
-    // Taller than it is wide even bare, and its key to forty names is set in
-    // the column beside it.
     plate: { width: 900, height: 900 },
+    keyOnPaper: true,
     option: 'form.instrument.ziwei',
     name: { hanzi: '紫微斗數', pinyin: 'Zǐ Wēi Dǒu Shù' },
   },

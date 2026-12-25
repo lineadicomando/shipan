@@ -164,7 +164,8 @@ without it the engine falls back to Moshier. Running the suites side by side:
   beside it** at `--side`, under it on a narrow screen, never over it. Nothing
   pressed there moves the board or anything under it, but for what a palace
   holds, which on a narrow screen opens directly under the board; what chooses
-  the board stays in the bar above. The key is set in type under a `bare` drawing.
+  the board stays in the bar above. The key is set in type under a `bare`
+  drawing, and on 紫微斗數 and 七政四餘 it and its numerals are the printed sheet's alone.
 - **What a lens relates is in `core`'s descriptor and in the register**, never
   worked out on a page (§ "What a new relation reaches").
 - **Paper is the fourth appearance**, not light: each component says whether it
