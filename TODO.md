@@ -34,8 +34,7 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.73.1** (phase 141) is what https://shipan.it reads, tagged `v0.73.1`.
-**0.73.2** (phase 142) is in the tree, neither tagged nor deployed.
+**0.73.2** (phase 142) is what https://shipan.it reads, tagged `v0.73.2`.
 
 ## What to do next, in the user's order
 
