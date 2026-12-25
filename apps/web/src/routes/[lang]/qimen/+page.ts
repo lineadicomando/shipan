@@ -1,6 +1,6 @@
 import { lookupPlace, momentQuery, readMoment, type Failure } from '$lib/moment';
 import { carried } from '$lib/parameters';
-import type { Bazi } from '@shipan/core';
+import type { Bazi, BaziLens } from '@shipan/core';
 import type { PageLoad } from './$types';
 
 /**
@@ -43,15 +43,16 @@ export const load: PageLoad = async ({ url, fetch, parent }) => {
   // the pillars it was cast from. Nothing of 八字's own travels: its one
   // option turns the decades, which this page does not show.
   let bazi: Bazi | undefined;
+  let baziLens: BaziLens | undefined;
   if (response.ok) {
     const { date, time } = body.qimen.moment.input;
     const pillars = await fetch(
       `/api/bazi?${momentQuery({ ...moment, date, time, chosen: carried(moment.chosen, 'bazi') }, { lang: locale })}`,
     );
-    if (pillars.ok) bazi = (await pillars.json()).bazi;
+    if (pillars.ok) ({ bazi, lens: baziLens } = await pillars.json());
   }
 
   return response.ok
-    ? { moment, chart: body.qimen, bazi, laidBy: body.laidBy, lens: body.lens, failure: undefined }
+    ? { moment, chart: body.qimen, bazi, baziLens, laidBy: body.laidBy, lens: body.lens, failure: undefined }
     : { moment, chart: undefined, lens: undefined, failure: body as Failure };
 };

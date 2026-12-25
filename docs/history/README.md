@@ -173,6 +173,7 @@ phase.
 | 138 | [a palace of 七政四餘 read beside the board](138-a-palace-of-qizheng-read-beside-the-board.md) | done — 0.72.0: the way «one palace» on 七政四餘, with each body's lodge, degrees and motion, and 歸垣 to the governor at home in it; a palace of five bodies or more drawn in two columns |
 | 139 | [numerals for the sheet](139-numerals-for-the-sheet.md) | done — 0.72.1: the 紫微斗數 and 七政四餘 boards on screen carry no numerals and no numbered list; the printed ones keep both, and 紫微斗數 prints from its first page |
 | 140 | [words in the palaces of 七政四餘](140-words-in-the-palaces.md) | done — 0.73.0: each 次 has its word under it and each body its own beside it, on screen and on paper; a palace of more than six bodies stays in glyphs |
+| 141 | [the pillars over 奇門 under the lens](141-the-pillars-over-qimen.md) | done — 0.73.1: the Four Pillars set over the 奇門 board answer the lens, which is on one of the two boards at a time |
 
 ## The rest of the record
 

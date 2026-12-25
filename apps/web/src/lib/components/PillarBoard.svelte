@@ -9,12 +9,12 @@
 <script lang="ts">
   import type { Bazi } from '@shipan/core';
   import type { Translator } from '@shipan/i18n';
-  import type { HeldLens } from '$lib/held-lens.svelte';
+  import type { BoardHold } from '$lib/held-lens.svelte';
   import { spotOfKey, type SpotKey } from '$lib/lens';
   import BoardOverlay from './BoardOverlay.svelte';
   import PillarPlate from './PillarPlate.svelte';
 
-  let { pillars, t, held }: { pillars: Bazi['pillars']; t: Translator; held: HeldLens } = $props();
+  let { pillars, t, held }: { pillars: Bazi['pillars']; t: Translator; held: BoardHold } = $props();
 
   let frame: HTMLDivElement | undefined = $state();
 

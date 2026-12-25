@@ -546,6 +546,7 @@ export const en = {
   // mode lays the lens one way at a time with one choice in each; the
   // extended mode offers every control at once. Each way says what pressing
   // does, and nothing about what a relation means.
+  'lens.on': 'Lens on',
   'lens.mode': 'Mode',
   'lens.mode.basic': 'Basic',
   'lens.mode.extended': 'Extended',

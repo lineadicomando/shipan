@@ -15,6 +15,11 @@
  * — and written into the address's fragment, which no request carries, so a
  * link can be sent with it and the server never learns of it.
  *
+ * A page may lay a second board, as 奇門 sets the Four Pillars over its own
+ * (`beside`). One lens serves both and is on one of them at a time: a press on
+ * the other board puts it away and starts there, and the board it is not on
+ * stays whole. The fragment names the second board and never the first.
+ *
  * Constructed while a component is being set up, since it holds effects.
  */
 import { replaceState } from '$app/navigation';
@@ -27,6 +32,7 @@ import { glyph } from './glyph';
 import { sayRelation, type LensWords, type SeatContents } from './lens-words';
 import {
   WHOLE,
+  boardOf,
   emptySeats,
   focusOn,
   inPair,
@@ -52,7 +58,25 @@ export interface HeldLensOptions {
   t: () => Translator;
   /** How the board's names and seats are said (`lib/lens-words.ts`). */
   words: () => LensWords;
+  /** A second board of the page the same lens can be laid on. */
+  beside?: {
+    /** What the fragment calls it. */
+    board: string;
+    lens: () => Lens | undefined;
+    words: () => LensWords;
+  };
 }
+
+/** What one board of a page needs of the lens: how it looks, and what answers a pointer there. */
+export interface BoardHold {
+  readonly view: LensView;
+  /** Empty where nothing recedes: see `HeldLens.inView`. */
+  readonly inView: ReadonlySet<string>;
+  tip: (spot: BoardSpot) => string | undefined;
+  pick: (spot: BoardSpot | undefined) => void;
+}
+
+const NOTHING: ReadonlySet<string> = new Set();
 
 /**
  * A press on the page's own ground puts the lens away — and only there. Not
@@ -68,8 +92,13 @@ export class HeldLens {
   state = $state<LensState>(WHOLE);
   /** The way the reader chose to lay the lens, where one was chosen. */
   way = $state<Way | undefined>();
+  /** Whether the lens is on the page's second board. */
+  onBeside = $state(false);
 
+  /** The board the lens is on, whichever that is. */
   readonly #options: HeldLensOptions;
+  /** The page's boards as they were handed over. */
+  readonly #given: HeldLensOptions;
   /** Whether a seat of this board can be read beside it (`LensWords.contents`). */
   readonly opens: boolean;
   /** What stands in the seat being read, while one is and nothing is laid over it. */
@@ -90,8 +119,16 @@ export class HeldLens {
    */
   readonly inView: ReadonlySet<string>;
 
-  constructor(options: HeldLensOptions) {
+  constructor(given: HeldLensOptions) {
+    const { beside } = given;
+    // Everything below reads the board the lens is on.
+    const options: HeldLensOptions = {
+      ...given,
+      lens: () => (beside && this.onBeside ? beside.lens() : given.lens()),
+      words: () => (beside && this.onBeside ? beside.words() : given.words()),
+    };
     this.#options = options;
+    this.#given = given;
     this.opens = $derived(options.lens() !== undefined && options.words().contents !== undefined);
     // An address may ask to open a seat on a board that reads none: it opens nothing.
     this.view = $derived(viewOf(options.lens(), this.opens ? this.state : { ...this.state, open: undefined }));
@@ -156,16 +193,17 @@ export class HeldLens {
     let arrived: { hash: string; fragment: string } | undefined;
     $effect(() => {
       const hash = page.url.hash.replace(/^#/, '');
-      if (hash !== untrack(() => writeLens(this.state))) {
+      if (hash !== untrack(() => this.fragment)) {
+        this.onBeside = beside !== undefined && boardOf(hash) === beside.board;
         const state = readLens(hash, untrack(() => this.#options.lens()));
         this.state = state;
         this.way = wayOf(state) ?? untrack(() => this.way);
-        arrived = { hash, fragment: writeLens(state) };
+        arrived = { hash, fragment: untrack(() => this.fragment) };
       }
       read = true;
     });
     $effect(() => {
-      const fragment = writeLens(this.state);
+      const fragment = this.fragment;
       // The address itself and not `page.url`, which `replaceState` leaves as
       // it was: against that, a lens put away would stay written.
       const hash = window.location.hash.replace(/^#/, '');
@@ -181,8 +219,45 @@ export class HeldLens {
 
   /** The state as the fragment carries it, for an address that keeps it across a step. */
   get fragment(): string {
-    return writeLens(this.state);
+    return writeLens(this.state, this.onBeside ? this.#given.beside?.board : undefined);
   }
+
+  /** Move the lens to the page's other board: what was laid is put away, and the mode is kept. */
+  turn = (onBeside: boolean): void => {
+    if (onBeside === this.onBeside) return;
+    this.onBeside = onBeside;
+    this.state = { ...WHOLE, extended: this.state.extended };
+    this.way = undefined;
+  };
+
+  /**
+   * One of two boards on the page. The one the lens is not on stays whole, and
+   * its names are still said to a pointer; a press on a seat of it brings the
+   * lens over, and a press on its margins is a press off the board.
+   */
+  on = (onBeside: boolean): BoardHold => {
+    const held = this;
+    const words = (): LensWords => (onBeside ? held.#given.beside?.words() : undefined) ?? held.#given.words();
+    const whole = viewOf(undefined, WHOLE);
+    return {
+      get view() {
+        return held.onBeside === onBeside ? held.view : whole;
+      },
+      get inView() {
+        return held.onBeside === onBeside ? held.inView : NOTHING;
+      },
+      tip: (spot) => {
+        if (held.onBeside === onBeside) return held.tip(spot);
+        const { lodgedAt, tipAt } = words();
+        const said = spot.seat && spot.layer && (lodgedAt?.(spot.seat, spot.layer, spot.id) || tipAt?.(spot.seat, spot.layer, spot.id));
+        return said || sayLayer(spot, held.#given.t());
+      },
+      pick: (spot) => {
+        if (spot?.unit) held.turn(onBeside);
+        held.pick(spot);
+      },
+    };
+  };
 
   nameAt = (seat: string, layer: string, id?: string): string | undefined =>
     this.#options.words().nameAt(seat, layer, id);

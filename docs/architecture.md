@@ -399,6 +399,12 @@ presses a palace and reads all it holds. The rule it carries out is
   and 對宮 to other palaces on 紫微斗數, 歸垣 to the governor at home in it on
   七政四餘), whatever stands in it, and the column names what it reaches; still
   nothing recedes.
+- **On 奇門 the pillars over the board answer the same lens**, which is on one of
+  the two at a time (`beside` in `HeldLens`). A press on a seat of the other
+  puts away what was laid and starts there, keeping the mode, and `LensBoards`
+  at the head of the column says which board it is on and moves it. The board it
+  is not on stays whole. No arrow joins the two: `core` relates no pillar to a
+  palace, and the board is laid from the pillars.
 - **Two modes, named for what each offers and not for who might use it.**
   «Base», which the page opens in, keeps one kind or one phase and draws the
   five relations of the phases alone. «Estesa» combines them and adds the
@@ -449,13 +455,14 @@ are documented there; these are easy to miss:
 | the state and what it leaves lit | `lib/lens.ts`, which knows no board |
 | the press and the fragment | `HeldLens` in `lib/held-lens.svelte.ts` |
 | the panel, and what is read under the board | `LensSide` (`LensBar`, `LensMode`, `FiveWheel`, `LensSeat`); `LensReading` (`LensRelations`, `LensPair`) |
-| the arrows and the tip | `BoardOverlay`, over a drawing (`InlineBoard`) and over the four pillars (`PillarBoard`) alike; `LensLinks` |
+| the arrows and the tip | `BoardOverlay`, over a drawing (`InlineBoard`) and over the four pillars (`PillarBoard`, in their section and over 奇門's board) alike; `LensLinks` |
 | how a name and a seat are said | `lib/lens-words.ts`, one function a board |
 
 **It is drawn in the browser and never by `plate`**, which name somebody pressed
 being nothing the server is told: the receding is an attribute on the marks and
 the relations a layer over them. **It lives in the fragment**, `#focus=…`, the
-mode with it, and in no storage.
+mode with it, and in no storage. On a page of two boards `board=` names the
+second, and a fragment without it is of the first.
 
 **A name pressed is held by what it is**, so a step of the hour follows it;
 where the board says it twice in one layer, the seat pressed is held too

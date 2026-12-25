@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_OPTIONS, DEFAULT_TAIYI_OPTIONS, DEFAULT_ZIWEI_OPTIONS, qizhengBoard, DEFAULT_QIZHENG_OPTIONS, qizhengLens, computeZiwei, initEphemeris, resolveMoment, ziweiLens, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
-import { WHOLE, activePhases, emptySeats, focusOn, offered, offeredToSeat, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, pressedOpen, wayOf, pressed, pressedSeat, readLens, spotOfKey, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
+import { WHOLE, activePhases, emptySeats, focusOn, offered, offeredToSeat, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, pressedOpen, wayOf, pressed, pressedSeat, readLens, boardOf, spotOfKey, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
 import { baziWords, qimenWords, relationKey, sayRelation, qizhengWords, taiyiWords, ziweiWords } from '../src/lib/lens-words';
 
 /**
@@ -135,6 +135,15 @@ describe('a lens on a 奇門 board', () => {
       ...WHOLE,
       layers: ['heaven'],
     });
+  });
+
+  it('names the second board of a page in the fragment, and never the first', () => {
+    const state: LensState = { ...WHOLE, focus: { layer: 'heaven', id: 'bing' }, toward: ['heaven'] };
+    const fragment = writeLens(state, 'bazi');
+    expect(fragment).toBe('board=bazi&focus=heaven.bing&toward=heaven');
+    expect(boardOf(`#${fragment}`)).toBe('bazi');
+    expect(readLens(fragment, LENS)).toEqual(state);
+    expect(boardOf(writeLens(state))).toBeUndefined();
   });
 
   it('keeps a fragment whole when the board it arrived on has no lens to read it against', () => {

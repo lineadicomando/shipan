@@ -93,6 +93,10 @@ As checked on 2026-10-25, 紫微斗數 and 八字 on 2026-12-25:
 | `taiyi` | eye, number, taiyi, general, seat, god | the nine palaces, `qian li gen zhen zhong dui kun kan xun`, and not the rim; `chosen` takes `taiyi` and `general`, as `gen:taiyi` and `dui:general:hostGeneral` (checked 2026-12-25) | none |
 | `bazi` | stem, branch, hidden; the seats are `year`, `month`, `day`, `hour` | none: no pair way | wuhe, liuhe, sanhe (whole triads only), liuchong, sanxing, zixing, liuhai: every pair, none weighed |
 
+On 奇門 the pillars over the board take the same lens: put `board=bazi` first and
+use the names of the `bazi` row, `#board=bazi&focus=stem.yi&toward=stem`. The lens
+is on one of the two boards at a time (checked 2026-12-25).
+
 Only the phased layers can be a focus, be `toward`, or be `chosen` (`phased`
 in the descriptor the curl above prints). On the hour, year and month 奇門
 that is every layer, `spirit` included unless `qimen.spiritPhase: none`; on 六壬 every layer but

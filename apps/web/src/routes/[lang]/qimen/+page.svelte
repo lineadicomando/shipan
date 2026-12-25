@@ -3,9 +3,10 @@
   import { page } from '$app/state';
   import { appearance } from '$lib/appearance.svelte';
   import { HeldLens } from '$lib/held-lens.svelte';
-  import { qimenWords } from '$lib/lens-words';
-  import type { DayLens, QimenLens } from '@shipan/core';
+  import { baziWords, qimenWords } from '$lib/lens-words';
+  import type { BaziLens, DayLens, QimenLens } from '@shipan/core';
   import type { MessageKey } from '@shipan/i18n';
+  import LensBoards from '$lib/components/LensBoards.svelte';
   import LensReading from '$lib/components/LensReading.svelte';
   import LensSide from '$lib/components/LensSide.svelte';
   import { carried } from '$lib/parameters';
@@ -27,7 +28,7 @@
   import { qimenKeyOf } from '$lib/key';
   import StrengthLegend from '$lib/components/StrengthLegend.svelte';
   import SubmitButton from '$lib/components/SubmitButton.svelte';
-  import PillarPlate from '$lib/components/PillarPlate.svelte';
+  import PillarBoard from '$lib/components/PillarBoard.svelte';
 
   let { data } = $props();
   const t = $derived(data.t);
@@ -165,7 +166,22 @@
   /** How the board's names and seats are said, shared with the consultation. */
   const words = $derived(qimenWords(chart, t));
 
-  const held = new HeldLens({ lens: () => lens, t: () => t, words: () => words });
+  /**
+   * The pillars over the board answer the same lens, on one of the two at a
+   * time: nothing in `core` relates a pillar to a palace, and the board is
+   * laid from the pillars, so an arrow between them would show one fact twice.
+   */
+  const pillarLens = $derived<BaziLens | undefined>(data.baziLens);
+  const pillarWords = $derived(baziWords(data.bazi, t));
+
+  const held = new HeldLens({
+    lens: () => lens,
+    t: () => t,
+    words: () => words,
+    beside: { board: 'bazi', lens: () => pillarLens, words: () => pillarWords },
+  });
+  const onBoard = held.on(false);
+  const onPillars = held.on(true);
 
   let busy = $state(false);
   let panel: FormPanel | undefined = $state();
@@ -373,11 +389,11 @@
         -->
         {#if data.bazi}
           <div class="pillars" bind:clientHeight={pillarsHeight}>
-            <PillarPlate pillars={data.bazi.pillars} {t} />
+            <PillarBoard pillars={data.bazi.pillars} {t} held={onPillars} />
           </div>
         {/if}
         <div class="screen" bind:clientWidth={paperWidth}>
-          <InlineBoard src={plate} width={900} height={900} tip={held.tip} onpick={held.pick} lens={held.view} />
+          <InlineBoard src={plate} width={900} height={900} tip={onBoard.tip} onpick={onBoard.pick} lens={onBoard.view} />
         </div>
         <!-- The same board in the colours of paper, drawn only where the two
              differ and shown only by a printer. -->
@@ -405,6 +421,7 @@
              and let go where the board's frame reaches it: see `lead`. -->
         <div class="held">
         <!-- The circle, the mode and the lens, from the lens the section holds. -->
+        {#if pillarLens || held.onBeside}<LensBoards {t} {held} first="nav.qimen" second="cli.heading.pillars" />{/if}
         <LensSide {t} {held} />
         </div>
         <div class="lead" aria-hidden="true"></div>
@@ -413,7 +430,7 @@
       </div>
       <!-- The key to the names, under the board and outside the column: what
            grows in the column as the lens is used must move nothing under it. -->
-      <div class="under">{#if !ofTheDay}<NameKey {t} groups={qimenKeyOf(chart, t)} inView={held.inView} />{/if}</div>
+      <div class="under">{#if !ofTheDay}<NameKey {t} groups={qimenKeyOf(chart, t)} inView={onBoard.inView} />{/if}</div>
     </div>
 
     <!-- What the lens draws, said in words, at the page's measure. -->

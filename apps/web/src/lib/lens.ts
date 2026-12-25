@@ -604,8 +604,10 @@ export function pressedOpen(state: LensState, seat: string): LensState {
  * yet, or an answer that failed — only the shape of each value is checked, so
  * that a link stays whole until a board that can read it arrives.
  */
-export function writeLens(state: LensState): string {
+export function writeLens(state: LensState, board?: string): string {
   const parts: string[] = [];
+  // Said only of a page's second board: a fragment naming none is of its first.
+  if (board) parts.push(`board=${board}`);
   if (state.extended) parts.push('extended=1');
   if (state.layers.length > 0) parts.push(`layers=${state.layers.join(',')}`);
   if (state.phases.length > 0) parts.push(`phases=${state.phases.join(',')}`);
@@ -623,6 +625,11 @@ export function writeLens(state: LensState): string {
     if (state.links.length > 0) parts.push(`links=${state.links.join(',')}`);
   } else if (state.open && state.links.length > 0) parts.push(`links=${state.links.join(',')}`);
   return parts.join('&');
+}
+
+/** The board a fragment says its lens is on, where it says one. */
+export function boardOf(fragment: string): string | undefined {
+  return new URLSearchParams(fragment.replace(/^#/, '')).get('board') ?? undefined;
 }
 
 export function readLens(fragment: string, lens?: Lens): LensState {
