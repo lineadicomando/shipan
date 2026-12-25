@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { measure } from '../src/fit.js';
 import { renderLiurenSvg } from '../src/liuren-svg.js';
 import { LONG_SCHOOLS, fitsItsSheet } from './sheet.js';
 import type { PlateLiuren } from '../src/types.js';
@@ -186,6 +187,23 @@ describe('the Liu Ren drawing', () => {
     expect(unverified).toContain('this rule is unfalsified');
     // And the paper is taller by exactly what that line needs.
     expect(heightOf(unverified)).toBeGreaterThan(heightOf(svg));
+  });
+
+  it('folds the line about an unchecked rule inside the paper', () => {
+    const sentence =
+      'no reference implementation covers this rule; the classical text enumerates every board it can draw, and this engine matches them';
+    const drawn = renderLiurenSvg(
+      { ...BOARD, rule: 'fanyin', unverified: true },
+      { labels: { unverified: sentence } },
+    );
+    const lines = [...drawn.matchAll(/<text x="450" y="([\d.]+)" font-size="([\d.]+)"[^>]*>([^<]+)</g)]
+      .filter(([, , , content]) => sentence.includes(content as string));
+
+    expect(lines.map(([, , , content]) => content).join(' ')).toBe(sentence);
+    for (const [, y, size, content] of lines) {
+      expect(measure(content as string) * Number(size)).toBeLessThanOrEqual(900);
+      expect(Number(y)).toBeLessThan(heightOf(drawn));
+    }
   });
 
   it('writes a word under every name it is given one for', () => {

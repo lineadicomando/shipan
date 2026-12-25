@@ -224,6 +224,27 @@ describe('the prompt', () => {
  * the mapping of palaces onto parts of a life is refused as loudly here as
  * the natal frame this replaced refused it.
  */
+describe('the prompt over a board whose centre is not empty', () => {
+  it.each(['en', 'it'] as const)('denies the centre nothing the fence gives it, in %s', (locale) => {
+    const place: Place = { latitude: 39.9, longitude: 116.4, timezone: 'Asia/Shanghai' };
+    const moment = resolveMoment(
+      { date: '2026-03-05', time: '10:00', timezone: 'Asia/Shanghai' },
+      place,
+      { ...DEFAULT_OPTIONS, plate: 'fei', gateSeats: 'nine', spiritRing: 'nine' },
+      context,
+    );
+    const chart = computeQimenChart(moment, moment.options);
+    const centre = chart.palaces.find((palace) => palace.palace.number === 5);
+    expect(centre?.gate).toBeTruthy();
+    expect(centre?.spirit).toBeTruthy();
+
+    const said = readingPrompt(moment, chart, createTranslator(locale));
+    // Conditional on the mark, and never a statement about the board.
+    expect(said).not.toMatch(/centre has no gate|centro non ha porta/);
+    expect(said).toMatch(/Where the centre is marked n\/a|Se al centro .* sono segnati n\/a/);
+  });
+});
+
 describe('the prompt with a 年命 in it', () => {
   function withBirth(t = en): string {
     const at = moment();

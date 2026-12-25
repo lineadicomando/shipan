@@ -2535,7 +2535,7 @@ export const it: Record<MessageKey, string> = {
 
   'prompt.heading': 'Leggere una carta di Qi Men Dun Jia',
   'prompt.role':
-    'Qui sotto è disposta una carta. L’ha calcolata un’effemeride, non tu: leggila esattamente com’è, e non aggiungerci nulla. Nessun palazzo, nessuna porta, nessuna stella, nessuna configurazione che non sia scritta lì. Il centro non ha porta né spirito, ed è il metodo e non una lacuna: una cella segnata n/a lì non è niente da segnalare. Se ti manca qualcos’altro, di’ che manca.',
+    'Qui sotto è disposta una carta. L’ha calcolata un’effemeride, non tu: leggila esattamente com’è, e non aggiungerci nulla. Nessun palazzo, nessuna porta, nessuna stella, nessuna configurazione che non sia scritta lì. Se al centro la porta o lo spirito sono segnati n/a, è il metodo e non una lacuna, e non c’è niente da segnalare. Se ti manca qualcos’altro, di’ che manca.',
   'prompt.language': 'Rispondi in italiano.',
   'prompt.yongshen':
     'Quale palazzo riguardi la domanda è lo 用神 yòngshén, e lo sceglie il lettore per la domanda posta. Nulla qui sotto lo sceglie, e il programma che ha prodotto questa carta non conosce la domanda. Di’ quale palazzo stai leggendo, e perché quello.',

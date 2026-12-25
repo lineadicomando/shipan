@@ -1,4 +1,4 @@
-import { broken, escape, fitted, round } from './fit.js';
+import { broken, escape, fitted, folded, round } from './fit.js';
 import { FONT_STACK, styleSheet } from './palette.js';
 import { drawReadingColumns, readingDepth, said, type Said } from './readings.js';
 import { drawSchools, schoolDepth } from './schools.js';
@@ -105,7 +105,13 @@ export function renderLiurenSvg(board: PlateLiuren, options: PlateLiurenOptions 
   const headingRoom = options.heading ? size * 0.055 : 0;
   const ring = size - margin * 2;
   const cell = ring / 4;
-  const foot = board.unverified && labels.unverified ? size * 0.05 : 0;
+  // Folded to the ring's width: it is a sentence, in whatever language the
+  // caller speaks, and an SVG would run it off both edges of the paper.
+  const footSize = size * 0.024;
+  const footStep = size * 0.032;
+  const footLines =
+    board.unverified && labels.unverified ? folded(labels.unverified, ring / footSize) : [];
+  const foot = footLines.length ? size * 0.05 + footStep * (footLines.length - 1) : 0;
 
   // The names said aloud, under the ring. The layout needs a width and the
   // paper needs the layout, and here the width is settled before either — the
@@ -181,17 +187,10 @@ export function renderLiurenSvg(board: PlateLiuren, options: PlateLiurenOptions 
     );
   }
 
-  if (foot > 0) {
-    parts.push(
-      text(
-        size / 2,
-        ringTop + ring + band + schoolBand + margin + foot * 0.5,
-        labels.unverified as string,
-        size * 0.024,
-        'faint',
-      ),
-    );
-  }
+  const footTop = ringTop + ring + band + schoolBand + margin + size * 0.025;
+  footLines.forEach((line, index) => {
+    parts.push(text(size / 2, footTop + footStep * index, line, footSize, 'faint'));
+  });
 
   parts.push('</g>', '</svg>');
   return parts.join('\n');

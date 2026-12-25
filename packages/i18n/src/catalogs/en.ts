@@ -2789,7 +2789,7 @@ export const en = {
   // it declines to do in code.
   'prompt.heading': 'Reading a Qi Men Dun Jia chart',
   'prompt.role':
-    'A chart is set out below. It was computed by an ephemeris, not by you: read it exactly as it stands, and add nothing to it. No palace, no gate, no star, no configuration that is not written there. The centre has no gate and no spirit, which is the method and not a gap: a cell marked n/a there is nothing to report. If something else you need is missing, say it is missing.',
+    'A chart is set out below. It was computed by an ephemeris, not by you: read it exactly as it stands, and add nothing to it. No palace, no gate, no star, no configuration that is not written there. Where the centre is marked n/a for its gate or its spirit, that is the method and not a gap, and there is nothing to report. If something else you need is missing, say it is missing.',
   'prompt.language': 'Answer in English.',
   'prompt.yongshen':
     'Which palace bears on the question is the 用神 yòngshén, and it is chosen by the reader for the question asked. Nothing below chooses it, and the software that produced this does not know the question. Say which palace you are reading, and why that one.',
@@ -3241,7 +3241,7 @@ export const en = {
   // centre of a Qi Men chart has no gate and no spirit by rule, not by
   // accident — `dunjia/palaces.ts` states it — and the same is true of a day
   // pillar with no ten-god and a month god with no seat. Nothing is missing
-  // in any of them. `prompt.role` says the centre has none so that a model
+  // in any of them. `prompt.role` says what the mark means there so that a model
   // told to report what is missing does not report these.
   //
   // Only cells. A form's summary bar before anybody has typed a date keeps

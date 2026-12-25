@@ -178,6 +178,7 @@ phase.
 | 143 | [a heading with its table](143-a-heading-with-its-table.md) | done — 0.73.3: on paper each table of a 太乙 board stays on one sheet with its heading, and no seat of 紫微斗數's table is cut between two |
 | 144 | [the bar in two lines](144-the-bar-in-two-lines.md) | done — 0.73.4: the bar over 奇門 keeps to two lines on a laptop, the almanac no longer runs off a tablet's page, and `taiyiYearOf` is gone |
 | 145 | [the phases a lens was waiting for](145-the-phases-a-lens-was-waiting-for.md) | done — 0.74.0: the nine stars of a day by the 《金函玉鏡》's phases, and 內戰 and 外戰 between a general of 六壬 and the branch it rides |
+| 146 | [a value the address lost](146-a-value-the-address-lost.md) | done — 0.75.0: the third year boundary, laid as the first over HTTP, read off the declaration; a prompt that denied the centre its gate; the 六壬 line that ran off the paper |
 
 ## The rest of the record
 

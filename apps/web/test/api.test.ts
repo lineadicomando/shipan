@@ -1978,3 +1978,52 @@ describe('who lays the combination', () => {
     expect(text).toContain('This combination of values is laid as one by 大六壬精解');
   });
 });
+
+/**
+ * The declaration put to the endpoints whole, because the hole this closes was
+ * a value the engine had, the form offered, and the reader of the address did
+ * not know: 冬至 came back as 立春 under a 200.
+ */
+describe('every value the form offers is the one the board is laid on', () => {
+  const BOARDS: Partial<Record<string, Handler>> = { qimen, liuren, bazi, qizheng, ziwei };
+
+  /** What every `options` object in an answer holds under one name. */
+  const stated = (node: unknown, id: string, inside = false): unknown[] => {
+    if (node === null || typeof node !== 'object') return [];
+    return Object.entries(node).flatMap(([key, value]) => [
+      ...(inside && key === id ? [value] : []),
+      ...stated(value, id, key === 'options'),
+    ]);
+  };
+
+  for (const row of DIVERGENCES) {
+    const boards = row.board === 'pillars' ? Object.keys(BOARDS) : [row.board];
+    for (const board of boards) {
+      const handler = BOARDS[board];
+      if (!handler) continue;
+      it(`${board}: ${wire(row)}`, async () => {
+        const family = [row.family ?? []].flat()[0];
+        const under = family && row.id !== 'system' ? `&qimen.system=${family}` : '';
+        for (const value of row.implemented) {
+          const asked = `date=2024-06-15&time=14:00&timezone=Asia/Shanghai&gender=male${under}&${wire(row)}=${value}`;
+          const { status, body } = await call(handler, asked);
+          expect(status, value).toBe(200);
+          expect(stated(body, row.id), value).toContain(value);
+        }
+      });
+    }
+  }
+
+  it('opens the year at 冬至 when the address asks', async () => {
+    // 《命理新論》's worked case: 己巳, where 立春 still has 戊辰.
+    const at = 'date=1928-12-31&time=16:00&timezone=Asia/Shanghai';
+    expect((await call(baziText, `${at}&yearBoundary=dongzhi`)).text).toContain('己巳');
+    expect((await call(baziText, at)).text).not.toContain('己巳');
+  });
+
+  it.each(['yearBoundary', 'dayBoundary', 'trueSolarTime'])('refuses a %s nobody declares', async (parameter) => {
+    const { status, body } = await call(bazi, `date=2024-06-15&timezone=Asia/Shanghai&${parameter}=bogus`);
+    expect(status).toBe(400);
+    expect(body).toMatchObject({ code: 'UNKNOWN_IDENTIFIER', params: { parameter, value: 'bogus' } });
+  });
+});

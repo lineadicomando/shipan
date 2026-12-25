@@ -482,8 +482,9 @@ export function readPlace(params: URLSearchParams): {
  * that retires takes its addresses with it, and says so.
  * → `docs/history/40-the-default-was-maoshan.md`
  *
- * A board's, and not a layer's. A layer's parameter travels bare — it stands
- * under every board and collides with nothing — so it has no prefix to sweep.
+ * The pillars are read here too. Their parameters travel bare, since they stand
+ * under every board, so `wire` gives the name and the sweep finds only a
+ * `pillars.` nobody declares.
  */
 function readDeclared<O>(board: string, params: URLSearchParams, options: O): O {
   const declared = new Set<string>();
@@ -533,18 +534,19 @@ export function readOptions(params: URLSearchParams): ChartOptions {
   const options: ChartOptions = { ...DEFAULT_OPTIONS };
 
   const trueSolar = params.get('trueSolarTime');
-  if (trueSolar !== null) options.trueSolarTime = trueSolar !== 'false';
+  if (trueSolar !== null) {
+    if (trueSolar !== 'true' && trueSolar !== 'false') {
+      throw new ChartError('UNKNOWN_IDENTIFIER', { parameter: 'trueSolarTime', value: trueSolar });
+    }
+    options.trueSolarTime = trueSolar === 'true';
+  }
 
-  const dayBoundary = params.get('dayBoundary');
-  if (dayBoundary === 'zishi' || dayBoundary === 'midnight') options.dayBoundary = dayBoundary;
-
-  const yearBoundary = params.get('yearBoundary');
-  if (yearBoundary === 'lichun' || yearBoundary === 'chunjie') options.yearBoundary = yearBoundary;
-
-  // **Strict, unlike the three above, and read off the declaration.** A
-  // misspelt boundary falls back to a default the answer shows; a misspelt
-  // school would cast a chart under a name nobody asked for, which looks right
-  // and is not. `readDeclared` does that here and at every other board.
+  // **The pillars' boundaries are read off the declaration, like a board's.**
+  // Their values written out here are a second list, and a value added to the
+  // engine and to the form is then answered under the default, in silence.
+  // The boolean above is not in that list, so it is held to its two words by
+  // hand.
+  readDeclared('pillars', params, options);
   readDeclared('qimen', params, options);
 
   // And a parameter of the other family of 奇門 is refused by the name it
