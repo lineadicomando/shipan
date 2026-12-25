@@ -115,6 +115,7 @@ export function qizhengLens(board: QizhengBoard): QizhengLens {
     linkIds: ['guiyuan'],
     directed: [],
     ofSchool: [],
+    weighed: [],
     links,
     names: lensNames<QizhengLinkId>({ guiyuan: { hanzi: '歸垣', pinyin: 'guīyuán' } }),
   };

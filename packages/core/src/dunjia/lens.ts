@@ -209,6 +209,7 @@ export function qimenLens(chart: QimenChart | YearChart | MonthChart): QimenLens
     linkIds: LINK_IDS,
     directed: [],
     ofSchool: [],
+    weighed: [],
     links: [...facingLinks(), ...wuheLinks(things)],
     names: lensNames(LINKS),
   };
@@ -259,6 +260,7 @@ export function dayLens(day: DayChart): DayLens {
     linkIds: DAY_LINK_IDS,
     directed: [],
     ofSchool: [],
+    weighed: [],
     links,
     names: lensNames({ duigong: LINKS.duigong }),
   };

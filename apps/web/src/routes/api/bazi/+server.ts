@@ -1,4 +1,4 @@
-import { computeBazi } from '@shipan/core';
+import { baziLens, computeBazi } from '@shipan/core';
 import { json } from '@sveltejs/kit';
 import { ephemerisContext, momentIsFixed, readInteger, readMoment,
   readBaziOptions,
@@ -30,6 +30,8 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
     return json({
       moment,
       bazi,
+      // What a lens may show on it, for the page to look relations up in.
+      lens: baziLens(bazi),
       place: label ?? null,
       laidBy: laidBy('bazi', bazi.options),
     });

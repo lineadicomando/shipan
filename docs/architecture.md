@@ -225,9 +225,9 @@ short of: the board moves down for every line the controls grow by, and the
 two cannot be seen at once.
 
 So every section that draws a board lays it on a bench — 奇門, 六壬, 太乙,
-七政四餘 and 紫微斗數 — and so does the consultation, whatever drawn board it
-lays, and the dialog in which a scan opens the board of one hour
-(`PlateDialog`), enlarged; the four pillars are a grid in the page's type. Every drawing is asked
+七政四餘 and 紫微斗數, and 八字, whose board is a grid in the page's type — and so
+does the consultation, whatever board it lays, and the dialog in which a scan opens the board of one hour
+(`PlateDialog`), enlarged. Every drawing is asked
 for `bare`. On the left, the whole board at `--board`. On the right, a column
 at `--side` holding what is used on the board in view: the circle of the five
 phases at the head of the column in both modes, where nothing that grows
@@ -362,9 +362,15 @@ two boards. The cursor is a link's hand, since a name is pressed to lay the
 lens from it; a question mark read as a doubt about the board. In print the
 same words are set once, as an empty seat under the board (`LayerLegend`).
 
+**The four pillars carry the same marks and are no drawing.** `PillarPlate` is a
+grid of the page, so there is nothing to fetch and no shadow root: a cell is its
+seat and its name at once, `PillarBoard` lays the overlay on it, and a relation is
+drawn to the name inside the cell, two cells that touch leaving an arrow no
+length. Over the 奇門 board the same plate is laid without a lens.
+
 ### What the lens does
 
-On every drawn board, in its section and in the consultation alike, the reader
+On every board, in its section and in the consultation alike, the reader
 keeps a kind of name or a phase and the rest recedes, presses a name and is
 shown how the rest stands to it, or presses the ground of two palaces and
 compares the names pressed inside them. The rule it carries out is
@@ -377,7 +383,8 @@ compares the names pressed inside them. The rule it carries out is
   «Base», which the page opens in, keeps one kind or one phase and draws the
   five relations of the phases alone. «Estesa» combines them and adds the
   board's own relations: 對宮 and 五合 on 奇門, 支合, 支沖, 支刑, 支害 and 支破 on 六壬, 歸垣 on
-  七政四餘, 三方, 對宮 and the 四化 a palace's stem sends out on 紫微斗數.
+  七政四餘, 三方, 對宮 and the 四化 a palace's stem sends out on 紫微斗數, 五合, 六合,
+  三合, 六沖, 三刑, 自刑 and 六害 on 八字.
 - **On 紫微斗數 a star is related to the ground of its own palace**, by the phase
   `palacePhase` gives it, and to no other ground (`Lens.seatbound`).
 - **The two cycles are coloured**, `--lens-sheng` and `--lens-ke` in `app.css`,
@@ -403,8 +410,8 @@ compares the names pressed inside them. The rule it carries out is
 beside the chart, because the client imports only types from `core`: a `Lens`
 (`packages/core/src/lens.ts`), the one descriptor every board fills. Its fields
 are documented there; four are easy to miss. `pairSeats` are the seats a pair
-may be laid on: on 六壬 the ring and not the lessons, on 太乙 none, and the page
-then offers two ways and not three. `crowded` are the layers in which a seat
+may be laid on: on 六壬 the ring and not the lessons, on 太乙 and 八字 none, and
+the page then offers two ways and not three. `crowded` are the layers in which a seat
 holds several names, keyed by identifier as well. `directed` are the board's own
 relations that run one way, 支刑 on 六壬 and the four 四化 on 紫微斗數: a link of one runs from `a` to `b`, the
 page says which way from the name pressed, and two things that hold it each way
@@ -412,17 +419,19 @@ are two links. A link may also carry `through`, what its `a` holds it by where
 that is not by itself: the branch the day stem of 六壬 lodges in, the stem of a
 紫微斗數 palace. The page names it from either end (`sayRelation`). `ofSchool` are
 the relations that are one school's method: the panel names the school wherever
-it offers them (`lens.school.<board>`). `seatbound` are the layers
+it offers them (`lens.school.<board>`). `weighed` are the ones a school asks of
+whether they take effect: every pair of 八字, and the panel says that the lens does
+not (`lens.weighed.<board>`). `seatbound` are the layers
 related only to what shares their seat: the ground of a 紫微斗數 palace, which no
 pair compares.
 
 | | |
 |---|---|
-| the descriptors | `qimenLens` (hour, year, month) and `dayLens` in `dunjia/lens.ts`; `liuren-lens.ts`, `qizheng-lens.ts`, `taiyi-lens.ts`, `ziwei/lens.ts` |
+| the descriptors | `qimenLens` (hour, year, month) and `dayLens` in `dunjia/lens.ts`; `liuren-lens.ts`, `qizheng-lens.ts`, `taiyi-lens.ts`, `ziwei/lens.ts`, `bazi/lens.ts`; the tables of branches two of them share, `branch-relations.ts` |
 | the state and what it leaves lit | `lib/lens.ts`, which knows no board |
 | the press, the fragment, the tip | `HeldLens` in `lib/held-lens.svelte.ts` |
 | the panel, and what is read under the board | `LensSide` (`LensBar`, `LensMode`, `FiveWheel`); `LensReading` (`LensRelations`, `LensPair`) |
-| the arrows | `LensLinks` |
+| the arrows and the tip | `BoardOverlay`, over a drawing (`InlineBoard`) and over the four pillars (`PillarBoard`) alike; `LensLinks` |
 | how a name and a seat are said | `lib/lens-words.ts`, one function a board |
 
 **It is drawn in the browser and never by `plate`**, which name somebody pressed

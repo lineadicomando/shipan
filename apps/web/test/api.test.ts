@@ -1177,6 +1177,15 @@ describe('GET /api/bazi', () => {
     expect(answer.bazi.luck).toBeTruthy();
   });
 
+  it('carries the lens beside the pillars, every pair marked as one a school weighs', async () => {
+    const { body } = await call(bazi, MOMENT);
+    const { lens } = body as { lens: { board: string; linkIds: string[]; weighed: string[] } };
+
+    expect(lens.board).toBe('bazi');
+    expect(lens.linkIds).toContain('wuhe');
+    expect(lens.weighed).toEqual(lens.linkIds);
+  });
+
   it('leaves the cycles out without a gender', async () => {
     const { body } = await call(bazi, MOMENT);
 

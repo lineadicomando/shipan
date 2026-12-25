@@ -198,6 +198,13 @@ export {
   type QizhengLens,
 } from './qizheng-lens.js';
 export {
+  BAZI_LAYERS,
+  baziLens,
+  type BaziLayer,
+  type BaziLens,
+  type BaziLinkId,
+} from './bazi/lens.js';
+export {
   ZIWEI_LAYERS,
   ZIWEI_LENS_LAYERS,
   ziweiLens,

@@ -491,6 +491,12 @@ export const it: Record<MessageKey, string> = {
   'label.relation.zhixing': 'punizione',
   'label.relation.zhihai': 'danno',
   'label.relation.zhipo': 'rottura',
+  'label.relation.liuhe': 'ramo unito',
+  'label.relation.sanhe': 'ramo di una triade intera',
+  'label.relation.liuchong': 'ramo opposto',
+  'label.relation.sanxing': 'punizione',
+  'label.relation.zixing': 'autopunizione',
+  'label.relation.liuhai': 'danno',
   'label.relation.hualu': 'volge a emolumento',
   'label.relation.huaquan': 'volge ad autorità',
   'label.relation.huake': 'volge a esame',
@@ -541,6 +547,10 @@ export const it: Record<MessageKey, string> = {
   'lens.where.transmission.chu': 'prima trasmissione',
   'lens.where.transmission.zhong': 'trasmissione mediana',
   'lens.where.transmission.mo': 'ultima trasmissione',
+  'lens.where.pillar.year': 'pilastro dell’anno',
+  'lens.where.pillar.month': 'pilastro del mese',
+  'lens.where.pillar.day': 'pilastro del giorno',
+  'lens.where.pillar.hour': 'pilastro dell’ora',
   // {thing} is a name whose gloss may open on an article, «la tenuità
   // purpurea», and a bare preposition before it would print «da la» where
   // Italian contracts. So no preposition stands in front of it: the name is a
@@ -560,6 +570,13 @@ export const it: Record<MessageKey, string> = {
   'lens.relation.zhixing.in': 'punizione: ciò che sta qui punisce {thing}',
   'lens.relation.zhihai': 'danno reciproco con {thing}',
   'lens.relation.zhipo': 'rottura reciproca con {thing}',
+  'lens.relation.liuhe': 'il ramo con cui {thing} si unisce',
+  'lens.relation.sanhe': 'un ramo della triade di cui fa parte {thing}, intera in questi pilastri',
+  'lens.relation.liuchong': 'il ramo che ha di fronte {thing}',
+  'lens.relation.sanxing.out': 'punizione: {thing} punisce ciò che sta qui',
+  'lens.relation.sanxing.in': 'punizione: ciò che sta qui punisce {thing}',
+  'lens.relation.zixing': 'autopunizione: lo stesso ramo di {thing}',
+  'lens.relation.liuhai': 'danno reciproco con {thing}',
   // Il tronco del giorno sta in queste relazioni per il ramo in cui alloggia,
   // che non è il punto da cui parte la linea: la frase lo dice.
   'lens.flown.hualu': '{stem}, il tronco del {palace}, volge {star} a emolumento',
@@ -569,6 +586,9 @@ export const it: Record<MessageKey, string> = {
   'lens.flown.self': '{flown}. La stella è in quello stesso palazzo, e questa si chiama 自化 zìhuà, autotrasformazione',
   'lens.school.ziwei':
     'Le quattro trasformazioni mandate dal tronco di un palazzo sono il metodo di una scuola, la 四化飛星 sìhuà fēixīng della Taiwan moderna. Premi l’angolo in basso a sinistra di un palazzo, dove è scritto il suo tronco, per vedere dove vanno le sue quattro. Premi una stella che ha una sola fase per vedere quali palazzi la raggiungono.',
+  // Le coppie della tavola sono elencate e mai pesate, e chi legge lo sa.
+  'lens.weighed.bazi':
+    'La lente mostra tutte le coppie presenti nei quattro pilastri. Le scuole si chiedono anche se una coppia abbia effetto: guardano quanto sono lontani i due pilastri, che cosa sta in mezzo e quali altre coppie ci sono. Questo giudizio spetta a chi legge.',
   'lens.lodged.zhihe': '{stem} alloggia in {lodging}, che si unisce con {branch}',
   'lens.lodged.zhichong': '{stem} alloggia in {lodging}, che ha di fronte {branch}',
   'lens.lodged.zhihai': '{stem} alloggia in {lodging}, che si danneggia a vicenda con {branch}',
@@ -1126,6 +1146,10 @@ export const it: Record<MessageKey, string> = {
   'label.register.ziwei.minor': 'Una delle altre stelle',
   'label.register.ziwei.ground': 'Terreno: il tronco e il ramo',
   'label.register.ziwei.house': 'Nome del seggio',
+
+  'label.register.bazi.stem': 'Tronco',
+  'label.register.bazi.branch': 'Ramo',
+  'label.register.bazi.hidden': 'Tronco celato',
 
   // I tre metodi portano il proprio nome e i due atti no, e la linea fra loro
   // sta in ciò che si nomina, non in chi legge.

@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { MessageKey, Translator } from '@shipan/i18n';
+  import { keyOf, type LensView } from '$lib/lens';
 
   /**
    * The four pillars drawn the way the Qi Men board is: a column each, read
@@ -58,12 +59,16 @@
    *
    * Where they do not — the column of the scan's dialog — they stay the
    * caption they were: small, word first, two columns of two.
+   *
+   * `lens` is what the reader asked to see, where the plate is held by a
+   * `PillarBoard`: what it leaves out recedes, the tint of the cell excepted.
    */
   let {
     pillars,
     t,
     wide = false,
-  }: { pillars: readonly Square[]; t: Translator; wide?: boolean } = $props();
+    lens,
+  }: { pillars: readonly Square[]; t: Translator; wide?: boolean; lens?: LensView } = $props();
 
   /**
    * Whether these squares are the Four Pillars' or a chart's.
@@ -76,6 +81,10 @@
    * consultation and the scan's dialog draw. See `ChartReading`.
    */
   const full = $derived(pillars.some((pillar) => pillar.stage !== undefined));
+
+  /** Whether a name recedes: a lens is laid and keeps neither it nor its layer in this pillar. */
+  const recedes = (seat: string, layer: string, id: string): boolean =>
+    Boolean(lens?.active && !lens.lit.has(keyOf(seat, layer)) && !lens.lit.has(keyOf(seat, layer, id)));
 
   /** The year at the right edge: see above. A copy, since the caller's are read-only. */
   const drawn = $derived([...pillars].reverse());
@@ -112,7 +121,7 @@
   word under the glyph cannot be read.
 -->
 <div class="frame">
-<div class="plate" class:full class:bare={!full} class:wide={!full && wide}>
+<div class="plate" class:full class:bare={!full} class:wide={!full && wide} data-board={full ? 'bazi' : undefined}>
   {#if full}
     <!--
       The Four Pillars in three rows: the stems, the branches, and under them
@@ -128,7 +137,14 @@
       <p class="cell head">{t(`cli.column.${pillar.position}` as MessageKey)}</p>
     {/each}
     {#each drawn as pillar (pillar.position)}
-      <div class="cell stem" style="--element: var(--element-{pillar.ganzhi.stem.element})">
+      <div
+        class="cell stem"
+        class:recedes={recedes(pillar.position, 'stem', pillar.ganzhi.stem.id)}
+        data-unit="pillar"
+        data-seat={pillar.position}
+        data-layer="stem"
+        data-id={pillar.ganzhi.stem.id}
+        style="--element: var(--element-{pillar.ganzhi.stem.element})">
         <div class="registers">
           <!-- The day pillar has no god: it is the day master, the point every
                other god is measured from, and it says so instead. -->
@@ -149,6 +165,11 @@
     {#each drawn as pillar (pillar.position)}
       <div
         class="cell branch"
+        class:recedes={recedes(pillar.position, 'branch', pillar.ganzhi.branch.id)}
+        data-unit="pillar"
+        data-seat={pillar.position}
+        data-layer="branch"
+        data-id={pillar.ganzhi.branch.id}
         style="--element: var(--element-{pillar.ganzhi.branch.element ?? pillar.ganzhi.stem.element})"
       >
         <div class="registers">
@@ -198,7 +219,14 @@
     {#each drawn as pillar (pillar.position)}
       <div class="band">
         {#each pillar.hidden ?? [] as concealed (concealed.stem.stem.id)}
-          <div class="concealed" style="--element: var(--element-{concealed.stem.stem.element})">
+          <div
+            class="concealed"
+            class:recedes={recedes(pillar.position, 'hidden', concealed.stem.stem.id)}
+            data-unit="pillar"
+            data-seat={pillar.position}
+            data-layer="hidden"
+            data-id={concealed.stem.stem.id}
+            style="--element: var(--element-{concealed.stem.stem.element})">
             {@render register(
               concealed.stem.stem,
               t(`label.stem.${concealed.stem.stem.id}` as MessageKey),
@@ -472,6 +500,15 @@
     background: var(--element, var(--ground));
     border-bottom: 1px solid var(--rule);
   }
+  .stem > *,
+  .branch > *,
+  .concealed > * { transition: opacity 0.15s ease-out; }
+  .recedes > * { opacity: 0.16; }
+  @media (prefers-reduced-motion: reduce) {
+    .stem > *,
+    .branch > *,
+    .concealed > * { transition: none; }
+  }
   .band .word { font-size: 9cqw; }
   .band .glyph { font-size: 8cqw; }
   .band .god { font-size: 7.5cqw; }
@@ -505,6 +542,8 @@
    * board the name still leads over the word.
    */
   @media print {
+    /* A sheet carries the whole board. */
+    .recedes > * { opacity: 1; }
     .plate { break-inside: avoid; }
     /* `--board` is measured against the window's height, which is not a
        quantity a sheet has. The plate takes the measure it is handed. */

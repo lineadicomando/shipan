@@ -540,8 +540,11 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
   | 空亡 doctrine | `empty` |
   | 三命 reading | `nayin` |
 
-  Nothing for 合/沖/刑/害, 神煞, 胎元, 命宮 or 小運 is in the output. Derive
-  them aloud and say so.
+  合, 沖, 刑 and 害 between the pillars are in the lens alone (`lens.links` of
+  `/api/bazi`, since 2026-12-25), and not in the transcript or a prompt: every
+  pair is listed, none weighed, 三合 only when whole. Distance, an intervening
+  stem, 合化 and what undoes what are the reading's, signed. Nothing for 神煞,
+  胎元, 命宮 or 小運 is in the output. Derive them aloud and say so.
 
 ## 7. Open questions and candidate TODOs
 

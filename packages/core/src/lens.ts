@@ -143,6 +143,13 @@ export interface Lens<Layer extends string = string, Link extends string = strin
    * ground: the page names the school beside the control that asks for one.
    */
   ofSchool: readonly Link[];
+  /**
+   * Those of them the art weighs before it counts them: on 八字 a union with
+   * a stem standing between, or a clash a union undoes. The link says that
+   * the pair is there, and the page says that whether it holds is the
+   * reader's to judge.
+   */
+  weighed: readonly Link[];
   /** Every pair those relations hold between on this board. */
   links: LensLink<Layer, Link>[];
   /**

@@ -500,6 +500,12 @@ export const en = {
   'label.relation.zhixing': 'punishment',
   'label.relation.zhihai': 'harm',
   'label.relation.zhipo': 'break',
+  'label.relation.liuhe': 'combined branch',
+  'label.relation.sanhe': 'branch of a whole triad',
+  'label.relation.liuchong': 'opposite branch',
+  'label.relation.sanxing': 'punishment',
+  'label.relation.zixing': 'self-punishment',
+  'label.relation.liuhai': 'harm',
   'label.relation.hualu': 'turns to emolument',
   'label.relation.huaquan': 'turns to authority',
   'label.relation.huake': 'turns to examination',
@@ -564,6 +570,10 @@ export const en = {
   'lens.where.transmission.chu': 'first transmission',
   'lens.where.transmission.zhong': 'middle transmission',
   'lens.where.transmission.mo': 'last transmission',
+  'lens.where.pillar.year': 'year pillar',
+  'lens.where.pillar.month': 'month pillar',
+  'lens.where.pillar.day': 'day pillar',
+  'lens.where.pillar.hour': 'hour pillar',
   // Said over a name the lens has drawn a relation to, and in the list under
   // the board: which way the relation runs, between the name the reader
   // started from and this one.
@@ -582,6 +592,13 @@ export const en = {
   'lens.relation.zhixing.in': 'punishment, from this to {thing}',
   'lens.relation.zhihai': 'mutual harm with {thing}',
   'lens.relation.zhipo': 'mutual break with {thing}',
+  'lens.relation.liuhe': 'the branch {thing} combines with',
+  'lens.relation.sanhe': 'a branch of the triad {thing} belongs to, which is whole in these pillars',
+  'lens.relation.liuchong': 'the branch opposite {thing}',
+  'lens.relation.sanxing.out': 'punishment, from {thing} to this',
+  'lens.relation.sanxing.in': 'punishment, from this to {thing}',
+  'lens.relation.zixing': 'self-punishment: the same branch as {thing}',
+  'lens.relation.liuhai': 'mutual harm with {thing}',
   // The day stem of a 六壬 board stands in these by the branch it lodges in,
   // which is not where the line starts, so the sentence says it.
   'lens.flown.hualu': '{stem}, the stem of {palace}, turns {star} to emolument',
@@ -591,6 +608,9 @@ export const en = {
   'lens.flown.self': '{flown}. The star stands in that same palace, and this is called 自化 zìhuà, self-transformation',
   'lens.school.ziwei':
     'The four transformations sent out by the stem of a palace are the method of one school, the 四化飛星 sìhuà fēixīng of modern Taiwan. Press the lower left corner of a palace, where its stem is written, to see where its four go. Press a star with a single phase to see which palaces reach it.',
+  // The pillars' own pairs are listed and never weighed, and the reader is told.
+  'lens.weighed.bazi':
+    'The lens shows every pair the four pillars contain. The schools also ask whether a pair takes effect: they look at how far apart the two pillars are, at what stands between them, and at the other pairs. That judgement belongs to the reader.',
   'lens.lodged.zhihe': '{stem} lodges in {lodging}, which combines with {branch}',
   'lens.lodged.zhichong': '{stem} lodges in {lodging}, which is opposite {branch}',
   'lens.lodged.zhihai': '{stem} lodges in {lodging}, which is in mutual harm with {branch}',
@@ -1164,6 +1184,10 @@ export const en = {
   'label.register.ziwei.minor': 'One of the other stars',
   'label.register.ziwei.ground': 'Ground: the stem and the branch',
   'label.register.ziwei.house': 'Name of the seat',
+
+  'label.register.bazi.stem': 'Stem',
+  'label.register.bazi.branch': 'Branch',
+  'label.register.bazi.hidden': 'Concealed stem',
 
   // The three methods carry their own names and the two errands do not, and
   // the line between them is what is being named rather than who is reading.

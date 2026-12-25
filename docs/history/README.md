@@ -163,6 +163,7 @@ phase.
 | 128 | [the stem and its lodging](128-the-stem-and-its-lodging.md) | done — 0.64.0: the lens of 六壬 joins the day stem by the branch it lodges in, in 支合, 支沖 and 支害, as the 交車格 of 《六壬大全》卷一 reads it; `LensLink.through`, and a slip found in its case of 丁丑 |
 | 129 | [the stem of a palace](129-the-stem-of-a-palace.md) | done — a reading: the flights of the 四化 by a palace's stem, stated in 《中國絕學》 第五 and 第六冊, three drawn boards laid by the engine; nothing built |
 | 130 | [the flights, drawn](130-the-flights-drawn.md) | done — 0.65.0: the lens of 紫微斗數 draws the four 四化 each palace's stem sends out; `Lens.ofSchool`, a relation that is a school's |
+| 131 | [the pairs of the pillars](131-the-pairs-of-the-pillars.md) | done — 0.66.0: 八字 has a lens, over a grid that is no drawing; 五合, 六合, 三合, 六沖, 三刑, 自刑 and 六害, every pair drawn and none weighed (`Lens.weighed`); `BoardOverlay`, shared by the drawings and the pillars |
 
 ## The rest of the record
 

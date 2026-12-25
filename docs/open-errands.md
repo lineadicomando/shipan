@@ -25,8 +25,7 @@ lens's leads, and strings for the user to read. None blocks anything. Part of [`
 
 ## The lens elsewhere
 
-Every board but 八字 has one; 八字 last and only if the user wants it, its
-relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
+Every board has one. Leads, none decided:
 
 - On 六壬, 五合 between stems, whose one worked case joins a hidden stem the
   drawing does not show (`docs/sources.md` § "What a lens relates"); a general by
@@ -38,4 +37,7 @@ relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-None: every string to date was approved by the user on 2026-12-25.
+The lens of 八字 (phase 131), in both catalogs: `label.relation.` and
+`lens.relation.` of `liuhe`, `sanhe`, `liuchong`, `sanxing`, `zixing` and `liuhai`;
+`label.register.bazi.*`; `lens.where.pillar.*`; `lens.weighed.bazi`. Every earlier
+string was approved by the user on 2026-12-25.

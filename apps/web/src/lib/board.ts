@@ -11,6 +11,9 @@
  *
  * Read from the event's composed path rather than from `target`, because the
  * board is held in a shadow root and a listener outside it is handed the host.
+ *
+ * The four pillars are no drawing but a grid of the page (`PillarPlate`), and
+ * carry the same marks, a cell being its seat and its name at once.
  */
 import { LAYERS, type MarkedBoard } from '@shipan/plate';
 import type { MessageKey, Translator } from '@shipan/i18n';
@@ -45,7 +48,7 @@ export function spotOf(event: Event): BoardSpot | undefined {
 
   for (const node of event.composedPath()) {
     if (!(node instanceof Element)) continue;
-    if (node.tagName.toLowerCase() === 'svg') {
+    if (node.hasAttribute('data-board') || node.tagName.toLowerCase() === 'svg') {
       board = node.getAttribute('data-board') ?? undefined;
       break;
     }
@@ -96,6 +99,7 @@ export function layerKey(board: MarkedBoard, layer: string): MessageKey {
  */
 export function sayLayer(spot: BoardSpot, t: Translator): string | undefined {
   const { board, layer } = spot;
+  if (board === 'bazi' && layer) return t(`label.register.bazi.${layer}` as MessageKey);
   if (!isMarkedBoard(board) || !layer || !isLayer(board, layer)) return undefined;
   return t(layerKey(board, layer));
 }

@@ -12,6 +12,7 @@
  * the order the rest of the page says names in (`glyph`).
  */
 import type {
+  Bazi,
   DayChart,
   MonthChart,
   YearChart,
@@ -226,6 +227,28 @@ export function ziweiWords(board: ZiweiBoard | undefined, t: Translator): LensWo
     hanziAt: (seat, layer, id) => thingAt(seat, layer, id)?.thing.hanzi,
     seatName,
     seatPlace: (seat) => t('lens.where.palace', { palace: seatName(seat) }),
+  };
+}
+
+/** The four pillars: a stem, a branch and what the branch conceals, in the pillar each stands in. */
+export function baziWords(bazi: Pick<Bazi, 'pillars'> | undefined, t: Translator): LensWords {
+  const thingAt = (seat: string, layer: string, id?: string): { thing: Named; prefix: string } | undefined => {
+    const pillar = bazi?.pillars.find((one) => one.position === seat);
+    if (!pillar) return undefined;
+    if (layer === 'stem') return { thing: pillar.ganzhi.stem, prefix: 'stem' };
+    if (layer === 'branch') return { thing: pillar.ganzhi.branch, prefix: 'branch' };
+    const hidden = pillar.hidden.find((one) => one.stem.stem.id === id)?.stem.stem;
+    return hidden && { thing: hidden, prefix: 'stem' };
+  };
+  const seatPlace = (seat: string): string => t(`lens.where.pillar.${seat}` as MessageKey);
+  return {
+    nameAt: (seat, layer, id) => {
+      const at = thingAt(seat, layer, id);
+      return at && said(t, `label.${at.prefix}.${at.thing.id}`, at.thing);
+    },
+    hanziAt: (seat, layer, id) => thingAt(seat, layer, id)?.thing.hanzi,
+    seatName: seatPlace,
+    seatPlace,
   };
 }
 

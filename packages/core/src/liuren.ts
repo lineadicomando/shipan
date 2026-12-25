@@ -2,6 +2,7 @@ import { LODGES, type Lodge, type LodgeId } from './almanac.js';
 import { CONTROLS } from './bazi/relations.js';
 import { horseBranch } from './dunjia/horse.js';
 import { rightAscensions, type EphemerisContext } from './ephemeris.js';
+import { PUNISHES } from './branch-relations.js';
 import { BRANCHES, STEMS, decade, type Branch, type Ganzhi, type Stem } from './ganzhi.js';
 import { LIUREN_PARAMETERS, requireImplemented } from './parameters.js';
 import type { Moment } from './pillars.js';
@@ -921,19 +922,6 @@ function fanyin(context: Context): Drawn {
     keti: 'jinglan',
   };
 }
-
-/**
- * The 三刑 — which branch punishes which.
- *
- * 寅刑巳, 巳刑申, 申刑寅 without gratitude; 丑刑戌, 戌刑未, 未刑丑 by
- * presuming on strength; 子刑卯 and 卯刑子 without manners; and 辰午酉亥, which
- * punish themselves and hand the board nothing.
- *
- * The table 支刑 of 《六壬大全》卷一, which `liurenLens` draws as well. The
- * article 刑 of the same 卷一 refuses 未刑丑 and 申刑寅 (`docs/sources.md`
- * § "What a lens relates").
- */
-export const PUNISHES: readonly number[] = [3, 10, 5, 0, 4, 8, 6, 1, 2, 9, 7, 11];
 
 function punishment(branch: Branch): Branch {
   return BRANCHES[PUNISHES[branch.index] as number] as Branch;

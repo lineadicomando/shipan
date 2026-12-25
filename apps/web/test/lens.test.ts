@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { Lens, QimenLens } from '@shipan/core';
+import type { Bazi, Lens, QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import { WHOLE, activePhases, focusOn, offered, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
-import { relationKey, sayRelation } from '../src/lib/lens-words';
+import { baziWords, relationKey, sayRelation } from '../src/lib/lens-words';
 
 /**
  * A lens is the reader's: these hold that it does nothing until somebody
@@ -39,6 +39,7 @@ const LENS: QimenLens = {
   linkIds: ['duigong', 'wuhe'],
   directed: [],
   ofSchool: [],
+  weighed: [],
   links: [
     ...(
       [
@@ -281,6 +282,7 @@ const CROWDED: Lens = {
   linkIds: [],
   directed: [],
   ofSchool: [],
+  weighed: [],
   links: [],
   names: { relations: {} as Lens['names']['relations'], elements: {} as Lens['names']['elements'] },
 };
@@ -380,6 +382,7 @@ describe('a relation of the board that runs one way', () => {
     linkIds: ['zhixing'],
     directed: ['zhixing'],
     ofSchool: [],
+    weighed: [],
     links: [runsTo('chou', 'xu'), runsTo('zi', 'mao'), runsTo('mao', 'zi')],
   } as unknown as Lens;
   const asked = { ...WHOLE, links: ['zhixing'], shengke: false, extended: true };
@@ -463,6 +466,7 @@ describe('a relation that holds through a branch neither end shows', () => {
     linkIds: ['zhihe'],
     directed: [],
     ofSchool: [],
+    weighed: [],
     links: [
       {
         relation: 'zhihe',
@@ -516,6 +520,7 @@ describe('a transformation a palace sends to a star', () => {
     linkIds: ['duigong', 'huaji'],
     directed: ['huaji'],
     ofSchool: ['huaji'],
+    weighed: [],
     links: [flight('chen', 'taiyang'), flight('zi', 'jumen')],
   } as unknown as Lens;
   const asked = { ...WHOLE, links: ['huaji'], shengke: false, extended: true };
@@ -544,5 +549,31 @@ describe('a transformation a palace sends to a star', () => {
   it('is not offered in a pair, which compares no ground', () => {
     expect(offered(FLOWN, false)).toEqual(['duigong', 'huaji']);
     expect(offered(FLOWN, true)).toEqual(['duigong']);
+  });
+});
+
+describe('the four pillars, said by a lens', () => {
+  // 戊 and 午 are both `wu`: the layer says which, and the pillar where.
+  const stem = (id: string, hanzi: string, pinyin: string) => ({ id, hanzi, pinyin });
+  const words = baziWords(
+    {
+      pillars: [
+        {
+          position: 'year',
+          ganzhi: { stem: stem('wu', '戊', 'wù'), branch: stem('wu', '午', 'wǔ') },
+          hidden: [{ stem: { stem: stem('ding', '丁', 'dīng') } }, { stem: { stem: stem('ji', '己', 'jǐ') } }],
+        },
+      ],
+    } as unknown as Pick<Bazi, 'pillars'>,
+    createTranslator('en'),
+  );
+
+  it('tells the stem from the branch, and a concealed stem by its own identifier', () => {
+    expect(words.nameAt('year', 'stem')).toContain('戊 wù');
+    expect(words.nameAt('year', 'branch')).toContain('午 wǔ');
+    expect(words.nameAt('year', 'hidden', 'ji')).toContain('己 jǐ');
+    expect(words.nameAt('year', 'hidden', 'gui')).toBeUndefined();
+    expect(words.nameAt('hour', 'stem')).toBeUndefined();
+    expect(words.seatPlace('year')).toBe('year pillar');
   });
 });

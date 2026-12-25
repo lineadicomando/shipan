@@ -1,6 +1,7 @@
+import { faces, harms, joins, punishes } from './branch-relations.js';
 import { BRANCHES, type Branch, type Stem } from './ganzhi.js';
 import { lensNames, phaseTable, type Lens, type LensLink, type LensSpot, type LensThing } from './lens.js';
-import { PUNISHES, lodgingOf, type LiurenBoard } from './liuren.js';
+import { lodgingOf, type LiurenBoard } from './liuren.js';
 
 /**
  * What a reader may ask a 六壬 board to show them: the board's `Lens`.
@@ -68,10 +69,10 @@ const RING: readonly string[] = BRANCHES.map((branch) => branch.id);
  * a yin one the fourth before, both ends counted.
  */
 const HOLDS: Readonly<Record<LiurenLinkId, (a: number, b: number) => boolean>> = {
-  zhihe: (a, b) => (a + b) % 12 === 1,
-  zhichong: (a, b) => (a + 6) % 12 === b,
-  zhixing: (a, b) => a !== b && PUNISHES[a] === b,
-  zhihai: (a, b) => (a + b) % 12 === 7,
+  zhihe: joins,
+  zhichong: faces,
+  zhixing: punishes,
+  zhihai: harms,
   zhipo: (a, b) => (a + (a % 2 === 0 ? 9 : 3)) % 12 === b,
 };
 
@@ -169,6 +170,7 @@ export function liurenLens(board: LiurenBoard): LiurenLens {
     linkIds: LINK_IDS,
     directed: DIRECTED,
     ofSchool: [],
+    weighed: [],
     links: [...branchLinks(board), ...stemLinks(board)],
     names: lensNames<LiurenLinkId>({
       zhihe: { hanzi: '支合', pinyin: 'zhīhé' },

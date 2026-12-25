@@ -44,28 +44,37 @@
         return '1.5 3.5';
       case 'duigong':
       case 'zhichong':
+      case 'liuchong':
         return '10 3 2 3';
       case 'guiyuan':
       case 'huaquan':
         return '14 4';
       case 'sanfang':
+      case 'sanhe':
         return '6 3 1.5 3';
       case 'zhixing':
+      case 'sanxing':
       case 'huaji':
         return '10 3 2 3 2 3';
       case 'zhihai':
+      case 'liuhai':
         return '2 3 2 9';
       case 'zhipo':
         return '5 8';
       case 'huake':
         return '4 5';
+      case 'zixing':
+        return '14 3 2 3 2 3 2 3';
+      case 'liuhe':
+        return '8 4';
       default:
         return undefined;
     }
   }
 
   /** Whether a relation is drawn as two lines: a union is. Shared with the key to them. */
-  export const doubled = (relation: ShownRelation): boolean => relation === 'wuhe' || relation === 'zhihe';
+  export const doubled = (relation: ShownRelation): boolean =>
+    relation === 'wuhe' || relation === 'zhihe' || relation === 'liuhe';
 
   /** The colour each relation is drawn in. Shared with the key to them. */
   export function colourOf(relation: ShownRelation): string {
@@ -184,7 +193,7 @@
     stroke-width: 5;
     opacity: 0.85;
   }
-  /* The second line of 五合 and 支合: a union is drawn double. */
+  /* The second line of a union of two, which is drawn double. */
   .inner {
     stroke: var(--ground);
     stroke-width: 0.8;

@@ -9,7 +9,12 @@
   import MomentForm from '$lib/components/MomentForm.svelte';
   import PageHead from '$lib/components/PageHead.svelte';
   import Schools from '$lib/components/Schools.svelte';
-  import PillarPlate from '$lib/components/PillarPlate.svelte';
+  import { HeldLens } from '$lib/held-lens.svelte';
+  import { baziWords } from '$lib/lens-words';
+  import type { BaziLens } from '@shipan/core';
+  import LensReading from '$lib/components/LensReading.svelte';
+  import LensSide from '$lib/components/LensSide.svelte';
+  import PillarBoard from '$lib/components/PillarBoard.svelte';
   import SectionIntro from '$lib/components/SectionIntro.svelte';
   import SubmitButton from '$lib/components/SubmitButton.svelte';
   import { genderValues } from '$lib/instruments';
@@ -74,13 +79,20 @@
     ),
   );
 
+  /** The lens: what the reader asked to see on the pillars, if anything. The rest is `HeldLens`'s. */
+  const words = $derived(baziWords(result?.bazi, t));
+  const held = new HeldLens({ lens: () => result?.lens as BaziLens | undefined, t: () => t, words: () => words });
+
   /** Reading is navigating: the address holds the moment, here and on the chart. */
   async function submit(event: SubmitEvent): Promise<void> {
     event.preventDefault();
     busy = true;
     try {
       const query = momentQuery(asked, { gender });
-      await goto(`${page.url.pathname}${query ? `?${query}` : ''}`, {
+      // The lens goes with it: it is in the fragment, and a new birth is
+      // looked at the same way.
+      const fragment = held.fragment;
+      await goto(`${page.url.pathname}${query ? `?${query}` : ''}${fragment ? `#${fragment}` : ''}`, {
         replaceState: true,
         noScroll: true,
         keepFocus: true,
@@ -93,6 +105,8 @@
     if (!data.failure && data.result) await panel?.close();
   }
 </script>
+
+<svelte:window onclick={held.pressedOutside} onkeydown={held.escaped} />
 
 <PageHead {t} />
 
@@ -151,8 +165,14 @@
   <!-- Spent while the next reading is on its way, rather than swapped without
        warning: see the chart, where the same rule holds. -->
   <div class="result board-measure" class:stale={busy} aria-busy={busy}>
-    <!-- The four pillars at a glance, then the same four read out in full. -->
-    <PillarPlate pillars={result.bazi.pillars} {t} />
+    <!-- The bench: the four pillars at a glance and the lens beside them,
+         then the same four read out in full. -->
+    <div class="bench">
+      <PillarBoard pillars={result.bazi.pillars} {t} {held} />
+      <div class="side"><LensSide {t} {held} /></div>
+    </div>
+    <!-- What the lens draws, said in words, at the page's measure. -->
+    <LensReading {t} {held} />
     <BaziReading bazi={result.bazi} {t} />
 
     <!--

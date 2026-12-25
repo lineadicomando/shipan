@@ -90,6 +90,7 @@ As checked on 2026-10-25, 紫微斗數 on 2026-12-25:
 | `qizheng` | palace, governor, remainder, house, lodge, motion | the twelve branches | guiyuan |
 | `ziwei` | rings, star, minor, ground, house | the twelve branches | sanfang, duigong; hualu, huaquan, huake, huaji, from `ground` to a star, a school's and not in a pair |
 | `taiyi` | eye, number, taiyi, general, seat, god | none: no pair way | none |
+| `bazi` | stem, branch, hidden; the seats are `year`, `month`, `day`, `hour` | none: no pair way | wuhe, liuhe, sanhe (whole triads only), liuchong, sanxing, zixing, liuhai: every pair, none weighed |
 
 Only the phased layers can be a focus, be `toward`, or be `chosen` (`phased`
 in the descriptor the curl above prints). On the hour, year and month 奇門

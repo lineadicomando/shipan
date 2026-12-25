@@ -134,6 +134,7 @@ export function ziweiLens(board: ZiweiBoard): ZiweiLens {
     linkIds: ['sanfang', 'duigong', ...TRANSFORM_IDS],
     directed: TRANSFORM_IDS,
     ofSchool: TRANSFORM_IDS,
+    weighed: [],
     links: [...palaceLinks(), ...flights(board)],
     names: lensNames<ZiweiLinkId>({
       sanfang: { hanzi: '三方', pinyin: 'sānfāng' },

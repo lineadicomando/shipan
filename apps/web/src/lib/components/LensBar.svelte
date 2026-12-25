@@ -152,6 +152,9 @@
   {#if own.some((link) => lens.ofSchool.includes(link))}
     <p class="hint">{t(`lens.school.${lens.board}` as MessageKey)}</p>
   {/if}
+  {#if own.some((link) => lens.weighed.includes(link))}
+    <p class="hint">{t(`lens.weighed.${lens.board}` as MessageKey)}</p>
+  {/if}
 {/snippet}
 
 {#snippet phases()}
@@ -175,8 +178,8 @@
         <li>
           <svg width="44" height="10" aria-hidden="true" style:color={colourOf(relation)}>
             {#if doubled(relation)}
-              <line x1="2" y1="3.5" x2="36" y2="3.5" />
-              <line x1="2" y1="6.5" x2="36" y2="6.5" />
+              <line x1="2" y1="3.5" x2="36" y2="3.5" stroke-dasharray={dashOf(relation)} />
+              <line x1="2" y1="6.5" x2="36" y2="6.5" stroke-dasharray={dashOf(relation)} />
             {:else}
               <line x1="2" y1="5" x2="36" y2="5" stroke-dasharray={dashOf(relation)} />
             {/if}

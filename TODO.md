@@ -34,6 +34,8 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
+**0.66.0** (phase 131) is on `main`, untagged; its strings wait on the user
+(`docs/open-errands.md` § "Catalog strings owed a look by the user").
 **0.65.0** (phase 130) is tagged `v0.65.0` and is what https://shipan.it reads.
 
 ## What to do next, in the user's order

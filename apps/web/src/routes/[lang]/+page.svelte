@@ -83,7 +83,7 @@
   import FormPanel from '$lib/components/FormPanel.svelte';
   import LiurenReading from '$lib/components/LiurenReading.svelte';
   import MomentForm from '$lib/components/MomentForm.svelte';
-  import PillarPlate from '$lib/components/PillarPlate.svelte';
+  import PillarBoard from '$lib/components/PillarBoard.svelte';
   import QizhengReading from '$lib/components/QizhengReading.svelte';
   import Schools from '$lib/components/Schools.svelte';
   import ZiweiReading from '$lib/components/ZiweiReading.svelte';
@@ -103,6 +103,7 @@
     qimenWords,
     qizhengWords,
     taiyiWords,
+    baziWords,
     ziweiWords,
     type LensWords,
   } from '$lib/lens-words';
@@ -326,6 +327,8 @@
         return ziweiWords(chart.board, t);
       case 'taiyi':
         return taiyiWords(chart.board, t);
+      case 'bazi':
+        return baziWords(chart.board, t);
       default:
         return {
           nameAt: () => undefined,
@@ -1247,18 +1250,22 @@
         explain on a ring of twelve.
 
         Three of the four are a picture at an address. 八字 is not and never
-        was: four pillars are a table, and `PillarPlate` sets them out as one
+        was: four pillars are a table, and `PillarBoard` sets them out as one
         without an image to fetch — so there is no second copy to warm for
         paper either, since a component takes the print stylesheet the page's
         own rules give it.
 
         Asked of the board and not of `shown.plate`, though the two divide the
         six the same way. `plate` being absent is what 八字 *lacks*; `bazi` is
-        what it **is**, and only the second gets `PillarPlate` the pillars it
+        what it **is**, and only the second gets `PillarBoard` the pillars it
         draws already narrowed to the one board that has any.
       -->
       {#if chart.id === 'bazi'}
-        <PillarPlate pillars={chart.board.pillars} {t} />
+        <div class="bench">
+          <PillarBoard pillars={chart.board.pillars} {t} {held} />
+          <div class="side"><LensSide {t} {held} /></div>
+        </div>
+        <LensReading {t} {held} />
       {:else if shown.plate}
         <!-- The bench, as in every section: the board whole in the window,
              beside it the lens, and under it the key to its names. See

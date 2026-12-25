@@ -96,6 +96,7 @@ export function taiyiLens(board: TaiyiBoard | TaiyiDayBoard): TaiyiLens {
     linkIds: [],
     directed: [],
     ofSchool: [],
+    weighed: [],
     links: [],
     names: lensNames<never>({}),
   };

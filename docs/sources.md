@@ -4620,6 +4620,47 @@ Where the star stands in the palace that sends, the page says 自化. A pair com
 no ground and offers none of the four. 沖, and what a 祿 or a 忌 means where it lands,
 are not said.
 
+**On the four pillars the lens relates every name to every other, and draws the
+pairs the art names** (the user's word, 2026-12-25). The five relations hold
+between any two of the stems, the branches and the stems they conceal. Read
+from the day master they are the ten gods without the polarity, which the board
+prints already, so no god is drawn. The pairs are 五合 between stems, 六合, 三合,
+六沖, 三刑, 自刑 and 六害 between branches.
+
+**《三命通會》卷二 gives a chapter to each**, read on the plate of the 四庫 copy
+(vol. 810, printed pp. 101–117). 論十干合 has the five pairs of stems; 論支元六合
+the six, month by month; 論衝擊 the seventh place, 「如子午對衝」; 論六害 a clause
+to each pair, 「子未相害…丑午…寅巳…卯辰…申亥…酉戌」; 論三刑 the whole table,
+「申子辰三合加寅卯辰三位，則申刑寅，子刑卯，辰見辰自刑」 and so for the other three
+triads, which is the table `PUNISHES` holds, 未刑丑 and 申刑寅 included. Of the
+triad it says 「若三字缺其一則化不成局，不可以三合化局論」: **三合 is drawn where all
+three branches are there and nowhere else.**
+
+**《子平真詮》 reads a chart by the same pairs**, in the print of 1923 (pdf
+13–18). 論十干配合性情 has the five of the stems, by what each turns into;
+論刑沖會合解法 defines the rest by example, 「刑者三刑也，子卯巳申之類是也。冲者六冲也，
+子午卯酉之類是也。會者三會也，申子辰之類是也。合者六合也，子與丑合之類是也」, and its
+cases use pairs of all four. So 五合, 六合, 三合 and 沖 have two texts. 刑 has the
+table from one, and 害 is not named in that chapter at all: rung 4.
+
+**A pair is drawn and never weighed.** 論日干合而不合 of the 真詮 says of 甲 and 己
+with 庚 between 「合而不敢合也，有若無也」, and of the year and the hour 「半合也，其為
+禍福得十之二三而已」; its own next chart, 庚午 乙酉 甲子 乙亥, has the day stem
+between and is still read as joined. 論刑沖會合解法 has a union undo a clash and a
+second pair bring it back, and 徐樂吾's commentary has a clash undo a union,
+「法至活變，無一定之方式也」. A lens that dropped a pair for standing apart would
+apply one step of one book's method in the reader's place. So every pair is
+there, `Lens.weighed` marks them, and the panel says that whether one takes
+effect is the reader's to judge.
+
+**Left out.** 合化, what a union turns into, which 《三命通會》 grants or refuses by
+the month and the 真詮's commentary by the roots: a judgement. 半合, two branches
+of a triad, which 徐樂吾 counts where one is 子, 午, 卯 or 酉 and the sentence above
+refuses. 暗合, a union with a concealed stem, which he alone of what was read
+applies to a chart. 破, which is no chapter of either. Five of his charts are the
+test with the 真詮's own, those he calls undone included; they were read in a
+modern typesetting of the 評註 and not on a plate.
+
 **On 太乙 the lens relates the sixteen gods and the roles in the palaces,
 and 卷六 reads the gods so itself.** The phase of each god is its seat's (the
 row of the sixteen above), and the sentence that states thirteen of them —
