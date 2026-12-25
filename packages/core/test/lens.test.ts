@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { computeQimenChart, type QimenChart } from '../src/dunjia/index.js';
 import { palace } from '../src/dunjia/palaces.js';
-import { DAY_LAYERS, DAY_LENS_LAYERS, LENS_LAYERS, LINKS, QIMEN_LAYERS, dayLens, qimenLens, wuhePartner } from '../src/dunjia/lens.js';
-import { computeDayChart, type DayChart } from '../src/dunjia/rijia.js';
+import { DAY_LAYERS, DAY_LENS_LAYERS, DAY_STAR_PHASES, LENS_LAYERS, LINKS, QIMEN_LAYERS, dayLens, qimenLens, wuhePartner } from '../src/dunjia/lens.js';
+import { DAY_STARS, computeDayChart, type DayChart } from '../src/dunjia/rijia.js';
 import { computeMonthChart, computeYearChart, type MonthChart, type YearChart } from '../src/dunjia/nianjia.js';
 import { RELATION_IDS, relationOf } from '../src/dunjia/relation.js';
 import { initEphemeris, type EphemerisContext } from '../src/ephemeris.js';
@@ -215,7 +215,7 @@ describe('the relations a lens may show on a board of the day', () => {
       { ...DAY, ...options },
     );
 
-  it('describes the board as the drawing marks it: a palace, a star and a gate, two with a phase', () => {
+  it('describes the board as the drawing marks it: a palace, a star and a gate, each with a phase', () => {
     const lens = dayLens(lay('2024-01-01'));
     expect(lens.board).toBe('qimen');
     expect(lens.layers).toEqual(DAY_LAYERS);
@@ -227,7 +227,7 @@ describe('the relations a lens may show on a board of the day', () => {
     expect(Object.keys(lens.names.relations)).toHaveLength(6);
   });
 
-  it('lists the palaces and the gates as the board places them, a gate by its home, and no star', () => {
+  it('lists the names as the board places them, a gate by its home and a star by its own phase', () => {
     for (const [date, options] of [
       ['2024-01-01', {}],
       ['2024-08-28', { dayGates: 'zhuan' }],
@@ -235,7 +235,6 @@ describe('the relations a lens may show on a board of the day', () => {
     ] as const) {
       const day = lay(date, options);
       const { things } = dayLens(day);
-      expect(things.some((thing) => thing.layer === 'star')).toBe(false);
       for (const contents of day.palaces) {
         const seat = String(contents.palace.number);
         const here = things.filter((thing) => thing.seat === seat);
@@ -245,12 +244,26 @@ describe('the relations a lens may show on a board of the day', () => {
           id: contents.palace.id,
           element: contents.palace.element,
         });
+        expect(here.find((thing) => thing.layer === 'star')).toEqual({
+          seat,
+          layer: 'star',
+          id: contents.star.id,
+          element: DAY_STAR_PHASES[contents.star.id],
+        });
         const gate = here.find((thing) => thing.layer === 'gate');
         // The centre has no gate on a day board either.
         expect(gate?.id).toBe(contents.gate?.id);
         if (contents.gate) expect(gate?.element).toBe(palace(contents.gate.home).element);
       }
     }
+  });
+
+  it('gives the nine stars the phases of the palaces they are numbered by', () => {
+    // The 舊唐書's memorial of 842 gives 太一 to 天一 the palaces one to nine, each
+    // with its phase: a list from outside the text the phases are read in.
+    DAY_STARS.forEach((star, index) => {
+      expect([star.hanzi, DAY_STAR_PHASES[star.id]]).toEqual([star.hanzi, palace(index + 1).element]);
+    });
   });
 
   it('gives a gate the phase it has on the board of an hour', () => {

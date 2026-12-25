@@ -412,8 +412,8 @@ presses a palace and reads all it holds. The rule it carries out is
 - **Two modes, named for what each offers and not for who might use it.**
   «Base», which the page opens in, keeps one kind or one phase and draws the
   five relations of the phases alone. «Estesa» combines them and adds the
-  board's own relations: 對宮 and 五合 on 奇門; 五合, 支合, 支沖, 支刑, 支害 and 支破 on
-  六壬; 歸垣 on 七政四餘; 三方, 對宮 and the 四化 a palace's stem sends out on
+  board's own relations: 對宮 and 五合 on 奇門; 五合, 支合, 支沖, 支刑, 支害, 支破, 內戰 and
+  外戰 on 六壬; 歸垣 on 七政四餘; 三方, 對宮 and the 四化 a palace's stem sends out on
   紫微斗數; 五合, 六合, 三合, 六沖, 三刑, 自刑 and 六害 on 八字; none on 太乙.
 - **On 紫微斗數 a star is related to the ground of its own palace**, by the phase
   `palacePhase` gives it, and to no other ground (`Lens.seatbound`).
@@ -448,7 +448,7 @@ are documented there; these are easy to miss:
 | `crowded` | the layers in which a seat holds several names, keyed by identifier as well: on 奇門 the plates that carry the centre's stem to its host |
 | `lodged`, on a thing | a name of another seat read here too, 奇門's centre in the palace that hosts it. Its relations are drawn to both places, and it has none with itself |
 | `seatbound` | the layers related only to what shares their seat, which no pair compares: the ground of a 紫微斗數 palace |
-| `directed` | the board's own relations that run one way, from `a` to `b`: 支刑 on 六壬, 三刑 on 八字, the four 四化 on 紫微斗數. The page says which way from the name pressed; two things that hold it each way are two links |
+| `directed` | the board's own relations that run one way, from `a` to `b`: 支刑, 內戰 and 外戰 on 六壬, 三刑 on 八字, the four 四化 on 紫微斗數. The page says which way from the name pressed; two things that hold it each way are two links |
 | `through`, on a link | what its `a` holds it by where that is not itself: the branch 六壬's day stem lodges in, the stem hidden over that day stem, the stem of a 紫微斗數 palace. Named from either end (`sayRelation`) |
 | `ofSchool` | the relations that are one school's method; the panel names the school wherever it offers them (`lens.school.<board>`) |
 | `weighed` | the relations a school asks of whether they take effect: every pair of 八字. The panel says the lens does not (`lens.weighed.<board>`) |

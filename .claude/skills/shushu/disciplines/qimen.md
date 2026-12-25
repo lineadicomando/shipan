@@ -539,7 +539,8 @@ endpoints are `/api/qimen`, `/text`, `/plate` and `/prompt`.
 `qimenLens` and `dayLens` (`dunjia/lens.ts`) give a lens the things on the
 board with their phases, 對宮 and 五合; `qimenLens` serves the hour, year and
 month boards alike, and the spirits enter it only under a `spiritPhase` other
-than `none`, which reads on all three.
+than `none`, which reads on all three. `dayLens` relates the day's nine
+stars by the phases the 《金函玉鏡》卷一 heads their verses with.
 
 **What is refused**, `docs/refusals.md`:
 

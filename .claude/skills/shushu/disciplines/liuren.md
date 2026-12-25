@@ -479,7 +479,8 @@ draws 支合, 支沖, 支刑, 支害 and 支破 between any two branches of them
 its table and not its article, which refuses 未刑丑 and 申刑寅), and 支合, 支沖 and
 支害 from the day stem by the branch it lodges in, as the 交車格 reads, and 五合
 between the day stem and the decade's stem over the branch above it, as the 合歡課
-works it; it keeps the
+works it; and 內戰 and 外戰 between a general, by its own phase, and the branch
+it rides (大全卷十 殃咎課, the 畢法賦's rules 85 and 86). In 生剋 it keeps the
 generals by kind, unrelated.
 
 | Field | Doctrine (§) |
@@ -501,8 +502,8 @@ generals by kind, unrelated.
   (`docs/refusals.md`, `purposes.ts`). The 課體 travel as names only.
 - The 十二天將 are drawn in neutral ink and the lens keeps them by kind,
   relating the branch each rides: the 大全卷二's practice (§ 3.7), not a
-  missing source. A general related by its own phase would be a value
-  wanting a holder.
+  missing source. A general related to the day by its own phase would be a value
+  wanting a holder; to its own branch it is 內戰 and 外戰, which are drawn.
 - No 年命 on this board. No 神煞 (類聚 卷一 and 大全卷一 carry hundreds).
 - No 課體 beyond the nine shapes.
 

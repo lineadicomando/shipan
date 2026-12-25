@@ -87,7 +87,7 @@ As checked on 2026-10-25, 紫微斗數 and 八字 on 2026-12-25:
 | `qimen` | heaven, earth, palace, spirit, star, gate; the centre's stem stands in the palace that hosts it too, `earth.yi.2` beside `earth.yi.5` (checked 2026-12-25) | the palaces `1`–`9` | duigong, wuhe |
 | `qimen` with `qimen.system=rijia` | palace, star, gate | the palaces `1`–`9` | duigong |
 | `qimen` with `qimen.system=nianjia` or `yuejia` | as the hour's, checked 2026-11-08 | the palaces `1`–`9` | duigong, wuhe |
-| `liuren` | general, heaven, earth, upper, lower, branch, stem | the twelve branches `zi`…`hai` | wuhe, from `1:upper` to `1:lower` on one board of each day's twelve and never in a pair; zhihe, zhichong, zhixing, zhihai, zhipo, of which zhihe, zhichong and zhihai from the day stem too, `1:lower`, by its lodging (checked 2026-12-25) |
+| `liuren` | general, heaven, earth, upper, lower, branch, stem | the twelve branches `zi`…`hai` | wuhe, from `1:upper` to `1:lower` on one board of each day's twelve and never in a pair; zhihe, zhichong, zhixing, zhihai, zhipo, of which zhihe, zhichong and zhihai from the day stem too, `1:lower`, by its lodging; neizhan and waizhan, between a general and the branch under it, on the ring and the transmissions, from a focus on the branch and never in a pair (checked 2026-12-25) |
 | `qizheng` | palace, governor, remainder, house, lodge, motion | the twelve branches | guiyuan |
 | `ziwei` | rings, star, minor, ground, house | the twelve branches | sanfang, duigong; hualu, huaquan, huake, huaji, from `ground` to a star, a school's and not in a pair |
 | `taiyi` | eye, number, taiyi, general, seat, god | the nine palaces, `qian li gen zhen zhong dui kun kan xun`, and not the rim; `chosen` takes `taiyi` and `general`, as `gen:taiyi` and `dui:general:hostGeneral` (checked 2026-12-25) | none |
@@ -103,7 +103,7 @@ that is every layer, `spirit` included unless `qimen.spiritPhase: none`; on 六�
 `general`; on 七政四餘 `governor` and `remainder`; on 太乙 `taiyi`, `general`
 and `god`; on 紫微斗數 `star`, `minor` and `ground`, the
 last related only to the stars standing on it and never `chosen` in a pair
-(`seatbound`); on 八字 all three; on the day 奇門 `palace` and `gate`.
+(`seatbound`); on 八字 all three; on the day 奇門 `palace`, `star` and `gate`.
 
 ### 6.4 A reading as a sequence of lenses
 

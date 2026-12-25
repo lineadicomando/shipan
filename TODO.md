@@ -39,10 +39,9 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## What to do next, in the user's order
 
-The lens is on every board, and **the next direction is not chosen**. Ask. The
-lens's leads (`docs/open-errands.md` § "The lens elsewhere") all wait on a text
-not held, so the proposal is **to look for one**, or a review by levels (the
-`review` skill), the surfaces first.
+**The next direction is not chosen.** Ask. What is left of the lens's leads
+(`docs/open-errands.md` § "The lens elsewhere") waits on a text, so the proposal
+is a review by levels (the `review` skill), the surfaces first.
 
 ## 1. Parameters that are declared and refused
 

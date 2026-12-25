@@ -77,6 +77,8 @@ No section is waiting to be read. The leads of each art are in its file of the
 - the Ming manuscript 《三垣列舍入宿去極集》 in the 《天文匯鈔》, 北京圖書館, which
   潘鼐 reports opens on the 授時曆經's 黃道十二次宿度: a third copy of the table
   `gong: ci` stands on, which would settle cells and move no rung;
+- a plate of 《五行大義》, whose 論諸神 gives all twelve generals of 六壬 a phase in a
+  web transcription: it would take their row from rung 4 to rung 2;
 - a second dated chart with 炁 on it;
 - a 中州派 講義 or 王亭之's own 《安星法及推斷實例》, for his 四化 and for `leapMonth:
   split`; the six volumes sold as his are not his;

@@ -579,6 +579,18 @@ describe('a relation that holds through a stem the drawing does not show', () =>
     expect(offered({ ...lens, links: lens.links.slice(1) }, true)).toEqual(['zhihe']);
   });
 
+  it('leaves out of a pair what holds inside one seat, as 內戰 does between a general and its branch', () => {
+    const link = (relation: string, a: [string, string], b: [string, string]) => ({ relation, between: 'things', a: { seat: a[0], layer: a[1] }, b: { seat: b[0], layer: b[1] } });
+    const battled = {
+      linkIds: ['zhihe', 'neizhan'],
+      pairSeats: ['zi', 'chou'],
+      seatbound: [],
+      links: [link('zhihe', ['zi', 'heaven'], ['chou', 'heaven']), link('neizhan', ['zi', 'heaven'], ['zi', 'general'])],
+    } as unknown as Lens;
+    expect(offered(battled, false)).toContain('neizhan');
+    expect(offered(battled, true)).toEqual(['zhihe']);
+  });
+
   it('says the same sentence from either end, the branch named as the one covered', () => {
     const through = { kind: 'stem' as const, id: 'gui', hanzi: '癸', pinyin: 'guǐ' };
     const words = { nameAt: (_seat: string, layer: string) => (layer === 'lower' ? 'STEM' : 'BRANCH'), seatPlace: (seat: string) => seat };

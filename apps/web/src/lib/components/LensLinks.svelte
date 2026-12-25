@@ -19,7 +19,9 @@
   dash-dot for 三合; 六壬's 支合
   is doubled and its 支沖 broken twice, as a union and a facing are on the
   boards that name those, its 支刑 a dash and two dots with a head, its 支害 in
-  paired dots and its 支破 in short dashes far apart; on 紫微斗數 the four
+  paired dots, its 支破 in short dashes far apart, and between a general and the
+  branch it rides 內戰 a long dash and a short one and 外戰 long dashes, both
+  with a head; on 紫微斗數 the four
   transformations a palace sends out have a head, 祿 whole in the page's ink,
   權 in long dashes, 科 in short ones and 忌 a dash and two dots — and the two cycles are
   coloured as well, `--lens-sheng` and `--lens-ke`, in hues the phases do
@@ -63,6 +65,10 @@
         return '2 3 2 9';
       case 'zhipo':
         return '5 8';
+      case 'neizhan':
+        return '14 3 5 3';
+      case 'waizhan':
+        return '18 6';
       case 'huake':
         return '4 5';
       case 'zixing':

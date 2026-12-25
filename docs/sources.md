@@ -4052,8 +4052,8 @@ with its gate from day to day, 攝提 金 under 開 on 癸未 and 水 under 休 
 (1386L), 太乙 木 under 杜 and 火 under 景. The readers' notes of 2026-10-22
 record the same on other wheels, with a few cells printed against their gate,
 and a 震 whose gate is missing still carries the 金 that 開 would. So this
-work does not give the nine stars of a day a phase, and the lens keeps them by
-their kind as before. Read on the plate 2026-11-18, two wheels whole.
+work does not give the nine stars of a day a phase; the 《金函玉鏡》 does (§ "The
+phases of the nine stars of a day"). Read on the plate 2026-11-18, two wheels whole.
 Under `shun` with `dayDun: solstice` the yin half mirrors 休門's walk as
 `zhuan` does, which is the engine's construction: the work shows no yin half. The 跋 says of the 術士 that
 「其說炫人耳目以致混淆不清」 and that it gathered them into one volume, which
@@ -4422,12 +4422,13 @@ independent sources naming the same thing the same way**.
 | a lens: 生剋 between any two things | the same five relations, read between a thing and anything in another palace as well as its own | no text tabulates a thing against another palace, so there is no list; the twenty-five cells are asserted against the two cycles, and against 門宮 · 星宮 on every palace |
 | a lens: 對宮 | the Luoshu: the two palaces whose numbers make ten | 反吟, which is read on it — 「天蓬加地天英」, the star facing home |
 | a lens: 五合 | the stem five places on | the 四德, which confirm the pairing cell by cell; and 《金函玉鏡》's own table, which names 辛加丙 and 壬加丁 干合悖師 and 干合蛇刑 |
-| a lens on a day: 生剋 | the same five relations, between the day's palaces and gates, a gate taking its home palace's phase as on the hour board | no 日家 text sets a gate against a palace; a test holds each gate's phase to the hour board's |
+| a lens on a day: 生剋 | the same five relations, between the day's palaces, stars and gates, a gate taking its home palace's phase as on the hour board and a star the phase the 《金函玉鏡》 heads its verse with | no 日家 text sets a gate against a palace; a test holds each gate's phase to the hour board's |
 | a lens on a day: 對宮 | the Luoshu, as on the hour board | the same four pairs, asserted |
 | a lens on 六壬: 生剋 | the same five relations, between any two names with a phase: the two plates, the lessons, the transmissions | the 賊剋 the board is drawn by: on every 賊剋 board the 初傳 stands over a lesson the lens names in control |
 | a lens on 六壬: 支合 · 支沖 | the six pairs summing to 子 and 丑, and the branch six apart, between any two branches on the board | 《六壬大全》卷一's six pairs and its worked days, and the six pairs its 冲破課 names one by one |
 | a lens on 六壬: 支刑 · 支害 · 支破 | 卷一's three rows of twelve, between any two branches on the board; 刑 from the branch that punishes, and none for the four that punish themselves | the same work's articles, its 刑傷課, 侵害課 and 冲破課, and the days 卷一 names by them, ten courses and no others |
 | a lens on 六壬: 五合 | the day stem and the stem five places on, where it is the one the decade puts over the branch above the day | the 合歡課's worked board, a 戊申 day with 丑 over the stem and 癸 over 丑, its transmissions as printed |
+| a lens on 六壬: 內戰 · 外戰 | the general's own phase against the branch it rides, control one way and the other | the 畢法賦's cases: seventeen of 內戰 and twenty-eight of 夾克, each laid as printed |
 | a lens on 七政四餘: 生剋 | the same five relations, between any two of the nine bodies with a phase | 《御定五星精義》's 論恩難仇用: twenty cells, five planets by four relations, each matched |
 | a lens on 七政四餘: 歸垣 | 七政歸垣, a governor to the palaces it is at home in | 十二宮所屬 on the same page, which gives every palace the same owner |
 | a lens on 紫微斗數: 生剋 | the same five relations, between any two stars with one phase | no list; the twenty-five cells against the two cycles |
@@ -4478,13 +4479,10 @@ which are one stem.
 
 **The board of a day lends its lens less** (`dayLens`). It has no plate of
 stems, so no 五合; its gates are the hour board's eight and take the phase
-they take there; and **its nine stars have no phase registered**. 太乙 through
-天乙 are not 天蓬 through 天英, no text read here gives them one, and what the
-register holds of them is a fortune each, on which the three texts part (§
-"The 金函玉鏡's own 日家, read on the plate"). So a lens keeps them by their kind and
-relates them to nothing, until a text giving their phases is read and
-registered — as it did the 八神 until one was (§ "The phases of the eight
-spirits").
+they take there; and since 2026-12-25 its nine stars take the phases the
+《金函玉鏡》 heads their verses with (§ "The phases of the nine stars of a day").
+Until that leaf was read a lens kept them by their kind and related them to
+nothing, as it did the 八神 until a text was read for them.
 
 **On 六壬 the lens is the art's own relation.** The lessons and the
 transmissions are found by 生剋 between a branch and what it stands on, and
@@ -4492,7 +4490,9 @@ transmissions are found by 生剋 between a branch and what it stands on, and
 have a phase. The twelve generals have phases registered since 2026-10-30,
 and the text that gives them says a general is judged by the branch it rides
 (§ "The phases of the twelve generals, read in 《六壬大全》卷二"), so a lens
-keeps them by their kind and relates the heaven-plate branch each rides.
+keeps them by their kind and relates the heaven-plate branch each rides. **A
+general's own phase enters one relation, and only with that branch**: 內戰 and
+外戰, § "內戰 and 外戰: a general and the branch it rides".
 
 **支合 and 支沖 are the art's own links between branches, read 2026-12-25 in
 《六壬大全》.** 卷一 states the first whole, 「一支合，即六合也。子與丑合，寅與亥合，
@@ -4695,6 +4695,45 @@ numbers them, one seat off the 洛書. It adds no relation: a name pressed relat
 every role to every other, and a pair shows those of two palaces alone. No text
 read reads a 生剋 between two palaces of this board, and the page draws it
 between the roles pressed in them and not between the palaces.
+
+### The phases of the nine stars of a day
+
+Read on the plate 2026-12-25: 《諸葛武侯行兵遁甲金函玉鏡》卷一, the 九星吉凶歌, series
+pp. 254–256 of 故宮珍本叢刊 第427冊 (pdf 258–260 of
+`qimen-dunjia-miji-daquan-gugong.pdf`), a manuscript in a running hand, at the
+300 dpi it was scanned at.
+
+**Each star's verse is headed by its phase**: 「一太乙水神」, 「二攝提土神」,
+「三軒轅木神」, 「四招搖木神」, 「五天符土神」, 「六青龍金神」, 「七咸池金神」,
+「八太陰土神」, 「九天乙火神」. The next song heads the gates alike, 「休門水神貪狼」 and
+「生門土神左輔」, which are the phases the engine gives them.
+
+**The verses use the phase and do not say against what.** 攝提's has 「相生猶間可，
+相克見災危」 and 「死門並相見」, 招搖's 「招搖號木星，當門百事成，相克行人阻」, 青龍's 「相生錢財
+旺」. 當門, «at the gate», suggests the gate on its palace; no sentence states it.
+So the lens relates a star as it relates a gate, to every name with a phase, and
+says no reading of it.
+
+**The nine are the phases of the palaces one to nine**, in the order the stars
+are numbered: water, earth, wood, wood, earth, metal, metal, earth, fire. The
+heads do not say so, and that is the check: a slip in one would break it. The
+memorial of 842 in 《舊唐書》卷二十四, citing the 《黃帝九宮經》, gives the same nine gods
+those palaces, 「一宮，其神太一，其星天蓬，其卦坎，其行水」 and on to 天一 in the ninth, fire;
+it is read in web transcription alone, and gives the phase to the palace.
+
+**A copy parts on one star.** The e-text of 《奇門探索錄》 heads the same verse
+「軒轅水神」, as a web page does. It is one text in two copies, so it is
+settled here and is no value of a parameter: the manuscript's 木 is read, which
+the palace confirms. The transcription filed as
+`qimen-dunjia-miji-daquan-jianti.txt` has 木 too, the 《金函玉鏡》 standing in it after
+卷三十.
+
+**The 寶鏡圖 stands as it was read**: the element printed in its star's cell is the
+gate's. It is no witness against these.
+
+**What moves.** The day board's row of 生剋 takes the stars in, at the rung it had, and
+the phases have a row of their own at rung 4. The drawing leaves the stars
+uncoloured, as it does the 八神: what the text gives is read by the lens.
 
 ### The phases of the eight spirits
 
@@ -7922,7 +7961,8 @@ holder in the text that gives the table, and the generals stay uncoloured on
 the drawing for that text's reason, as the 八神 do on 奇門 under every value
 of `spiritPhase`. No text read relates a general to the day by its own phase
 in 生剋. A value doing that would be a parameter beside the 大全's practice,
-and it waits on a holder.
+and it waits on a holder. **With the branch it rides is another matter**, and the
+大全 itself reads that by the general's phase: the next section, read 2026-12-25.
 
 **Not weighed.** The 總論 calls the five before the noble 「水、火、土之神」,
 where their own lines give 火 火 木 土 木; both typesettings and the 精解 print
@@ -7933,6 +7973,55 @@ stands for.
 rung «—» for rung 4: eight of the twelve stand on two independent texts and
 four on the 大全's own 家, and the row takes the weaker. Nothing in the code
 moves.
+
+### 內戰 and 外戰: a general and the branch it rides
+
+Read 2026-12-25 on the page of `liuren-daquan-jingjiao.pdf` (pdf 44, 209, 265;
+266 in its text layer), 卷十's definition collated on the text layer of
+`liuren-daquan-juan01-10.pdf` (pdf 97).
+
+**卷十's 殃咎課 defines both**: 「凡將克神為外戰，禍患易解。神克將為內戰，禍患難解」.
+將 is the general and 神 the branch under it. 卷二's 六合論 has the same pair for
+one general, 「六合附金，謂之內戰…附土神謂之外戰」: 六合 is wood, metal controls it
+and it controls earth. So the phase set against the branch is the general's own,
+its 家's, which the 總論 of the same 卷二 says a practitioner does not judge by.
+**The work parts from itself, and the two are not rivals**: the 總論 is about how
+a general stands to the day and the rest of the board, and this is about the
+general and its own seat. The lens carries both, the first as every 生剋 on the
+board and the second as two links of their own.
+
+**The 畢法賦 works them, and the engine lays every case.** Its rule 86,
+「將逢內戰所謀危」, gives a 格 to each general but one, by day, half and the branch
+that opens the board: 六合 on 申 (癸巳, by day), 天后 on 戌 (丁卯, day), the noble on
+卯 (the six 癸 days, night), 螣蛇 on 子 (丙辰, day), 朱雀 on 亥 (丁丑, night), 勾陳 on
+卯 (丁丑, day), 青龍 on 申 (壬寅, night), 白虎 on 午 (丁亥, day), 太常 on 卯 (丁酉, day),
+天空 on 卯 (丁丑, night) and 太陰 on 巳 (壬辰 and 壬戌, night). Seventeen boards, and in
+all seventeen the 初傳, its general and the control are as printed. Under
+`guiren: wei` thirteen are, so the cases were laid with the default's noble. Its
+rule 85, 「初遭夾克不由己」, has the 初傳 controlled by the ground under it and by the
+general over it: twenty-eight boards on the days it names, day and night, and a
+外戰 on every one. A test holds both lists.
+
+**One sentence does not hold.** Between 太常 and 天空 the rule says 「元武無內戰」, and
+closes 「夫十一天將皆有內戰」. By the work's own definition 玄武, water, is in 內戰 on
+any of the four earth branches, and it opens the board so on forty of the 1440
+boards a day, a half and a turn make: a 甲子 day with 辰 on 子 is one. No reason is
+given, and none is supplied here. The lens draws what the definition gives.
+
+**Where it is drawn.** Wherever the drawing shows a general, on the ring and on
+the transmissions; the lessons show none. The 殃咎課's 訂訛 keeps the names for
+three transmissions alike, 「外戰者，三傳皆將克神。內戰者，三傳皆神克將」, where the
+article and the 畢法賦 say them of one. The link is of one general and one branch,
+and whether three make a course is not said. 夾克 is not named either: it is a
+外戰 and a 賊剋 that the lens draws separately.
+
+**What moves.** A row at rung 4: one work, with its own cases to check it.
+
+**Leads, read in web transcription alone.** 《五行大義》卷五, 論諸神, gives all
+twelve generals a phase, 「天一土將…騰蛇火將…朱雀火將…六合木將…勾陳土將…青龍木將…
+天后水將…太陰金將…玄武水將…太裳土將…白虎金將…天空土將」, which are the
+大全's twelve. A plate of it would take their row from rung 4 to rung 2, the four
+that rest on the 大全 alone included.
 
 ### Which way the generals run, and the stem hidden under a transmission
 

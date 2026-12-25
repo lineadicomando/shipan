@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BRANCHES, ganzhiOf, type Stem } from '../src/ganzhi.js';
 import { DEFAULT_LIUREN_OPTIONS, liurenBoard, lodgingOf, type LiurenBoard } from '../src/liuren.js';
-import { LIUREN_LAYERS, LIUREN_LENS_LAYERS, liurenLens } from '../src/liuren-lens.js';
+import { GENERAL_PHASES, LIUREN_LAYERS, LIUREN_LENS_LAYERS, liurenLens } from '../src/liuren-lens.js';
 import { SOLAR_TERMS } from '../src/solar-terms.js';
 
 /** Every board of a term's sixty days and twelve hours. */
@@ -21,8 +21,8 @@ describe('the relations a lens may show on a 六壬 board', () => {
     expect(lens.phased).toEqual(LIUREN_LENS_LAYERS);
     expect(lens.pairSeats).toEqual(BRANCHES.map((branch) => branch.id));
     expect(lens.seats).toEqual([...lens.pairSeats, '1', '2', '3', '4', 'chu', 'zhong', 'mo']);
-    expect(lens.linkIds).toEqual(['wuhe', 'zhihe', 'zhichong', 'zhixing', 'zhihai', 'zhipo']);
-    expect(lens.directed).toEqual(['zhixing']);
+    expect(lens.linkIds).toEqual(['wuhe', 'zhihe', 'zhichong', 'zhixing', 'zhihai', 'zhipo', 'neizhan', 'waizhan']);
+    expect(lens.directed).toEqual(['zhixing', 'neizhan', 'waizhan']);
     expect(lens.names.relations.zhihe.hanzi).toBe('支合');
     expect(lens.names.relations.zhichong.hanzi).toBe('支沖');
   });
@@ -261,6 +261,87 @@ describe('the relations a lens may show on a 六壬 board', () => {
     expect(board.transmissions.map((one) => one.branch.hanzi)).toEqual(['子', '申', '辰']);
     const link = liurenLens(board).links.find((one) => one.relation === 'wuhe');
     expect(link?.through?.hanzi).toBe('癸');
+  });
+
+  describe('內戰 and 外戰, between a general and the branch it rides', () => {
+    /** The board of a day and a half with this branch standing on that one. */
+    const laid = (day: string, half: 'day' | 'night', upper: string, ground: string): LiurenBoard => {
+      const index = Array.from({ length: 60 }, (_, at) => at).find((at) => ganzhiOf(at).stem.hanzi + ganzhiOf(at).branch.hanzi === day) as number;
+      // Any term will do whose general, on an hour of that half, brings the one over the other.
+      for (const term of SOLAR_TERMS) {
+        for (const hour of BRANCHES) {
+          const board = liurenBoard({ term, day: ganzhiOf(index), hour }, DEFAULT_LIUREN_OPTIONS);
+          if (board.half === half && board.heaven[BRANCHES.findIndex((one) => one.hanzi === ground)]?.hanzi === upper) return board;
+        }
+      }
+      throw new Error(`no ${half} board of ${day} with ${upper} on ${ground}`);
+    };
+    const at = (board: LiurenBoard, seat: string) =>
+      liurenLens(board).links.filter((link) => link.relation.endsWith('zhan') && link.a.seat === seat);
+    const daysOf = (stem: string): string[] =>
+      Array.from({ length: 60 }, (_, index) => ganzhiOf(index)).filter((one) => one.stem.hanzi === stem).map((one) => one.stem.hanzi + one.branch.hanzi);
+
+    it('finds every 內戰 the 畢法賦 works under its rule 86', () => {
+      // 「六合內戰…癸巳日晝占，六合加申，申金加巳火之上」, and one 格 to each general but 玄武.
+      const CASES: [string, 'day' | 'night', string, string, string][] = [
+        ['癸巳', 'day', '申', '巳', 'liuhe'],
+        ['丁卯', 'day', '戌', '卯', 'tianhou'],
+        ...daysOf('癸').map((day): [string, 'night', string, string, string] => [day, 'night', '卯', '申', 'guiren']),
+        ['丙辰', 'day', '子', '辰', 'tengshe'],
+        ['丁丑', 'night', '亥', '丑', 'zhuque'],
+        ['丁丑', 'day', '卯', '申', 'gouchen'],
+        ['壬寅', 'night', '申', '巳', 'qinglong'],
+        ['丁亥', 'day', '午', '亥', 'baihu'],
+        ['丁酉', 'day', '卯', '酉', 'taichang'],
+        ['丁丑', 'night', '卯', '申', 'tiankong'],
+        ['壬辰', 'night', '巳', '亥', 'taiyin'],
+        ['壬戌', 'night', '巳', '亥', 'taiyin'],
+      ];
+      expect(CASES).toHaveLength(17);
+      for (const [day, half, upper, ground, general] of CASES) {
+        const board = laid(day, half, upper, ground);
+        const [first] = board.transmissions;
+        expect([day, first.branch.hanzi, first.general.id]).toEqual([day, upper, general]);
+        expect(at(board, 'chu')).toEqual([
+          { relation: 'neizhan', between: 'things', a: { seat: 'chu', layer: 'branch' }, b: { seat: 'chu', layer: 'general' } },
+        ]);
+      }
+    });
+
+    it('finds the general controlling the branch in every 夾克 of its rule 85', () => {
+      const HALVES = ['day', 'night'] as const;
+      const CASES = [
+        // 「六甲日戌加寅…晝夜天將皆乘六合」, 「六壬日午加亥…元武水神及天后水神」.
+        ...daysOf('甲').map((day) => [day, '戌', '寅', ['liuhe']] as const),
+        ...daysOf('壬').map((day) => [day, '午', '亥', ['xuanwu', 'tianhou']] as const),
+        ['甲辰', '辰', '卯', ['liuhe']] as const,
+        ['甲申', '戌', '卯', ['liuhe']] as const,
+      ];
+      for (const [day, upper, ground, generals] of CASES) {
+        for (const half of HALVES) {
+          const board = laid(day, half, upper, ground);
+          expect(board.transmissions[0].branch.hanzi).toBe(upper);
+          expect(generals).toContain(board.transmissions[0].general.id);
+          expect(at(board, 'chu')).toEqual([
+            { relation: 'waizhan', between: 'things', a: { seat: 'chu', layer: 'general' }, b: { seat: 'chu', layer: 'branch' } },
+          ]);
+        }
+      }
+    });
+
+    it('draws one wherever a general and its branch stand in control, on the ring and the transmissions alone', () => {
+      const KE = { mu: 'tu', tu: 'shui', shui: 'huo', huo: 'jin', jin: 'mu' } as const;
+      for (const board of boards()) {
+        const drawn = liurenLens(board).links.filter((link) => link.relation.endsWith('zhan'));
+        const ridden = [
+          ...board.heaven.map((branch, index) => [branch, board.generals[index]!] as const),
+          ...board.transmissions.map((one) => [one.branch, one.general] as const),
+        ].map(([branch, general]) => [branch.element, GENERAL_PHASES[general.id]] as const);
+        expect(drawn.filter((link) => link.relation === 'neizhan')).toHaveLength(ridden.filter(([under, over]) => KE[under] === over).length);
+        expect(drawn.filter((link) => link.relation === 'waizhan')).toHaveLength(ridden.filter(([under, over]) => KE[over] === under).length);
+        expect(drawn.every((link) => link.a.seat === link.b.seat && !['1', '2', '3', '4'].includes(link.a.seat))).toBe(true);
+      }
+    });
   });
 
   it("finds the 刑, the 害 and the 破 of the worked boards", () => {

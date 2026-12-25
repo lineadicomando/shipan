@@ -218,7 +218,8 @@ export function towardOf(lens: Lens, focus: Focus | undefined): readonly string[
  * The relations of the board's own that can be drawn: all of them from a name
  * pressed, and in a pair only those that hold between names a pair compares.
  * That leaves out what starts from a layer read within its seat alone, and
- * what no two seats of a pair hold: 六壬's 五合 stands on the first lesson.
+ * what no two seats of a pair hold: 六壬's 五合 stands on the first lesson, and
+ * its 內戰 and 外戰 hold inside one seat, between a general and the branch under it.
  */
 export function offered(lens: Lens, pair: boolean): readonly string[] {
   if (!pair) return lens.linkIds;
@@ -229,6 +230,7 @@ export function offered(lens: Lens, pair: boolean): readonly string[] {
   );
   const paired = new Set(
     lens.links
+      .filter((link) => link.a.seat !== link.b.seat)
       .filter((link) => lens.pairSeats.includes(link.a.seat) && lens.pairSeats.includes(link.b.seat))
       .map((link) => link.relation),
   );

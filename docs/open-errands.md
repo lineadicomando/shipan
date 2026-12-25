@@ -9,6 +9,8 @@ code with it.
 - Where a 日家 count running at a solstice ends, finished at its 癸亥 or dropped
   on the solstice day as `dayDun: solstice` drops it: the 金函玉鏡's 卷二十 p. 413
   states the anchor and not the boundary, and no other held text is named for it.
+- Why the 畢法賦's rule 86 says 「元武無內戰」, which the work's own definition denies
+  (`docs/sources.md` § "內戰 and 外戰: a general and the branch it rides").
 - 定限度法's 「以量天尺九難」 in the 集成's 《張果星宗》, likely 尤難, which a second
   copy would settle; and the thirteen at which 《星學大成》卷三 起大限's case opens,
   where the rule gives fourteen.
@@ -29,12 +31,13 @@ code with it.
 
 Every board has one. Leads, none decided:
 
-- On 六壬, a general by its own phase, which waits on a text
-  (`docs/open-recorded.md`); 五合 by the covering stems of the transmissions,
-  which waits on a text working one (`docs/sources.md` § "What a lens relates").
-- The 日家's nine stars, once they have a row
-  (寶鏡圖, the one work here printing an element by a day star, prints its
-  gate's: `docs/sources.md` § "《御定奇門大全》卷六十–六十四").
+- On 六壬, a general by its own phase to the day and not to the branch it rides,
+  which waits on a text (`docs/open-recorded.md`); 五合 by the covering stems of
+  the transmissions, which waits on a text working one (`docs/sources.md` §
+  "What a lens relates"). The works held as scans without a text layer were not
+  searched for it.
+- On 六壬, a general is no start of a lens: its 內戰 or 外戰 is reached by pressing
+  the branch under it.
 
 ## Catalog strings owed a look by the user
 

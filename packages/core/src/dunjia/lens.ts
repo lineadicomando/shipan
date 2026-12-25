@@ -2,7 +2,7 @@ import { STEMS, type StemId } from '../ganzhi.js';
 import { lensNames, phaseTable, type Lens, type LensLink, type LensName, type LensThing } from '../lens.js';
 import type { ChartOptions, Element } from '../types.js';
 import type { QimenChart } from './index.js';
-import type { DayChart } from './rijia.js';
+import type { DayChart, DayStarId } from './rijia.js';
 import type { MonthChart, YearChart } from './nianjia.js';
 import { palace } from './palaces.js';
 import type { SpiritId } from './plates.js';
@@ -240,26 +240,43 @@ export function qimenLens(chart: QimenChart | YearChart | MonthChart): QimenLens
 export const DAY_LAYERS: readonly QimenLayer[] = ['palace', 'star', 'gate'];
 
 /**
- * The layers of a day board whose things have a phase: the palace, and the
- * gate, which is one of the hour board's eight and takes its home palace's
- * phase as it does there. **The nine stars of a day have none registered** —
- * 太乙 through 天乙 are not 天蓬 through 天英, no text read here gives them a
- * phase, and the register holds only a fortune for each, on which the texts
- * part — so they are kept by their kind and never related, as the 八神 are.
+ * The layers of a day board whose things have a phase, which is all of them:
+ * the palace, the star by `DAY_STAR_PHASES`, and the gate, which is one of the
+ * hour board's eight and takes its home palace's phase as it does there.
  */
-export const DAY_LENS_LAYERS: readonly LensLayer[] = ['palace', 'gate'];
+export const DAY_LENS_LAYERS: readonly LensLayer[] = ['palace', 'star', 'gate'];
+
+/**
+ * The phase of each of the day's nine stars, from the 九星吉凶歌 of the
+ * 《諸葛武侯行兵遁甲金函玉鏡》卷一, which heads each star's verse with it:
+ * 「一太乙水神」 to 「九天乙火神」. They are the star's own and travel with it, as
+ * a gate's does. Read by the lens alone, and the drawing leaves the stars
+ * uncoloured. `docs/sources.md` § "The phases of the nine stars of a day".
+ */
+export const DAY_STAR_PHASES: Readonly<Record<DayStarId, Element>> = {
+  taiyi: 'shui',
+  sheti: 'tu',
+  xuanyuan: 'mu',
+  zhaoyao: 'mu',
+  tianfu: 'tu',
+  qinglong: 'jin',
+  xianchi: 'jin',
+  taiyin: 'tu',
+  tianyi: 'huo',
+};
 
 const DAY_LINK_IDS: readonly 'duigong'[] = ['duigong'];
 
 export type DayLens = Lens<QimenLayer, 'duigong'>;
 
-/** What a lens may show on a board of the day: its palaces and gates, and 對宮. */
+/** What a lens may show on a board of the day: its palaces, stars and gates, and 對宮. */
 export function dayLens(day: DayChart): DayLens {
   const things: LensThing<QimenLayer>[] = [];
   const links = facingLinks() as LensLink<QimenLayer, 'duigong'>[];
   for (const contents of day.palaces) {
     const seat = String(contents.palace.number);
     things.push({ seat, layer: 'palace', id: contents.palace.id, element: contents.palace.element });
+    things.push({ seat, layer: 'star', id: contents.star.id, element: DAY_STAR_PHASES[contents.star.id] });
     if (contents.gate) {
       things.push({ seat, layer: 'gate', id: contents.gate.id, element: palace(contents.gate.home).element });
     }

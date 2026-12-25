@@ -47,7 +47,8 @@ of [`docs/open.md`](open.md), and held to the code with it by
 - **六壬.** A general related to the day by its own phase, the 家's that 《六壬大全》卷二
   gives it, read on 2026-10-30: the same juan's 總論 takes the 生剋 from the branch
   a general rides, which the lens computes, and no text read relates by the
-  general's own. A text doing so names a value beside it. **五子元遁**, the stem
+  general's own to the day. A text doing so names a value beside it; to the branch it
+  rides it is 內戰 and 外戰, drawn since 2026-12-25. **五子元遁**, the stem
   a branch takes from the count of the hours, which the 畢法賦's rule 42 and the
   《六壬類聚》 name beside the 旬遁 the engine lays: a second stem and no rival, on
   the user's word, and a text saying when the count runs on past 亥
