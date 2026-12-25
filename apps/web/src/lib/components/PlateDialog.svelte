@@ -118,9 +118,14 @@
         if (!live) return;
         found = body.qimen;
         lens = body.lens;
+        failure = '';
       })
       .catch((error: Error) => {
-        if (live) failure = error.message;
+        if (!live) return;
+        // The hour before this one does not stay under this one's name.
+        found = undefined;
+        lens = undefined;
+        failure = error.message;
       });
     return () => {
       live = false;

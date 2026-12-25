@@ -185,11 +185,13 @@
    * Quieter than the board and clearly not it. Two sections side by side where
    * there is room and stacked where there is not — the almanac is the longer
    * of the two and must be free to run on without stretching the calendar.
+   * Room is 26rem a column: a label and the widest entry beside it, which may
+   * not be split, and which in two narrower columns ran off the page.
    */
   .beside {
     display: grid;
     gap: 1rem 2rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
     margin-block-start: 1rem;
     font-size: 0.85em;
     color: var(--faint);

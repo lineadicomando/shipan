@@ -176,6 +176,7 @@ phase.
 | 141 | [the pillars over 奇門 under the lens](141-the-pillars-over-qimen.md) | done — 0.73.1: the Four Pillars set over the 奇門 board answer the lens, which is on one of the two boards at a time |
 | 142 | [太乙's numerals for the sheet](142-taiyi-numerals-for-the-sheet.md) | done — 0.73.2: the 太乙 board on screen carries no numeral beside its sixteen gods and no numbered list, and the tip says their readings; the printed one keeps both |
 | 143 | [a heading with its table](143-a-heading-with-its-table.md) | done — 0.73.3: on paper each table of a 太乙 board stays on one sheet with its heading, and no seat of 紫微斗數's table is cut between two |
+| 144 | [the bar in two lines](144-the-bar-in-two-lines.md) | done — 0.73.4: the bar over 奇門 keeps to two lines on a laptop, the almanac no longer runs off a tablet's page, and `taiyiYearOf` is gone |
 
 ## The rest of the record
 

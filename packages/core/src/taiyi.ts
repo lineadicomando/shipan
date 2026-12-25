@@ -707,7 +707,7 @@ const GATE_ORDER: readonly Gate[] = (
  * 2026.
  */
 export function taiyiBoard(request: { year: number }, options: TaiyiOptions): TaiyiBoard {
-  // The boundary is refused here as well as in `taiyiYearOf`, though the year
+  // The boundary is refused here as well as in `taiyiYearAt`, though the year
   // arrives already decided and this function never cuts one: a board carries
   // the options that produced it, and one that recorded a boundary nothing
   // here can compute would be a board saying it was cut somewhere it was not.
@@ -1417,44 +1417,14 @@ function inclusive(count: number, modulus: number): number {
 }
 
 /**
- * Which year a moment falls in, for a board that is a function of one.
- *
- * This is the whole of what `yearBoundary` decides, and it is why the option
- * exists: the board takes a year, and an instant in January is in a different
- * one depending on where the year was cut. It is answered from the year pillar
- * rather than from an ephemeris, because the pillar was already resolved
- * against exactly that boundary — under `lichun` the counted year is the civil
- * year when the two pillars agree and the one before it when they do not.
- *
- * **The pillar has to have been cut where the option says.** Under `dongzhi`
- * the year turns in December, so a moment after the solstice carries the
- * pillar of the civil year to come and the counted year is that one; before
- * it, the civil year's own. `chunjie` would put the boundary on a lunar date
- * either side of 立春 and is refused by name — as is any value added later,
- * the guard naming what it implements and not what it does not.
- */
-export function taiyiYearOf(
-  moment: { civilYear: number; sui: Ganzhi },
-  options: TaiyiOptions,
-): number {
-  requireImplemented(TAIYI_PARAMETERS, options, 'yearBoundary');
-  const { civilYear, sui } = moment;
-  if (options.yearBoundary === 'dongzhi') {
-    return sui.index === yearGanzhi(civilYear + 1).index ? civilYear + 1 : civilYear;
-  }
-  return sui.index === yearGanzhi(civilYear).index ? civilYear : civilYear - 1;
-}
-
-/**
  * The year being lived, for a caller holding an instant rather than a year.
  *
  * This is the ordinary case — nobody named a year — and it is a question about
  * the sky rather than about a calendar: the counted year is the one whose 立春
  * the instant is standing after, so the answer is the year of the last time the
- * Sun reached 315°. Which is what `taiyiYearOf` says through the pillar that
- * was resolved against that same crossing; this asks the crossing directly,
- * because the pillar arrives with a place, an hour and three other pillars
- * attached and none of them are on this board.
+ * Sun reached 315°. It asks the crossing and not the year pillar, which arrives
+ * with a place, an hour and three other pillars attached, none of them on this
+ * board, and which may have been cut at another boundary than this one's.
  *
  * **Every surface has to answer «now» with this and not with its own clock.**
  * A 歲計 board is a function of the year and of nothing else, so a page reading

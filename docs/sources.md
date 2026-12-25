@@ -10525,7 +10525,7 @@ them, and the refusal is now written as one**: for a while only 冬至 threw and
 boundary was answered by the solar rule and then recorded, in its own
 `options`, the boundary it had not been cut at. The guard names the value it
 implements rather than the values it does not, which is what keeps a fourth
-one from arriving quietly answered by this one. It bites in `taiyiYearOf` and
+one from arriving quietly answered by this one. It bites in `taiyiYearAt` and
 in `taiyiBoard` alike: the second takes a year already decided and cuts
 nothing, but a board carries the options that produced it, and one that
 recorded a boundary nothing here can compute would be saying it was cut

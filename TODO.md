@@ -35,14 +35,15 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.73.3** (phase 143) is what https://shipan.it reads, tagged `v0.73.3`.
+**0.73.4** (phase 144) is on `main`, neither tagged nor deployed.
+https://shipan.it reads **0.73.3** (phase 143), tagged `v0.73.3`.
 
 ## What to do next, in the user's order
 
-The lens is on every board, and **the next direction is not chosen**. Ask, with
-this as the proposal: **the lens's leads**, small or waiting on a text,
-`docs/open-errands.md` § "The lens elsewhere". Ask too about the one string owed a
-look, § "Catalog strings owed a look by the user" there.
+The lens is on every board, and **the next direction is not chosen**. Ask. The
+lens's leads (`docs/open-errands.md` § "The lens elsewhere") all wait on a text
+not held, so the proposal is **to look for one**, or a review by levels (the
+`review` skill), the surfaces first.
 
 ## 1. Parameters that are declared and refused
 

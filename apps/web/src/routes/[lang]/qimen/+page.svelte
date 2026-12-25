@@ -310,6 +310,13 @@
       onchange={(event) => jump(event.currentTarget.value)}
     />
     {#if where}<span>· {where}</span>{/if}
+  {/snippet}
+  {#snippet controls()}
+    <MomentSteps {t} disabled={busy} {values} onstep={moved} onnow={now} />
+    <!-- After the steps and not beside the day: there it left the steps no room,
+         and the bar stood three lines tall on a laptop. Here the first line is
+         every other section's, and this shares the second with what is taken
+         away. -->
     <label class="system">
       <span>{t('form.qimen.system.bar')}</span>
       <select value={system} disabled={busy} onchange={(event) => relay(event.currentTarget.value)}>
@@ -319,9 +326,6 @@
         <option value="nianjia">{t('form.qimen.system.bar.nianjia')}</option>
       </select>
     </label>
-  {/snippet}
-  {#snippet controls()}
-    <MomentSteps {t} disabled={busy} {values} onstep={moved} onnow={now} />
     <!-- The same corner in every section: finding them once is finding them
          everywhere. Only where there is something to take away. -->
     {#if chart}
@@ -498,7 +502,7 @@
   .paper { display: none; }
   /* In the closed bar, beside text rather than under a label of its own. */
   .day { font-size: 0.9rem; padding: 0.15rem 0.35rem; color: var(--ink); }
-  /* Beside the day, set like it: the two choose which board is on screen. */
+  /* Set like the day: the two choose which board is on screen. */
   .system { display: inline-flex; align-items: baseline; gap: 0.4rem; font-size: 0.9rem; color: var(--faint); }
   .system select { font-size: 0.9rem; padding: 0.15rem 0.35rem; color: var(--ink); }
   @media print { .system { display: none; } }

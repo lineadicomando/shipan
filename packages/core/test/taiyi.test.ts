@@ -12,7 +12,6 @@ import {
   taiyiJu,
   taiyiPatternName,
   taiyiYearAt,
-  taiyiYearOf,
   type TaiyiOptions,
 } from '../src/taiyi.js';
 
@@ -1062,18 +1061,14 @@ describe('the year board', () => {
     );
   });
 
-  it('cuts the year where the pillars cut it', () => {
-    expect(taiyiYearOf({ civilYear: 2026, sui: yearGanzhi(2026) }, options)).toBe(2026);
-    expect(taiyiYearOf({ civilYear: 2026, sui: yearGanzhi(2025) }, options)).toBe(2025);
-  });
-
   it('refuses every boundary it has not implemented, and not only the one', () => {
     // 春節 was declared beside 冬至 and only 冬至 threw, so a board asked for
     // the lunar boundary was answered by the 立春 rule and recorded the option
     // it had not used. The guard is one refusal now, so a fourth boundary
     // cannot arrive quietly answered by this one.
+    const context = initEphemeris();
     for (const yearBoundary of ['chunjie'] as const) {
-      expect(() => taiyiYearOf({ civilYear: 2026, sui: yearGanzhi(2026) }, { ...options, yearBoundary })).toThrow(
+      expect(() => taiyiYearAt(2461000, { ...options, yearBoundary }, context)).toThrow(
         /OPTION_NOT_IMPLEMENTED|not implemented/i,
       );
       expect(() => taiyiBoard({ year: 2026 }, { ...options, yearBoundary })).toThrow(
@@ -1115,13 +1110,6 @@ describe('the year board', () => {
     expect(at('2026-02-10')).toBe(2026);
     expect(at('2026-12-20')).toBe(2026);
     expect(at('2026-12-23')).toBe(2027);
-  });
-
-  it('reads the same year off a pillar cut at the same boundary', () => {
-    const dongzhi: TaiyiOptions = { ...options, yearBoundary: 'dongzhi' };
-    // After the solstice the pillar is the coming year's; before it, this one's.
-    expect(taiyiYearOf({ civilYear: 2025, sui: yearGanzhi(2026) }, dongzhi)).toBe(2026);
-    expect(taiyiYearOf({ civilYear: 2026, sui: yearGanzhi(2026) }, dongzhi)).toBe(2026);
   });
 
   it('lays one board for a named year under either boundary, and says which', () => {

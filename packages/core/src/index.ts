@@ -298,7 +298,6 @@ export {
   taiyiPalace,
   taiyiPatternName,
   taiyiYearAt,
-  taiyiYearOf,
   type TaiyiAccord,
   type TaiyiAccordId,
   type TaiyiBoard,

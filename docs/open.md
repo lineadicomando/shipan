@@ -96,10 +96,5 @@ juan's section.
 
 - **No seat of the eye of 太乙's 大遊 is dated**, in either work: `dayouEye:
   tongzong` is held by a printed count, `jinjing` by its transcription alone.
-- **`taiyiYearOf` is exported and no surface calls it**; under `dongzhi` it
-  reads a pillar that must have been cut at the solstice too, unchecked.
 - **A rasterised board sets its Latin in resvg's fallback face** on a line that
   also holds a hanzi (`familiesByScript` in `png.ts`). No surface asks for a PNG.
-- **The 奇門 section's bar** wraps the moment's steps to a second line at 1920
-  wide with the family selector in it; not looked at narrower, nor with the
-  scan's dialog open while another hour is chosen.
