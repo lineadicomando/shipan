@@ -42,7 +42,7 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
     const t = createTranslator(locale);
     const { board, cacheControl } = readTaiyi(url.searchParams);
 
-    const { size, scheme, bare } = readPlateOptions(url.searchParams);
+    const { size, scheme, bare, numerals } = readPlateOptions(url.searchParams);
 
     const svg = renderTaiyiSvg(board, {
       size,
@@ -61,7 +61,8 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
         : isTaiyiDay(board)
           ? `${board.date} · ${board.day.hanzi} ${board.day.pinyin}`
           : `${board.year} · ${board.sui.hanzi} ${board.sui.pinyin}`,
-      readings: t('cli.heading.readings'),
+      // No numerals, no key: a numeral with nothing to point at is noise.
+      readings: numerals ? t('cli.heading.readings') : undefined,
       // Bare, the numerals stay in the board and the key to them is set by
       // the page beside it, read off the same numbering — see `lib/key.ts`.
       band: !bare,

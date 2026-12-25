@@ -264,6 +264,7 @@ export const INSTRUMENTS: readonly Instrument[] = [
     takesGender: false,
     strengths: false,
     plate: { width: 900, height: 900 },
+    keyOnPaper: true,
     option: 'form.instrument.taiyi',
     asks: 'form.matterPlaceholder',
     name: { hanzi: '太乙神數', pinyin: 'Tài Yǐ Shén Shù' },

@@ -417,19 +417,27 @@ export function taiyiWords(board: TaiyiBoard | TaiyiDayBoard | undefined, t: Tra
       ? said(t, `label.branch.${god.seat.branch.id}`, god.seat.branch)
       : said(t, `label.palace.${god.seat.palace.id}`, god.seat.palace);
   };
+  const nameAt = (seat: string, layer: string, id?: string): string | undefined => {
+    if (layer === 'taiyi' || layer === 'general') {
+      const role = ROLE_NAMES[layer === 'taiyi' ? 'taiyi' : (id ?? '')];
+      return role && said(t, `label.taiyi.${role.id}`, role);
+    }
+    if (layer !== 'god') return undefined;
+    const god = godAt(seat);
+    return god && said(t, `label.taiyishen.${god.id}`, god);
+  };
   return {
     hanziAt: (seat, layer, id) => {
       if (layer === 'taiyi' || layer === 'general') return ROLE_NAMES[layer === 'taiyi' ? 'taiyi' : (id ?? '')]?.hanzi;
       return layer === 'god' ? godAt(seat)?.hanzi : undefined;
     },
-    nameAt: (seat, layer, id) => {
-      if (layer === 'taiyi' || layer === 'general') {
-        const role = ROLE_NAMES[layer === 'taiyi' ? 'taiyi' : (id ?? '')];
-        return role && said(t, `label.taiyi.${role.id}`, role);
-      }
-      if (layer !== 'god') return undefined;
-      const god = godAt(seat);
-      return god && said(t, `label.taiyishen.${god.id}`, god);
+    nameAt,
+    // The drawing writes the word for a name and never its reading. 太乙 alone
+    // is its own layer, and is said once.
+    tipAt: (seat, layer, id) => {
+      const name = nameAt(seat, layer, id);
+      if (!name || layer === 'taiyi') return name;
+      return `${name} · ${t(`label.register.taiyi.${layer}` as MessageKey)}`;
     },
     seatName,
     seatPlace: (seat, layer) =>

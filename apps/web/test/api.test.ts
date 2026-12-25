@@ -1386,8 +1386,9 @@ describe('a board without its numerals', () => {
   it.each([
     ['ziwei', ziweiPlate],
     ['qizheng', qizhengPlate],
+    ['taiyi', taiyiPlate],
   ])('leaves out the rings alone, and keeps every name and mark: %s', async (_, endpoint) => {
-    const query = `${MOMENT}&gender=male&lang=it&bare=true`;
+    const query = `${endpoint === taiyiPlate ? 'year=2026' : `${MOMENT}&gender=male`}&lang=it&bare=true`;
     const sheet = (await call(endpoint, query)).text;
     const screen = (await call(endpoint, `${query}&numerals=false`)).text;
     const marks = (svg: string) => svg.match(/data-(?:seat|layer|id)="[^"]+"/g);

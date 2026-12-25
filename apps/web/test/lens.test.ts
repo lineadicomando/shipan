@@ -734,6 +734,18 @@ describe('a pair on the palaces of 太乙', () => {
     expect(words.seatName('qian')).toBe('northwest ☰ 乾 qián');
     expect(words.seatPlace('li', 'general')).toBe('palace south ☲ 離 lí');
   });
+
+  it('says over every name its reading, which the drawing leaves out', () => {
+    const words = taiyiWords(board, createTranslator('en'));
+    for (const thing of lens.things) {
+      const tip = words.tipAt?.(thing.seat, thing.layer, thing.id);
+      const name = words.nameAt(thing.seat, thing.layer, thing.id);
+      if (thing.layer === 'taiyi') expect(tip).toBe(name);
+      else expect(tip).toContain(`${name} · `);
+      expect(tip).not.toContain('label.');
+    }
+    expect(words.tipAt?.('li', 'number', 'li')).toBeUndefined();
+  });
 });
 
 describe('a seat read beside the board', () => {

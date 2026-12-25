@@ -13,13 +13,11 @@
    * two parties is the reader's first act, for the reason choosing a 用神 is,
    * and a layout that led with one of them would have made the choice.
    *
-   * The sixteen are not listed again at the foot of it. They stand on the
-   * drawing above, each in its own cell with its reading under it, and a band
-   * repeating the same sixteen names in the same order was a legend to a
-   * picture that had stopped needing one.
+   * The sixteen gods are not listed here. They stand on the drawing above, each
+   * in its own cell with its word under it and its reading in the tip.
    *
-   * The second is the sixteen seats, which is the ring the whole board is read
-   * on. The third is the longer circuits — the gate on duty, the three bases,
+   * The second is the conditions, in the order the engine found them. The third
+   * is the longer circuits — the gate on duty, the three bases,
    * the five blessings, the great circuit — each of which turns on a scale of
    * decades and is therefore the part of this board a reader is most likely to
    * be checking against a date.

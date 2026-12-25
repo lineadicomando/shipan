@@ -273,12 +273,15 @@ drawing keeps its numerals (`band: false`).
   its year is cached publicly; so does 奇門's (`qimenKeyOf`), whose key numbers
   nothing. Such a key is set several pairs to a line, never a name parted from
   its reading.
-- **On 紫微斗數 and 七政四餘 the numerals and their key are for the sheet**
+- **On 紫微斗數, 七政四餘 and 太乙 the numerals and their key are for the sheet**
   (`numerals=false` on screen, `keyOnPaper` in `instruments.ts`, `.on-paper` in
-  `app.css`). A press says every name of a palace whole, a pointer says one (a
-  lodge of 七政四餘 is said by its tip), and the table under the board says them
-  all, so on screen the list was a fourth telling. A sheet cannot be pressed: its
-  copy of the board is drawn with them in every scheme.
+  `app.css`). On the first two a press says every name of a palace whole, a
+  pointer says one (a lodge of 七政四餘 is said by its tip), and the table under
+  the board says them all, so on screen the list was a fourth telling. On 太乙
+  each name has its word in its cell, and the tip or a press says its reading: no
+  table lists the sixteen gods, and the numerals of the palaces stay, being the
+  board's own. A sheet can be neither pressed nor pointed at: its copy of the
+  board is drawn with them in every scheme.
 - **A palace of 七政四餘 says its names on its face**: the word for the 次 under it,
   and beside each body its own, up to six bodies. A palace fuller than that
   sets them in two columns without a word, the rows in the middle glossing all

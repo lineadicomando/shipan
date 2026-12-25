@@ -240,8 +240,8 @@ export function readPlateOptions(params: URLSearchParams): {
   /**
    * Whether the names carry the numerals that key them to their list. A page
    * that says a name where it is pressed asks for the board without them, and
-   * for the copy it prints with them. Read by 紫微斗數 and
-   * 七政四餘.
+   * for the copy it prints with them. Read by 紫微斗數,
+   * 七政四餘 and 太乙.
    */
   numerals: boolean;
 } {
