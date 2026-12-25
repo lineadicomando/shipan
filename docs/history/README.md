@@ -186,4 +186,5 @@ phase.
 | [`roadmap-2026-12-24-phase108.md`](roadmap-2026-12-24-phase108.md) | `TODO.md` and the three open-question files whole at the end of phase 108, at 0.56.0, before `TODO.md` was cut a fourteenth time: the notes on surfaces that moved to `docs/architecture.md`, and the catalog strings of phases 107 and 108 |
 | [`roadmap-2026-12-24-phase109.md`](roadmap-2026-12-24-phase109.md) | `TODO.md` and the three open-question files whole at the end of phase 109, at 0.56.1, before `TODO.md` was cut a fifteenth time: the reasoning under each standing answer and each surface fault, at length |
 | [`roadmap-2026-12-24-phase118.md`](roadmap-2026-12-24-phase118.md) | `TODO.md` and the three open-question files whole at the end of phase 118, at 0.59.0, before `TODO.md` was cut a sixteenth time |
+| [`roadmap-2026-12-25-phase131.md`](roadmap-2026-12-25-phase131.md) | `TODO.md` and the three open-question files whole at the end of phase 131, at 0.66.0, before `TODO.md` was cut a seventeenth time: the lens as the item in hand |
 | [`order.md`](order.md) | why the phases were sequenced as they were. Entirely retrospective except for what it says about phase 17 |

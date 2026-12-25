@@ -1,7 +1,8 @@
 # Errands
 
-Small doubts the readings left, cells and characters to look at again, the
-lens's leads, and strings for the user to read. None blocks anything. Part of [`docs/open.md`](open.md), held to the code with it.
+Small doubts the readings left, the lens's leads, and strings for the user to
+read. None blocks anything. Part of [`docs/open.md`](open.md), and held to the
+code with it.
 
 ## Left open by the readings
 
@@ -15,8 +16,9 @@ lens's leads, and strings for the user to read. None blocks anything. Part of [`
   度數所在過宮圖, 井's 分 and 畢's 秒, at the limit of the scan.
 - In the 《統宗》: the digit left blank in 卷二's 朔盈差, zero or three, which a
   second copy would settle; the board under 釋擊, p. 68, which is another 局's;
-  and whether that work and the 《太乙統宗寶鑑》 are one recension, `taiyitongzong` in `packages/core/src/witnesses.ts` and the
-  catalogs carrying the second title and the file on the shelf the first.
+  and whether that work and the 《太乙統宗寶鑑》 are one recension: `taiyitongzong`
+  in `packages/core/src/witnesses.ts` and the catalogs carry the second title,
+  the file on the shelf the first.
 
 ## The direction of the 大運 under 春節
 

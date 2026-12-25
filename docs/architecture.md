@@ -109,8 +109,9 @@ offers it in silence. **A field added to a board** reaches `packages/plate`'s ow
 types and the boards its tests write by hand, and the canonical boards: read the
 diff, then rewrite them with `npx vitest run test/canonical.test.ts -u` in
 `packages/core`. A configuration may carry no fortune (`Pattern.valence`
-is optional), and a surface prints its mark without one. 太乙's board of a year is cached
-`public` for a week, and its board of a day `private`, so a change to its shape reaches a returning reader late.
+is optional), and a surface prints its mark without one. 太乙's board of a year
+is cached `public` for a week, so a change to its shape reaches a returning
+reader late.
 
 ## Inside `core`
 
@@ -123,7 +124,9 @@ packages/core/src/
 ├── ganzhi.ts           the sexagenary cycles of year, month, day, hour
 ├── pillars.ts          the four pillars, the substrate of everything else
 ├── zhirun.ts           the 置閏 term drift, kept apart from the layout
-├── bazi/               八字: hidden stems, 納音, relations, luck, distribution
+├── bazi/               八字: hidden stems, 納音, ten gods, luck, distribution
+├── lens.ts, *-lens.ts  what a lens may relate on each board (two in their folders)
+├── branch-relations.ts 合, 沖, 刑 and 害 between branches
 ├── dunjia/             the Qi Men chart: ju, palaces, plates, patterns, …
 ├── liuren.ts           大六壬
 ├── qizheng.ts          七政四餘
@@ -218,87 +221,70 @@ being in two columns.
 ## The bench
 
 **A board is bounded by the window's height, and never by its width.** On any
-screen that lies on its side the square runs out of height first — at
-1366×768, 1920×1080 and 2560×1440 alike — so the width beside it is free, and
-a page that stacks its controls over the board spends the one dimension it is
-short of: the board moves down for every line the controls grow by, and the
-two cannot be seen at once.
+screen that lies on its side the square runs out of height first, so the width
+beside it is free, and a page that stacks its controls over the board moves it
+down for every line they grow by: the two cannot be seen at once.
 
-So every section that draws a board lays it on a bench — 奇門, 六壬, 太乙,
-七政四餘 and 紫微斗數, and 八字, whose board is a grid in the page's type — and so
-does the consultation, whatever board it lays, and the dialog in which a scan opens the board of one hour
-(`PlateDialog`), enlarged. Every drawing is asked
-for `bare`. On the left, the whole board at `--board`. On the right, a column
-at `--side` holding what is used on the board in view: the circle of the five
-phases at the head of the column in both modes, where nothing that grows
-under it can move it, then the lens and the key to its arrows. The steps of the moment stay in
-the bar above, with the date: they choose which board is laid, where the
-column holds how it is looked at, and the two are kept apart. The column
-stands beside the board and scrolls with the page like the board itself —
-it is the board's companion, and a column that followed the reader down the
-page would be one more thing moving — and beside the board, nothing pressed
-in it can move the board. One section sets something over its board: 奇門
-lays the Four Pillars' plate of the instant there (`PillarPlate`, whole — the
-gods, the stages, what the branches conceal) at the width of the drawing's
-frame, which is 0.86 of the paper (`margin - compass.band` in `geometry.ts`),
-and draws the pairs nowhere else on the page. Its board therefore starts lower
-than its column, and the column is held under the top of the window while the
-pillars scroll past and let go where the frame reaches it (`lead` in the
-section's page); from there it scrolls with the board, as everywhere. Under the board, in the second row of a grid the
-column spans, stands the key to the board's names (`.under`): that row is
-`1fr`, so the column takes what it needs past the board's height there and
-the key is placed by the board alone. The column grows and shrinks as the lens
-is used, and the key, set in it, moved with every press.
-It is paid for out of the board's width and not out of the margins: the shell
-stays 72rem, and the board is the narrower for it. Below 64rem, or on a
-window standing upright, the column goes under the board, for the same
-reason it is not over it. What is read off the board — the relations in
-words, the tables, the schools — stays under the bench at the page's
-measure. The rules are `.bench`, `.side` and `.under` in `app.css`, once.
+So every board stands on a bench: in its section, in the consultation, and
+enlarged in the dialog where a scan opens one hour (`PlateDialog`). 八字's board
+is a grid in the page's type; the others are drawings, asked for `bare`. The
+rules are `.bench`, `.side` and `.under` in `app.css`, once.
+
+- **On the left, the whole board at `--board`. On the right, a column at
+  `--side`** holding what is used on the board in view: the circle of the five
+  phases first, where nothing that grows under it can move it, then the lens
+  and the key to its arrows. It scrolls with the page, being the board's
+  companion, and nothing pressed in it can move the board.
+- **The steps of the moment stay in the bar above, with the date**: they choose
+  which board is laid, and the column holds how it is looked at.
+- **Under the board, the key to its names** (`.under`), in the second row of a
+  grid the column spans. That row is `1fr`, so the key is placed by the board
+  alone: set in the column, it moved with every press.
+- **The width is paid for by the board and not by the margins**: the shell
+  stays 72rem. Below 64rem, or on a window standing upright, the column goes
+  under the board, for the reason it is not over it.
+- What is read off the board, the relations in words, the tables and the
+  schools, stays under the bench at the page's measure.
+
+**奇門 alone sets something over its board**: the Four Pillars' plate of the
+instant (`PillarPlate`, whole: the gods, the stages, what the branches
+conceal), at the width of the drawing's frame, 0.86 of the paper (`margin -
+compass.band` in `geometry.ts`), and the pairs nowhere else on the page. Its
+board starts lower than its column, so the column is held under the top of the
+window while the pillars scroll past, and let go where the frame reaches it
+(`lead` in the section's page).
 
 **The key to a board's names is set in type under the board, not in the
-drawing.** 太乙,
-七政四餘 and 紫微斗數 put a numeral beside every name they have no room to
-gloss, and the band under the figure said what each numeral was; 六壬's and
-奇門's say how their names are said. Under the figure the band made each drawing
-nearly twice as tall as it was wide, which no window holds. So a section asks
-for its board `bare` — without the band and without the lines naming the
-schools, which the page sets in type under the bench — and the drawing keeps
-its numerals (`band: false`). The key under it is read off the same
-numbering, by the drawing's own `taiyiKey`, `qizhengKey`, `ziweiKey` and
-`liurenReadings`, so the two cannot disagree: three endpoints hand it over
-with the board, told the reader's language as they already were, and the
-太乙 page works its own out (`lib/key.ts`), because that endpoint is told no
-language and its year is cached publicly for every reader at once. 奇門's key
-numbers nothing and is worked out in the page as well (`qimenKeyOf`, beside
-`taiyiKeyOf`); a key that numbers nothing is set several pairs to a line,
-never a name parted from its reading. `bare` also leaves out what the page
-already sets in type under the bench: 太乙's conditions and the line on how
-its palaces are numbered, 七政四餘's two lines on the remainders and the
-frame. A copy in the picture is a fiftieth of the board's height, and listed
-twice the copy nobody can read is that one. What the lens points at stays
-drawn whatever the page repeats — 六壬's lessons and transmissions, the rows
-over the 七政四餘 ring — because a seat taken out of the drawing is a seat
-the lens can no longer show. A drawing
-fetched on its own — the PNG, what the MCP server hands over, a picture saved
-from the page's address without `bare` — keeps its band: it travels without a
-page to key it.
+drawing.** A band of it under the figure made each drawing nearly twice as tall
+as wide, which no window holds. So a section asks for its board `bare`, and the
+drawing keeps its numerals (`band: false`).
+
+- **The key is read off the drawing's own numbering**, by `taiyiKey`,
+  `qizhengKey`, `ziweiKey` and `liurenReadings`, so the two cannot disagree.
+  Three endpoints hand it over with the board. 太乙's page works its own out
+  (`taiyiKeyOf` in `lib/key.ts`), because that endpoint is told no language and
+  its year is cached publicly; so does 奇門's (`qimenKeyOf`), whose key numbers
+  nothing. Such a key is set several pairs to a line, never a name parted from
+  its reading.
+- **`bare` leaves out what the page sets in type**: the band, the lines naming
+  the schools, 太乙's conditions and the line on how its palaces are numbered,
+  七政四餘's two lines on the remainders and the frame.
+- **What the lens points at stays drawn whatever the page repeats**, 六壬's
+  lessons and transmissions and the rows over the 七政四餘 ring: a seat taken
+  out of the drawing is one the lens can no longer show.
+- **A drawing fetched on its own keeps its band**, the PNG, what the MCP server
+  hands over, an address without `bare`: it travels with no page to key it.
 
 **The key follows the lens, as the board does.** Every entry carries the word
-in the reader's language beside the hanzi and the reading — 六壬's and 奇門's
-supplied by the page (`liurenKeyOf`, `qimenKeyOf`), since those endpoints are
-told no language or carry no key. Where a lens is laid, the entries for the
+in the reader's language beside the hanzi and the reading, supplied by the page
+for 六壬 and 奇門 (`liurenKeyOf`, `qimenKeyOf`). Under a lens the entries for the
 names it keeps in view stay as they are and the rest recede, matched on the
 hanzi (`inView` in `HeldLens`). Nothing is added to the column for it: a list
-that grew there with every press would move the controls about to be
-pressed, and the key under the board moves nothing — the reader scrolls to it.
+growing there would move the controls about to be pressed.
 
-Paper takes the bench as a block: the board, then what the column held, then
-the key. The lens stays off it, and nothing in the key recedes; the key to the
-names prints under the board, since the
-sheet carries the board drawn the same way. The key to the marks of strength
-is under the 奇門 board on screen as well as on paper, with the marks it
-reads.
+Paper takes the bench as a block: the board, what the column held, the key. The
+lens stays off it and nothing in the key recedes. The key to the marks of
+strength is under the 奇門 board on screen and on paper alike.
 
 ## Paper is the fourth appearance
 
@@ -382,9 +368,9 @@ compares the names pressed inside them. The rule it carries out is
 - **Two modes, named for what each offers and not for who might use it.**
   «Base», which the page opens in, keeps one kind or one phase and draws the
   five relations of the phases alone. «Estesa» combines them and adds the
-  board's own relations: 對宮 and 五合 on 奇門, 支合, 支沖, 支刑, 支害 and 支破 on 六壬, 歸垣 on
-  七政四餘, 三方, 對宮 and the 四化 a palace's stem sends out on 紫微斗數, 五合, 六合,
-  三合, 六沖, 三刑, 自刑 and 六害 on 八字.
+  board's own relations: 對宮 and 五合 on 奇門; 支合, 支沖, 支刑, 支害 and 支破 on
+  六壬; 歸垣 on 七政四餘; 三方, 對宮 and the 四化 a palace's stem sends out on
+  紫微斗數; 五合, 六合, 三合, 六沖, 三刑, 自刑 and 六害 on 八字; none on 太乙.
 - **On 紫微斗數 a star is related to the ground of its own palace**, by the phase
   `palacePhase` gives it, and to no other ground (`Lens.seatbound`).
 - **The two cycles are coloured**, `--lens-sheng` and `--lens-ke` in `app.css`,
@@ -409,27 +395,23 @@ compares the names pressed inside them. The rule it carries out is
 **The relations are the engine's.** Each board's endpoint answers with `lens`
 beside the chart, because the client imports only types from `core`: a `Lens`
 (`packages/core/src/lens.ts`), the one descriptor every board fills. Its fields
-are documented there; four are easy to miss. `pairSeats` are the seats a pair
-may be laid on: on 六壬 the ring and not the lessons, on 太乙 and 八字 none, and
-the page then offers two ways and not three. `crowded` are the layers in which a seat
-holds several names, keyed by identifier as well. `directed` are the board's own
-relations that run one way, 支刑 on 六壬 and the four 四化 on 紫微斗數: a link of one runs from `a` to `b`, the
-page says which way from the name pressed, and two things that hold it each way
-are two links. A link may also carry `through`, what its `a` holds it by where
-that is not by itself: the branch the day stem of 六壬 lodges in, the stem of a
-紫微斗數 palace. The page names it from either end (`sayRelation`). `ofSchool` are
-the relations that are one school's method: the panel names the school wherever
-it offers them (`lens.school.<board>`). `weighed` are the ones a school asks of
-whether they take effect: every pair of 八字, and the panel says that the lens does
-not (`lens.weighed.<board>`). `seatbound` are the layers
-related only to what shares their seat: the ground of a 紫微斗數 palace, which no
-pair compares.
+are documented there; these are easy to miss:
+
+| field | |
+|---|---|
+| `pairSeats` | the seats a pair may be laid on: on 六壬 the ring and not the lessons, on 太乙 and 八字 none, and the page then offers two ways and not three |
+| `crowded` | the layers in which a seat holds several names, keyed by identifier as well |
+| `seatbound` | the layers related only to what shares their seat, which no pair compares: the ground of a 紫微斗數 palace |
+| `directed` | the board's own relations that run one way, from `a` to `b`: 支刑 on 六壬, 三刑 on 八字, the four 四化 on 紫微斗數. The page says which way from the name pressed; two things that hold it each way are two links |
+| `through`, on a link | what its `a` holds it by where that is not itself: the branch 六壬's day stem lodges in, the stem of a 紫微斗數 palace. Named from either end (`sayRelation`) |
+| `ofSchool` | the relations that are one school's method; the panel names the school wherever it offers them (`lens.school.<board>`) |
+| `weighed` | the relations a school asks of whether they take effect: every pair of 八字. The panel says the lens does not (`lens.weighed.<board>`) |
 
 | | |
 |---|---|
 | the descriptors | `qimenLens` (hour, year, month) and `dayLens` in `dunjia/lens.ts`; `liuren-lens.ts`, `qizheng-lens.ts`, `taiyi-lens.ts`, `ziwei/lens.ts`, `bazi/lens.ts`; the tables of branches two of them share, `branch-relations.ts` |
 | the state and what it leaves lit | `lib/lens.ts`, which knows no board |
-| the press, the fragment, the tip | `HeldLens` in `lib/held-lens.svelte.ts` |
+| the press and the fragment | `HeldLens` in `lib/held-lens.svelte.ts` |
 | the panel, and what is read under the board | `LensSide` (`LensBar`, `LensMode`, `FiveWheel`); `LensReading` (`LensRelations`, `LensPair`) |
 | the arrows and the tip | `BoardOverlay`, over a drawing (`InlineBoard`) and over the four pillars (`PillarBoard`) alike; `LensLinks` |
 | how a name and a seat are said | `lib/lens-words.ts`, one function a board |
@@ -448,12 +430,20 @@ the lens; the buttons the keyboard reaches go to the row either way.
 ### What a new relation reaches
 
 After its row in `docs/sources.tsv` and its line in `docs/sources.md` § "What a
-lens relates": the board's descriptor (`linkIds`, `links`, `names`) and its
-test, against the text's own cases; `label.relation.<id>` and
-`lens.relation.<id>` in both catalogs; a stroke in `LensLinks`; the table in the
-`shushu` skill's `common/teaching-interface.md` and the art's file there. The panel, the
-key, the arrows and the words under the board follow from the descriptor. The
-endpoint answers differently, so the second term of the version moves.
+lens relates":
+
+- the board's descriptor (`linkIds`, `links`, `names`, and `directed`,
+  `ofSchool` or `weighed` where it is one) and its test, against the text's own
+  cases;
+- `label.relation.<id>` and `lens.relation.<id>` in both catalogs, and
+  `lens.school.<board>` or `lens.weighed.<board>` where the board has none;
+- a stroke in `LensLinks`;
+- the table in the `shushu` skill's `common/teaching-interface.md`, and the
+  art's file there.
+
+The panel, the key, the arrows and the words under the board follow from the
+descriptor. The endpoint answers differently, so the second term of the version
+moves.
 
 ## Found by a search, and what may never be found
 

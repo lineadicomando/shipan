@@ -69,7 +69,13 @@ A line here is a named section or question of a held file, never a sweep of a
 book. `docs/sources.md` says what is read, `docs/provenance.tsv` what is held,
 `texts/README.md` what each file is.
 
-Nothing held is owed a reading.
+- **The tables of 人元司令, which stems a branch hides**, to be read on the
+  plate: 《子平真詮》's 分野表 (戊 in 亥, 丙 in 午, 甲 in 卯, 壬 in 子) and 《三命通會》
+  卷二's 論人元司事 (壬, 甲, 丙 and 庚 in the four tombs), both seen in typesettings
+  only. The engine's list
+  (`packages/core/src/bazi/hidden-stems.ts`) is neither. First whether they
+  part by school or by recension, then what the ranks 中 and 餘 of the four
+  tombs stand on: the `shushu` skill's `disciplines/bazi.md` §§ 3, 7 and 8.
 
 **Wanted and not held**:
 - the 《元史·曆志》;
@@ -85,8 +91,7 @@ On guoxueziyuan.com, judged worth having and not bought: 《宮藏奇門大全�
 《遁甲奇門秘傳要旨》, 《明抄奇門陰遁書》 and 《李衛公奇門心法》, the last with a Tang
 attribution. None of that platform's files states a provenance.
 
-**A lead, from the `shushu` skill** (its art files each end on «Leads against
-the register»): 截路空亡 at two hours in 《星曆考原》卷五, not held.
+**Leads against the register** close each art file of the `shushu` skill.
 
 A sentence stating 擊 of the 始擊 against 主目 or the host's generals, which the
 notes of the 《統宗》卷三十一 apply and no text read says: `docs/sources.md`, that

@@ -5,9 +5,8 @@ shape every named thing in the engine has. A **pure engine** (`packages/core`)
 and **adapters** that expose it on different surfaces.
 
 **This file is the rules, and `docs/` is their argument.** Read the page a rule
-points at before changing anything the rule covers: the reasoning is what stops
-a correct-looking fix from being wrong. Grep a heading and read that section;
-`docs/sources.md` is too large to open whole.
+points at before changing anything the rule covers. Grep a heading and read
+that section; `docs/sources.md` is too large to open whole.
 
 | | |
 |---|---|
@@ -40,10 +39,11 @@ npm run dev -w @shipan/web              # http://localhost:5173
 npm start -w @shipan/web                # http://localhost:3000, after build
 ```
 
-`npm run geo:import -w @shipan/geo` downloads **~215 MB**: once, and only when
-location search does not work. `geo:fixture` writes a four-place stand-in,
-enough for every suite. `npm run ephe:download -w @shipan/core` (~2 MB) is
-optional: without it the engine falls back to Moshier.
+`npm run geo:import -w @shipan/geo` downloads **~215 MB**: only when location
+search does not work. `geo:fixture` writes a four-place stand-in, enough for
+every suite. `npm run ephe:download -w @shipan/core` (~2 MB) is optional:
+without it the engine falls back to Moshier. Running the suites side by side:
+`docs/architecture.md` § "Running the checks".
 
 ## The rules
 
@@ -63,8 +63,8 @@ optional: without it the engine falls back to Moshier.
 - **Errors carry a `code` and `params`, never a sentence**; `message` is
   English for logs. Over HTTP they cross as `code` + `messageKey` + `params`
   (`GeoError`, `lib/server/errors.ts`).
-- **How many vernaculars there are is a state.** English and Italian today;
-  never write as though the set were closed at two.
+- **How many vernaculars there are is a state**, English and Italian today, and
+  never written as closed at two.
 - **The reader does not read Chinese.** Hanzi stand beside a gloss and a
   reading; whatever is operated or decided from leads in the reader's language,
   and a `title` does not rescue a glyph or an option reading `zishi`. A face
@@ -122,16 +122,15 @@ optional: without it the engine falls back to Moshier.
 
 ### Evidence → [`docs/sources.md`](docs/sources.md), [`docs/notes.md`](docs/notes.md), [`docs/scans.md`](docs/scans.md)
 
-- **Verify against an independent implementation, not against memory.**
-  Recalled almanac values were wrong more often than not.
+- **Verify against an independent implementation, never against memory.**
 - **A quantity owes an entry in `docs/sources.md` and a row in
   `docs/sources.tsv`**: the argument, and the rung it stands on.
 - **A transmitted quantity says who carries it, never what the art's rule is.**
   Two works parting are two readings; «the answer» is only what was measured or
   derived.
 - **An arriving source moves four things at once**: the argument, the row and
-  its rung (which may fall), the `implemented` flag, the date shown. Confirming
-  counts as much as contradicting; nothing is quietly rewritten.
+  its rung (which may fall), the `implemented` flag, the date shown. Nothing is
+  quietly rewritten.
 - **A second copy of one text settles the text and never the doctrine**: three
   things move, never the rung.
 - **A negative is about the shelf that was asked.** Put an arrival to the open
@@ -164,8 +163,9 @@ optional: without it the engine falls back to Moshier.
 - **A board is bounded by the window's height, and what is used on it stands
   beside it** at `--side`, under it on a narrow screen, never over it. Nothing
   pressed there moves the board or anything under it; what chooses the board
-  stays in the bar above. The key is set in type under a `bare` drawing, read
-  off its own numbering, and recedes with the lens.
+  stays in the bar above. The key is set in type under a `bare` drawing.
+- **What a lens relates is in `core`'s descriptor and in the register**, never
+  worked out on a page (§ "What a new relation reaches").
 - **Paper is the fourth appearance**, not light: each component says whether it
   belongs on a sheet.
 - **A link that leaves** spreads `lib/external.ts`: a new tab, no referrer.

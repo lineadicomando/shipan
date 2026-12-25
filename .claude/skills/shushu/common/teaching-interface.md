@@ -79,7 +79,7 @@ curl -s 'http://localhost:5173/api/qimen?date=2026-10-25&time=10:00&locationId=3
   | python3 -c 'import json,sys; l=json.load(sys.stdin)["lens"]; print(l["layers"], l["pairSeats"], l["linkIds"]); print([(t["seat"],t["layer"],t["id"]) for t in l["things"]])'
 ```
 
-As checked on 2026-10-25, 紫微斗數 on 2026-12-25:
+As checked on 2026-10-25, 紫微斗數 and 八字 on 2026-12-25:
 
 | board | layers | pair seats | links |
 |---|---|---|---|
@@ -98,7 +98,7 @@ that is every layer, `spirit` included unless `qimen.spiritPhase: none`; on 六�
 `general`; on 七政四餘 `governor` and `remainder`; on 太乙 `taiyi`, `general`
 and `god`; on 紫微斗數 `star`, `minor` and `ground`, the
 last related only to the stars standing on it and never `chosen` in a pair
-(`seatbound`); on the day 奇門 `palace` and `gate`.
+(`seatbound`); on 八字 all three; on the day 奇門 `palace` and `gate`.
 
 ### 6.4 A reading as a sequence of lenses
 

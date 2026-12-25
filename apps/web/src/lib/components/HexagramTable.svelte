@@ -11,8 +11,8 @@
    * row about nothing.
    *
    * **The name and no more.** What the chapter this comes from reads in each
-   * hexagram is declined entire, and `docs/refusals.md` § "The hexagram over a
-   * palace" says which refusals it would cross.
+   * hexagram is declined entire, and `docs/refusals.md` § "What 卷十一 reads in
+   * the hexagram of a palace" says which refusals it would cross.
    */
   let { palaces, t }: { palaces: readonly any[]; t: Translator } = $props();
 

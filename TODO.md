@@ -8,8 +8,8 @@ What a session needs to resume, and nothing more. The open questions are
 
 ## Resuming cold
 
-**Nothing is in progress**, and no reading is owed a write-up. Start at item 1
-below unless the user says otherwise. Read a section of a file, not the file.
+**Nothing is in progress**, and no reading is owed a write-up. The user chooses
+the direction from § "What to do next". Read a section of a file, not the file.
 
 - **A build**: the `new-feature` skill. For the lens, `docs/architecture.md` §
   "What the lens does", § "Where the lens lives" and § "What a new relation
@@ -38,8 +38,17 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## What to do next, in the user's order
 
-1. **The lens elsewhere**: the leads are in `docs/open-errands.md` § "The lens
-   elsewhere", none decided. Put a lead and its shape to the user first.
+The lens is on every board, and **the next direction is not chosen**. Ask, with
+these as the proposals:
+
+1. **The hidden stems of 八字** (recommended): two works on the shelf print
+   tables that differ from the engine's, whose own witness is one modern
+   manual. A reading on the plate first, and a parameter only if it shows
+   schools: `docs/open.md` § "The shelf".
+2. **What a drawing leaves out**, 奇門's lodged centre first: `docs/open.md` §
+   "Surfaces and code".
+3. **The lens's leads**, small or waiting on a text: `docs/open-errands.md` §
+   "The lens elsewhere".
 
 ## 1. Parameters that are declared and refused
 

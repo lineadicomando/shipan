@@ -341,7 +341,9 @@ The toolchain this page assumes: tesseract 5.5.3 with `chi_sim`, `chi_tra` and
 the two `_vert` models, `ocrmypdf` 16, `unpaper` 7 and Pillow for cutting a
 sheet into its book-pages, and `pdftoppm`, `pdfimages`, `qpdf` and `gs` for
 rendering a plate and taking a file apart. `djvused` and `ddjvu` where the file
-is a DjVu rather than a PDF.
+is a DjVu rather than a PDF: from the packages `djvulibre` and `djvulibre-libs`,
+which run unpacked in a scratch folder with `LD_LIBRARY_PATH` where they are not
+installed.
 
 **Three scripts at the top of `texts/` do the extracting**, one for each shape
 of sheet: `ocr-1up.sh` takes a language and a psm and goes through poppler,
