@@ -3,9 +3,11 @@ import { STEMS, type Branch, type Stem } from '../ganzhi.js';
 /**
  * The rank a hidden stem holds inside its branch.
  *
- * `ben` is the branch's own nature and carries the weight; `zhong` and `yu`
- * are the qi of the season leaving and arriving. Four branches hold one stem
- * only, the four that sit squarely in a season.
+ * `ben` is the branch's own nature. `yu` (餘氣) is what remains of the season
+ * that is ending, or the earth of 寅, 巳 and 申; `zhong` (中氣) is the other one:
+ * the stem born in the branch, the one its tomb stores, 己 in 午. A rank is a
+ * name and not a place in the order: see `ranksOf`. Three branches hold one
+ * stem only.
  */
 export type HiddenRank = 'ben' | 'zhong' | 'yu';
 
@@ -17,11 +19,10 @@ export interface HiddenStem {
 /**
  * The stems each branch conceals (藏干), in descending weight.
  *
- * This table is where schools begin to differ, and the differences are small
- * but real — the order of the two lesser stems of 巳 is not agreed, and some
- * traditions give 午 a third stem. The listing here is the common 人元司令
- * one. Anything reading it should treat the ranks as ordered, not the raw
- * array positions.
+ * The twelve sets are 《淵海子平》's, 地支藏遁歌. The tables of 人元司令 are another
+ * thing, the days of a month each stem governs, and name other stems: 戊 in 亥,
+ * 丙 in 午. The same work prints both. → `docs/sources.md` § "The stems a
+ * branch hides, and the days a stem governs".
  */
 const HIDDEN: Record<number, [number, number?, number?]> = {
   0: [9], //  子 — 癸
@@ -38,14 +39,25 @@ const HIDDEN: Record<number, [number, number?, number?]> = {
   11: [8, 0], // 亥 — 壬 甲
 };
 
-const RANKS: HiddenRank[] = ['ben', 'zhong', 'yu'];
+/**
+ * The names of the three, in the order of the table.
+ *
+ * In the four tombs 丑辰未戌 the second stem is the 餘氣, 乙 in 辰 and 丁 in 未,
+ * and weighs more than the stem the tomb stores: 《子平真詮》 says both. In the
+ * other branches the second is the stem born there.
+ */
+function ranksOf(branch: Branch): readonly HiddenRank[] {
+  const tomb = branch.index % 3 === 1;
+  return tomb ? ['ben', 'yu', 'zhong'] : ['ben', 'zhong', 'yu'];
+}
 
 /** The stems concealed in a branch, strongest first. */
 export function hiddenStems(branch: Branch): HiddenStem[] {
   const indices = HIDDEN[branch.index] as number[];
+  const ranks = ranksOf(branch);
   return indices.map((stemIndex, position) => ({
     stem: STEMS[stemIndex] as Stem,
-    rank: RANKS[position] as HiddenRank,
+    rank: ranks[position] as HiddenRank,
   }));
 }
 

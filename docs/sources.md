@@ -4790,6 +4790,67 @@ second work parts on**, and it is a parameter: `dingTomb`, with 艮 here and 乾
 in 《遁甲符應經》, kept apart from `TOMB` in `DING_TOMB`. → § "《遁甲符應經》
 from 三甲 to its 後序: the rest of 卷上, 卷中 and 卷下".
 
+### The stems a branch hides, and the days a stem governs
+
+Read on the plate 2026-12-25, but for the commentary of 徐樂吾, which is held in
+a modern typesetting alone. The engine's table had a runnable reference and no
+text named, and two tables on the shelf seemed to contradict it. They are tables
+of another thing.
+
+**《淵海子平》卷一 prints both, under two names.** 又地支藏遁歌 (故宮珍本叢刊 422,
+p. 11, leaf 十六, the print of 崇禎七年) says what each branch hides:
+
+> 子宮癸水在其中，丑癸辛金己土同，寅宮甲木兼丙戊；卯宮乙木獨相逢，辰藏乙戊三分癸，
+> 巳中庚金丙戊叢；午宮丁火并己土，未宮乙己丁其宗，申位庚金壬水戊；酉宮辛字獨豐隆，
+> 戌宮辛金及丁戊，亥藏壬甲是眞踪。
+
+Those are the engine's twelve sets, with 己 in 午 and no 戊 in 亥. The 月律分野之圖
+(p. 6, leaf 九) divides the days of each month among the stems that govern it,
+and there 亥 has 戊, 午 has 丙, 卯 has 甲 and 子 has 壬. The song before the
+other on p. 11, 又論節氣歌, counts such days in verse, and 論天地干支暗藏總訣
+(p. 10) counts them by the 節 and 氣.
+
+**So the two do not part by school**, one work holding both, and there is no
+parameter. 「人元司令」 is the name of the second table and never of the first.
+
+**The table said to be 《子平真詮》's is not in it.** 論陰陽生死 in the print of 1923
+(pdf 11–12) closes with no table. The 十二月令人元司令分野表 of the 評註 is 徐樂吾's
+appendix, and he says of it 「始於何時，出於何人之手，猶待考證」. Its stems are those
+of the 月律分野之圖, less the ones born in 卯, 酉 and 子 that the 圖 notes without
+days: a print of 1634 has the table he could not date. Beside it he sets a
+支藏人元圖 with the sets of the song. 沈孝瞻 himself has 甲, 丙 and 戊 in 寅 (卷一
+論用神變化, pdf 23), 戊, 癸 and 乙 in 辰 (卷二 論雜氣如何取用, pdf 31), no wood in 戌
+and no fire in 丑 (卷一, pdf 17). He writes 「除子午卯酉外，餘皆有藏」, which passes
+over 己 in 午.
+
+**The count of days has several forms and an opponent**, all in 《三命通會》卷二
+論人元司事 (vol. 810, printed pp. 76–78). Its first table stores the yang stem in
+the tombs, 壬 in 辰, 甲 in 未, 丙 in 戌 and 庚 in 丑. Its second, brought in with
+「再考玉井」, stores the yin one and adds 癸 to 卯, 乙 to 午, 丁 to 酉 and 辛 to
+子. Then 醉醒子 is quoted against every count of the kind, the 淵源 and the 淵海
+by name, 「豈可以幾日為限哉」, giving each phase seventy-two days; and the chapter
+sides with him, 「其說足以破淵源之誤」. The engine computes none of these counts.
+It closes 「又支中所藏止以月論，年日時不論」: what a branch hides is judged in the
+month alone. The engine lists it under all four pillars, as the 真詮 does when it
+counts a root in any of them, 「只要四柱有根」, and whether it weighs there is the
+reading's.
+
+**In the four tombs the 餘氣 is the stem of the season that closes.** 《真詮》
+卷一 論十干得時不旺失時不弱: 「得二比肩，不如得一餘氣，如乙逢辰、丁逢未之類」; and of
+辰 in 卷二, 「本藏戊，而又為水庫，為乙餘」. 《三命通會》卷二 (p. 69) says of 辰
+「甲至此雖衰而有乙之餘氣，壬至此雖墓而有癸之還魂」. So `rank` calls 乙 in 辰, 丁 in
+未, 辛 in 戌 and 癸 in 丑 `yu`; before 0.67.0 it gave that name to the stem the
+tomb stores. No text read calls the other 中氣: `zhong` is the name left.
+
+**The order is another matter, and holds.** The same passage of the 真詮 climbs
+from 「得一比肩，不如得支中一墓庫」 to 「得二比肩，不如得一餘氣」, so the residue
+outweighs the tomb's stem, and every table of days gives it more. The order of the
+two lesser stems of 巳 is not agreed: the 月律分野之圖 gives 庚 more days than 戊, and
+both tables of the 三命通會 give 戊 more.
+
+**What stands on what.** The sets are rung 1, on `lunar-javascript`, whose table is
+the engine's down to the order, and have the song for a text. The 餘氣 is rung 2.
+
 ### The twelve stages of a yin stem, and who denies them
 
 Read on the page 2026-12-24. The engine counts the 十二長生 of a yang stem

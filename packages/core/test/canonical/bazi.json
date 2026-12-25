@@ -324,7 +324,7 @@
                 "element": "huo",
                 "yang": false
               },
-              "rank": "zhong"
+              "rank": "yu"
             },
             "god": {
               "id": "qisha",
@@ -342,7 +342,7 @@
                 "element": "mu",
                 "yang": false
               },
-              "rank": "yu"
+              "rank": "zhong"
             },
             "god": {
               "id": "piancai",
@@ -563,7 +563,7 @@
                 "element": "shui",
                 "yang": false
               },
-              "rank": "zhong"
+              "rank": "yu"
             },
             "god": {
               "id": "zhengyin",
@@ -581,7 +581,7 @@
                 "element": "jin",
                 "yang": false
               },
-              "rank": "yu"
+              "rank": "zhong"
             },
             "god": {
               "id": "zhengguan",
@@ -739,7 +739,7 @@
                 "element": "mu",
                 "yang": false
               },
-              "rank": "zhong"
+              "rank": "yu"
             },
             "god": {
               "id": "jiecai",
@@ -757,7 +757,7 @@
                 "element": "shui",
                 "yang": false
               },
-              "rank": "yu"
+              "rank": "zhong"
             },
             "god": {
               "id": "zhengyin",

@@ -69,6 +69,12 @@ of [`docs/open.md`](open.md), and held to the code with it by
   of the 立成 of 卷三十一 and carries neither. Whether the 計大將 of the 定算 is read off
   the tens, as 卷四's one case reads 三十二, or off the units, as 133 of the 144
   boards draw it: the engine follows the boards.
+- **八字.** 人元司令, the days of a month each hidden stem governs: the 月律分野之圖
+  of 《淵海子平》, its two songs, and the two tables of 《三命通會》卷二, which 醉醒子
+  is quoted against there. They differ in stems and in days, and none is
+  computed. A board naming the stem that governs a birth wants the user's word,
+  and a holder for each value (`docs/sources.md` § "The stems a branch hides, and
+  the days a stem governs").
 - **紫微斗數.** The stars 卷二 does not place, 解神 off the month among them; 王亭之's
   table at 戊, 庚 and 壬, named by a manual here and printed in none read; the
   six volumes sold as his are not his.

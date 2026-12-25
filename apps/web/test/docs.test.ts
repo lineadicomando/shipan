@@ -562,7 +562,7 @@ describe('the register weighs what a board hands out', () => {
     },
     bazi: {
       pillars: ['the four pillars'],
-      emptyBranches: ['納音, hidden stems, ten gods, twelve stages, void branches, the luck cycles'],
+      emptyBranches: ['納音, ten gods, twelve stages, void branches, the luck cycles'],
       distribution: ['the count of the five elements'],
     },
     ziwei: {
@@ -570,7 +570,7 @@ describe('the register weighs what a board hands out', () => {
       countedMonth: ['the twelve palaces, the bureau, 紫微 and the fourteen main stars'],
       yearPillar: ['the four pillars'],
       minggongPillar: ['the twelve palaces, the bureau, 紫微 and the fourteen main stars'],
-      nayin: ['納音, hidden stems, ten gods, twelve stages, void branches, the luck cycles'],
+      nayin: ['納音, ten gods, twelve stages, void branches, the luck cycles'],
       bureau: ['the twelve palaces, the bureau, 紫微 and the fourteen main stars'],
       palaces: [
         'the twelve palaces, the bureau, 紫微 and the fourteen main stars',

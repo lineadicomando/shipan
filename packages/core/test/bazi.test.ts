@@ -3,7 +3,7 @@ import { computeBazi, type Bazi, type BaziOptions } from '../src/bazi/index.js';
 import { MAX_ANNUAL_YEARS, annualPillars } from '../src/bazi/luck.js';
 import { nayin } from '../src/bazi/nayin.js';
 import { tenGod } from '../src/bazi/relations.js';
-import { twelveStage } from '../src/bazi/hidden-stems.js';
+import { hiddenStems, twelveStage } from '../src/bazi/hidden-stems.js';
 import { ChartError } from '../src/errors.js';
 import { initEphemeris, type EphemerisContext } from '../src/ephemeris.js';
 import { BRANCHES, STEMS, ganzhiOf } from '../src/ganzhi.js';
@@ -95,6 +95,8 @@ describe('a verified chart', () => {
   it('ranks the concealed stems by weight', () => {
     expect(bazi.pillars[0]?.hidden.map((h) => h.stem.rank)).toEqual(['ben', 'zhong', 'yu']);
     expect(bazi.pillars[1]?.hidden.map((h) => h.stem.rank)).toEqual(['ben']);
+    // 未: 丁 is the 餘氣 of the summer, and 乙 is stored there.
+    expect(bazi.pillars[3]?.hidden.map((h) => h.stem.rank)).toEqual(['ben', 'yu', 'zhong']);
   });
 
   it('places the day master among the twelve stages', () => {
@@ -105,6 +107,21 @@ describe('a verified chart', () => {
     expect(bazi.emptyBranches.map((b) => b.hanzi)).toEqual(['申', '酉']);
     // The year branch is one of them, so the year pillar sits on empty ground.
     expect(bazi.pillars.map((p) => p.empty)).toEqual([true, false, false, false]);
+  });
+});
+
+describe('the stems a branch hides', () => {
+  it('holds the twelve sets of 《淵海子平》, 地支藏遁歌', () => {
+    const song = ['癸', '癸辛己', '甲丙戊', '乙', '乙戊癸', '庚丙戊', '丁己', '乙己丁', '庚壬戊', '辛', '辛丁戊', '壬甲'];
+    const sorted = (stems: Iterable<string>) => [...stems].sort().join('');
+    expect(BRANCHES.map((branch) => sorted(hiddenStems(branch).map((h) => h.stem.hanzi)))).toEqual(song.map(sorted));
+  });
+
+  it('calls 餘氣 the stem of the season a tomb closes', () => {
+    const residue = (branch: string) =>
+      hiddenStems(BRANCHES.find((b) => b.hanzi === branch)!).find((h) => h.rank === 'yu')?.stem.hanzi;
+    // 《子平真詮》: 「得一餘氣，如乙逢辰、丁逢未之類」; the other two by the same rule.
+    expect(['辰', '未', '戌', '丑'].map(residue)).toEqual(['乙', '丁', '辛', '癸']);
   });
 });
 

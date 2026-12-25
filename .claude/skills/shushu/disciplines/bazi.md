@@ -215,21 +215,17 @@ Each step names the witness for each reading and the engine parameter, or says
    The engine emits 年月日時.
 7. **藏干 cánggān** (`bazi/hidden-stems.ts`). The engine's sets: 子癸; 丑己癸辛;
    寅甲丙戊; 卯乙; 辰戊乙癸; 巳丙庚戊; 午丁己; 未己丁乙; 申庚壬戊; 酉辛;
-   戌戊辛丁; 亥壬甲. That is twenty-eight stems (`HIDDEN`; checked 2026-10-25), with **亥 without 戊** and
-   **午 with 己**. It matches 李雨田's 1947 table (闡微 初學捷徑) and is **not
-   modelled** as a parameter. Divergences:
-   - **The sets.** 《子平真詮》's 「十二月令人元司令分野表」 (shelf
-     typesetting) puts **戊 in 亥** (戊7 甲5 壬18), **丙 in 午** (丙10 己9
-     丁11), **甲 in 卯** (甲10 乙20) and **壬 in 子** (壬10 癸20). 《三命通會》
-     卷二 論人元司事 (shelf typesetting, not checked on the plate) has the
-     **yang** stem as the tomb guest: 辰 乙7 **壬**5 戊18; 未 丁7 **甲**5 己18;
-     戌 辛7 **丙**5 戊18; 丑 癸7 **庚**5 己18. It also has 寅 艮土5 丙5 甲20 and
-     亥 戊5 甲5 壬20. Three tables, three sets.
-   - **The ranks.** The engine labels 辰's 乙 as `zhong` and 癸 as `yu`, which
-     is the common modern labelling (「生本氣者為中氣」, web). BZ-02 instead
-     derives 中氣 from the 三合 (辰 → 申子辰 → 癸) and 餘氣 from the previous
-     month (乙). The 人元司令 order (乙 first) agrees with BZ-02. The two
-     labellings are swapped for **all four 庫 branches** (辰, 戌, 丑, 未).
+   戌戊辛丁; 亥壬甲. That is twenty-eight stems (`HIDDEN`; checked 2026-12-25),
+   with **亥 without 戊** and **午 with 己**: the sets of 《淵海子平》 卷一
+   地支藏遁歌 (★ plate).
+   - **人元司令 is another table**: the days of a month each stem governs, with
+     戊 in 亥, 丙 in 午, 甲 in 卯, 壬 in 子. The 淵海 prints it apart, as
+     月律分野之圖; 《三命通會》 卷二 論人元司事 has two more, and 醉醒子 against them
+     all. The one in the 真詮評註 is 徐樂吾's appendix, not 沈孝瞻's. Not computed.
+   - **The ranks.** In 辰, 戌, 丑, 未 the 餘氣 is the stem of the season that
+     closes (乙 in 辰), by 《子平真詮》 卷一 and the 三命通會 (★ plates), and it
+     outweighs the stem the tomb stores. A common modern labelling calls it
+     中氣. The register: § "The stems a branch hides, and the days a stem governs".
    - **The weights.** No classical work gives fractions. 任鐵樵: 「以本氣為主…須看他氣乘權得勢」.
      徐樂吾 on the day-count table: 「虽未可执着」. Percentages in modern and
      English manuals (Joey Yap and others) belong to those manuals.
@@ -559,17 +555,8 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
   - It is a divergence `nianming` does not model.
   - Settle on the original it quotes (unnamed). Locate it in 《三命通會》 ★
     or the 淵海 ★ first.
-- **The hidden-stem table as a parameter.** The engine's table is 李雨田's
-  (1947). 《子平真詮》's 司令 table (★ 1923 scan) and 《三命通會》's 人元司事
-  (★ vol. 810) give other sets (戊 in 亥, 丙 in 午, yang tomb guests).
-  - Why: 十神 under `hidden`, and the root analysis, change.
-  - Read both on the plate before anything moves. The question may be a
-    recension question, not a school one.
-- **The rank labels of the four 庫 branches** (中/餘 swapped against the 三合
-  derivation and the 司令 order).
-  - Why: `rank` is exported and reads as doctrine.
-  - Settle on any classical work naming 中氣/餘氣 per branch. 闡微 卷一 地支
-    (★) is the first place to look.
+- **人元司令 as a computation**: which stem governs the day of a birth, under
+  whose table. Recorded in `docs/open-recorded.md`; it wants the user's word.
 - **土 born at 寅 against 申** in the twelve stages: no holder read for a value.
 - **`dayBoundary: zishi` and `yearBoundary: lichun` are still unattributed.**
   - The corpus's 推年法 (中国古代算命术 p. 59, `CAL-03`, `W02243`) states 立春
@@ -603,15 +590,6 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
 - **《星平大成》 is held since 2026-12-24** and read for 子正夜子時辯: it holds
   `dayBoundary: midnight`. Any ☆ above on it is superseded.
 
-- **The register's 八字 sections name no witness for the hidden-stem table**,
-  and `hidden-stems.ts` calls its list «the common 人元司令 one». Two works on
-  the shelf print **人元司令 tables that differ from it**:
-  - 《子平真詮》's 分野表 (戊 in 亥, 丙 in 午, 甲 in 卯, 壬 in 子);
-  - 《三命通會》 論人元司事 (壬/甲/丙/庚 as tomb guests).
-
-  Both were read in shelf typesettings only. The comment may be mislabelling
-  李雨田's 1947 圖 as the 司令 table. If so, the table is a modern convention
-  with one modern witness.
 - **`luckGranularity: shichen`** is attributed to 《三命通會》 卷二 and to
   《命理新論》 第十三章. The first's
   chapter also states **「蓋大運重地支」 / 「在支則棄天干之物」**. That is a

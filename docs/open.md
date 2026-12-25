@@ -69,13 +69,8 @@ A line here is a named section or question of a held file, never a sweep of a
 book. `docs/sources.md` says what is read, `docs/provenance.tsv` what is held,
 `texts/README.md` what each file is.
 
-- **The tables of 人元司令, which stems a branch hides**, to be read on the
-  plate: 《子平真詮》's 分野表 (戊 in 亥, 丙 in 午, 甲 in 卯, 壬 in 子) and 《三命通會》
-  卷二's 論人元司事 (壬, 甲, 丙 and 庚 in the four tombs), both seen in typesettings
-  only. The engine's list
-  (`packages/core/src/bazi/hidden-stems.ts`) is neither. First whether they
-  part by school or by recension, then what the ranks 中 and 餘 of the four
-  tombs stand on: the `shushu` skill's `disciplines/bazi.md` §§ 3, 7 and 8.
+No section is waiting to be read. The leads of each art are in its file of the
+`shushu` skill.
 
 **Wanted and not held**:
 - the 《元史·曆志》;
