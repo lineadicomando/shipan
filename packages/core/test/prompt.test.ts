@@ -1,6 +1,7 @@
 import { createTranslator } from '@shipan/i18n';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { computeQimenChart } from '../src/dunjia/index.js';
+import { computeDayChart } from '../src/dunjia/rijia.js';
 import { ganzhiOf } from '../src/ganzhi.js';
 import { initEphemeris, type EphemerisContext } from '../src/ephemeris.js';
 import { resolveMoment, type Moment } from '../src/pillars.js';
@@ -9,6 +10,8 @@ import {
   baziReadingPrompt,
   baziTranscript,
   chartTranscript,
+  dayReadingPrompt,
+  dayTranscript,
   qizhengReadingPrompt,
   qizhengTranscript,
   ziweiReadingPrompt,
@@ -213,6 +216,69 @@ describe('the prompt', () => {
     // The names are not a locale, and are there in both.
     expect(text).toContain('用神');
     expect(text).toContain('離');
+  });
+});
+
+/**
+ * The board of the day, which is read for a direction the person brings.
+ *
+ * What it is wrong without: the direction asked for where it is absent, no
+ * search for the best palace, no hour proposed, and nothing in it that tells a
+ * model about a plate of stems this board has not.
+ */
+describe('the prompt for a board of the day', () => {
+  const OPTIONS = { ...DEFAULT_OPTIONS, system: 'rijia' as const };
+  const board = () => {
+    const at = moment();
+    return { at, chart: computeDayChart(at, OPTIONS) };
+  };
+  const rules = (text: string) => text.slice(0, text.indexOf('```'));
+
+  it('holds the board inside the fence and nothing of the hour’s rules outside it', () => {
+    const { at, chart } = board();
+    const text = dayReadingPrompt(at, chart, en, { question: '' });
+
+    expect(text).toContain(`\`\`\`\n${dayTranscript(at, chart, en)}\n\`\`\``);
+    expect(rules(text)).not.toContain(en('prompt.role'));
+    expect(rules(text)).not.toContain('門迫');
+    expect(rules(text)).not.toContain('本命');
+    expect(text.endsWith('The question asked is:\n')).toBe(true);
+  });
+
+  it('takes the direction from the person, and asks for it where there is none', () => {
+    const { at, chart } = board();
+    const said = rules(dayReadingPrompt(at, chart, en, { question: '' }));
+
+    expect(said).toContain('the person asking brings it');
+    expect(said).toContain('ask which one they are taking and stop there');
+    expect(said).toContain('do not rank the directions');
+    expect(said).toContain('Do not rank the hours, do not propose one');
+  });
+
+  it('gives the one rule it quotes to its book, and says where the texts part', () => {
+    const { at, chart } = board();
+    const said = rules(dayReadingPrompt(at, chart, en, { question: '' }));
+
+    expect(said).toContain('It is the rule of 日家奇門 rìjiā qímén, a compilation of 1998');
+    expect(said).toContain('They part on 天符 tiānfú and 招搖 zhāoyáo');
+    // The scale that book builds on its rule stays out of the prompt.
+    expect(said).not.toMatch(/大吉|小凶/);
+  });
+
+  it('says no question was asked, in either language, with a reading by every glyph', () => {
+    const { at, chart } = board();
+    for (const [locale, none] of [
+      ['en', 'No question was asked'],
+      ['it', 'Nessuna domanda è stata posta'],
+    ] as const) {
+      const text = dayReadingPrompt(at, chart, createTranslator(locale));
+      expect(text).toContain(none);
+      const said = rules(text);
+      for (const glyphs of said.matchAll(/[一-鿿]+/gu)) {
+        const beside = said.slice(glyphs.index, glyphs.index + glyphs[0].length + 2);
+        expect(beside).toMatch(/[一-鿿] \p{Script=Latin}/u);
+      }
+    }
   });
 });
 

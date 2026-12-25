@@ -127,6 +127,14 @@ export interface ReadingRequest {
 }
 
 /**
+ * What is being asked of a board of the day.
+ *
+ * `ReadingRequest` without the birth, which is looked up on a plate of stems
+ * this board has not. The question's three cases are the same.
+ */
+export type DayReadingRequest = Omit<ReadingRequest, 'nianming'>;
+
+/**
  * The chart said in full: the instant, its pillars, the nine palaces, the
  * configurations, and whatever the calculation wants known.
  *
@@ -163,6 +171,59 @@ export function chartTranscript(
     ...(extra.nianming ? ['', formatNianming(extra.nianming, t)] : []),
     ...(warnings ? ['', warnings] : []),
     ...(extra.source ? ['', `  ${t('prompt.source', { url: extra.source })}`] : []),
+  ].join('\n');
+}
+
+/**
+ * The board of a day, wrapped in what its reader has to be told.
+ *
+ * A prompt of its own and not `readingPrompt` over a smaller table: that one
+ * tells a model to choose a palace for the matter, on a board whose stems and
+ * spirits say what a palace stands for. This board has neither, and what its
+ * texts read it for is a direction somebody is taking. So the direction is the
+ * person's to bring, and the prompt asks for it where it is absent. Left to
+ * the model, the choice would be a search for the best palace, which is the
+ * ranking `docs/refusals.md` keeps out.
+ */
+export function dayReadingPrompt(
+  moment: Moment,
+  chart: DayChart,
+  t: Translator,
+  request: DayReadingRequest = {},
+): string {
+  const aim =
+    request.question === undefined
+      ? t('prompt.day.noQuestion')
+      : `${t('prompt.asked')}\n${request.question}`;
+
+  return [
+    `# ${t('prompt.day.heading')}`,
+    '',
+    t('prompt.day.role'),
+    '',
+    t('prompt.language'),
+    '',
+    `- ${t('prompt.day.direction')}`,
+    `- ${t('prompt.day.noDirection')}`,
+    `- ${t('prompt.day.noRanking')}`,
+    `- ${t('prompt.day.gateOverStar')}`,
+    `- ${t('prompt.day.fortunes')}`,
+    `- ${t('prompt.day.hours')}`,
+    `- ${t('prompt.yours')}`,
+    '',
+    t('prompt.day.whatToAsk'),
+    '',
+    t('prompt.names'),
+    '',
+    t('prompt.disclaimer'),
+    '',
+    `## ${t('prompt.day.board')}`,
+    '',
+    '```',
+    dayTranscript(moment, chart, t, request.source ? { source: request.source } : {}),
+    '```',
+    '',
+    aim,
   ].join('\n');
 }
 

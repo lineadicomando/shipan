@@ -74,9 +74,11 @@
     type Instrument,
     type InstrumentId,
   } from '$lib/instruments';
+  import { CONSULTED } from '$lib/parameters';
   import { momentQuery, sayFailure, sayPlace, type Failure, type MomentInput } from '$lib/moment';
   import BaziReading from '$lib/components/BaziReading.svelte';
   import ChartReading from '$lib/components/ChartReading.svelte';
+  import DayReading from '$lib/components/DayReading.svelte';
   import PageHead from '$lib/components/PageHead.svelte';
   import SectionIntro from '$lib/components/SectionIntro.svelte';
   import Takeaway from '$lib/components/Takeaway.svelte';
@@ -114,6 +116,7 @@
   // ephemerides and a native module into the browser bundle.
   import type {
     Bazi,
+    DayChart,
     Lens,
     LiurenBoard,
     Moment,
@@ -241,7 +244,7 @@
    * around it is measured by — the plate's size, the endpoint, the legend.
    */
   type Laid =
-    | { id: 'qimen'; board: QimenChart }
+    | { id: 'qimen'; board: QimenChart | DayChart }
     | { id: 'liuren'; board: LiurenBoard }
     | { id: 'taiyi'; board: TaiyiBoard }
     | { id: 'qizheng'; board: QizhengBoard }
@@ -305,7 +308,10 @@
     chart?.id === 'taiyi'
       ? taiyiKeyOf(chart.board, t)
       : chart?.id === 'qimen'
-        ? qimenKeyOf(chart.board, t)
+        ? // A board of the day has no key, as on its section.
+          'taiyi' in chart.board
+          ? []
+          : qimenKeyOf(chart.board, t)
         : chart?.id === 'liuren'
           ? liurenKeyOf(castKey, chart.board, t)
           : castKey,
@@ -357,6 +363,21 @@
    * nobody's and needs neither. See `instruments.ts`.
    */
   const laidOnAYear = $derived(instrument.needs === 'year');
+  /**
+   * Whether the field stands on 奇門's board of the day, and whether the answer
+   * does. Two facts, as `instrument` and `castInstrument` are.
+   */
+  const ofTheDay = $derived(
+    instrumentId === 'qimen' && asked.chosen['qimen.system'] === 'rijia',
+  );
+  const castOfTheDay = $derived(chart?.id === 'qimen' && 'taiyi' in chart.board);
+  /**
+   * Whether a birth may be given beside what is asked. Under the board of the
+   * day none is: a 年命 is looked up on a plate of stems, and it has none.
+   */
+  const takesBirth = $derived(instrument.takesBirth && !ofTheDay);
+  /** What to write in the field, which on a board of the day is a direction. */
+  const asks = $derived(ofTheDay ? 'form.questionPlaceholder.qimen.rijia' : instrument.asks);
   /** Whether a question is being put at all — the one kind that asks for one. */
   const asking = $derived(instrument.needs === 'question');
 
@@ -390,7 +411,7 @@
    * Only dunjia does. Under a board of 命 this stays empty and the birth
    * travels as the moment itself, which is what `needs` means.
    */
-  const sentBirth = $derived((instrument.takesBirth && born) || undefined);
+  const sentBirth = $derived((takesBirth && born) || undefined);
 
   /**
    * The sex, where it changes something — and it changes different things.
@@ -405,7 +426,7 @@
     !instrument.takesGender || !gender
       ? undefined
       : instrument.takesBirth
-        ? (born && gender) || undefined
+        ? (sentBirth && gender) || undefined
         : gender,
   );
 
@@ -611,6 +632,7 @@
       // once, here, at the instant the board is paired with the name of the
       // art that produced it. Everything downstream of this line is checked.
       const laid = { id: instrument.id, board: body[instrument.api] } as Laid;
+      const wasOfTheDay = castOfTheDay;
       chart = laid;
       /**
        * The moment, from wherever this board keeps it.
@@ -670,8 +692,9 @@
       }
       castFrom = fields;
       // A lens laid on one art means nothing on another: a board of a
-      // different instrument opens whole, in the mode the reader was in.
-      if (castInstrument?.id !== instrument.id) {
+      // different instrument opens whole, in the mode the reader was in. So do
+      // 奇門's two boards, whose stars are not the same nine.
+      if (castInstrument?.id !== instrument.id || wasOfTheDay !== castOfTheDay) {
         held.state = { ...WHOLE, extended: held.state.extended };
         held.way = undefined;
       }
@@ -1010,7 +1033,25 @@
           </label>
         {/if}
 
-        {#if asking && instrument.asks}
+        <!--
+          Which board of 奇門, in the open and over the question: it changes what
+          the question has to say. The two a prompt is written for, the month's
+          and the year's standing on the section.
+        -->
+        {#if instrumentId === 'qimen'}
+          <Choice
+            ask={t('form.qimen.system.bar')}
+            values={[
+              { value: 'shijia', said: t('form.qimen.system.bar.shijia') },
+              { value: 'rijia', said: t('form.qimen.system.bar.rijia') },
+            ]}
+            chosen={ofTheDay ? 'rijia' : 'shijia'}
+            onchoose={(value) => (asked.chosen = { ...asked.chosen, 'qimen.system': value })}
+            note={ofTheDay ? t('consult.rijiaNote') : undefined}
+          />
+        {/if}
+
+        {#if asking && asks}
           <label class="question">
             {t('form.question')}
             <!-- Five lines rather than two. What is typed here is the one thing
@@ -1028,7 +1069,7 @@
               between two errands with nothing telling them what changed. The
               card above says what the art is for; this says what to write.
             -->
-            <textarea bind:value={question} rows="5" placeholder={t(instrument.asks)}></textarea>
+            <textarea bind:value={question} rows="5" placeholder={t(asks)}></textarea>
           </label>
         {/if}
 
@@ -1091,8 +1132,9 @@
           bind:trueSolarTime={asked.trueSolarTime}
           bind:chosen={asked.chosen}
           board={instrument.id}
-          extraLegend={instrument.takesBirth ? 'consult.birth' : undefined}
-          extraSet={instrument.takesBirth && born ? 1 : 0}
+          families={CONSULTED}
+          extraLegend={takesBirth ? 'consult.birth' : undefined}
+          extraSet={takesBirth && born ? 1 : 0}
         >
           <!-- The birth, under the same disclosure as the options and above the
                way the moment is read: it is an addition to a consultation and
@@ -1109,7 +1151,7 @@
               name for one person. Two names for one person is how a reading
               acquires a relation that was never there.
             -->
-            {#if instrument.takesBirth}
+            {#if takesBirth}
             <label class="birthField date">
               {t('consult.birthDate')}
               <!-- What the browser knows to fill in, if it is this reader's own
@@ -1293,8 +1335,8 @@
                 <img src={paper} alt="" width={shown.plate.width} height={shown.plate.height} />
               </div>
             {/if}
-            {#if isMarkedBoard(chart.id)}<LayerLegend {t} board={chart.id} />{/if}
-            {#if shown.strengths}<StrengthLegend {t} />{/if}
+            {#if isMarkedBoard(chart.id) && !castOfTheDay}<LayerLegend {t} board={chart.id} />{/if}
+            {#if shown.strengths && !castOfTheDay}<StrengthLegend {t} />{/if}
           </div>
           <div class="side">
             <LensSide {t} {held} />
@@ -1343,6 +1385,8 @@
           <TaiyiReading board={chart.board} {t} />
         {:else if chart.id === 'ziwei'}
           <ZiweiReading board={chart.board} {t} moment={castMoment} />
+        {:else if 'taiyi' in chart.board}
+          <DayReading chart={chart.board} {t} />
         {:else}
           <ChartReading chart={chart.board} {t} wide />
         {/if}

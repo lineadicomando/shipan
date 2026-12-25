@@ -1,4 +1,5 @@
 import { readInstrument } from '$lib/instruments';
+import { CONSULTED } from '$lib/parameters';
 import { lookupPlace, readMoment, type Failure } from '$lib/moment';
 import type { PageLoad } from './$types';
 
@@ -24,7 +25,8 @@ export const load: PageLoad = async ({ url, fetch, parent }) => {
   // address carries: a consultation set to 六壬 reads `liuren.guiren` where one
   // set to 奇門 reads `qimen.method`, and neither reads the other's.
   const instrument = readInstrument(url.searchParams.get('instrument'));
-  const { input, locationId } = readMoment(url, instrument);
+  // And the two families of 奇門 a prompt is written for.
+  const { input, locationId } = readMoment(url, instrument, CONSULTED);
   const { place, failure } = await lookupPlace(fetch, locationId, locale);
 
   const gender = url.searchParams.get('gender');

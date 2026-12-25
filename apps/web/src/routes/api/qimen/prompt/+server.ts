@@ -1,4 +1,10 @@
-import { computeQimenChart, nianmingOf, readingPrompt } from '@shipan/core';
+import {
+  computeDayChart,
+  computeQimenChart,
+  dayReadingPrompt,
+  nianmingOf,
+  readingPrompt,
+} from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import {
   momentIsFixed,
@@ -31,20 +37,40 @@ import type { RequestHandler } from './$types';
  * that says what it is not: not a chart of a birth, and no palace standing
  * for a part of a life. It sits beside a question rather than excluding one —
  * the birth is who is asking, and the chart is still the chart of the moment.
+ *
+ * With `qimen.system=rijia` the board is the day's and so are the
+ * instructions, which read it for a direction the question names. A birth
+ * beside it is refused by the family's name.
  */
 export const GET: RequestHandler = ({ url, request, setHeaders }) => {
   try {
     const locale = readLocale(url.searchParams, request.headers.get('accept-language'));
     const { moment } = readMoment(url.searchParams);
-    const chart = computeQimenChart(moment, moment.options);
-    const birth = readNianming(url.searchParams, chart);
-
-    setHeaders({
+    const headers = {
       'cache-control': momentIsFixed(url.searchParams) ? 'private, max-age=86400' : 'no-store',
       // The locale falls back to the Accept-Language header, so a cached copy
       // is only right for the language it was asked in.
       vary: 'Accept-Language',
-    });
+    };
+
+    // The board of the day has a prompt of its own. See `/api/qimen` for why a
+    // birth is not read here: beside one, the hour board's function refuses.
+    if (moment.options.system === 'rijia' && !url.searchParams.has('born')) {
+      const day = computeDayChart(moment, moment.options);
+      setHeaders(headers);
+      return new Response(
+        dayReadingPrompt(moment, day, createTranslator(locale), {
+          source: pageAddress(url, locale, 'qimen', laidAt(moment)),
+          ...(url.searchParams.get('asked') === 'true' ? { question: '' } : {}),
+        }),
+        { headers: { 'content-type': 'text/plain; charset=utf-8' } },
+      );
+    }
+
+    const chart = computeQimenChart(moment, moment.options);
+    const birth = readNianming(url.searchParams, chart);
+
+    setHeaders(headers);
     return new Response(
       readingPrompt(
         moment,

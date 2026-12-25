@@ -1989,6 +1989,8 @@ export const it: Record<MessageKey, string> = {
   'consult.birthGender': 'Sesso: ne dipende solo il verso del conteggio dello 行年 xíngnián',
   'consult.birthNote':
     'La carta resta posta per l’istante in cui chiedi. Quello che la nascita aggiunge è dove cade dentro di essa: 本命 běnmìng, l’anno in cui sei nato, e 行年 xíngnián, l’anno che stai vivendo.',
+  'consult.rijiaNote':
+    'La tavola del giorno si legge per una direzione che stai per prendere, ed è la stessa per tutte le dodici ore. È posata su oggi, a meno che le opzioni non indichino un’altra data.',
   'consult.cast': 'Poni la domanda',
   'consult.lay': 'Stendi il quadro',
   'consult.year': 'L’anno su cui il quadro è steso',
@@ -2007,6 +2009,8 @@ export const it: Record<MessageKey, string> = {
   'form.matterPlaceholder': 'Una situazione con due parti: due organizzazioni, due parti di una trattativa, due forze in un campo',
   'form.questionPlaceholder.qimen':
     'Una cosa da fare e il momento di farla: se accettare, se partire, se aprire adesso una trattativa o aspettare',
+  'form.questionPlaceholder.qimen.rijia':
+    'La direzione che prendi e che cosa ci vai a fare: vado a sud-est per un colloquio, come sta quella direzione?',
   'form.questionPlaceholder.liuren':
     'Una situazione già in corso e chi ci sta dentro: come stanno le cose, che cosa ha in mente l’altra parte, che cosa si sta muovendo',
 
@@ -2577,6 +2581,28 @@ export const it: Record<MessageKey, string> = {
   // carta — la lingua, chiedere prima di leggere, cosa si può chiedere, di chi
   // è la lettura, i nomi, l'avvertenza — sono le stesse chiavi; qui sotto c'è
   // ciò che differisce, e differisce perché differiscono i quadri.
+  // La tavola del giorno si legge per una direzione, e la direzione la porta
+  // chi chiede. «Commissione» e non «faccenda» dove è ciò che si va a fare.
+  'prompt.day.heading': 'Leggere una tavola Qi Men del giorno',
+  'prompt.day.role':
+    'Qui sotto è disposta una tavola Qi Men del giorno. L’ha calcolata un’effemeride, non tu: leggila esattamente com’è, e non aggiungerci nulla. È posata sul giorno, quindi è la stessa per tutte le dodici ore di quel giorno. Ha otto porte e nove stelle proprie, che non sono le stelle della tavola di un’ora, e non ha una piastra dei gan, né un capo, né spiriti, né configurazioni. È così che è fatta questa tavola, e non è una lacuna: non aggiungerne nessuno, e non segnalarli come mancanti. Il centro porta una stella e nessuna porta.',
+  'prompt.day.direction':
+    'Questa tavola si legge per una direzione, e la porta chi chiede: una persona va a sud-est per un colloquio, e domanda come sta oggi quella direzione. Il palazzo che sta in quella direzione, presa dal punto da cui la persona parte, è qui lo 用神 yòngshén. Di’ quale palazzo stai leggendo e a quale direzione corrisponde, poi leggine la porta e la stella per ciò che la persona va a fare. Il centro non sta in nessuna direzione e non è mai quello da leggere.',
+  'prompt.day.noDirection':
+    'Se la domanda non nomina una direzione, chiedi quale direzione la persona prende e fermati lì, con la domanda al posto della lettura e mai accanto ad essa. Non metterci sotto una lettura provvisoria, e non cercare sulla tavola una direzione da suggerire: qualunque cosa tu scriva verrà letta come la lettura.',
+  'prompt.day.noRanking':
+    'Non dire quale palazzo è il migliore, non mettere in classifica le direzioni, e non proporne un’altra quando in quella nominata sta una porta o una stella che i testi chiamano cattiva. Se la persona ti chiede di confrontare due direzioni fra cui sta scegliendo, leggi ciascuna per ciò che va a fare e lascia la scelta a lei. Il palazzo dello spirito della gioia 喜神 xǐshén è un orientamento che l’almanacco stampa per quel giorno, e non una direzione da raccomandare.',
+  'prompt.day.gateOverStar':
+    'Fra la porta e la stella di uno stesso palazzo, un libro di quest’arte dà una regola: 八門吉凶意義與作用大於九星 bāmén jíxiōng yìyì yǔ zuòyòng dàyú jiǔxīng, «la fortuna delle otto porte significa e opera più di quella delle nove stelle». È la regola del 日家奇門 rìjiā qímén, una compilazione del 1998, e quando ti ci appoggi va data come di quel libro. Non prenderne altro: non combinare una porta e una stella in un grado della direzione.',
+  'prompt.day.fortunes':
+    'La tavola non stampa alcuna fortuna accanto a una porta o a una stella, perché le fortune appartengono ai testi. Dove ne usi una, di’ che è tramandata. Lo stesso libro del 1998 chiama buone le porte 開 kāi, 休 xiū e 生 shēng, medie 杜 dù e 景 jǐng, cattive 死 sǐ, 驚 jīng e 傷 shāng. Delle nove stelle, i tre testi confrontati concordano su sette: 太乙 tàiyǐ, 青龍 qīnglóng, 太陰 tàiyīn e 天乙 tiānyǐ sono buone, 軒轅 xuānyuán è media, 攝提 shètí e 咸池 xiánchí sono cattive. Si dividono su 天符 tiānfú e 招搖 zhāoyáo, che un testo chiama medie e un altro cattive: se il palazzo che leggi porta una di queste due, di’ che i testi non concordano. Un nome cattivo è una proprietà della disposizione. Non significa «non andare», e non è un verdetto sulla persona né su ciò che va a fare.',
+  'prompt.day.hours':
+    'Le dodici ore stanno nell’ordine in cui il giorno le ha, e la tavola non cambia dall’una all’altra. Leggi un’ora solo se la persona la nomina, e leggila come ciò che un almanacco stampa accanto ad essa: la divinità che calca e ciò che il giorno vi pone. Un nome accanto a un’ora non è un consiglio. Non mettere in classifica le ore, non proporne una, e non sommare un’ora a un palazzo per ottenere una risposta più forte.',
+  'prompt.day.whatToAsk':
+    'Vale la pena chiedere quale delle otto direzioni la persona prende dal punto da cui parte, che cosa va a fare lì, e l’ora se ne ha già fissata una. Una o due domande, quelle che cambierebbero la lettura, e non un questionario. Quello che non si può chiedere è che la tavola dica di più: nessuna risposta aggiunge qualcosa a quanto è disposto qui sotto. Se la persona risponde che non ha una direzione, descrivi come sta il giorno senza scegliere un palazzo, e di’ che questa tavola si legge per una direzione quando ce n’è una.',
+  'prompt.day.board': 'La tavola',
+  'prompt.day.noQuestion':
+    'Nessuna domanda è stata posta. Descrivi come sta la tavola: in quale metà dell’anno è contato il giorno, dove stanno la porta dei tre giorni e la stella del giorno, e che cosa portano intorno gli altri palazzi. Poi fermati. Non scegliere una direzione, non leggere una sorte per nessuno, e non dare consigli.',
   'prompt.liuren.heading': 'Leggere un quadro di Da Liu Ren',
   'prompt.liuren.role':
     'Qui sotto è disposto un quadro di Da Liu Ren. È stato calcolato da un’effemeride e dalle regole del metodo, non da te: leggilo esattamente come sta, e non aggiungerci nulla. Nessun ramo, nessun generale, nessuna lezione, nessuna trasmissione che non sia scritta lì. Se ti manca qualcosa, di’ che manca.',

@@ -206,8 +206,12 @@ neither disputed.
   五不遇時 alone carries a valence, because its own entry weighs it, and none
   of the four puts one hour above another. Do not rank the hours from the
   marks, and do not read the board through an hour board's gates and stems:
-  the prompt, the scan and `born` refuse this family by name, since each is
-  written against a plate of stems. `draw_qimen_chart` draws the board and
+  the scan and `born` refuse this family by name, since each is written against a
+  plate of stems. **It is read for a direction, and the person brings it.** Read
+  the gate and the star of the palace that lies in the direction they are taking,
+  for the errand they name; where they name no direction, ask for it and stop. Do
+  not look for the best palace and do not suggest another direction. The prompt of
+  this board, `/api/qimen/prompt?qimen.system=rijia`, says the same. `draw_qimen_chart` draws the board and
   喜神's bearing on its palace, and leaves the hours to the answer.
 - **A board of the year is the hour board's procedure, laid on the year
   pillar.** With `system: nianjia` (`qimen.system=nianjia` over REST) the

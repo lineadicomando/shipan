@@ -145,7 +145,9 @@ it, that the fortunes do not add up to a score, that a 凶 is not advice.
 | 天 heaven     | 太乙             | a year                | a **matter** — what is being looked at, with two sides in it |
 
 A 卜 board withholds the 用神 and says so: which palace bears on the question
-is the reader's, and without one the board is a map with no pin. A 命 reading
+is the reader's, and without one the board is a map with no pin. 奇門's board of
+the day is read for a direction, and the question brings it: «I am going
+south-east for an interview: how does that direction stand?». A 命 reading
 traverses the themes of a life — temperament, tensions, the work on oneself,
 undertakings, ties — with every claim standing on the board and every choice
 said as it is made. A 天 reading is descriptive and never predictive: its

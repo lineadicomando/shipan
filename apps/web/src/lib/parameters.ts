@@ -116,6 +116,12 @@ export function offeredValues(row: Divergence, chosen: Chosen): [string, Message
 /** The families of 奇門, as the engine's `Family`. */
 export type Family = 'shijia' | 'rijia' | 'yuejia' | 'nianjia';
 
+/** Which families a surface lays: all of them, the hour's alone, or a list. */
+export type Families = boolean | readonly Family[];
+
+/** The two a prompt is written for, which are the two the consultation lays. */
+export const CONSULTED: readonly Family[] = ['shijia', 'rijia'];
+
 /** Whether a divergence is read on the board a `system` lays: the engine's `readsOn`. */
 export function readsOn(row: Pick<Divergence, 'family'>, system: string): boolean {
   if (row.family === undefined) return true;
@@ -953,32 +959,37 @@ export function belongsTo(name: string, section: string): boolean {
  * this list is for: an axis with a real choice on it is one the reader has to
  * be able to see and to move.
  */
-export function offered(board?: string, families = false): readonly Divergence[] {
+export function offered(board?: string, families: Families = false): readonly Divergence[] {
   return DIVERGENCES.filter(
     (row) =>
       row.implemented.length > 1 &&
       (LAYERS.includes(row.board) || row.board === board) &&
-      (families || !ofFamilies(row)),
+      (families === true || offeredTo(row, families || ['shijia'])),
   );
 }
 
 /**
- * Whether a divergence is the choice of a family, or belongs to one that is
- * not the hour's.
+ * Whether a surface laying these families asks a divergence among the options.
  *
- * A family is a board of its own, and one section lays it: 奇門's. The
- * consultation and the scan lay the hour board — a prompt and a criterion are
- * both written against a plate of stems — so they neither offer the family nor
- * read it off an address that carried it there.
+ * A family is a board of its own, and one section lays all of them: 奇門's. The
+ * scan lays the hour board, a criterion being written against a plate of
+ * stems, so it neither offers the family nor reads it off an address that
+ * carried it there. The consultation lays the two that have a prompt, and asks
+ * which in a control of its own: the choice of the family is never in this
+ * list, and the divergences of both are.
  *
  * 太乙's `ji` is the same case: the board of a day stands on its own section,
  * and what the consultation hands over is the board of a year.
  */
-function ofFamilies(row: Divergence): boolean {
+function offeredTo(row: Divergence, families: readonly Family[]): boolean {
+  if (choosesFamily(row)) return false;
+  return families.some((family) => readsOn(row, family));
+}
+
+/** Whether a divergence is the choice of a board and not of a school of one. */
+function choosesFamily(row: Divergence): boolean {
   return (
-    (row.board === 'qimen' && row.id === 'system') ||
-    (row.board === 'taiyi' && row.id === 'ji') ||
-    !readsOn(row, 'shijia')
+    (row.board === 'qimen' && row.id === 'system') || (row.board === 'taiyi' && row.id === 'ji')
   );
 }
 
@@ -992,10 +1003,21 @@ export type Chosen = Readonly<Record<string, string>>;
  * does not know, where a silent fallback would cast a chaibu chart under
  * whatever name the address had misspelt.
  */
-export function readChosen(params: URLSearchParams, board?: string, families = false): Chosen {
+export function readChosen(
+  params: URLSearchParams,
+  board?: string,
+  families: Families = false,
+): Chosen {
   const chosen: Record<string, string> = {};
   for (const row of offered(board, families)) {
     chosen[wire(row)] = params.get(wire(row)) ?? row.fallback;
+  }
+  // Asked by a control of the surface's own and not among the options, so it is
+  // read here. A family this surface does not lay opens it on the hour's, as
+  // one an address carried to the scan does.
+  if (board === 'qimen' && typeof families !== 'boolean') {
+    const system = params.get('qimen.system') as Family | null;
+    chosen['qimen.system'] = system && families.includes(system) ? system : 'shijia';
   }
   return chosen;
 }

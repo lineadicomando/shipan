@@ -964,10 +964,27 @@ describe('the flags the declaration gives', () => {
     expect(err).toContain('--day-gates');
   });
 
-  it('keeps a question for the hour board, and names the family in refusing', async () => {
-    const code = await run(['qimen', ...MOMENT, '--system', 'rijia', '--prompt', '--lang', 'en']);
-    expect(code).toBe(1);
+  it('hands the board of a day over with its own prompt', async () => {
+    const day = ['qimen', ...MOMENT, '--system', 'rijia', '--lang', 'en'];
+    expect(await run([...day, '--prompt'])).toBe(0);
+    expect(out).toContain('Reading a Qi Men board of the day');
+    expect(out).toContain('No question was asked');
+
+    out = '';
+    expect(await run([...day, '--ask', 'I am going south-east for an interview.'])).toBe(0);
+    expect(out).toContain('The question asked is:\nI am going south-east for an interview.');
+  });
+
+  it('keeps a birth for the hour board, and a prompt from the year and the month', async () => {
+    const day = ['qimen', ...MOMENT, '--system', 'rijia', '--born', '1990-06-01', '--lang', 'en'];
+    expect(await run([...day, '--prompt'])).toBe(1);
     expect(err).toContain('rijia');
+
+    for (const system of ['yuejia', 'nianjia']) {
+      err = '';
+      expect(await run(['qimen', ...MOMENT, '--system', system, '--prompt', '--lang', 'en'])).toBe(1);
+      expect(err).toContain(system);
+    }
   });
 });
 

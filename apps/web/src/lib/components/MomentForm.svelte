@@ -15,6 +15,7 @@
     wire,
     type Chosen,
     type Divergence,
+    type Families,
   } from '$lib/parameters';
 
   let {
@@ -79,8 +80,11 @@
      * walks is charts.
      */
     board?: string | undefined;
-    /** Whether the family of the board is asked here too: 奇門's section alone. */
-    families?: boolean;
+    /**
+     * The families of the board this lays: all of them, with the choice asked
+     * here, on 奇門's section; a list on the consultation, which asks it itself.
+     */
+    families?: Families;
     /**
      * A name for the fields this asks in the open, where they need one.
      *
@@ -309,9 +313,11 @@
       </fieldset>
     {/if}
 
-    {#if extra}
+    <!-- Named or absent: a group with no name is one this board has no
+         fields for. -->
+    {#if extra && extraLegend}
       <fieldset>
-        {#if extraLegend}<legend>{t(extraLegend)}</legend>{/if}
+        <legend>{t(extraLegend)}</legend>
         <div class="stack">{@render extra()}</div>
       </fieldset>
     {/if}

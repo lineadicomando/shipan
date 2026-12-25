@@ -2,7 +2,7 @@ import type { Location } from '@shipan/geo';
 import type { MessageKey, MessageParams, Translator } from '@shipan/i18n';
 // Types only: a value import would put the engine in the browser bundle.
 import type { Ganzhi, Ju, PalaceContents, Pattern } from '@shipan/core';
-import { chosenFields, readChosen, type Chosen } from './parameters';
+import { chosenFields, readChosen, type Chosen, type Families } from './parameters';
 
 /**
  * The moment, as it travels in the address.
@@ -171,7 +171,7 @@ export function readMoment(
   url: URL,
   board?: string,
   // Whether this section lays more than one family of its art. See `offered`.
-  families = false,
+  families: Families = false,
 ): {
   input: Omit<MomentInput, 'place'>;
   locationId: string | null;

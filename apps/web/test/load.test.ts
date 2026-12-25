@@ -305,6 +305,24 @@ describe('the consult page', () => {
     const { data: outside } = await open(consult, '/en?instrument=almanac');
     expect(outside.instrument).toBe('qimen');
   });
+
+  /**
+   * The two boards of 奇門 that have a prompt come back on a reload with what
+   * divides them; the year's and the month's, which have none, open the hour's.
+   */
+  it('reads the board of the day off the address, and no family without a prompt', async () => {
+    const day = await open(consult, '/en?qimen.system=rijia&qimen.dayGates=zhuan');
+    const chosen = (data: Record<string, unknown>) =>
+      (data.moment as { chosen: Record<string, string> }).chosen;
+    expect(chosen(day.data)).toMatchObject({
+      'qimen.system': 'rijia',
+      'qimen.dayGates': 'zhuan',
+    });
+    for (const system of ['nianjia', 'yuejia', 'nonsense']) {
+      const { data } = await open(consult, `/en?qimen.system=${system}`);
+      expect(chosen(data)['qimen.system'], system).toBe('shijia');
+    }
+  });
 });
 
 /**

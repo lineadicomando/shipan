@@ -2198,6 +2198,8 @@ export const en = {
   // it. What was cut from here was the statement of the stance — that lives in
   // the footer, in the privacy note and in the notes — and not this, which is
   // the only thing a newcomer needs before they start typing.
+  'consult.rijiaNote':
+    'The board of the day is read for a direction you are taking, and it is the same for all twelve hours. It is laid on today unless the options name another date.',
   'consult.cast': 'Put the question',
   // The press under a board of 命, where there is no question to put. It says
   // the act the way `consult.cast` does, and it is a different act: one is
@@ -2246,6 +2248,10 @@ export const en = {
   // is *for*; these say what to write.
   'form.questionPlaceholder.qimen':
     'Something to be done and the moment to do it in — whether to accept, whether to go, whether to open a negotiation now or wait',
+  // A palace is chosen by the direction, and this is where the reader is told
+  // to bring one.
+  'form.questionPlaceholder.qimen.rijia':
+    'The direction you are taking and what you are going there for — I am going south-east for an interview: how does that direction stand?',
   'form.questionPlaceholder.liuren':
     'A situation already under way and the people in it — how things stand, what the other side has in mind, what is moving',
   // Deliberately not «your question». What goes here is a field of view with
@@ -2852,6 +2858,29 @@ export const en = {
   // chart — the language, asking before reading, what may be asked for, whose
   // the reading is, the names, the disclaimer — are the same keys; what is
   // below is what differs, and it differs because the boards differ.
+  // The board of the day, 日家奇門. It is read for a direction, and the person
+  // brings the direction: a prompt that let a model look for one would be the
+  // ranking of palaces `docs/refusals.md` keeps out, done one step later.
+  'prompt.day.heading': 'Reading a Qi Men board of the day',
+  'prompt.day.role':
+    'A Qi Men board of the day is set out below. It was computed by an ephemeris, not by you: read it exactly as it stands, and add nothing to it. It is laid on the day, so it is the same board for all twelve hours of that day. It has eight gates and nine stars of its own, which are not the stars of the board of an hour, and it has no plate of stems, no chief, no spirits and no configurations. That is what this board is and not a gap: do not supply any of them, and do not report them as missing. The centre holds a star and no gate.',
+  'prompt.day.direction':
+    'This board is read for a direction, and the person asking brings it: somebody is going south-east for an interview, and asks how that direction stands today. The palace in that direction, taken from where they set out, is the 用神 yòngshén here. Say which palace you are reading and which direction it answers, then read its gate and its star for the errand they named. The centre lies in no direction and is never the one.',
+  'prompt.day.noDirection':
+    'If the question names no direction, ask which one they are taking and stop there, with the question in place of the reading and never alongside it. Do not put a provisional reading under it, and do not look over the board for a direction to suggest: whatever you write will be read as the reading.',
+  'prompt.day.noRanking':
+    'Do not say which palace is best, do not rank the directions, and do not offer another one when the one they named holds a gate or a star the texts call bad. If they ask you to compare two directions they are choosing between, read each for the errand and leave the choice to them. The palace of the spirit of joy 喜神 xǐshén is a bearing the almanac prints for the day, and not a direction to recommend.',
+  'prompt.day.gateOverStar':
+    'Between the gate and the star of one palace, one book of this art gives a rule: 八門吉凶意義與作用大於九星 bāmén jíxiōng yìyì yǔ zuòyòng dàyú jiǔxīng, «the fortune of the eight gates means and does more than that of the nine stars». It is the rule of 日家奇門 rìjiā qímén, a compilation of 1998, and it has to be given as that book’s when you lean on it. Take nothing further from it: do not combine a gate and a star into a grade for the direction.',
+  'prompt.day.fortunes':
+    'The board prints no fortune beside a gate or a star, because the fortunes belong to the texts. Where you use one, say that it is transmitted. The same book of 1998 calls the gates 開 kāi, 休 xiū and 生 shēng good, 杜 dù and 景 jǐng middling, 死 sǐ, 驚 jīng and 傷 shāng bad. Of the nine stars, the three texts compared agree on seven: 太乙 tàiyǐ, 青龍 qīnglóng, 太陰 tàiyīn and 天乙 tiānyǐ are good, 軒轅 xuānyuán is middling, 攝提 shètí and 咸池 xiánchí are bad. They part on 天符 tiānfú and 招搖 zhāoyáo, which one text calls middling and another bad: where the palace you are reading holds one of these two, say that the texts disagree. A bad name is a property of the arrangement. It does not mean "do not go", and it is no verdict on the person or on the errand.',
+  'prompt.day.hours':
+    'The twelve hours stand in the order the day has them, and the board does not change from one to the next. Read an hour only if the person names it, and read it as what an almanac prints beside it: the god it treads and what the day puts there. A name beside an hour is not advice. Do not rank the hours, do not propose one, and do not add an hour to a palace to make a stronger answer.',
+  'prompt.day.whatToAsk':
+    'What is worth asking for is which of the eight directions they are taking from where they set out, what they are going to do there, and the hour if they have already settled on one. One or two questions, whichever would change the reading, and not a questionnaire. What cannot be asked for is more board: no answer adds anything to what is set out below. If the person answers that they have no direction, describe how the day stands without choosing a palace, and say that this board is read for a direction once there is one.',
+  'prompt.day.board': 'The board',
+  'prompt.day.noQuestion':
+    'No question was asked. Describe how the board stands: which half of the year the day is counted in, where the gate of the three days and the star of the day stand, and what the other palaces hold around them. Then stop. Do not choose a direction, do not read a fortune for anybody, and do not advise.',
   'prompt.liuren.heading': 'Reading a Da Liu Ren board',
   'prompt.liuren.role':
     'A Da Liu Ren board is set out below. It was computed by an ephemeris and by the rules of the method, not by you: read it exactly as it stands, and add nothing to it. No branch, no general, no course, no transmission that is not written there. If something you need is missing, say it is missing.',

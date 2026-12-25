@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PARAMETERS, divergencesInForce } from '@shipan/core';
 import {
+  CONSULTED,
   DIVERGENCES,
   belongsTo,
   carried,
@@ -220,6 +221,14 @@ describe('what a form offers', () => {
     // The engine's own answers stay out of the address, as every other field
     // here does: the plainest question keeps the plainest address.
     expect(chosenFields(chosen)).toEqual({ 'qimen.method': 'maoshan', dayBoundary: 'midnight' });
+  });
+
+  it('offers the consultation the schools of its two boards, and not the choice of one', () => {
+    const rows = offered('qimen', CONSULTED).map((row) => row.id);
+    expect(rows).toEqual(expect.arrayContaining(['method', 'dayGates', 'dayDun', 'dayRest']));
+    for (const id of ['system', 'yearYuan', 'monthYuan']) expect(rows, id).not.toContain(id);
+    // Without the list, as on the scan, the hour board's alone.
+    expect(offered('qimen').map((row) => row.id)).not.toContain('dayGates');
   });
 
   it('leaves out what the form hides, which the board laid does not read', () => {

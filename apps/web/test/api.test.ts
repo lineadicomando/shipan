@@ -1560,6 +1560,35 @@ describe('GET /api/qimen/prompt', () => {
     expect(with_.text.endsWith('The question asked is:\n')).toBe(true);
   });
 
+  /**
+   * The board of a day has instructions of its own, and the address it cites
+   * lays that board. A birth is the hour board's, and so is the refusal.
+   */
+  it('hands over the board of a day, read for a direction', async () => {
+    const day = `${MOMENT}&qimen.system=rijia&lang=en`;
+    const { status, headers, text } = await call(prompt, `${day}&asked=true`);
+
+    expect(status).toBe(200);
+    expect(headers['cache-control']).toMatch(/^private/);
+    expect(text).toContain('Reading a Qi Men board of the day');
+    expect(text.endsWith('The question asked is:\n')).toBe(true);
+    const address = /http:\/\/localhost\/en\/qimen\?\S+/.exec(text)?.[0] ?? '';
+    const cited = new URL(address).search.slice(1);
+    expect(cited).toContain('qimen.system=rijia');
+    expect((await call(qimen, cited)).body).toEqual((await call(qimen, day)).body);
+
+    expect((await call(prompt, day)).text).toContain('No question was asked');
+    for (const refused of [
+      `${day}&born=1990-06-01`,
+      `${MOMENT}&qimen.system=nianjia`,
+      `${MOMENT}&qimen.system=yuejia`,
+    ]) {
+      const { status: code, body } = await call(prompt, refused);
+      expect(code, refused).toBe(400);
+      expect(body).toMatchObject({ code: 'FAMILY_WANTED' });
+    }
+  });
+
   it('leaves the parameters only the API answers to out of the address it cites', async () => {
     const { text } = await call(prompt, `${MOMENT}&lang=en&asked=true`);
 

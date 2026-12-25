@@ -6636,6 +6636,11 @@ twelve hours marked 黃道 or 黑道 and flagged for 貴人, 截路空亡 and �
 - **The stars enter the centre and the gates do not**, which is what 張志春
   states — 「日家奇門排九星是入中宮的」 — and what the table shows on all 120.
 - The two 遁 are mirrored: the 陽 and 陰 palaces of one day sum to ten.
+- **Its 說明 weighs the gate over the star**: 「八門吉凶意義與作用大於九星」, printed
+  in simplified characters, with 開 休 生 good, 杜 景 middling and 死 驚 傷 bad. The
+  register holds that rule from this book alone. The prompt of the day board quotes it with the book's name
+  (`prompt.day.gateOverStar`). The scale built on it, 「大吉門與大吉星組合的方位，
+  為大吉方位」 and the grades below, is recorded and handed to nobody.
 
 **So a 日家 board is two motions and not one**, and a 訣 that says 「不入中五」 is
 saying it about half the board. The register had the nine stars as an extract's

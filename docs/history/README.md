@@ -184,6 +184,7 @@ phase.
 | 149 | [the rungs read row by row](149-the-rungs-read-row-by-row.md) | done — 0.76.0: every row of the register against the check it names, two rungs up and two down; then the parameters, ten of which laid a value nobody declared, and an uncorrected hour that now says so |
 | 150 | [the engine refuses in its own words](150-the-engine-refuses-in-its-own-words.md) | done — 0.77.0: two refusals given a code and two defaults nobody had passed taken away; then the surfaces, where the reckoning of the hour is said on every board and an option of 太乙 is refused rather than dropped |
 | 151 | [a transcript names the school it follows](151-a-transcript-names-the-school-it-follows.md) | done — 0.78.0: the notes that compare readings leave the transcript for the form, the messages and the prompt of 太乙 say what the engine does, and a test runs the README’s sample |
+| 152 | [the board of the day takes a question](152-the-board-of-the-day-takes-a-question.md) | done — 0.79.0: a prompt for 奇門's board of the day, read for the direction the person brings, on the consultation, the CLI and the API |
 
 ## The rest of the record
 

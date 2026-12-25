@@ -78,6 +78,7 @@ import {
   yearTranscript,
   liurenReadingPrompt,
   qizhengReadingPrompt,
+  dayReadingPrompt,
   readingPrompt,
   ziweiReadingPrompt,
   requirePromptRegister,
@@ -394,7 +395,9 @@ Handing a board to a model
                          For \`qimen\` and \`liuren\` only: \`bazi\`,
                          \`qizheng\` and \`ziwei\` are laid on a birth,
                          \`taiyi\` on a year, all four are asked nothing, and
-                         they refuse it rather than dropping it
+                         they refuse it rather than dropping it. Beside
+                         \`--system rijia\` it names the direction you are
+                         taking, since the board of a day is read for one
   --about "…"            for \`taiyi\` only: the matter the year is read for,
                          and **not** a question — a field of view with two
                          parties in it, which is what tells a reader which side
@@ -711,16 +714,17 @@ async function execute(command: Command, options: Options, locale: Locale): Prom
   }
 
   // A family is a board of its own. The day's, the month's and the year's are
-  // laid and printed; a birth, a question and a prompt are the hour board's, whose function refuses the
-  // family by name when one of them is asked of it.
-  if (
-    chartOptions.system === 'rijia' &&
-    !options.born &&
-    !options.prompt &&
-    options.ask === undefined
-  ) {
+  // laid and printed, and the day's has a prompt; a birth is the hour board's,
+  // as are a question and a prompt beside the other two, and its function
+  // refuses the family by name when one of them is asked of it.
+  if (chartOptions.system === 'rijia' && !options.born) {
     const day = computeDayChart(moment, chartOptions);
     if (options.json) return JSON.stringify(day, null, 2);
+    if (options.prompt || options.ask !== undefined) {
+      return dayReadingPrompt(moment, day, t, {
+        ...(options.ask !== undefined ? { question: options.ask } : {}),
+      });
+    }
     return [dayTranscript(moment, day, t), '', formatAlmanac(moment.almanac, t)].join('\n');
   }
   // The year's is printed without the almanac, whose page is a day's.

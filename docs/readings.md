@@ -72,7 +72,7 @@ Under 命 or 天 there is nothing to withhold — nothing is asked of those boar
 — and the line the prompt ends on is not there either. Under 天 that is what
 makes `/api/taiyi/prompt` the one prompt endpoint cacheable `public`: a 歲計
 board and its instructions are a pure function of a year and hold nobody's
-data. The board of a day is a function of a date, which may be somebody's
+data. 太乙's board of a day is a function of a date, which may be somebody's
 birth, so it is `private`, and it has no prompt. Everything else is `private`, never `public`: a chart is a pure function
 of its URL, but the key of a shared cache would hold somebody's date, time and
 place of birth. The solar terms are `public`; they are about the sky.
@@ -173,6 +173,26 @@ A chart **withholds the 用神** and says so: which palace bears on the question
 is the reader's choice, and the prompt requires it declared. A 六壬 board hands
 its 三傳 over already drawn, by procedure, and the prompt says not to re-derive
 them — while which of the four courses to read from is still the reader's.
+
+**奇門's board of the day withholds nothing and asks for a direction**
+(`dayReadingPrompt`). It has no plate of stems from which a palace could stand for
+a matter, and what its texts read it for is setting out: the palace is the one in
+the direction the person is taking, which they bring with the errand. Where the
+question names none, the prompt has the model ask and stop. It never looks for the
+best palace, compares nothing it was not asked to compare, and reads an hour only
+where the person names one.
+
+Three things travel signed in it. That the gate weighs more than the star is the
+rule of one compilation of 1998, given as that book's; the scale the book builds
+on it, from 大吉方位 down, stays out. The fortunes of gates and stars are the
+texts' and the board prints none. And the texts part on two of the nine stars, 天符
+and 招搖, which the prompt has the model say. `docs/sources.md` § "The 金函玉鏡's
+own 日家, read on the plate" is where the three are compared.
+
+The consultation offers the board of the hour and of the day, in the open and
+above the question, because the choice changes what the question has to say. Under
+the day no birth is taken. The boards of the month and of the year have no prompt
+and are not offered.
 
 ## What a 命 prompt commissions
 

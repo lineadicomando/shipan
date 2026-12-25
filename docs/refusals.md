@@ -345,19 +345,23 @@ where two boards agree it is frequently one fact printed twice, and a model
 reading that as corroboration counts one datum as two with complete
 confidence.
 
-## A board of the day, anywhere but on its own page
+## A direction chosen on a board of the day, and its scan and 年命
 
-*Asked by:* whoever has just laid one and wants it read or scanned.
+*Asked by:* whoever has just laid one and wants to know where to go, or when.
 
-`system: rijia` is a board of its own and is laid, printed, drawn and copied:
-the section, `/api/qimen`, `/api/qimen/text`, `/api/qimen/plate`,
-`shipan qimen`, `compute_qimen_chart` and `draw_qimen_chart` answer it. The
-prompt, the scan and the 年命 are the hour board's, and each refuses the
-family by name rather than
-answering with an hour board nobody asked for. A prompt is written against a
-plate of stems and tells a model how to read one; a 年命 is a birth looked up
-on that plate; a criterion of the scan names a star or a spirit this board
-has not. What the day board would need of each is its own, and none is
+`system: rijia` is a board of its own, laid, printed, drawn, copied and handed to
+a model: the section, the consultation, `/api/qimen` with its `/text`, `/plate`
+and `/prompt`, `shipan qimen`, `compute_qimen_chart` and `draw_qimen_chart` answer
+it. What its texts read it for is a direction somebody takes, 出行, so the prompt
+reads the palace in the direction **the person brings**, asks for one where the
+question names none, and never looks for the best. A model left to find it would
+be ranking the palaces, which is § "格局, and any ranking of palaces" one step
+later. `docs/readings.md` § "What a 卜 prompt commissions" says the rest.
+
+The scan and the 年命 are the hour board's, and each refuses the family by name
+rather than answering with an hour board nobody asked for. A 年命 is a birth
+looked up on a plate of stems; a criterion of the scan names a star or a spirit
+this board has not. What the day board would need of each is its own, and none is
 written.
 
 Of what its one table prints beside the gates and the stars, the board
@@ -383,7 +387,7 @@ count — 「眾庶用日計」 — is a use and not a method of reading.
 birth.
 
 `system: nianjia` and `system: yuejia` are laid, printed, drawn and copied by the same surfaces as
-the day board, and refused by the same three: the prompt, the scan and the
+the day board, and refused by three: the prompt, the scan and the
 年命. The board is the hour board's procedure, so the refusal is not that the
 plate is missing. A prompt tells a model how an hour board's configurations,
 strengths and horses are read, and this board carries none of them; a scan
