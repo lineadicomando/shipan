@@ -3478,6 +3478,7 @@ export const en = {
   'cli.value.jianchuDoubled': 'doubled: the month turns on this date',
   'cli.value.leapMonth': 'leap month',
   'cli.value.minutes': '{value} min',
+  'cli.value.clockHour': 'the hour is the clock’s, uncorrected',
   // How long after the birth the luck cycles open, each unit abbreviated.
   'cli.value.luckStart': '{years}y {months}m {days}d',
   'cli.value.nothingAnswered':

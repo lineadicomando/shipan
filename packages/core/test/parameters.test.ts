@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { beforeAll } from 'vitest';
+import { createTranslator } from '@shipan/i18n';
 import { computeQimenChart } from '../src/dunjia/index.js';
 import { initEphemeris, type EphemerisContext } from '../src/ephemeris.js';
 import { resolveMoment, type Moment } from '../src/pillars.js';
@@ -24,9 +25,22 @@ import {
   TAIYI_PARAMETERS,
   ZIWEI_HOUSES,
   ZIWEI_PARAMETERS,
+  almanacAt,
+  computeBazi,
+  computeDayChart,
+  computeMonthChart,
+  computeYearChart,
+  computeZiwei,
+  familiesOf,
+  formatMoment,
   implementedValues,
+  liurenBoard,
+  qizhengBoard,
   refuseOtherFamily,
   requireImplemented,
+  taiyiBoard,
+  taiyiDayBoard,
+  yearsLived,
   type ChartOptions,
 } from '../src/index.js';
 
@@ -221,6 +235,84 @@ const moment = (): Moment =>
     DEFAULT_OPTIONS,
     context,
   );
+
+describe('a value nobody declared', () => {
+  let context: EphemerisContext;
+  beforeAll(() => {
+    context = initEphemeris();
+  });
+
+  const at = (options: object): Moment =>
+    resolveMoment(
+      { date: '1968-03-12', time: '14:30', timezone: 'Asia/Shanghai' },
+      { latitude: 31.23, longitude: 121.47, timezone: 'Asia/Shanghai' } as never,
+      { ...DEFAULT_OPTIONS, ...options },
+      context,
+    );
+
+  const qimen = (options: object): unknown => {
+    const moment = at(options);
+    const { system } = moment.options;
+    if (system === 'rijia') return computeDayChart(moment, moment.options);
+    if (system === 'yuejia') return computeMonthChart(moment, moment.options);
+    if (system === 'nianjia') return computeYearChart(moment, moment.options);
+    return computeQimenChart(moment, moment.options);
+  };
+
+  /** What lays each board, or the layer, that a parameter can belong to. */
+  const LAID: Record<string, (options: object) => unknown> = {
+    qimen,
+    pillars: at,
+    almanac: (options) =>
+      almanacAt(at({}).julianDayUT, { ...DEFAULT_OPTIONS, ...options }, context),
+    bazi: (options) => computeBazi(at({}), { gender: 'male', ...options }, context),
+    ziwei: (options) => computeZiwei(at({}), { ...DEFAULT_ZIWEI_OPTIONS, ...options }),
+    taiyi: (options) =>
+      'ji' in options && options.ji === 'riji'
+        ? taiyiDayBoard({ date: '2026-01-05' }, { ...DEFAULT_TAIYI_OPTIONS, ...options }, context)
+        : taiyiBoard({ year: 2026 }, { ...DEFAULT_TAIYI_OPTIONS, ...options }),
+    liuren: (options) => {
+      const moment = at({});
+      return liurenBoard(
+        { term: moment.solarTerm.term, day: moment.pillars.day, hour: moment.hourBranch },
+        { ...DEFAULT_LIUREN_OPTIONS, ...options },
+      );
+    },
+    qizheng: (options) => {
+      const moment = at({});
+      return qizhengBoard(
+        { julianDay: moment.julianDayUT, hour: moment.hourBranch },
+        { ...DEFAULT_QIZHENG_OPTIONS, ...options },
+        context,
+      );
+    },
+    nianming: (options) => yearsLived(at({}), at({}), { ...DEFAULT_NIANMING_OPTIONS, ...options }),
+  };
+
+  // Read off the declaration, so that a parameter added tomorrow is asked too.
+  it.each(PARAMETERS.map((parameter) => [parameter.board, parameter.id, parameter] as const))(
+    'is refused on %s as %s, and never laid as the nearest one',
+    (board, id, parameter) => {
+      const [system] = familiesOf(parameter);
+      const { inside } = parameter;
+      const options = {
+        ...(board === 'qimen' && id !== 'system' ? { system } : {}),
+        ...(inside ? { [inside.id]: [inside.value].flat()[0] } : {}),
+      };
+      const lay = LAID[board] as (options: object) => unknown;
+      expect(() => lay(options), 'the board without it should be laid').not.toThrow();
+      expect(() => lay({ ...options, [id]: 'bogus' })).toThrow(
+        expect.objectContaining({ code: expect.stringMatching(/_NOT_IMPLEMENTED$/) }),
+      );
+    },
+  );
+
+  it('says which clock the hour was read from, corrected or not', () => {
+    const t = createTranslator('en');
+    expect(formatMoment(at({}), t)).toContain('correction');
+    expect(formatMoment(at({ trueSolarTime: false }), t)).toContain(t('cli.value.clockHour'));
+  });
+});
 
 describe('what refuses an option of the other family of 奇門', () => {
   /** The code and the params a call came back with, or nothing. */

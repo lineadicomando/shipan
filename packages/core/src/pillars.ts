@@ -11,6 +11,7 @@ import {
   type Ganzhi,
 } from './ganzhi.js';
 import { lunarDate, localDayNumber, type LunarDate } from './lunar.js';
+import { CHART_PARAMETERS, requireImplemented } from './parameters.js';
 import { jieAfter, jieAt, solarTermAt, type SolarTerm } from './solar-terms.js';
 import { fromJulianDay, resolveTime, type LocalMoment } from './time.js';
 import { trueSolarTime, type TrueSolarTime } from './true-solar.js';
@@ -113,6 +114,10 @@ export function resolveMoment(
   options: ChartOptions,
   context: EphemerisContext,
 ): Moment {
+  // Each of the three is read below as one value against the rest, so a value
+  // nobody declared was laid as the last of them and recorded as itself.
+  requireImplemented(CHART_PARAMETERS, options, 'trueSolarTime', 'yearBoundary', 'dayBoundary');
+
   const { time, warnings } = resolveTime(input);
   const solar = trueSolarTime(time.julianDayUT, place.longitude, time.offsetMinutes);
   const clock = fromJulianDay(time.julianDayUT, input.timezone);

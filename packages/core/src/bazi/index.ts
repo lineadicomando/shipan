@@ -1,5 +1,6 @@
 import type { EphemerisContext } from '../ephemeris.js';
 import { decade, type Branch, type Ganzhi, type Stem } from '../ganzhi.js';
+import { BAZI_PARAMETERS, requireImplemented } from '../parameters.js';
 import type { Moment } from '../pillars.js';
 import { elementCount, type ElementCount } from './distribution.js';
 import {
@@ -94,6 +95,10 @@ export function computeBazi(
   options: BaziOptions,
   context: EphemerisContext,
 ): Bazi {
+  const luckGranularity = options.luckGranularity ?? 'shichen';
+  const yinStages = options.yinStages ?? 'yinni';
+  requireImplemented(BAZI_PARAMETERS, { luckGranularity, yinStages }, 'luckGranularity', 'yinStages');
+
   const dayMaster = moment.pillars.day.stem;
   const { empty } = decade(moment.pillars.day);
   const emptySet = new Set(empty.map((branch) => branch.index));
@@ -105,7 +110,6 @@ export function computeBazi(
     ['hour', moment.pillars.hour],
   ];
 
-  const yinStages = options.yinStages ?? 'yinni';
   const pillars = order.map(([position, ganzhi]): BaziPillar => ({
     position,
     ganzhi,
@@ -124,7 +128,7 @@ export function computeBazi(
     pillars,
     emptyBranches: empty,
     distribution: elementCount(order.map(([, ganzhi]) => ganzhi)),
-    options: { luckGranularity: options.luckGranularity ?? 'shichen', yinStages },
+    options: { luckGranularity, yinStages },
   };
   if (options.gender) {
     bazi.luck = luckCycles(

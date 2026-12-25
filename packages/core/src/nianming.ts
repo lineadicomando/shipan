@@ -6,6 +6,7 @@ import { relationOf, type Relation } from './dunjia/relation.js';
 import type { QimenChart } from './dunjia/index.js';
 import { ChartError } from './errors.js';
 import { ganzhiOf, yearGanzhi, type Ganzhi, type Stem } from './ganzhi.js';
+import { NIANMING_PARAMETERS, requireImplemented } from './parameters.js';
 import type { Moment } from './pillars.js';
 
 /**
@@ -171,6 +172,8 @@ export function xingnianGanzhi(years: number, gender: Gender): Ganzhi {
  * is what 虛歲 has always done and what the 行年 rule was written to step by.
  */
 export function yearsLived(birth: Moment, chart: Moment, options: NianmingOptions): number {
+  requireImplemented(NIANMING_PARAMETERS, options, 'count');
+
   const turns = sexagenaryYearOf(chart) - sexagenaryYearOf(birth);
   if (turns < 0) throw new ChartError('BIRTH_AFTER_CHART');
   return options.count === 'sui' ? turns + 1 : turns;
@@ -203,6 +206,8 @@ export function nianmingOf(
   request: { birthYear: Ganzhi; years?: number; gender?: Gender },
   options: NianmingOptions,
 ): Nianming {
+  requireImplemented(NIANMING_PARAMETERS, options, 'count');
+
   const nianming: Nianming = {
     benming: placeOn(chart, request.birthYear),
     options,

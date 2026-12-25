@@ -302,6 +302,10 @@ export function formatMoment(
       `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}` +
         `  (${t('cli.field.correction')} ${t('cli.value.minutes', { value: moment.solar.correctionMinutes.toFixed(1) })})`,
     ]);
+  } else {
+    // Said as well when it is off: a line that is only missing tells nobody
+    // which clock the hour was read from.
+    fields.push([t('cli.field.solar'), t('cli.value.clockHour')]);
   }
 
   fields.push(

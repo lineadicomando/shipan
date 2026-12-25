@@ -2044,7 +2044,7 @@ one is; it is not 張氏's table.
 |---|---|---|
 | `centreLodging: bajie` | the centre read in the palace of the 節 in force, taking its gate | held by the 折衷, on 赤霆經's commentary and 南華道人 |
 | `centreLodging: siyu` | the centre read in the corner of the season | reported by the 折衷 from 《三才發秘》, as 耕山陳氏's, and found too narrow |
-| `centreLodging: dunni` | 艮 under yang, 坤 under yin | reported by the 折衷 as a 《元經》's |
+| `centreLodging: dunni` | 艮 under yang, 坤 under yin | held by 《奇門法竅》 since 2026-11-05, and reported by the 折衷 as a 《元經》's |
 | `centreLodging: dun` | 坤 under yang, 艮 under yin | held by 《漢陰居士歌》 since 2026-10-20, and reported by 《御定奇門寶鑑》 as a variant copy's |
 | `earthPlate: xun` | the ordinary layout begun from the palace the decade's 甲 stands in, 甲 concealed under 戊 | held by the 折衷, as its own |
 
@@ -10345,8 +10345,8 @@ the 月將 of a 六壬 board**, and where the two boards are laid on one instant
 is one fact printed twice — which is the reason a prompt takes one board and
 never two. The older definition, where a 次 is a stretch of 宿度 (星紀 from
 斗十二度 to 女七度) and so rides the stars instead of the seasons, is the
-declared and refused value `gong: 'ci'`; the two were one thing once and
-precession has parted them by weeks.
+value `gong: ci`, declared and refused when this was written and computed since
+2026-11-06; the two were one thing once and precession has parted them by weeks.
 
 命宮 is 立命 by 加時, which the texts state in one line: 「以生時加在太陽所在
 之宮，順數至卯，即是命宮」. The hour of the birth is laid on the palace the
@@ -10400,10 +10400,12 @@ palace holds, and the order they are walked in — is transmitted separately:
 田宅子孫奴僕四年半, walked from 命宮 「順行」 and glossed by the source that
 carries it as 「西洋占星逆行」. The limits therefore run 命 → 相貌 → 福德 →
 官祿, which is the numbering *descending*; so the numbering climbs the other
-way, which is zodiacally, which is this. The allotments themselves are not
-implemented — that is a 運限 layer and this phase has none.
+way, which is zodiacally, which is this. The allotments were not
+implemented when this was written; the 大限 are laid since, under `qixian`.
 
-**Weigh this as what it is.** It is one web source for the 運限 gloss and
+**Weigh this as what it was.** The direction has been read outright since, in
+《星學大成》卷三 and, on 2026-11-06, in 《張果星宗》一's 十二宮例, 「逆數輪轉」
+with a case; both agree with what is argued here. As it stood, it was one web source for the 運限 gloss and
 three derivations, not two independent statements of the rule. It is the same
 class of evidence as the 值日宿 epoch and a weaker class than a runnable
 reference, and it is recorded here so that whoever finds 《果老星宗》 stating
@@ -10430,12 +10432,12 @@ on the shelf lays it.** `xiudu: juxing` takes every boundary from the 距星
 placed at the instant. The section above argues that this is what a 宿 is, and
 the argument is about the sky. About the art it says something else, which
 [`parameters.md`](parameters.md) already states: a practitioner casts by 授時
-degrees or by 時憲 ones, and both of those are refused. So the value is
+degrees or by 時憲 ones, and both were refused on the day this was written:
+`xiudu: shoushi` is computed since, and `shixian` is not. So the value is
 attributed to the engine, by that name, and it stays the default: a default is
 a convention and does not move for attestation. What follows from it is said
 rather than softened — on this board the frame a reader is handed is one no
-text lays, and the first frame a line holds becomes computable with `xiudu:
-shoushi`.
+text lays, and the first frame a line holds is `xiudu: shoushi`.
 
 | Value | Held by | What the attribution rests on |
 |---|---|---|
@@ -12231,6 +12233,11 @@ and what a count that is not 和 portends is not the engine's to say. No
 worked board in either work names one of the three, so the sentence is what
 `test/taiyi.test.ts` holds, over both tables, and no case of it.
 
+**One text and not two, corrected 2026-12-25.** The register held this test and
+the list of the 陽宮 and 陰宮 on rung 2, the 金鏡 and the 《統宗》 agreeing. Both
+are quoting 張良經, the 《統宗》 in as many words, so the second is a collation
+and moves no rung: the two rows stand on rung 5.
+
 The 《統宗》's 立成 labels all its counts by the third test and none by the
 first: § "《太乙數統宗大全》卷三十一: the second 立成".
 
@@ -13309,6 +13316,16 @@ they were mine.** What follows is the whole of it, after collation.
 After the two corrections the comparison stands at **fifty-nine of
 sixty-three quantities agreeing in every chart**.
 
+**The 四化 run against `iztro` stem by stem, 2026-12-25.** Version 2.7.1, one
+birth to each of the ten stems of the year, which is every stem there is: its
+forty cells are `sihua: zuofu`'s, forty of forty. `quanshu` agrees on
+thirty-nine and parts at 壬 alone, 天府 for 左輔; `tianxiang` parts there and at
+庚. So the row of 壬 under `zuofu` and the row of 庚 under `quanshu` stand on
+rung 1, where the first said that nothing ran and the second counted voices. It
+revises what the table above says of the rung at 庚 and of nothing else there:
+a program agreeing is a common implementation agreeing, and the three readings
+of that line stay three.
+
 One class of divergence is **not** about this art and is excluded above rather
 than explained away: a birth at 00:30 on a Chinese wartime or summer clock
 (1944 and 1986 in the sample) falls on the previous day at 120°E, so the lunar
@@ -13658,7 +13675,7 @@ reopened, never quietly rewritten.
 | the 宜忌 of the twelve officers | the largest thing in the 協紀 and the clearest refusal here: 宜 and 忌 are advice — ordering days, dating an act — which is `purposes.ts`'s line in a second place |
 | the verse's clause order in 涉害 | **No longer refused: a parameter since 2026-10-30**, `shehai: palace` or `depth`, each held by a named work — see § "The order of 涉害 and what it counts, read on the plate". What follows is the reason as it stood, left as it was written. 「孟深仲淺季當休」 read as evaluation order scores 98.19 % where the grouping this engine uses scores 99.58 %. Both references take the deeper 季; the divergence is recorded rather than resolved by preference |
 | 紫氣's degree | the body itself is placed, by default, under `ziqi: yinianyisu`; what nothing supplies is a position finer than a palace. **Each half of that placement is one witness.** 《張果星宗》 and the 三辰通載 section the register used to count beside it are one work, read on the plate 2026-09-01, and that work's 總論 gives twenty-nine years where its 算法 gives twenty-eight; the anchor is 《星度指南》's single 1886 chart, good to a palace. Nothing weighs 紫氣's own constant, its two checkable siblings in the same table erring by 0.01 % and 0.11 %. Both halves are rung 5, which is a grade written down rather than a body withheld — the refusal is the degree alone, and the type carries it: 紫氣 arrives as a `PalacePlacement`. See the 四餘 section |
-| 七政四餘 `xiudu` `shixian` · `shoushi` | the boundaries are taken from the 距星 themselves, so no epoch is chosen. The two 曆 tables are declared and refused until one arrives with an epoch that can be cited, and 《曆法通志》's complete eight-曆 table does not. **《授時曆故》 does**: 至元辛巳, said by the work, with the whole 黃道宿次 in its 卷二 and the text's own rule for carrying it — 「依赤道及冬至歲差所在算定 … 各得當時宿度」. So `shoushi` is refused now for a different reason, and a narrower one: **the table checks itself** — the four quadrant sums close against their entries, and against each other on 365.2575, the 曆's own 周天分 — so what is left is transcribing the remaining cells at a resolution that settles them, and giving the option an epoch as well as a table, because the source makes its numbers a function of a moment. `shixian` has an epoch in print since 2026-12-24, 1844, in a catalogue not yet transcribed. See the frame section |
+| 七政四餘 `xiudu` `shixian` · `shoushi` | **`shoushi` is no longer refused: computed**, on 《授時曆故》's table and its own method — § "The frame, which is twenty-eight stars and not a table". `shixian` still is. What follows is the reason as it stood for both. The boundaries are taken from the 距星 themselves, so no epoch is chosen. The two 曆 tables are declared and refused until one arrives with an epoch that can be cited, and 《曆法通志》's complete eight-曆 table does not. **《授時曆故》 does**: 至元辛巳, said by the work, with the whole 黃道宿次 in its 卷二 and the text's own rule for carrying it — 「依赤道及冬至歲差所在算定 … 各得當時宿度」. So `shoushi` is refused now for a different reason, and a narrower one: **the table checks itself** — the four quadrant sums close against their entries, and against each other on 365.2575, the 曆's own 周天分 — so what is left is transcribing the remaining cells at a resolution that settles them, and giving the option an epoch as well as a table, because the source makes its numbers a function of a moment. `shixian` has an epoch in print since 2026-12-24, 1844, in a catalogue not yet transcribed. See the frame section |
 | 七政四餘 `minggong` `ascendant` | 立命 by 加時 is what the texts state and gives a palace. The rising degree is a second method, not a sharper reading of the first. `OPTION_NOT_IMPLEMENTED` |
 | 七政四餘 `gong` `ci` | **No longer refused: computed since 2026-11-06**, on the second copy of the 授時 宿度過宮 wheel, the 《張果星宗》's 度數所在過宮圖, and on the user's word. Each palace opens at the table's lodge and degree, counted in whichever frame `xiudu` lays. See § "《星學大成》卷三 起大限's figures, and the 張果星宗's tables of the limits and the 量天尺". What follows is the reason as it stood, left as it was written: the table is on the shelf since 2026-10-08, 《星學大成》卷一's 宿度過宮之圖 in the 授時 frame, with three of its twelve cells miscopied and bounded by the table's own symmetry. Refused still, for those three and for the work's 起例 being unread |
 | 留 | a station is a threshold on the daily motion and no source consulted states one. The speed travels in the output instead |

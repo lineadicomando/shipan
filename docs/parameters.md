@@ -454,7 +454,8 @@ out.
 
 **年命 is the last row and is not a board either.** It is a birth placed
 inside a chart of a moment — 本命 and 行年 — and it has one divergence because
-the sources count the years lived two ways. It is in this table rather than in
+the years lived can be counted two ways: `sui`, which 《遁甲演義》 counts, and
+`turns`, a convention with no text named for it. It is in this table rather than in
 a section of its own because it is a parameter with a declared default like
 every other row, and a reader looking one up should find them in one place.
 
@@ -519,8 +520,8 @@ value belongs to `method`.
 **`xiudu` gained `juxing`, and `gong` did not exist until the board was
 written.** Both are the same discovery arriving twice: the 宿度 and the 十二次
 are one question and the sources answer it in two frames. `juxing` is the
-answer that commits to no epoch, which is why it is the default and why the
-two 曆 tables can wait. `gong` had to exist because the palaces can be cut by
+answer that commits to no epoch, which is why it is the default. Of the
+two 曆 frames `shoushi` is computed since and `shixian` still waits. `gong` had to exist because the palaces can be cut by
 the seasons or by the stars and precession has parted the two by weeks — which
 is exactly the breakage this page opens by describing.
 

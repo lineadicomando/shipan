@@ -181,6 +181,7 @@ phase.
 | 146 | [a value the address lost](146-a-value-the-address-lost.md) | done — 0.75.0: the third year boundary, laid as the first over HTTP, read off the declaration; a prompt that denied the centre its gate; the 六壬 line that ran off the paper |
 | 147 | [what the review left in words](147-what-the-review-left-in-words.md) | done — 0.75.1: the MCP references and the notes brought to what the engine does, two rows for `shehaiFrom`, and no printed heading or row parted from its own |
 | 148 | [the consultation on paper](148-the-consultation-on-paper.md) | done — 0.75.2: the calendar of 七政四餘 and 八字 and 太乙's schools set right in the consultation, and its sheets kept whole |
+| 149 | [the rungs read row by row](149-the-rungs-read-row-by-row.md) | done — 0.76.0: every row of the register against the check it names, two rungs up and two down; then the parameters, ten of which laid a value nobody declared, and an uncorrected hour that now says so |
 
 ## The rest of the record
 

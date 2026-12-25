@@ -171,6 +171,8 @@ export function computeQimenChart(moment: Moment, options: ChartOptions): QimenC
     CHART_PARAMETERS,
     options,
     'plate',
+    'gateSeats',
+    'spiritRing',
     'system',
     'centreLodging',
     'earthPlate',

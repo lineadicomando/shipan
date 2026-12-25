@@ -502,7 +502,7 @@ export function liurenBoard(
   // computed: `GUIREN` is indexed by the value, so one nobody declared came
   // out as a missing row and a TypeError further down rather than as the
   // refusal it is.
-  requireImplemented(LIUREN_PARAMETERS, options, 'zhouye', 'guiren');
+  requireImplemented(LIUREN_PARAMETERS, options, 'zhouye', 'guiren', 'shehai', 'shehaiFrom');
 
   const yuejiang = yuejiangOf(request.term, options, request.seated);
   const { day, hour } = request;

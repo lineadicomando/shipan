@@ -3068,6 +3068,7 @@ export const it: Record<MessageKey, string> = {
   'cli.value.jianchuDoubled': 'raddoppiato: il mese cambia in questa data',
   'cli.value.leapMonth': 'mese intercalare',
   'cli.value.minutes': '{value} min',
+  'cli.value.clockHour': 'l’ora è quella dell’orologio, senza correzione',
   // Quanto dopo la nascita si aprono i cicli decennali: anni, mesi, giorni.
   'cli.value.luckStart': '{years}a {months}m {days}g',
   'cli.value.nothingAnswered':
