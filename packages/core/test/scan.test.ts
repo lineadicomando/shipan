@@ -1,12 +1,22 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { translate, type Translator } from '@shipan/i18n';
 import { computeQimenChart } from '../src/dunjia/index.js';
+import { computeDayChart } from '../src/dunjia/rijia.js';
 import { formatScan } from '../src/format.js';
 import { ChartError } from '../src/errors.js';
 import { ganzhiOf } from '../src/ganzhi.js';
 import { initEphemeris, type EphemerisContext } from '../src/ephemeris.js';
 import { resolveMoment } from '../src/pillars.js';
-import { MAX_SCAN_DAYS, matchRuns, scanCharts, type ScanRun } from '../src/scan.js';
+import {
+  MAX_SCAN_DAYS,
+  matchDays,
+  matchRuns,
+  requireReadCriteria,
+  scanCharts,
+  scanDays,
+  type DayScanRun,
+  type ScanRun,
+} from '../src/scan.js';
 import { solarTermsBetween } from '../src/solar-terms.js';
 import { fromJulianDay } from '../src/time.js';
 import { DEFAULT_OPTIONS, type ChartOptions, type Place } from '../src/types.js';
@@ -504,5 +514,87 @@ describe('formatScan', () => {
     for (const word of ['lucky', 'unlucky', 'favourable', 'auspicious', 'best', 'avoid']) {
       expect(text).not.toContain(word);
     }
+  });
+});
+
+/**
+ * The boards of the day, walked by the day.
+ *
+ * The expected dates are the count's own: 休門 stands three days on 坎 from a
+ * 甲子, and comes back to it after the eight palaces, which is twenty-four days.
+ */
+describe('scanDays', () => {
+  const DAY: ChartOptions = { ...CLOCK, system: 'rijia' };
+  const days = (from: string, to: string, options = DAY, place = BEIJING): DayScanRun[] =>
+    scanDays(
+      { date: from, time: '00:00', timezone: place.timezone },
+      { date: to, time: '00:00', timezone: place.timezone },
+      place,
+      options,
+      context,
+    );
+  const dates = (runs: readonly { run: DayScanRun }[]): string[] =>
+    runs.map(({ run }) => run.at.slice(0, 10));
+
+  it('finds the days 休門 stands in the north, by the count from 甲子', () => {
+    // 2027-02-14 is a 甲子 day of the yang half.
+    const runs = days('2027-02-14', '2027-04-15');
+    expect(runs[0]?.chart.moment.pillars.day.hanzi).toBe('甲子');
+    expect(runs).toHaveLength(60);
+    expect(dates(matchDays(runs, { gate: 'xiumen', directions: ['n'] }))).toEqual([
+      '2027-02-14', '2027-02-15', '2027-02-16',
+      '2027-03-10', '2027-03-11', '2027-03-12',
+      '2027-04-03', '2027-04-04', '2027-04-05',
+    ]);
+  });
+
+  it('divides the day a solstice falls in, and no other', () => {
+    // The June solstice of 2026 is at 08:24 UTC, 16:24 in Beijing.
+    const runs = days('2026-06-20', '2026-06-23');
+    expect(runs.map(({ start }) => start.slice(0, 16))).toEqual([
+      '2026-06-20T00:00', '2026-06-21T00:00', '2026-06-21T16:25', '2026-06-22T00:00',
+    ]);
+    expect(runs.map(({ chart }) => chart.yang)).toEqual([true, true, false, false]);
+    expect(runs.map(({ at }) => at.slice(0, 16))).toEqual([
+      '2026-06-20T12:00', '2026-06-21T12:00', '2026-06-21T20:12', '2026-06-22T12:00',
+    ]);
+    // Undivided, the year has nothing to divide the day by.
+    expect(days('2026-06-20', '2026-06-23', { ...DAY, dayDun: 'yang' })).toHaveLength(3);
+  });
+
+  it('names a day by an instant of its own board, where the day opens at 子時', () => {
+    const options = { ...DEFAULT_OPTIONS, system: 'rijia' as const };
+    for (const run of days('2026-12-15', '2026-12-30', options, ROME)) {
+      const clock = { date: run.at.slice(0, 10), time: run.at.slice(11, 16), timezone: 'Europe/Rome' };
+      const board = computeDayChart(resolveMoment(clock, ROME, options, context), options);
+      expect(board.palaces, run.at).toEqual(run.chart.palaces);
+      expect(board.moment.pillars.day.hanzi, run.at).toBe(run.chart.moment.pillars.day.hanzi);
+    }
+  });
+
+  it('narrows by a star of the day, and to where 喜神 stands', () => {
+    const runs = days('2027-02-14', '2027-02-24');
+    // 太乙 opens at 艮 on 甲子 and moves a palace a day: 八, 九, 一.
+    const taiyi = matchDays(runs, { star: 'taiyi' }).map(({ palaces }) => palaces[0]?.palace.number);
+    expect(taiyi.slice(0, 4)).toEqual([8, 9, 1, 2]);
+    for (const { run, palaces } of matchDays(runs, { xishen: true })) {
+      expect(palaces.map(({ palace }) => palace.number)).toEqual([run.chart.xishen.palace.number]);
+    }
+    // The centre lies in no direction, so a direction never answers with it.
+    const all = matchDays(runs, { directions: ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'] });
+    expect(all.every(({ palaces }) => palaces.length === 8)).toBe(true);
+  });
+
+  it('refuses what the board walked has not, by the name it was given', () => {
+    const refused = (option: string, system: string) =>
+      expect.objectContaining({ code: 'OPTION_NOT_READ', params: { option, system } });
+    expect(() => requireReadCriteria('rijia', { spirit: '--spirit' })).toThrowError(refused('--spirit', 'rijia'));
+    expect(() => requireReadCriteria('shijia', { xishen: 'xishen' })).toThrowError(refused('xishen', 'shijia'));
+    expect(() => requireReadCriteria('rijia', { xishen: 'xishen' })).not.toThrow();
+    expect(() => scanDays(
+      { date: '2026-09-01', time: '00:00', timezone: 'Asia/Shanghai' },
+      { date: '2026-09-02', time: '00:00', timezone: 'Asia/Shanghai' },
+      BEIJING, { ...CLOCK, system: 'nianjia' }, context,
+    )).toThrowError(expect.objectContaining({ code: 'FAMILY_WANTED' }));
   });
 });

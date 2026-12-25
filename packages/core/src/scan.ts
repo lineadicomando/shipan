@@ -9,13 +9,15 @@ import {
   type StarId,
   type StrengthId,
 } from './dunjia/index.js';
+import { computeDayChart, type DayChart, type DayStarId } from './dunjia/rijia.js';
 import { ChartError } from './errors.js';
 import type { EphemerisContext } from './ephemeris.js';
 import { decadeInstrument } from './dunjia/plates.js';
 import type { Ganzhi, StemId } from './ganzhi.js';
-import { resolveMoment } from './pillars.js';
+import { resolveMoment, type Moment } from './pillars.js';
 import { fromJulianDay, resolveTime, type LocalMoment } from './time.js';
 import type { ChartOptions, Place } from './types.js';
+import { DateTime } from 'luxon';
 
 /**
  * Every chart an interval contains.
@@ -30,14 +32,26 @@ import type { ChartOptions, Place } from './types.js';
  * anything is a reading, and readings are not made in this package.
  */
 
-/** A stretch of time over which one chart holds. */
-export interface ScanRun {
+/** A stretch of time over which one chart holds: the hour's, unless it says. */
+export interface ScanRun<C = QimenChart> {
   /** When it opens, as local clock time at the place. ISO 8601. */
   start: string;
   /** When the next one opens. Half-open, so runs neither gap nor overlap. */
   end: string;
   /** The chart, cast for the instant the run opens. */
-  chart: QimenChart;
+  chart: C;
+}
+
+/** A stretch of time over which one board of the day holds. */
+export interface DayScanRun extends ScanRun<DayChart> {
+  /**
+   * An instant inside the run, which is what names it: noon where the run has
+   * one, and otherwise its middle, to the minute.
+   *
+   * A day of the sixty opens the evening before, at 子時 and on the Sun's clock,
+   * so `start` carries the date before the one a reader means by that day.
+   */
+  at: string;
 }
 
 /**
@@ -51,6 +65,9 @@ export const MAX_SCAN_DAYS = 366;
 
 /** How finely the interval is walked before a change is looked for, in hours. */
 const PROBE_HOURS = 1;
+
+/** The same for boards of the day, which turn once a day and at a term. */
+const DAY_PROBE_HOURS = 6;
 
 /** How closely a boundary is then pinned down, in days. */
 const TOLERANCE = 1 / 1440;
@@ -87,6 +104,65 @@ export function scanCharts(
   options: ChartOptions,
   context: EphemerisContext,
 ): ScanRun[] {
+  return walk(from, to, place, options, context, {
+    cast: computeQimenChart,
+    same: sameChart,
+    hours: PROBE_HOURS,
+  });
+}
+
+/**
+ * Walks an interval and reports the boards of the day standing over it,
+ * 日家奇門, under the same bounds.
+ *
+ * **A run is a day, except where a term falls inside one.** The board is read
+ * off the day pillar and the half of the year, and under `dayRest: siqi` off
+ * the term too, and a solstice falls at an instant and not at the turn of a
+ * day: the day that holds one has two boards, and is two runs.
+ *
+ * The twelve hours are on each run's board and are nothing a scan asks about.
+ */
+export function scanDays(
+  from: LocalMoment,
+  to: LocalMoment,
+  place: Place,
+  options: ChartOptions,
+  context: EphemerisContext,
+): DayScanRun[] {
+  return walk(from, to, place, options, context, {
+    cast: computeDayChart,
+    same: sameDay,
+    hours: DAY_PROBE_HOURS,
+  }).map((run) => ({ ...run, at: insideOf(run, from.timezone) }));
+}
+
+/** Noon where the run holds one, and its middle where it does not. */
+function insideOf(run: ScanRun<DayChart>, timezone: string): string {
+  const start = DateTime.fromISO(run.start, { zone: timezone });
+  const end = DateTime.fromISO(run.end, { zone: timezone });
+  const noon = [start, end]
+    .map((bound) => bound.startOf('day').set({ hour: 12 }))
+    .find((candidate) => candidate >= start && candidate < end);
+  const middle = start.plus({ milliseconds: end.diff(start).milliseconds / 2 }).startOf('minute');
+  return (noon ?? middle).toISO({ suppressMilliseconds: true, suppressSeconds: true }) as string;
+}
+
+/** What a walk needs to know of the board it lays. */
+interface Walked<C> {
+  cast: (moment: Moment, options: ChartOptions) => C;
+  same: (a: C, b: C) => boolean;
+  /** The step, in hours. No board may be left and returned to inside one. */
+  hours: number;
+}
+
+function walk<C>(
+  from: LocalMoment,
+  to: LocalMoment,
+  place: Place,
+  options: ChartOptions,
+  context: EphemerisContext,
+  { cast: lay, same, hours }: Walked<C>,
+): ScanRun<C>[] {
   const opens = resolveTime(from).time.julianDayUT;
   const closes = resolveTime(to).time.julianDayUT;
 
@@ -101,12 +177,12 @@ export function scanCharts(
   }
 
   const zone = from.timezone;
-  const cast = (julianDay: number): QimenChart =>
-    computeQimenChart(resolveMoment(clockAt(julianDay, zone), place, options, context), options);
+  const cast = (julianDay: number): C =>
+    lay(resolveMoment(clockAt(julianDay, zone), place, options, context), options);
   const say = (julianDay: number): string =>
     fromJulianDay(julianDay, zone).toISO({ suppressMilliseconds: true }) as string;
 
-  const step = PROBE_HOURS / 24;
+  const step = hours / 24;
   // Counted up front and indexed, never accumulated: a twenty-fourth of a day
   // is not a binary fraction, and adding it round a day leaves the last probe
   // a few nanoseconds short of the closing instant — which is inside the
@@ -115,7 +191,7 @@ export function scanCharts(
   const probes = Math.ceil((closes - opens) / step);
 
   let previous = { julianDay: opens, chart: cast(opens) };
-  const runs: ScanRun[] = [{ start: say(opens), end: say(closes), chart: previous.chart }];
+  const runs: ScanRun<C>[] = [{ start: say(opens), end: say(closes), chart: previous.chart }];
 
   for (let i = 1; i <= probes; i++) {
     const julianDay = Math.min(opens + i * step, closes);
@@ -127,11 +203,11 @@ export function scanCharts(
     // the first change after `held`; the search resumes from there until the
     // chart standing agrees with the probe's.
     let held = previous;
-    while (!sameChart(chart, held.chart)) {
-      const boundary = firstChange(held.julianDay, julianDay, held.chart, cast);
+    while (!same(chart, held.chart)) {
+      const boundary = firstChange(held.julianDay, julianDay, held.chart, cast, same);
       if (boundary >= closes) break;
       const opened = cast(boundary);
-      (runs.at(-1) as ScanRun).end = say(boundary);
+      (runs.at(-1) as ScanRun<C>).end = say(boundary);
       runs.push({ start: say(boundary), end: say(closes), chart: opened });
       held = { julianDay: boundary, chart: opened };
     }
@@ -152,18 +228,19 @@ export function scanCharts(
  * a bisection needs. It finds the first change only; when a window holds two,
  * the caller searches again from the boundary.
  */
-function firstChange(
+function firstChange<C>(
   holds: number,
   broken: number,
-  chart: QimenChart,
-  cast: (julianDay: number) => QimenChart,
+  chart: C,
+  cast: (julianDay: number) => C,
+  same: (a: C, b: C) => boolean,
 ): number {
   let lo = holds;
   let hi = broken;
 
   while (hi - lo > TOLERANCE) {
     const middle = (lo + hi) / 2;
-    if (sameChart(cast(middle), chart)) lo = middle;
+    if (same(cast(middle), chart)) lo = middle;
     else hi = middle;
   }
 
@@ -210,6 +287,23 @@ function sameChart(a: QimenChart, b: QimenChart): boolean {
     a.moment.pillars.month.index === b.moment.pillars.month.index &&
     a.ju.number === b.ju.number &&
     a.ju.yang === b.ju.yang
+  );
+}
+
+/**
+ * Whether two instants stand under the same board of the day.
+ *
+ * The day settles the hours and 喜神, and with where 休門 and 太乙 stand and the
+ * half they are counted in it settles every gate and star, under each value of
+ * `dayGates`, `dayDun` and `dayRest`. A term that turns and moves none of these
+ * opens no run.
+ */
+function sameDay(a: DayChart, b: DayChart): boolean {
+  return (
+    a.moment.pillars.day.index === b.moment.pillars.day.index &&
+    a.yang === b.yang &&
+    a.rest.number === b.rest.number &&
+    a.taiyi.number === b.taiyi.number
   );
 }
 
@@ -347,4 +441,80 @@ function answers(
   }
 
   return true;
+}
+
+/**
+ * What a caller is looking for among the palaces of a scan of days.
+ *
+ * What the board of the day has to be asked about: a gate, one of its own nine
+ * stars, a direction, and where 喜神 stands. Structural as `ScanCriteria` is,
+ * and carrying nothing of what a text calls good.
+ *
+ * **The hours of the day are not a criterion.** Joining a direction to an hour
+ * is the scale 《日家奇門》 closes on, 「大吉時」 over 「大吉方位」, and a scan that
+ * looked for both would be walking down it. → `docs/refusals.md`
+ */
+export interface DayScanCriteria {
+  gate?: GateId;
+  star?: DayStarId;
+  directions?: readonly Direction[];
+  /** The palace is the one 喜神 stands in on that day. */
+  xishen?: boolean;
+}
+
+/** A run of days, and the palaces of it that answered. */
+export interface DayScanMatch {
+  run: DayScanRun;
+  /** In Luoshu order, and never empty. */
+  palaces: DayChart['palaces'];
+}
+
+/** The runs with a palace that answers, in the order of time and no other. */
+export function matchDays(
+  runs: readonly DayScanRun[],
+  criteria: DayScanCriteria,
+): DayScanMatch[] {
+  return runs.flatMap((run) => {
+    const palaces = run.chart.palaces.filter(({ palace, gate, star }) => {
+      if (criteria.gate && gate?.id !== criteria.gate) return false;
+      if (criteria.star && star.id !== criteria.star) return false;
+      if (criteria.xishen && palace.number !== run.chart.xishen.palace.number) return false;
+      if (!criteria.directions) return true;
+      return palace.direction !== null && criteria.directions.includes(palace.direction);
+    });
+    return palaces.length > 0 ? [{ run, palaces }] : [];
+  });
+}
+
+/** The criteria one family of board is asked about and the other has not. */
+const CRITERION_FAMILY = {
+  purpose: 'shijia',
+  spirit: 'shijia',
+  stem: 'shijia',
+  minStrength: 'shijia',
+  requires: 'shijia',
+  excludes: 'shijia',
+  benming: 'shijia',
+  xishen: 'rijia',
+} as const;
+
+export type FamilyCriterion = keyof typeof CRITERION_FAMILY;
+
+/**
+ * Refuses a criterion the board being walked has not, by the name it was given
+ * under.
+ *
+ * Asked before the walk, because one set aside would not fail: the answer would
+ * come back longer than what was asked for and look like the answer to it.
+ */
+export function requireReadCriteria(
+  system: ChartOptions['system'],
+  given: Partial<Record<FamilyCriterion, string>>,
+): void {
+  const walked = system === 'rijia' ? 'rijia' : 'shijia';
+  for (const [criterion, option] of Object.entries(given)) {
+    if (CRITERION_FAMILY[criterion as FamilyCriterion] !== walked) {
+      throw new ChartError('OPTION_NOT_READ', { option, system: walked });
+    }
+  }
 }

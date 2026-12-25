@@ -1446,7 +1446,7 @@ export const en = {
   // promises describes 擇日. What *this section* does is the paragraph under
   // it, and that is the one that has to be exact.
   'meta.intro.moments.a':
-    'In classical Eastern thought, time is not a uniform flow but a sequence of differing energetic qualities. 擇日 zérì is the discipline that reads those qualities before an undertaking. You name what an hour has to hold — to begin an activity, to take a decision, to open a project — and the hours that answer are the ones you are shown.',
+    'In classical Eastern thought, time is not a uniform flow but a sequence of differing energetic qualities. 擇日 zérì is the discipline that reads those qualities before an undertaking. You name what an hour, or a whole day, has to hold — to begin an activity, to take a decision, to open a project — and the hours or the days that answer are the ones you are shown.',
   // It says what the section does, which is what every second paragraph is
   // for. The form under it has two legs — the interval and the place, and
   // what to look for — and the sentence keeps both implicit: the temporal
@@ -2074,7 +2074,13 @@ export const en = {
   'form.benmingNote':
     'With a date of birth, only the palaces that person’s year pillar (本命 běnmìng) stands on are reported: 《遁甲演義》 dùnjiǎ yǎnyì has a reading consider it before anything else. It narrows what is shown and weighs nothing: what makes a palace worth standing in is what you asked for above.',
   'form.criteriaNote':
-    'These are arrangements, not recommendations. The engine reports where each one stands; whether it is a good hour to act is a reading, and it is yours to make.',
+    'These are arrangements, not recommendations. The engine reports where each one stands; whether it is a good time to act is a reading, and it is yours to make.',
+  // The scan of 奇門's boards of the day. It lists dates, and the twelve hours of
+  // each are read on its board and never searched together with a direction.
+  'form.rijiaScanNote':
+    'The search goes day by day and lists the dates on which the gate or the star you name stands in the direction you are taking. The twelve hours of a day are on its board, which opens from the list.',
+  'form.xishen': 'Only the palace where the spirit of joy 喜神 xǐshén stands that day',
+  'form.scannedDays': '{runs} boards of the day in the interval, {matched} of them with a palace that answers.',
   'form.scan': 'Scan the interval',
   'form.scanned': '{runs} charts in the interval, {matched} of them with a palace that answers.',
   // A row of the scan answers with the board for that hour, shown beside the

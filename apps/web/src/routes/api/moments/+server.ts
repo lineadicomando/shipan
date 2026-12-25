@@ -1,8 +1,21 @@
-import { matchRuns, scanCharts, type ScanMatch } from '@shipan/core';
+import {
+  matchDays,
+  matchRuns,
+  scanCharts,
+  scanDays,
+  type DayScanMatch,
+  type ScanMatch,
+} from '@shipan/core';
 import { json } from '@sveltejs/kit';
-import { ephemerisContext, readCriteria, readInterval } from '$lib/server/params';
+import {
+  ephemerisContext,
+  readCriteria,
+  readDayCriteria,
+  readInterval,
+  refuseUnreadCriteria,
+} from '$lib/server/params';
 import { isHttpError, toHttpError } from '$lib/server/errors';
-import type { ScannedMoment } from '$lib/moment';
+import type { ScannedDay, ScannedMoment } from '$lib/moment';
 import { laidBy } from '$lib/server/laid';
 import type { RequestHandler } from './$types';
 
@@ -17,14 +30,19 @@ import type { RequestHandler } from './$types';
  * It reports and does not rank. There is no score in the answer and no order
  * but time, because a palace answering a question is a fact and a palace
  * being a good place to be is a reading.
+ *
+ * With `qimen.system=rijia` it walks boards of the day and answers with days,
+ * asked of a gate, a star of that board, a direction and `xishen=true`. The
+ * other criteria name what that board has not and are refused.
  */
 export const GET: RequestHandler = ({ url, setHeaders }) => {
   try {
     const { from, to, place, options, label } = readInterval(url.searchParams);
-    const criteria = readCriteria(url.searchParams);
-
-    const runs = scanCharts(from, to, place, options, ephemerisContext());
-    const matches = matchRuns(runs, criteria);
+    refuseUnreadCriteria(url.searchParams, options);
+    const { criteria, scanned, moments } =
+      options.system === 'rijia'
+        ? days(url.searchParams, from, to, place, options)
+        : hours(url.searchParams, from, to, place, options);
 
     // `private`, as a chart is: the answer is a pure function of its URL, but
     // that URL holds a place and a stretch of somebody's calendar. An
@@ -45,14 +63,33 @@ export const GET: RequestHandler = ({ url, setHeaders }) => {
       options,
       // Who lays the combination those options make, beside them.
       laidBy: laidBy('qimen', options),
-      scanned: runs.length,
-      moments: matches.map(project),
+      scanned,
+      moments,
     });
   } catch (cause) {
     if (isHttpError(cause)) throw cause;
     toHttpError(cause);
   }
 };
+
+type Walked = Parameters<typeof scanCharts> extends [...infer Asked, unknown] ? Asked : never;
+
+function hours(params: URLSearchParams, ...asked: Walked) {
+  const criteria = readCriteria(params);
+  const runs = scanCharts(...asked, ephemerisContext());
+  return { criteria, scanned: runs.length, moments: matchRuns(runs, criteria).map(project) };
+}
+
+function days(params: URLSearchParams, ...asked: Walked) {
+  const criteria = readDayCriteria(params);
+  const runs = scanDays(...asked, ephemerisContext());
+  return { criteria, scanned: runs.length, moments: matchDays(runs, criteria).map(projectDay) };
+}
+
+function projectDay({ run, palaces }: DayScanMatch): ScannedDay {
+  const { start, end, at, chart } = run;
+  return { start, end, at, day: chart.moment.pillars.day, yang: chart.yang, palaces };
+}
 
 /**
  * One run, cut down to what the answer is about.

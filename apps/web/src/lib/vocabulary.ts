@@ -26,6 +26,19 @@ export const GATE_IDS = [
   'zhong',
 ] as const;
 
+/** The nine a board of the day lays, which are not the hour board's. */
+export const DAY_STAR_IDS = [
+  'taiyi',
+  'sheti',
+  'xuanyuan',
+  'zhaoyao',
+  'tianfu',
+  'qinglong',
+  'xianchi',
+  'taiyin',
+  'tianyi',
+] as const;
+
 export const STAR_IDS = [
   'tianpeng',
   'tianrui',

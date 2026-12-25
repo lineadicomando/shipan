@@ -1664,6 +1664,39 @@ describe('GET /api/qimen/prompt', () => {
 });
 
 
+describe('GET /api/moments by the day', () => {
+  const DAYS = 'from=2027-02-14&to=2027-03-14&locationId=1816670&trueSolarTime=false&dayBoundary=midnight&qimen.system=rijia';
+
+  it('answers with days, each named by an instant that lays its own board', async () => {
+    const { status, body, headers } = await call(moments, `${DAYS}&gate=xiumen&towards=n`);
+    expect(status).toBe(200);
+    expect(headers['cache-control']).toMatch(/^private/);
+    const answer = body as { scanned: number; moments: { at: string; palaces: unknown[] }[] };
+    expect(answer.scanned).toBe(28);
+    expect(answer.moments.map(({ at }) => at.slice(0, 16))).toEqual([
+      '2027-02-14T12:00', '2027-02-15T12:00', '2027-02-16T12:00',
+      '2027-03-10T12:00', '2027-03-11T12:00', '2027-03-12T12:00',
+    ]);
+  });
+
+  it('refuses a criterion of the other board by its name', async () => {
+    for (const [query, option] of [
+      ['spirit=zhifu', 'spirit'], ['stem=yi', 'stem'], ['minStrength=wang', 'minStrength'],
+      ['without=kongwang', 'without'], ['with=menpo', 'with'], ['born=1990-06-01', 'born'],
+    ]) {
+      const { status, body } = await call(moments, `${DAYS}&${query}`);
+      expect(status, query).toBe(400);
+      expect(body).toMatchObject({ code: 'OPTION_NOT_READ', params: { option, system: 'rijia' } });
+    }
+    const hour = await call(moments, `${DAYS.replace('&qimen.system=rijia', '')}&xishen=true`);
+    expect(hour.body).toMatchObject({ code: 'OPTION_NOT_READ', params: { option: 'xishen' } });
+    const star = await call(moments, `${DAYS}&star=tianxin`);
+    expect(star.body).toMatchObject({ code: 'UNKNOWN_IDENTIFIER' });
+    const year = await call(moments, DAYS.replace('rijia', 'nianjia'));
+    expect(year.body).toMatchObject({ code: 'FAMILY_WANTED' });
+  });
+});
+
 describe('GET /api/moments', () => {
   const INTERVAL =
     'from=2026-09-01&to=2026-09-03&latitude=39.9075&longitude=116.3972&timezone=Asia/Shanghai&trueSolarTime=false&dayBoundary=midnight';

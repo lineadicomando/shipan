@@ -1334,7 +1334,7 @@ export const it: Record<MessageKey, string> = {
   // `meta.intro.qimen.a`: si accorda con la lettura, e una «z» iniziale vuole
   // l'articolo che vuole lo zaino.
   'meta.intro.moments.a':
-    'Nel pensiero classico orientale il tempo non è un flusso uniforme, ma una successione di qualità energetiche differenti. Lo 擇日 zérì è la disciplina che legge quelle qualità prima di intraprendere qualcosa. Indichi che cosa deve valere per un’ora (per iniziare un’attività, prendere una decisione, avviare un progetto) e le ore che rispondono a quei criteri sono quelle che vedi elencate.',
+    'Nel pensiero classico orientale il tempo non è un flusso uniforme, ma una successione di qualità energetiche differenti. Lo 擇日 zérì è la disciplina che legge quelle qualità prima di intraprendere qualcosa. Indichi che cosa deve valere per un’ora o per un giorno intero (per iniziare un’attività, prendere una decisione, avviare un progetto) e vedi elencati le ore o i giorni che rispondono a quei criteri.',
   // Dice che cosa fa la sezione, che è il mestiere di ogni secondo paragrafo.
   // Il modulo qui sotto ha due gambe, «L’intervallo e il luogo» e «Che cosa
   // cercare»: la frase le tiene tutte e due implicite — il flusso temporale è
@@ -1930,6 +1930,12 @@ export const it: Record<MessageKey, string> = {
     'Con una data di nascita vengono riportati soltanto i palazzi su cui sta il pilastro dell’anno di quella persona (本命 běnmìng): il 《遁甲演義》 dùnjiǎ yǎnyì vuole che una lettura lo consideri prima di ogni altra cosa. Restringe quello che si vede e non pesa nulla: che cosa renda un palazzo degno di esserci è quanto hai chiesto qui sopra.',
   'form.criteriaNote':
     'Sono disposizioni, non raccomandazioni. Il motore riferisce dove ciascuna si trova; se sia un buon momento per agire è una lettura, e spetta a te farla.',
+  // La ricerca fra le tavole del giorno: elenca date, e le dodici ore si leggono
+  // sulla tavola di ciascuna.
+  'form.rijiaScanNote':
+    'La ricerca procede di giorno in giorno ed elenca le date in cui la porta o la stella che indichi sta nella direzione che prendi. Le dodici ore di un giorno sono sulla sua tavola, che si apre dall’elenco.',
+  'form.xishen': 'Solo il palazzo dove quel giorno sta lo spirito della gioia 喜神 xǐshén',
+  'form.scannedDays': '{runs} tavole del giorno nell’intervallo, {matched} con un palazzo che risponde.',
   'form.scan': 'Scandisci l’intervallo',
   'form.scanned': '{runs} carte nell’intervallo, {matched} con un palazzo che risponde.',
   'form.enlarge': 'Ingrandisci',

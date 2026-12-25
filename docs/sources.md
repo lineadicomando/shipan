@@ -6641,6 +6641,12 @@ twelve hours marked 黃道 or 黑道 and flagged for 貴人, 截路空亡 and �
   register holds that rule from this book alone. The prompt of the day board quotes it with the book's name
   (`prompt.day.gateOverStar`). The scale built on it, 「大吉門與大吉星組合的方位，
   為大吉方位」 and the grades below, is recorded and handed to nobody.
+- **It chooses the day by the direction**, its point six: whoever has to go
+  somewhere and is not pressed picks a day on which that direction stands well,
+  and then an hour of it. The first half is what a scan of boards of the day
+  answers (`scanDays`), for a gate or star the caller names. The second is left
+  to the reader: `docs/refusals.md` § "A direction chosen on a board of the day,
+  an hour joined to it, and its 年命".
 
 **So a 日家 board is two motions and not one**, and a 訣 that says 「不入中五」 is
 saying it about half the board. The register had the nine stars as an extract's

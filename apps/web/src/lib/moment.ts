@@ -1,7 +1,7 @@
 import type { Location } from '@shipan/geo';
 import type { MessageKey, MessageParams, Translator } from '@shipan/i18n';
 // Types only: a value import would put the engine in the browser bundle.
-import type { Ganzhi, Ju, PalaceContents, Pattern } from '@shipan/core';
+import type { DayChart, Ganzhi, Ju, PalaceContents, Pattern } from '@shipan/core';
 import { chosenFields, readChosen, type Chosen, type Families } from './parameters';
 
 /**
@@ -271,4 +271,16 @@ export interface ScannedMoment {
   palaces: readonly PalaceContents[];
   /** Those of the whole board, and of the palaces that answered. */
   patterns: readonly Pattern[];
+}
+
+/** One run of a scan of boards of the day, projected the same way. */
+export interface ScannedDay {
+  start: string;
+  end: string;
+  /** An instant inside the run, which names it: see `DayScanRun`. */
+  at: string;
+  day: Ganzhi;
+  /** The half of the year the day is counted in. */
+  yang: boolean;
+  palaces: DayChart['palaces'];
 }

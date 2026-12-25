@@ -96,7 +96,7 @@ set `PUBLIC_SOURCE_URL` to your repository if you deploy a modified one. See
 | 紫微斗數 boards     | the twelve seats counted from a birth: 紫微 by the 五行局 and the day of the lunar month with the thirteen that hang off it, the auxiliaries 卷二 places, the 四化, the seven grades of brightness, the two masters, the 大限, the 小限 and the rings of 長生 and 博士. Nothing on it is in the sky |
 | 太乙 boards       | 太乙神數 in the 歲計 suìjì, the register of the year, and in the 日計 rìjì, the register of the day, which leaves out the gate and the longer circuits: 太乙 walking the eight palaces and never the centre, the 十六神, 文昌 and 始擊, the 主算 and 客算 with the 大將 and 參將 each seats and whether each count is 和 hé with the seat of its eye, the 統宗's 定算 from its 定目, the 八門直使, the 三基, 五福 and 大遊, and the conditions 掩 擊 迫 囚 關 格 對 杜 |
 | Almanac         | 曆注: 建除十二神, 二十八宿值日, the 十二神, twenty-six 年神, the four 德 of the month and twenty-eight 神煞 — reckoned on 120°E beside the chart rather than inside it                                                                                                                                  |
-| Choosing a time | 擇時擇方: every chart over an interval, narrowed to the palaces answering stated criteria                                                                                                                                                                                              |
+| Choosing a time | 擇時擇方: every chart over an interval, narrowed to the palaces answering stated criteria; or, by the board of the day, the dates on which a gate or a star stands in a stated direction                                                                                                                                                                                              |
 
 It reports **arrangements and what the tradition calls them**. A gate stands
 over a palace whose phase it controls; the configuration is called 門迫; 迫 is
@@ -256,7 +256,8 @@ and printed and enters no calculation.
 way is it*. The direction is half of the answer, not decoration. Each row
 links back to the whole board for its hour, and the hours worth comparing ride
 in the address as a shortlist, so they survive a re-run and can be sent to
-somebody as a link.
+somebody as a link. The search goes by the hour or, on boards of the day, by the
+date.
 
 **A board can be read through a lens.** Every section that draws a board
 has one. A reader can keep some kinds of name or some phases and let the rest

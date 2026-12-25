@@ -104,8 +104,15 @@ export {
 
 export {
   MAX_SCAN_DAYS,
+  matchDays,
   matchRuns,
+  requireReadCriteria,
   scanCharts,
+  scanDays,
+  type DayScanCriteria,
+  type DayScanMatch,
+  type DayScanRun,
+  type FamilyCriterion,
   type ScanCriteria,
   type ScanMatch,
   type ScanRun,
@@ -345,6 +352,7 @@ export {
   formatQimenChart,
   formatQizheng,
   formatZiwei,
+  formatDayScan,
   formatScan,
   formatSolarTerms,
   formatTaiyi,

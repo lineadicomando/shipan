@@ -19,7 +19,7 @@ import {
   type MessageParams,
 } from '@shipan/i18n';
 import { computeBazi, type Gender } from './bazi/index.js';
-import { computeDayChart } from './dunjia/rijia.js';
+import { DAY_STARS, computeDayChart, type DayStarId } from './dunjia/rijia.js';
 import { computeMonthChart, computeYearChart } from './dunjia/nianjia.js';
 import {
   ALL_GATES,
@@ -54,6 +54,7 @@ import {
   formatQizheng,
   formatNianming,
   formatZiwei,
+  formatDayScan,
   formatScan,
   formatSolarTerms,
   formatTaiyi,
@@ -85,7 +86,16 @@ import {
   taiyiReadingPrompt,
 } from './prompt.js';
 import { PURPOSES, purposeCriteria, type PurposeId } from './purposes.js';
-import { matchRuns, scanCharts, type ScanCriteria } from './scan.js';
+import {
+  matchDays,
+  matchRuns,
+  requireReadCriteria,
+  scanCharts,
+  scanDays,
+  type DayScanCriteria,
+  type FamilyCriterion,
+  type ScanCriteria,
+} from './scan.js';
 import { solarTermsOfYear } from './solar-terms.js';
 import {
   DEFAULT_TAIYI_OPTIONS,
@@ -172,6 +182,7 @@ interface Options {
    */
   declared: Record<string, string>;
   until?: string;
+  xishen?: boolean;
   gate?: string;
   star?: string;
   spirit?: string;
@@ -348,7 +359,8 @@ Usage
   shipan ziwei     [options]     the 紫微斗數 board for a birth
   shipan terms     [options]     the twenty-four solar terms of a year
   shipan calendar  [options]     the lunar date of a moment
-  shipan scan      [options]     every 奇門 chart between two moments
+  shipan scan      [options]     every 奇門 chart between two moments, by the
+                                 hour or, with --system rijia, by the day
 
 Options
   --date YYYY-MM-DD      default: today
@@ -376,6 +388,11 @@ Narrowing a scan
                          of that birth, on either plate. The other criteria
                          say what makes a palace worth standing in; this one
                          says which palaces are the person's
+  --xishen               with \`--system rijia\` alone: only the palace the
+                         spirit of joy 喜神 stands in that day. That scan goes
+                         by the day and lists dates. It reads --gate, --towards
+                         and --star too, with a star of that board (taiyi,
+                         qinglong…), and refuses the hour board's criteria
   --true-solar, --no-true-solar   default: on
 ${declaredHelp()}
   --lang en|it           default: the environment, then English
@@ -566,6 +583,24 @@ async function execute(command: Command, options: Options, locale: Locale): Prom
     // happened to be typed.
     const opens = { ...input, time: options.time ?? '00:00' };
     const closes = { ...opens, time: '00:00', date: dayAfter(options.until) };
+    refuseUnreadCriteria(options, chartOptions);
+    // The board of the day is walked by the day, and asked what it holds.
+    if (chartOptions.system === 'rijia') {
+      const days = scanDays(opens, closes, place, chartOptions, context);
+      const asked = resolveDayCriteria(options);
+      const found = matchDays(days, asked);
+      if (options.json) {
+        return JSON.stringify({ criteria: asked, matches: found, options: chartOptions }, null, 2);
+      }
+      return [
+        t('cli.heading.scan', { from: input.date, to: options.until }),
+        '',
+        formatDayScan(found, t, chartOptions),
+        warningsOf(moment, t),
+      ]
+        .filter((part) => part !== '')
+        .join('\n');
+    }
     const runs = scanCharts(opens, closes, place, chartOptions, context);
     const criteria = resolveCriteria(options);
     // 本命 as a criterion like the others, which is what 《遁甲演義》 asks a
@@ -983,15 +1018,8 @@ function dayAfter(date: string): string {
 const DIRECTIONS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'] as const;
 const STRENGTHS = ['wang', 'xiang', 'xiu', 'qiu', 'si'] as const;
 
-/**
- * What the scan was asked for.
- *
- * Every value is checked against the identifiers the engine actually knows.
- * An unchecked one would not fail: it would match nothing, and the scan would
- * report that the arrangement never occurred — which is the same answer a
- * correct question can get, and indistinguishable from it.
- */
-function resolveCriteria(options: Options): ScanCriteria {
+/** One identifier or a list of them, each checked against what is known. */
+const CHECKED = (() => {
   const one = <T extends string>(
     value: string | undefined,
     known: readonly { id: string }[] | readonly string[],
@@ -1016,6 +1044,57 @@ function resolveCriteria(options: Options): ScanCriteria {
       .filter(Boolean)
       .map((entry) => one<T>(entry, known, flag) as T);
 
+  return { one, many };
+})();
+
+/** The flags of a scan only one family of board is asked about. */
+function refuseUnreadCriteria(options: Options, { system }: ChartOptions): void {
+  const flags: Record<FamilyCriterion, [string, unknown]> = {
+    purpose: ['--for', options.for],
+    spirit: ['--spirit', options.spirit],
+    stem: ['--stem', options.stem],
+    minStrength: ['--min-strength', options.minStrength],
+    requires: ['--with', undefined],
+    excludes: ['--without', options.without],
+    benming: ['--born', options.born],
+    xishen: ['--xishen', options.xishen],
+  };
+  requireReadCriteria(
+    system,
+    Object.fromEntries(
+      Object.entries(flags).flatMap(([id, [flag, value]]) =>
+        value === undefined ? [] : [[id, flag]],
+      ),
+    ),
+  );
+}
+
+/** What a scan of boards of the day was asked for, checked the same way. */
+function resolveDayCriteria(options: Options): DayScanCriteria {
+  const { one, many } = CHECKED;
+  // Its eight gates and its own nine stars: 天符 and the hour's 天輔 share an
+  // identifier, and the other sixteen names are of one board each.
+  const gate = one<GateId>(options.gate, GATES, '--gate');
+  const star = one<DayStarId>(options.star, DAY_STARS, '--star');
+  const directions = many<Direction>(options.towards, DIRECTIONS, '--towards');
+  return {
+    ...(gate ? { gate } : {}),
+    ...(star ? { star } : {}),
+    ...(directions?.length ? { directions } : {}),
+    ...(options.xishen ? { xishen: true } : {}),
+  };
+}
+
+/**
+ * What the scan was asked for.
+ *
+ * Every value is checked against the identifiers the engine actually knows.
+ * An unchecked one would not fail: it would match nothing, and the scan would
+ * report that the arrangement never occurred — which is the same answer a
+ * correct question can get, and indistinguishable from it.
+ */
+function resolveCriteria(options: Options): ScanCriteria {
+  const { one, many } = CHECKED;
   const criteria: ScanCriteria = {};
 
   // An errand stands for a gate, so naming both is either a repetition or a
@@ -1099,6 +1178,10 @@ function parse(argv: string[]): { command?: Command; options: Options } {
     }
     if (argument === '--prompt') {
       options.prompt = true;
+      continue;
+    }
+    if (argument === '--xishen') {
+      options.xishen = true;
       continue;
     }
     if (argument === '--true-solar') {

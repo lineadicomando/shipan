@@ -1,4 +1,10 @@
 import {
+  GATES,
+  DAY_STARS,
+  requireReadCriteria,
+  type DayScanCriteria,
+  type DayStarId,
+  type FamilyCriterion,
   DEFAULT_ZIWEI_OPTIONS,
   ChartError,
   DEFAULT_LIUREN_OPTIONS,
@@ -830,6 +836,57 @@ function daysBetween(from: LocalMoment, to: LocalMoment): number {
   return (Date.parse(`${to.date}T00:00Z`) - Date.parse(`${from.date}T00:00Z`)) / 86_400_000;
 }
 
+/** One identifier or a list of them off an address, each checked. */
+function checked(params: URLSearchParams) {
+  const refuse = (parameter: string, value: string): never => {
+    throw new ChartError('UNKNOWN_IDENTIFIER', { parameter, value });
+  };
+  const one = <T extends string>(name: string, known: readonly string[]): T | undefined => {
+    const value = params.get(name);
+    if (value === null || value === '') return undefined;
+    return known.includes(value) ? (value as T) : refuse(name, value);
+  };
+  const many = <T extends string>(name: string, known: readonly string[]): T[] =>
+    (params.get(name) ?? '')
+      .split(',')
+      .map((entry) => entry.trim())
+      .filter(Boolean)
+      .map((entry) => (known.includes(entry) ? (entry as T) : refuse(name, entry)));
+  const ids = (entries: readonly { id: string }[]): string[] => entries.map((entry) => entry.id);
+  return { one, many, ids };
+}
+
+/** Refuses the criteria the board being walked has not, by the name on the wire. */
+export function refuseUnreadCriteria(params: URLSearchParams, { system }: ChartOptions): void {
+  const names: Record<Exclude<FamilyCriterion, 'purpose'>, string> = {
+    spirit: 'spirit',
+    stem: 'stem',
+    minStrength: 'minStrength',
+    requires: 'with',
+    excludes: 'without',
+    benming: 'born',
+    xishen: 'xishen',
+  };
+  requireReadCriteria(
+    system,
+    Object.fromEntries(Object.entries(names).filter(([, name]) => params.get(name))),
+  );
+}
+
+/** What a scan of boards of the day was asked for. See `readCriteria`. */
+export function readDayCriteria(params: URLSearchParams): DayScanCriteria {
+  const { one, many, ids } = checked(params);
+  const gate = one<GateId>('gate', ids(GATES));
+  const star = one<DayStarId>('star', ids(DAY_STARS));
+  const directions = many<Direction>('towards', DIRECTIONS);
+  return {
+    ...(gate ? { gate } : {}),
+    ...(star ? { star } : {}),
+    ...(directions.length ? { directions } : {}),
+    ...(one('xishen', ['true', 'false']) === 'true' ? { xishen: true } : {}),
+  };
+}
+
 /**
  * What the scan was asked for.
  *
@@ -840,30 +897,7 @@ function daysBetween(from: LocalMoment, to: LocalMoment): number {
  */
 export function readCriteria(params: URLSearchParams): ScanCriteria {
   const criteria: ScanCriteria = {};
-
-  const one = <T extends string>(name: string, known: readonly string[]): T | undefined => {
-    const value = params.get(name);
-    if (value === null || value === '') return undefined;
-    if (!known.includes(value)) throw new ChartError('UNKNOWN_IDENTIFIER', { parameter: name, value });
-    return value as T;
-  };
-
-  const many = <T extends string>(name: string, known: readonly string[]): T[] => {
-    const value = params.get(name);
-    if (!value) return [];
-    return value
-      .split(',')
-      .map((entry) => entry.trim())
-      .filter(Boolean)
-      .map((entry) => {
-        if (!known.includes(entry)) {
-          throw new ChartError('UNKNOWN_IDENTIFIER', { parameter: name, value: entry });
-        }
-        return entry as T;
-      });
-  };
-
-  const ids = (entries: readonly { id: string }[]): string[] => entries.map((entry) => entry.id);
+  const { one, many, ids } = checked(params);
 
   // 本命 as a criterion: the palaces the person's own year stands on, which
   // is the half of 「年命乘本局吉星奇門生旺之方」 that can be computed. What

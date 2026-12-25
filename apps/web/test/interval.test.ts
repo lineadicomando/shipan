@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  criteriaOn,
   chartQuery,
   defaultInterval,
   intervalQuery,
@@ -54,6 +55,7 @@ const LOOKING: CriteriaInput = {
   towards: ['se', 'e'],
   without: ['menpo'],
   born: '1990-06-01',
+  xishen: false,
 };
 
 describe('the criteria as address fields', () => {
@@ -279,5 +281,24 @@ describe('a chart reached from a scan', () => {
     for (const name of ['from', 'to', 'gate', 'star', 'minStrength', 'towards', 'without', 'kept']) {
       expect(url.searchParams.get(name)).toBeNull();
     }
+  });
+});
+
+describe('a change of board on the scan', () => {
+  it('keeps the direction and the gate, and drops what the other board has not', () => {
+    const asked = { ...EMPTY_CRITERIA, gate: 'kaimen', star: 'tianfu', spirit: 'zhifu', towards: ['se'], born: '1990-06-01' };
+    expect(criteriaOn('rijia', asked)).toEqual({ ...EMPTY_CRITERIA, gate: 'kaimen', towards: ['se'] });
+    expect(criteriaOn('rijia', { ...asked, gate: 'zhong' }).gate).toBe('');
+    expect(criteriaOn('shijia', { ...EMPTY_CRITERIA, xishen: true }).xishen).toBe(false);
+  });
+
+  it('carries the board and 喜神 through the address', () => {
+    const { input, criteria } = readInterval(
+      new URL('http://localhost/it/moments?from=2027-02-14&to=2027-03-14&qimen.system=rijia&xishen=true'),
+    );
+    expect(criteria.xishen).toBe(true);
+    const query = intervalQuery({ ...input, place: undefined }, criteria);
+    expect(query).toContain('qimen.system=rijia');
+    expect(query).toContain('xishen=true');
   });
 });

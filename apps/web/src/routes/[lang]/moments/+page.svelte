@@ -7,6 +7,7 @@
   import { appearance } from '$lib/appearance.svelte';
   import {
     chartQuery,
+    criteriaOn,
     intervalQuery,
     keptKey,
     keptParam,
@@ -16,9 +17,10 @@
     type IntervalInput,
     type Kept,
   } from '$lib/interval';
-  import { sayFailure, sayPlace, type ScannedMoment } from '$lib/moment';
+  import { sayFailure, sayPlace, type ScannedDay, type ScannedMoment } from '$lib/moment';
   import { isPlainClick } from '$lib/navigation';
   import {
+    DAY_STAR_IDS,
     DIRECTIONS,
     GATE_IDS,
     PALACES,
@@ -31,6 +33,8 @@
     STRENGTHS,
   } from '$lib/vocabulary';
   import { Copier } from '$lib/copy.svelte';
+  import Choice from '$lib/components/Choice.svelte';
+  import DayTable from '$lib/components/DayTable.svelte';
   import FormPanel from '$lib/components/FormPanel.svelte';
   import LocationSearch from '$lib/components/LocationSearch.svelte';
   import MomentTable from '$lib/components/MomentTable.svelte';
@@ -49,11 +53,23 @@
   let looking = $state<CriteriaInput>({ ...data.criteria });
 
   /**
+   * Whether the field stands on 奇門's board of the day, and whether the answer
+   * on the page was walked by it. The two part between a change and the press.
+   */
+  const byTheDay = $derived(asked.chosen['qimen.system'] === 'rijia');
+  const walkedByDay = $derived(data.interval.chosen['qimen.system'] === 'rijia');
+
+  function chooseBoard(system: string): void {
+    asked.chosen = { ...asked.chosen, 'qimen.system': system };
+    looking = criteriaOn(system, looking);
+  }
+
+  /**
    * What the chosen schools can lay, and whatever is already asked for: a
    * criterion that left the form with a change of school would still travel.
    */
   const offered = (id: string, held: string | readonly string[]): boolean =>
-    layableUnder(id, asked.chosen) || (typeof held === 'string' ? held === id : held.includes(id));
+    (layableUnder(id, asked.chosen) && !(byTheDay && id === 'zhong')) || (typeof held === 'string' ? held === id : held.includes(id));
   /**
    * Which hour's board is open — see `pick`.
    *
@@ -127,7 +143,9 @@
     // Not the identifier alone: coordinates move a scan as surely as a city
     // does, and a pair typed under an unchanged place would otherwise keep a
     // shortlist of hours cast somewhere else.
-    const moved = sayPlace(asked) !== sayPlace(data.interval);
+    // And so does the board: a day set aside is a day's board, and under the
+    // hour's the same minute stands for another.
+    const moved = sayPlace(asked) !== sayPlace(data.interval) || byTheDay !== walkedByDay;
     return moved ? [] : kept;
   }
 
@@ -196,7 +214,12 @@
    * the pillar in the heading, and nothing else.
    */
   const picked = $derived(
-    at ? scan?.moments.find((moment: ScannedMoment) => moment.start.slice(0, 16) === at.slice(0, 16)) : undefined,
+    at
+      ? scan?.moments.find(
+          (moment: ScannedMoment | ScannedDay) =>
+            ('at' in moment ? moment.at : moment.start).slice(0, 16) === at.slice(0, 16),
+        )
+      : undefined,
   );
 
   /**
@@ -211,18 +234,6 @@
   );
   const chartSrc = $derived(
     at && `/api/qimen?${chartQuery(at, data.interval, { lang: t.locale })}`,
-  );
-
-  /**
-   * The hour in words, which is what names the dialog.
-   *
-   * The pillar is added where the row is at hand and left out where it is
-   * not. Nothing is hidden by that: the drawing carries all four pillars in
-   * its own caption, and an hour named by its date and its clock is named.
-   */
-  const heading = $derived(
-    at &&
-      `${at.slice(0, 10)} ${at.slice(11, 16)}${picked ? ` · ${gloss('stem', picked.hour.stem.id)} ${gloss('branch', picked.hour.branch.id)} ${glyph(picked.hour)}` : ''}`,
   );
 
   /**
@@ -304,8 +315,26 @@
       timeZone: 'UTC',
     }),
   );
-  const when = (start: string): string =>
-    `${whenFormat.format(new Date(`${start.slice(0, 10)}T00:00:00Z`))} · ${start.slice(11, 16)}`;
+  const when = (start: string): string => {
+    const date = whenFormat.format(new Date(`${start.slice(0, 10)}T00:00:00Z`));
+    // Noon is how a whole day is named, and is nobody's hour: see `DayScanRun`.
+    return walkedByDay && start.slice(11, 16) === '12:00'
+      ? date
+      : `${date} · ${start.slice(11, 16)}`;
+  };
+
+  /**
+   * The hour in words, which is what names the dialog.
+   *
+   * The pillar is added where the row is at hand and left out where it is
+   * not. Nothing is hidden by that: the drawing carries all four pillars in
+   * its own caption, and an hour named by its date and its clock is named.
+   */
+  const pillar = $derived(picked && ('at' in picked ? picked.day : picked.hour));
+  const heading = $derived(
+    at &&
+      `${walkedByDay ? when(at) : `${at.slice(0, 10)} ${at.slice(11, 16)}`}${pillar ? ` · ${gloss('stem', pillar.stem.id)} ${gloss('branch', pillar.branch.id)} ${glyph(pillar)}` : ''}`,
+  );
 
   const palaceOf = (id: string): (typeof PALACES)[number] =>
     PALACES.find((palace) => palace.id === id) as (typeof PALACES)[number];
@@ -329,7 +358,7 @@
     copier.run(async () => {
       const lines = kept.map(
         (entry) =>
-          `${entry.start.slice(0, 10)} ${entry.start.slice(11, 16)} · ${palaceOf(entry.palace).number} ${gloss('palace', entry.palace)} ${glyph(palaceOf(entry.palace))}`,
+          `${walkedByDay ? when(entry.start) : `${entry.start.slice(0, 10)} ${entry.start.slice(11, 16)}`} · ${palaceOf(entry.palace).number} ${gloss('palace', entry.palace)} ${glyph(palaceOf(entry.palace))}`,
       );
       return [sayPlace(data.interval), ...lines].filter(Boolean).join('\n');
     });
@@ -357,12 +386,14 @@
    * the one being typed.
    */
   const said = $derived([
+    walkedByDay && t('form.qimen.system.bar.rijia'),
     data.criteria.gate && gloss('gate', data.criteria.gate),
-    data.criteria.star && gloss('star', data.criteria.star),
+    data.criteria.star && gloss(walkedByDay ? 'dayStar' : 'star', data.criteria.star),
     data.criteria.spirit && gloss('spirit', data.criteria.spirit),
     data.criteria.minStrength && gloss('strength', data.criteria.minStrength),
     ...data.criteria.towards.map((id: string) => gloss('palace', PALACE_OF[id] as string)),
     ...data.criteria.without.map((id: string) => `− ${gloss('pattern', id)}`),
+    data.criteria.xishen && t('cli.field.xishen'),
     // The word, then the name it renders with its reading, as every other
     // name on this surface is written: a bare glyph is, to the reader this is
     // built for, a shape with no sound.
@@ -421,6 +452,20 @@
     <fieldset>
       <legend>{t('form.looking')}</legend>
 
+      <!-- Which board is walked, first, because it says what can be asked: the
+           hour's has a plate of stems and the day's has not. -->
+      <Choice
+        ask={t('form.qimen.system.bar')}
+        values={[
+          { value: 'shijia', said: t('form.qimen.system.bar.shijia') },
+          { value: 'rijia', said: t('form.qimen.system.bar.rijia') },
+        ]}
+        chosen={byTheDay ? 'rijia' : 'shijia'}
+        onchoose={chooseBoard}
+        note={byTheDay ? t('form.rijiaScanNote') : undefined}
+      />
+
+      {#if !byTheDay}
       <label class="purpose">
         {t('form.purpose')}
         <select value={purpose} onchange={(event) => choosePurpose(event.currentTarget.value)}>
@@ -431,6 +476,7 @@
         </select>
       </label>
       <p class="note"><Named text={t('form.purposeNote')} /></p>
+      {/if}
 
       <!-- The four together in one row: they are asked of the same palace,
            and where there is room for four they are read as one question. -->
@@ -448,11 +494,18 @@
           {t('cli.column.star')}
           <select bind:value={looking.star}>
             <option value="">{t('form.any')}</option>
-            {#each STAR_IDS as id}
-              <option value={id}>{gloss('star', id)}</option>
-            {/each}
+            {#if byTheDay}
+              {#each DAY_STAR_IDS as id}
+                <option value={id}>{gloss('dayStar', id)}</option>
+              {/each}
+            {:else}
+              {#each STAR_IDS as id}
+                <option value={id}>{gloss('star', id)}</option>
+              {/each}
+            {/if}
           </select>
         </label>
+        {#if !byTheDay}
         <label>
           {t('cli.column.spirit')}
           <select bind:value={looking.spirit}>
@@ -471,6 +524,7 @@
             {/each}
           </select>
         </label>
+        {/if}
       </div>
 
       <!-- The direction is asked for in words, because it is a thing to
@@ -490,6 +544,12 @@
         {/each}
       </div>
 
+      {#if byTheDay}
+        <label class="check">
+          <input type="checkbox" bind:checked={looking.xishen} />
+          <span><Named text={t('form.xishen')} /></span>
+        </label>
+      {:else}
       <p class="group">{t('form.without')}</p>
       <div class="checks">
         <!-- A table's own names are offered only where the board can lay them. -->
@@ -515,6 +575,7 @@
         <input type="date" bind:value={looking.born} />
       </label>
       <p class="note"><Named text={t('form.benmingNote')} /></p>
+      {/if}
 
       <p class="note">{t('form.criteriaNote')}</p>
     </fieldset>
@@ -598,20 +659,32 @@
 {#if scan}
   <div class="result" class:stale={busy} aria-busy={busy}>
     <p class="count">
-      {t('form.scanned', { runs: scan.scanned, matched: scan.moments.length })}
+      {t(walkedByDay ? 'form.scannedDays' : 'form.scanned', { runs: scan.scanned, matched: scan.moments.length })}
     </p>
 
     {#if scan.moments.length > 0}
       <div class="scroller frame">
-        <MomentTable
-          moments={scan.moments}
-          {t}
-          href={chartHref}
-          picked={at}
-          onpick={pick}
-          keeping={isKept}
-          onkeep={keep}
-        />
+        {#if walkedByDay}
+          <DayTable
+            days={scan.moments}
+            {t}
+            href={chartHref}
+            picked={at}
+            onpick={pick}
+            keeping={isKept}
+            onkeep={keep}
+          />
+        {:else}
+          <MomentTable
+            moments={scan.moments}
+            {t}
+            href={chartHref}
+            picked={at}
+            onpick={pick}
+            keeping={isKept}
+            onkeep={keep}
+          />
+        {/if}
       </div>
     {:else}
       <p class="none">{t('cli.value.nothingAnswered')}</p>
@@ -659,6 +732,7 @@
     heading={heading as string}
     plate={plateSrc as string}
     chart={chartSrc as string}
+    ofTheDay={walkedByDay}
     onclosed={unpick}
   />
 {/if}

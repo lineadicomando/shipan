@@ -206,8 +206,7 @@ neither disputed.
   五不遇時 alone carries a valence, because its own entry weighs it, and none
   of the four puts one hour above another. Do not rank the hours from the
   marks, and do not read the board through an hour board's gates and stems:
-  the scan and `born` refuse this family by name, since each is written against a
-  plate of stems. **It is read for a direction, and the person brings it.** Read
+  `born` refuses this family by name, since it is looked up on a plate of stems. **It is read for a direction, and the person brings it.** Read
   the gate and the star of the palace that lies in the direction they are taking,
   for the errand they name; where they name no direction, ask for it and stop. Do
   not look for the best palace and do not suggest another direction. The prompt of
@@ -222,7 +221,7 @@ neither disputed.
   has the same board. It carries no strengths, no configurations, no post
   horses and no birth: its holders lay none of them, and a configuration read
   off it would be an hour board's name given to a year. The prompt, the scan
-  and `born` refuse this family by name, as they refuse the day's.
+  and `born` refuse this family by name.
 - **A board of the month is the same procedure on the month pillar.** With
   `system: yuejia` the answer is shaped as the year's, with the month pillar,
   cut at the 節, where the year pillar stood, the year beside it, and the 局
@@ -370,6 +369,13 @@ neither disputed.
 - **A scan ranks nothing.** There is no score in the answer and no order but
   time. A palace answering your question is a fact; a palace being a good
   place to be is a reading.
+- **A scan goes by the hour or by the day.** With `system: rijia`, `scan_moments`
+  walks boards of the day and answers with dates. It reads `gate`, `towards`,
+  `star` with one of that board's nine and `xishen`, and refuses the criteria of
+  the hour board. Take the direction from the person, name no date as the best,
+  and look for no hour in the same search: the hours of a date are on its board.
+  A day opens at 子時 of the evening before, and one a solstice falls in is two
+  rows, so report the two ends with the date.
 - **A Liu Ren board hands over its 三傳 already drawn, and that is not a
   reading.** The nine rules 九宗門 produced them from the four courses by
   procedure, and the board says which rule. Do not re-derive them, do not
@@ -623,7 +629,7 @@ prompt — it was in one once, and what a model did with it was recite it.
 | `draw_liuren` | the Liu Ren board as a picture: a ring of twelve, the lessons written right to left, the transmissions read downwards. After the calculation, never instead of it |
 | `solar_terms` | the twenty-four terms of a year, with exact instants |
 | `lunar_date` | the lunisolar date. Reckoned on 120°E by convention, not on the zone you pass |
-| `scan_moments` | every chart over an interval, narrowed to what you name — including, with `born`, to the palaces one person's 本命 stands on. For **choosing** a time rather than reading one |
+| `scan_moments` | every chart over an interval, narrowed to what you name — including, with `born`, to the palaces one person's 本命 stands on; with `system: rijia`, every board of the day and the dates that answer. For **choosing** a time rather than reading one |
 
 Reference material — the nine palaces, the gates and stars and spirits, the
 terms, and the errands each gate is chosen for — is available as MCP

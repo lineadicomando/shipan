@@ -43,8 +43,8 @@ of [`docs/open.md`](open.md), and held to the code with it by
     日家's order by 徐昂's 按. Waits, on the user's word of 2026-12-24, for a text
     saying whether the round restarts at each 甲子 month (`docs/sources.md` §
     "The gate of three months, which 徐昂 works out").
-  - **The board of a day** wants the scan and the 年命, each written for a board
-    without stems (`docs/refusals.md`). Its prompt is built, 0.79.0.
+  - **The board of a day** wants the 年命, written for a board without stems
+    (`docs/refusals.md`). Its prompt is built, 0.79.0, and its scan, 0.80.0.
 - **六壬.** A general related to the day by its own phase, the 家's that 《六壬大全》卷二
   gives it, read on 2026-10-30: the same juan's 總論 takes the 生剋 from the branch
   a general rides, which the lens computes, and no text read relates by the

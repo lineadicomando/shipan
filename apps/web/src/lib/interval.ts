@@ -1,5 +1,5 @@
 import { placeFields, readPlaceInput, type PlaceInput } from './moment.js';
-import { chosenFields, readChosen, type Chosen } from './parameters.js';
+import { chosenFields, CONSULTED, readChosen, type Chosen } from './parameters.js';
 import { PALACES } from './vocabulary.js';
 
 /**
@@ -50,6 +50,8 @@ export interface CriteriaInput {
    * this person's, and the rest say what makes one worth standing in.
    */
   born: string;
+  /** Only the palace 喜神 stands in: a board of the day's, and nothing else's. */
+  xishen: boolean;
 }
 
 export const EMPTY_CRITERIA: CriteriaInput = {
@@ -60,6 +62,7 @@ export const EMPTY_CRITERIA: CriteriaInput = {
   towards: [],
   without: [],
   born: '',
+  xishen: false,
 };
 
 /**
@@ -162,8 +165,9 @@ export function readInterval(url: URL): {
       toTime: params.get('toTime') ?? '',
       ...readPlaceInput(params),
       trueSolarTime: params.get('trueSolarTime') !== 'false',
-      // A scan walks charts, so what it offers is dunjia's beside the layers'.
-      chosen: readChosen(params, 'qimen'),
+      // A scan walks charts, so what it offers is dunjia's beside the layers',
+      // of the two boards it walks: the hour's and the day's.
+      chosen: readChosen(params, 'qimen', CONSULTED),
     },
     criteria: {
       gate: params.get('gate') ?? '',
@@ -173,6 +177,7 @@ export function readInterval(url: URL): {
       towards: list('towards'),
       without: list('without'),
       born: params.get('born') ?? '',
+      xishen: params.get('xishen') === 'true',
     },
     locationId: params.get('locationId'),
   };
@@ -188,6 +193,7 @@ function criteriaFields(criteria: CriteriaInput): Record<string, string | undefi
     towards: criteria.towards.join(','),
     without: criteria.without.join(','),
     born: criteria.born,
+    xishen: criteria.xishen ? 'true' : undefined,
   };
 }
 
@@ -270,4 +276,20 @@ export function defaultInterval(): { from: string; to: string } {
   const iso = (date: Date): string =>
     `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   return { from: iso(today), to: iso(week) };
+}
+
+/**
+ * The criteria that survive a change of board.
+ *
+ * A direction and a gate are asked of both. The rest name something one of the
+ * two has not, and one left standing would be refused by the server under a
+ * form that no longer shows it. `tianfu` is a star of each, and another star.
+ */
+export function criteriaOn(system: string, criteria: CriteriaInput): CriteriaInput {
+  return {
+    ...EMPTY_CRITERIA,
+    towards: criteria.towards,
+    // The ninth gate stands on a board of the hour alone.
+    gate: system === 'rijia' && criteria.gate === 'zhong' ? '' : criteria.gate,
+  };
 }

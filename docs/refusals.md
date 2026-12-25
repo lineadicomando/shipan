@@ -345,7 +345,7 @@ where two boards agree it is frequently one fact printed twice, and a model
 reading that as corroboration counts one datum as two with complete
 confidence.
 
-## A direction chosen on a board of the day, and its scan and 年命
+## A direction chosen on a board of the day, an hour joined to it, and its 年命
 
 *Asked by:* whoever has just laid one and wants to know where to go, or when.
 
@@ -358,11 +358,19 @@ question names none, and never looks for the best. A model left to find it would
 be ranking the palaces, which is § "格局, and any ranking of palaces" one step
 later. `docs/readings.md` § "What a 卜 prompt commissions" says the rest.
 
-The scan and the 年命 are the hour board's, and each refuses the family by name
-rather than answering with an hour board nobody asked for. A 年命 is a birth
-looked up on a plate of stems; a criterion of the scan names a star or a spirit
-this board has not. What the day board would need of each is its own, and none is
-written.
+**The scan goes by the day** (`scanDays`): the dates on which a gate or a star the
+caller names stands in a direction they name, or where 喜神 does. It answers in the
+order of time, as the scan of the hours does, and says of no date that it is the
+best. **The twelve hours are not among its criteria.** To look for a direction and
+an hour together is the scale 《日家奇門》 closes on, 「大吉時」 over 「大吉方位」; an
+hour is read on the board of a day already found. The criteria that name a plate of
+stems or a weight of season, a spirit, a stem, a strength, a configuration and a
+birth, are refused by name (`requireReadCriteria`), and so is an errand, whose gate
+the caller names instead.
+
+The 年命 is the hour board's, and the day's refuses it by the family's name: it is a
+birth looked up on a plate of stems. What the day board would need of it is its own,
+and is not written.
 
 Of what its one table prints beside the gates and the stars, the board
 carries what an almanac states of the day: the god each of the twelve hours

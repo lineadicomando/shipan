@@ -25,7 +25,7 @@ import {
   type Placement as QizhengPlacement,
   type QizhengBoard,
 } from './qizheng.js';
-import type { ScanMatch } from './scan.js';
+import type { DayScanMatch, ScanMatch } from './scan.js';
 import type { ZiweiBoard, ZiweiPalace } from './ziwei/index.js';
 import {
   taiyiPalace,
@@ -1641,6 +1641,20 @@ export function formatWarnings(moment: Moment, t: Translator): string {
 }
 
 /**
+ * An instant of a scan as the table prints it.
+ *
+ * Already local clock time at the place, and already ISO: the date and the
+ * hour are read off it rather than converted through a zone a second time.
+ * Split at the `T`, never at a fixed offset — an ISO year runs to six digits
+ * and a sign either side of our era, and a slice measured against four would
+ * show such a date with its clock cut mid-year.
+ */
+function clock(iso: string): string {
+  const at = iso.indexOf('T');
+  return `${iso.slice(0, at)} ${iso.slice(at + 1, at + 6)}`;
+}
+
+/**
  * A scan, read out: which schools laid it, then when each chart holds and
  * which palaces answered.
  *
@@ -1675,16 +1689,6 @@ export function formatScan(
   if (matches.length === 0) {
     return [...said, `  ${t('cli.value.nothingAnswered')}`].join('\n');
   }
-
-  // Already local clock time at the place, and already ISO: the date and the
-  // hour are read off it rather than converted through a zone a second time.
-  // Split at the `T`, never at a fixed offset — an ISO year runs to six
-  // digits and a sign either side of our era, and a slice measured against
-  // four would show such a date with its clock cut mid-year.
-  const clock = (iso: string): string => {
-    const at = iso.indexOf('T');
-    return `${iso.slice(0, at)} ${iso.slice(at + 1, at + 6)}`;
-  };
 
   const rows: string[][] = [
     [
@@ -1732,5 +1736,51 @@ export function formatScan(
     }
   }
 
+  return [...said, ...table(rows)].join('\n');
+}
+
+/**
+ * The boards of the day an interval holds, and the palaces of each that answered.
+ *
+ * The date leads, since a board of the day opens the evening before the date it
+ * is known by, and the two ends stand beside it to say so. Every name is given
+ * in full: four columns fewer than the hours' table leave the room for it.
+ */
+export function formatDayScan(
+  matches: readonly DayScanMatch[],
+  t: Translator,
+  options: ChartOptions,
+): string {
+  const schools = formatDivergences('qimen', options, options, t);
+  const said = schools === '' ? [] : [schools, ''];
+  if (matches.length === 0) {
+    return [...said, `  ${t('cli.value.nothingAnswered')}`].join('\n');
+  }
+
+  const rows: string[][] = [
+    [
+      t('cli.column.day'),
+      t('cli.column.pillar'),
+      t('cli.column.from'),
+      t('cli.column.to'),
+      t('cli.column.palace'),
+      t('cli.column.gate'),
+      t('cli.column.star'),
+    ],
+  ];
+  for (const { run, palaces } of matches) {
+    for (const [index, { palace, gate, star }] of palaces.entries()) {
+      const first = index === 0;
+      rows.push([
+        first ? (clock(run.at).split(' ')[0] as string) : '',
+        first ? ganzhi(run.chart.moment.pillars.day, t) : '',
+        first ? clock(run.start) : '',
+        first ? clock(run.end) : '',
+        `${palace.number} ${named(palace, `label.palace.${palace.id}` as MessageKey, t)}`,
+        gate ? named(gate, `label.gate.${gate.id}` as MessageKey, t) : t('cli.none'),
+        named(star, `label.dayStar.${star.id}` as MessageKey, t),
+      ]);
+    }
+  }
   return [...said, ...table(rows)].join('\n');
 }

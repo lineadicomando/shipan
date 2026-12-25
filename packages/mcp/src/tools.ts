@@ -28,6 +28,7 @@ import {
   formatQizheng,
   formatZiwei,
   computeZiwei,
+  formatDayScan,
   formatScan,
   formatSolarTerms,
   formatTaiyi,
@@ -36,11 +37,14 @@ import {
   liurenRequest,
   liurenLabels,
   lunarDate,
+  matchDays,
   matchRuns,
+  requireReadCriteria,
   qizhengBoard,
   refuseOtherRegister,
   sayGanzhi,
   scanCharts,
+  scanDays,
   solarTermsOfYear,
   systemTimezone,
   taiyiBoard,
@@ -49,6 +53,8 @@ import {
   type LiurenOptions,
   type QizhengOptions,
   type ZiweiOptions,
+  type DayStarId,
+  type GateId,
   type ScanCriteria,
   ChartError,
   julianDayFromMillis,
@@ -1111,7 +1117,12 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
         'what the tradition puts under each gate, and if you use it to choose a gate, you ' +
         'applied it and you say so. The stems, stars and spirits as significators are in no ' +
         'table on this server; if you supply a mapping from those, say it is yours. ' +
-        'Call compute_qimen_chart for the whole board of any hour this returns.',
+        'With system rijia it walks boards of the day and answers with dates: the days on which ' +
+        'the gate or the star you name stands in the direction the person is taking. It reads ' +
+        'gate, towards, star with one of that board\'s nine, and xishen; spirit, stem, ' +
+        'min_strength, without and born are the hour board\'s and are refused beside it. Take the ' +
+        'direction from the person, and never name one of the dates as the best. ' +
+        'Call compute_qimen_chart for the whole board of any hour or day this returns.',
       inputSchema: {
         from: z
           .string()
@@ -1127,7 +1138,20 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
           .describe(
             'One of the eight gates, e.g. kaimen 開門, or zhong 中, the ninth, which only a board laid under gate_seats nine carries.',
           ),
-        star: z.enum(ids(STARS)).optional().describe('One of the nine stars, e.g. tianxin 天心.'),
+        // One list for two boards: 天符 of the day and 天輔 of the hour share an
+        // identifier, and the handler holds each name to the board it is on.
+        star: z
+          .enum([...new Set([...ids(STARS), ...ids(DAY_STARS)])] as [string, ...string[]])
+          .optional()
+          .describe(
+            'One of the nine stars of the board walked: tianpeng to tianying on a board of the hour, e.g. tianxin 天心; under system rijia one of the day\'s own, taiyi, sheti, xuanyuan, zhaoyao, tianfu (天符), qinglong, xianchi, taiyin or tianyi.',
+          ),
+        xishen: z
+          .boolean()
+          .optional()
+          .describe(
+            'Under system rijia only: admits only the palace the spirit of joy 喜神 stands in on each day. A bearing the almanac prints, and no recommendation.',
+          ),
         spirit: z
           .enum(SPIRIT_IDS as unknown as [string, ...string[]])
           .optional()
@@ -1181,13 +1205,55 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
         const { moment, place, label } = resolveInput({ ...args, date: args.from, time: '00:00' }, context);
         const zone = moment.input.timezone;
 
-        const runs = scanCharts(
+        const { system } = moment.options;
+        requireReadCriteria(
+          system,
+          Object.fromEntries(
+            (
+              [
+                ['spirit', 'spirit', args.spirit],
+                ['stem', 'stem', args.stem],
+                ['minStrength', 'min_strength', args.min_strength],
+                ['excludes', 'without', args.without?.length ? args.without : undefined],
+                ['benming', 'born', args.born],
+                ['xishen', 'xishen', args.xishen],
+              ] as const
+            ).flatMap(([id, name, value]) => (value === undefined ? [] : [[id, name]])),
+          ),
+        );
+        const known = system === 'rijia' ? DAY_STARS : STARS;
+        if (args.star && !known.some(({ id }) => id === args.star)) {
+          throw new ChartError('UNKNOWN_IDENTIFIER', { parameter: 'star', value: args.star });
+        }
+        if (system === 'rijia' && args.gate === 'zhong') {
+          throw new ChartError('UNKNOWN_IDENTIFIER', { parameter: 'gate', value: args.gate });
+        }
+        const walked = [
           { date: args.from, time: '00:00', timezone: zone },
           { date: args.to, time: '00:00', timezone: zone },
           place,
           moment.options,
           ephemerisOf(context),
-        );
+        ] as const;
+
+        if (system === 'rijia') {
+          const days = matchDays(scanDays(...walked), {
+            ...(args.gate ? { gate: args.gate as GateId } : {}),
+            ...(args.star ? { star: args.star as DayStarId } : {}),
+            ...(args.towards?.length ? { directions: args.towards } : {}),
+            ...(args.xishen ? { xishen: true } : {}),
+          });
+          return ok(
+            [
+              `${t('cli.field.place')}: ${label}`,
+              t('cli.heading.scan', { from: args.from, to: args.to }),
+              '',
+              formatDayScan(days, t, moment.options),
+            ].join('\n'),
+          );
+        }
+
+        const runs = scanCharts(...walked);
 
         const criteria: ScanCriteria = {};
         if (args.gate) criteria.gate = args.gate as ScanCriteria['gate'];

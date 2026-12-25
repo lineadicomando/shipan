@@ -119,7 +119,7 @@ export type Family = 'shijia' | 'rijia' | 'yuejia' | 'nianjia';
 /** Which families a surface lays: all of them, the hour's alone, or a list. */
 export type Families = boolean | readonly Family[];
 
-/** The two a prompt is written for, which are the two the consultation lays. */
+/** The two a prompt and a scan are written for, which the two acts lay. */
 export const CONSULTED: readonly Family[] = ['shijia', 'rijia'];
 
 /** Whether a divergence is read on the board a `system` lays: the engine's `readsOn`. */
@@ -972,10 +972,8 @@ export function offered(board?: string, families: Families = false): readonly Di
  * Whether a surface laying these families asks a divergence among the options.
  *
  * A family is a board of its own, and one section lays all of them: 奇門's. The
- * scan lays the hour board, a criterion being written against a plate of
- * stems, so it neither offers the family nor reads it off an address that
- * carried it there. The consultation lays the two that have a prompt, and asks
- * which in a control of its own: the choice of the family is never in this
+ * consultation and the scan lay two of them, the hour's and the day's, and ask
+ * which in a control of their own: the choice of the family is never in this
  * list, and the divergences of both are.
  *
  * 太乙's `ji` is the same case: the board of a day stands on its own section,

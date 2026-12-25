@@ -988,3 +988,24 @@ describe('the flags the declaration gives', () => {
   });
 });
 
+describe('shipan scan --system rijia', () => {
+  const DAYS = ['scan', '--date', '2027-02-14', '--until', '2027-02-20', '--tz', 'Asia/Shanghai',
+    '--no-true-solar', '--day-boundary', 'midnight', '--system', 'rijia', '--lang', 'en'];
+
+  it('lists the dates, and refuses a flag of the hour board', async () => {
+    expect(await run([...DAYS, '--gate', 'xiumen', '--towards', 'n'])).toBe(0);
+    const rows = out.split('\n').filter((line) => /^\s+2027-/.test(line));
+    expect(rows.map((line) => line.trim().slice(0, 10))).toEqual([
+      '2027-02-14', '2027-02-15', '2027-02-16',
+    ]);
+
+    for (const flag of [['--spirit', 'zhifu'], ['--for', 'opening'], ['--born', '1990-06-01']]) {
+      err = '';
+      expect(await run([...DAYS, ...flag])).toBe(1);
+      expect(err).toContain(flag[0]);
+    }
+    err = '';
+    expect(await run([...DAYS, '--star', 'tianxin'])).toBe(2);
+    expect(err).toContain('tianxin');
+  });
+});

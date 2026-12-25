@@ -32,12 +32,13 @@
 -->
 <script lang="ts">
   import type { Translator } from '@shipan/i18n';
-  import type { QimenChart, QimenLens } from '@shipan/core';
+  import type { DayChart, DayLens, QimenChart, QimenLens } from '@shipan/core';
   import { HeldLens } from '$lib/held-lens.svelte';
   import { qimenKeyOf } from '$lib/key';
   import { qimenWords } from '$lib/lens-words';
   import { sayFailure, type Failure } from '$lib/moment';
   import ChartReading from './ChartReading.svelte';
+  import DayReading from './DayReading.svelte';
   import InlineBoard from './InlineBoard.svelte';
   import LensReading from './LensReading.svelte';
   import LensSide from './LensSide.svelte';
@@ -55,6 +56,11 @@
     /** The same chart as data, for everything a drawing cannot carry. */
     chart: string;
     /**
+     * Whether it is a board of the day, which has no key to its layers and no
+     * marks of strength. Said by the page, which knows before the data comes.
+     */
+    ofTheDay?: boolean;
+    /**
      * Called once the dialog has closed, however it was closed.
      *
      * Escape, the backdrop and the button all go through the element's own
@@ -63,7 +69,7 @@
     onclosed: () => void;
   }
 
-  let { t, heading, plate, chart, onclosed }: Props = $props();
+  let { t, heading, plate, chart, ofTheDay = false, onclosed }: Props = $props();
 
   /** One `id` per instance, since the heading is what names the dialog. */
   const named = $props.id();
@@ -107,8 +113,8 @@
    * having the server wait on the same answer — and picking an hour must not
    * run the page's `load`, which would rescan the interval.
    */
-  let found = $state<QimenChart | undefined>();
-  let lens = $state<QimenLens | undefined>();
+  let found = $state<QimenChart | DayChart | undefined>();
+  let lens = $state<QimenLens | DayLens | undefined>();
   let failure = $state('');
   $effect(() => {
     const from = chart;
@@ -142,11 +148,13 @@
    * line read the old word for a while: the return was `any`, so nothing
    * between here and `found.palaces` had anything to check it against.
    */
-  async function read(from: string): Promise<{ qimen: QimenChart; lens: QimenLens | undefined }> {
+  async function read(
+    from: string,
+  ): Promise<{ qimen: QimenChart | DayChart; lens: QimenLens | DayLens | undefined }> {
     const response = await fetch(from);
     const body = await response.json();
     if (!response.ok) throw new Error(sayFailure(t, body as Failure));
-    return { qimen: body.qimen as QimenChart, lens: body.lens as QimenLens | undefined };
+    return { qimen: body.qimen as QimenChart | DayChart, lens: body.lens };
   }
 
   /**
@@ -245,14 +253,21 @@
         <div class="screen">
           <InlineBoard src={plate} width={900} height={900} tip={held.tip} onpick={held.pick} lens={held.view} />
         </div>
-        <LayerLegend {t} board="qimen" />
-        <StrengthLegend {t} />
+        {#if !ofTheDay}
+          <LayerLegend {t} board="qimen" />
+          <StrengthLegend {t} />
+        {/if}
       </div>
       <!-- The circle, the mode and the lens, beside the board as on a
            section's bench. Nothing pressed here moves the board. -->
       <div class="side"><LensSide {t} {held} /></div>
 
-      {#if found}
+      {#if found && 'taiyi' in found}
+        <div class="wide"><LensReading {t} {held} /></div>
+        <!-- The palaces and the twelve hours, which are what the scan leaves to
+             the board: see `scanDays`. -->
+        <div class="said reading wide"><DayReading chart={found} {t} /></div>
+      {:else if found}
         <!-- How the names are said, under the board and outside the column,
              receding with the board when a lens is laid. -->
         <div class="under"><NameKey {t} groups={qimenKeyOf(found, t)} inView={held.inView} /></div>

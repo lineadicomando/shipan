@@ -1,5 +1,6 @@
 import {
   CHART_PARAMETERS,
+  DAY_STARS,
   ALL_GATES,
   PALACES as ENGINE_PALACES,
   PATTERN_IDS,
@@ -16,6 +17,7 @@ import { STRENGTH_MARKS } from '@shipan/plate';
 import { describe, expect, it } from 'vitest';
 import type { ChartOptions } from '@shipan/core';
 import {
+  DAY_STAR_IDS,
   DIRECTIONS,
   GATE_IDS,
   layableUnder,
@@ -49,6 +51,7 @@ describe('the identifiers a form offers', () => {
 
   it('are the stars the engine knows', () => {
     expect([...STAR_IDS]).toEqual(ids(STARS));
+    expect([...DAY_STAR_IDS]).toEqual(ids(DAY_STARS));
   });
 
   it('are every spirit the engine can show, which is eleven and not eight', () => {

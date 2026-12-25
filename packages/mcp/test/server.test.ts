@@ -689,6 +689,17 @@ describe('scan_moments', () => {
     if (!text.includes('Open')) expect(text).toContain(translate('en', 'cli.value.nothingAnswered'));
   });
 
+  it('walks boards of the day under system rijia, and refuses the hour’s criteria', async () => {
+    const days = { ...INTERVAL, from: '2027-02-14', to: '2027-02-20', system: 'rijia' as const };
+    const text = await call('scan_moments', { ...days, gate: 'xiumen', towards: ['n'] });
+    expect(text.match(/^\s+2027-\d\d-\d\d/gm)?.map((date) => date.trim())).toEqual([
+      '2027-02-14', '2027-02-15', '2027-02-16',
+    ]);
+    expect(await failing('scan_moments', { ...days, spirit: 'zhifu' })).toContain('spirit');
+    expect(await failing('scan_moments', { ...days, star: 'tianxin' })).toContain('tianxin');
+    expect(await failing('scan_moments', { ...INTERVAL, xishen: true })).toContain('xishen');
+  });
+
   it('refuses an interval the engine will not walk', async () => {
     const text = await failing('scan_moments', {
       ...INTERVAL,
