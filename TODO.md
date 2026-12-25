@@ -35,8 +35,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.80.3** (phase 155, and the snow's button redrawn after it) is what
-https://shipan.it reads, tagged `v0.80.3`.
+**0.80.4** (phase 155, and the marks of the header redrawn after it) is what
+https://shipan.it reads, tagged `v0.80.4`.
 
 ## What to do next, in the user's order
 
