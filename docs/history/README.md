@@ -162,6 +162,7 @@ phase.
 | 127 | [punishment, harm and break](127-punishment-harm-and-break.md) | done — 0.63.0: the lens of 六壬 draws 支刑, 支害 and 支破 by the table of 《六壬大全》卷一, whose article parts from it on 刑; `Lens.directed`, a board's own relation that runs one way |
 | 128 | [the stem and its lodging](128-the-stem-and-its-lodging.md) | done — 0.64.0: the lens of 六壬 joins the day stem by the branch it lodges in, in 支合, 支沖 and 支害, as the 交車格 of 《六壬大全》卷一 reads it; `LensLink.through`, and a slip found in its case of 丁丑 |
 | 129 | [the stem of a palace](129-the-stem-of-a-palace.md) | done — a reading: the flights of the 四化 by a palace's stem, stated in 《中國絕學》 第五 and 第六冊, three drawn boards laid by the engine; nothing built |
+| 130 | [the flights, drawn](130-the-flights-drawn.md) | done — 0.65.0: the lens of 紫微斗數 draws the four 四化 each palace's stem sends out; `Lens.ofSchool`, a relation that is a school's |
 
 ## The rest of the record
 

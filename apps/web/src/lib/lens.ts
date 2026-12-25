@@ -22,7 +22,7 @@
  * the address's fragment, which no request carries: it never reaches the
  * server, a prompt, or the address the board is shared at.
  */
-import type { Element, Lens, LensThing, RelationId } from '@shipan/core';
+import type { Element, Lens, LensThing, LensThrough, RelationId } from '@shipan/core';
 
 export const ELEMENTS: readonly Element[] = ['mu', 'huo', 'tu', 'jin', 'shui'];
 
@@ -148,9 +148,10 @@ export interface ShownLink {
   way?: 'out' | 'in';
   /**
    * What one end holds it by where it is not by itself (`LensLink.through`),
-   * and which end that is: on 六壬 the day stem, by the branch it lodges in.
+   * and which end that is: on 六壬 the day stem, by the branch it lodges in;
+   * on 紫微斗數 the ground of a palace, by its stem.
    */
-  through?: { id: string; hanzi: string; pinyin: string; end: 'from' | 'to' };
+  through?: LensThrough & { end: 'from' | 'to' };
 }
 
 /** What a lens leaves on the board. */
@@ -198,6 +199,21 @@ function meets(lens: Lens, one: LensThing, other: LensThing): boolean {
  */
 export function towardOf(lens: Lens, focus: Focus | undefined): readonly string[] {
   return lens.phased.filter((layer) => layer !== focus?.layer || !lens.seatbound.includes(layer));
+}
+
+/**
+ * The relations of the board's own that can be drawn: all of them from a name
+ * pressed, and in a pair only those that hold between names a pair compares,
+ * which leaves out what starts from a layer read within its seat alone.
+ */
+export function offered(lens: Lens, pair: boolean): readonly string[] {
+  if (!pair) return lens.linkIds;
+  const bound = new Set(
+    lens.links
+      .filter((link) => link.between === 'things' && lens.seatbound.includes(link.a.layer))
+      .map((link) => link.relation),
+  );
+  return lens.linkIds.filter((id) => !bound.has(id));
 }
 
 /** The things a focus is, on this board: none if it is not on it. */

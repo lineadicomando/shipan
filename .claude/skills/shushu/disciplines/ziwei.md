@@ -364,7 +364,7 @@ for a birth, no question.
 |---|---|
 | `lunar`, `countedMonth`, `hourBranch`, `yearPillar` | the inputs, with the leap month as counted |
 | `minggongPillar`, `nayin`, `bureau` | 五行局 and the 大限's opening age |
-| `palaces[].house / branch / element / stem` | the twelve palaces; `element` is the palace's phase under `palacePhase`; the stem is what 飛星 lines fly — the engine does not fly it |
+| `palaces[].house / branch / element / stem` | the twelve palaces; `element` is the palace's phase under `palacePhase`; the stem is what 飛星 lines fly — `ziweiLens` draws its four 四化, marked as a school's, and the board and the prompt do not carry them |
 | `palaces[].stars[].star` (`elements`, `zhengyao`) | the fourteen, 六吉六煞, 卷二's 雜曜; phase per 卷二's list |
 | `.brightness` | 卷二's seven grades, 21 stars |
 | `.transform`, `.contested` | 生年四化 under `sihua`; `contested` marks the cell the declared tables part over |

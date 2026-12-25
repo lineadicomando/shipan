@@ -252,7 +252,7 @@ export class HeldLens {
     if (view.focus && focusName && keys.length > 0) {
       const said = view.links
         .filter((link) => keys.includes(link.to))
-        .map((link) => sayRelation(t, link, focusName, this.nameAt));
+        .map((link) => sayRelation(t, link, focusName, this));
       if (said.length > 0) return said.join(' · ');
     }
     return sayLayer(spot, t);

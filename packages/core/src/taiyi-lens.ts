@@ -95,6 +95,7 @@ export function taiyiLens(board: TaiyiBoard | TaiyiDayBoard): TaiyiLens {
     phases: phaseTable(),
     linkIds: [],
     directed: [],
+    ofSchool: [],
     links: [],
     names: lensNames<never>({}),
   };

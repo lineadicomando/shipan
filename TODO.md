@@ -34,13 +34,14 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.64.0** (phase 128) is tagged `v0.64.0` and is what https://shipan.it reads.
+**0.65.0** (phase 130) is committed, neither tagged nor deployed, and its strings
+are unread (`docs/open-errands.md` § "Catalog strings owed a look by the user").
+https://shipan.it reads **0.64.0**, tagged `v0.64.0`.
 
 ## What to do next, in the user's order
 
 1. **The lens elsewhere**: the leads are in `docs/open-errands.md` § "The lens
-   elsewhere", none decided. Put a lead and its shape to the user first. The next is the
-   flights of the 四化 on 紫微斗數, read on 2026-12-25 and not built.
+   elsewhere", none decided. Put a lead and its shape to the user first.
 
 ## 1. Parameters that are declared and refused
 

@@ -28,6 +28,7 @@
   import {
     ELEMENTS,
     WAYS,
+    offered,
     towardOf,
     type LensState,
     type ShownRelation,
@@ -99,6 +100,9 @@
   const paired = $derived(Boolean(state.pair && pairSaid));
   const relating = $derived(focused || state.pair?.length === 2);
 
+  /** The board's own relations this way of laying a lens can draw. */
+  const own = $derived(offered(lens, Boolean(state.pair)));
+
   /**
    * The relations the key shows. A pair draws every relation as a flow, so
    * its key has no converse two and says each cycle once.
@@ -108,7 +112,7 @@
       ? ['wosheng', 'woke', 'bihe']
       : ['wosheng', 'shengwo', 'woke', 'kewo', 'bihe'];
     // The board's own relations are offered in the extended mode alone.
-    return state.extended ? [...phases, ...lens.linkIds] : phases;
+    return state.extended ? [...phases, ...own] : phases;
   });
   const said = (relation: ShownRelation) => lens.names.relations[relation] as { hanzi: string; pinyin: string };
   const flowWord = (relation: ShownRelation): boolean =>
@@ -136,7 +140,7 @@
       aria-pressed={state.shengke}
       onclick={() => onchange({ ...state, shengke: !state.shengke })}
     >{t('lens.shengke')}</button>
-    {#each lens.linkIds as link (link)}
+    {#each own as link (link)}
       <button
         type="button"
         aria-pressed={state.links.includes(link)}
@@ -144,6 +148,10 @@
       >{t(`label.relation.${link}` as MessageKey)} <span class="glyph">{glyph(said(link))}</span></button>
     {/each}
   </div>
+  <!-- Said wherever it is offered, and not only once it is asked for. -->
+  {#if own.some((link) => lens.ofSchool.includes(link))}
+    <p class="hint">{t(`lens.school.${lens.board}` as MessageKey)}</p>
+  {/if}
 {/snippet}
 
 {#snippet phases()}

@@ -25,7 +25,10 @@ describe('the relations a lens may show on a 紫微斗數 board', () => {
     expect(lens.crowded).toEqual(ZIWEI_STAR_LAYERS);
     expect(lens.seatbound).toEqual(['ground']);
     expect(lens.pairSeats).toEqual(BRANCHES.map((branch) => branch.id));
-    expect(lens.linkIds).toEqual(['sanfang', 'duigong']);
+    expect(lens.linkIds).toEqual(['sanfang', 'duigong', 'hualu', 'huaquan', 'huake', 'huaji']);
+    // A school's method, and named as one.
+    expect(lens.ofSchool).toEqual(['hualu', 'huaquan', 'huake', 'huaji']);
+    expect(lens.directed).toEqual(lens.ofSchool);
   });
 
   it('lists every star with one phase where it stands, and none with two or none', () => {
@@ -77,7 +80,8 @@ describe('三方 and 對宮 on a 紫微斗數 board', () => {
       expect(across('sanfang', seat)).toEqual([ids[(index + 4) % 12], ids[(index + 8) % 12]].sort());
       expect(across('duigong', seat)).toEqual([ids[(index + 6) % 12]]);
     }
-    expect(lens.links.every((link) => link.between === 'seats' && link.a.layer === 'house')).toBe(true);
+    const palaces = lens.links.filter((link) => link.relation === 'sanfang' || link.relation === 'duigong');
+    expect(palaces.every((link) => link.between === 'seats' && link.a.layer === 'house')).toBe(true);
   });
 
   it("makes 卯, 未 and 巳 the 三方四正 of 亥, as 卷三's worked case calls them", () => {
@@ -135,5 +139,59 @@ describe('a star against the palace it fell in, by `palacePhase`', () => {
     for (const [star, palace] of [['jin', 'tu'], ['mu', 'shui'], ['shui', 'jin'], ['huo', 'mu'], ['tu', 'huo']] as const) {
       expect(phases[star][palace]).toBe('shengwo');
     }
+  });
+});
+
+describe('the 四化 a palace’s stem sends out, on the boards 《中國絕學》 draws', () => {
+  const KIND = { hualu: '祿', huaquan: '權', huake: '科', huaji: '忌' } as Record<string, string>;
+  /** Every flight as the books say one: the palace, its stem, the star and its 化, and where it lands. */
+  const flown = (laid: ZiweiBoard) => {
+    const palace = (seat: string) => laid.palaces.find((one) => one.branch.id === seat)!;
+    return ziweiLens(laid)
+      .links.filter((link) => link.through?.kind === 'stem')
+      .map((link) => {
+        const star = palace(link.b.seat).stars.find((one) => one.star.id === link.b.id)!.star;
+        return {
+          from: palace(link.a.seat).house.id,
+          to: palace(link.b.seat).house.id,
+          said: `${link.through!.hanzi}${star.hanzi}${KIND[link.relation]}`,
+        };
+      });
+  };
+  const selves = (laid: ZiweiBoard) => flown(laid).filter((one) => one.from === one.to).map((one) => `${one.from} ${one.said}`).sort();
+
+  it('finds the four 自化 of 李子陽’s board and no fifth, 「其他宮位無自化」', () => {
+    // 辛丑年五月寅時, 命 in 壬辰 with 天同: 第五冊, 問 039.
+    const laid = board('1961-06-28', '04:00', { gender: 'male' });
+    const life = laid.palaces.find((palace) => palace.house.id === 'ming')!;
+    expect(life.stem.hanzi + life.branch.hanzi).toBe('壬辰');
+    expect(selves(laid)).toEqual(['fumu 癸破軍祿', 'fude 甲太陽忌', 'guanlu 丙天機權', 'guanlu 丙文昌科'].sort());
+  });
+
+  it('lands each flight the two boards of the first volume draw where they draw it', () => {
+    // 民國四十年十二月十六日丑時, p. 103.
+    const first = flown(board('1952-01-12', '02:00', { gender: 'male' }));
+    expect(first).toContainEqual({ from: 'guanlu', to: 'ming', said: '壬天梁祿' });
+    expect(first).toContainEqual({ from: 'guanlu', to: 'nupu', said: '壬武曲忌' });
+    expect(first).toContainEqual({ from: 'ming', to: 'guanlu', said: '庚天同忌' });
+    expect(first).toContainEqual({ from: 'fumu', to: 'zinu', said: '辛文昌忌' });
+    // 戊年二月卯時, 命 in 子 with 巨門, p. 39.
+    expect(flown(board('1928-03-05', '06:00', { gender: 'male' }))).toContainEqual({ from: 'ming', to: 'guanlu', said: '甲太陽忌' });
+  });
+
+  it('sends four from each palace, by the table `sihua` lays', () => {
+    const cell = (options: Partial<ZiweiOptions>, stem: string, kind: string) => [
+      ...new Set(flown(board('1990-06-01', '08:00', options)).map((one) => one.said).filter((said) => said.startsWith(stem) && said.endsWith(kind))),
+    ];
+    for (const sihua of ['quanshu', 'zuofu', 'tianxiang'] as const) {
+      const all = flown(board('1990-06-01', '08:00', { sihua }));
+      expect(all).toHaveLength(48);
+      for (const palace of new Set(all.map((one) => one.from))) expect(all.filter((one) => one.from === palace)).toHaveLength(4);
+    }
+    // 1990 is a 庚 year, whose palaces run 戊寅 to 己丑 and hold both cells the tables part over.
+    expect(cell({}, '壬', '科')).toEqual(['壬天府科']);
+    expect(cell({ sihua: 'zuofu' }, '壬', '科')).toEqual(['壬左輔科']);
+    expect(cell({}, '庚', '忌')).toEqual(['庚天同忌']);
+    expect(cell({ sihua: 'tianxiang' }, '庚', '忌')).toEqual(['庚天相忌']);
   });
 });

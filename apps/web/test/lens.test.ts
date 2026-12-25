@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Lens, QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
-import { WHOLE, activePhases, focusOn, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
+import { WHOLE, activePhases, focusOn, offered, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
 import { relationKey, sayRelation } from '../src/lib/lens-words';
 
 /**
@@ -38,6 +38,7 @@ const LENS: QimenLens = {
   },
   linkIds: ['duigong', 'wuhe'],
   directed: [],
+  ofSchool: [],
   links: [
     ...(
       [
@@ -279,6 +280,7 @@ const CROWDED: Lens = {
   phases: LENS.phases,
   linkIds: [],
   directed: [],
+  ofSchool: [],
   links: [],
   names: { relations: {} as Lens['names']['relations'], elements: {} as Lens['names']['elements'] },
 };
@@ -377,6 +379,7 @@ describe('a relation of the board that runs one way', () => {
     ],
     linkIds: ['zhixing'],
     directed: ['zhixing'],
+    ofSchool: [],
     links: [runsTo('chou', 'xu'), runsTo('zi', 'mao'), runsTo('mao', 'zi')],
   } as unknown as Lens;
   const asked = { ...WHOLE, links: ['zhixing'], shengke: false, extended: true };
@@ -459,19 +462,21 @@ describe('a relation that holds through a branch neither end shows', () => {
     ],
     linkIds: ['zhihe'],
     directed: [],
+    ofSchool: [],
     links: [
       {
         relation: 'zhihe',
         between: 'things',
         a: { seat: '1', layer: 'lower' },
         b: { seat: 'shen', layer: 'earth' },
-        through: { id: 'si', hanzi: '巳', pinyin: 'sì' },
+        through: { kind: 'branch', id: 'si', hanzi: '巳', pinyin: 'sì' },
       },
     ],
   } as unknown as Lens;
   const from = (layer: string, id: string) =>
     viewOf(LODGED, { ...WHOLE, links: ['zhihe'], shengke: false, extended: true, focus: { layer, id } }).links;
   const nameAt = (seat: string) => (seat === '1' ? 'STEM' : 'BRANCH');
+  const words = { nameAt, seatPlace: (seat: string) => seat };
 
   it('says the same sentence from either end, the stem named as the one that lodges', () => {
     const [outward] = from('lower', 'wu');
@@ -479,8 +484,65 @@ describe('a relation that holds through a branch neither end shows', () => {
     expect(outward?.through?.end).toBe('from');
     expect(inward?.through?.end).toBe('to');
     const t = createTranslator('en');
-    const said = sayRelation(t, outward!, 'STEM', nameAt);
+    const said = sayRelation(t, outward!, 'STEM', words);
     expect(said).toMatch(/^STEM lodges in .*巳 sì, which combines with BRANCH$/);
-    expect(sayRelation(t, inward!, 'BRANCH', nameAt)).toBe(said);
+    expect(sayRelation(t, inward!, 'BRANCH', words)).toBe(said);
+  });
+});
+
+/** The 四化 a palace of 紫微斗數 sends out: from its ground, by its stem, to a star. */
+describe('a transformation a palace sends to a star', () => {
+  const flight = (seat: string, id: string) => ({
+    relation: 'huaji',
+    between: 'things',
+    a: { seat: 'zi', layer: 'ground', id: 'zi' },
+    b: { seat, layer: 'star', id },
+    through: { kind: 'stem', id: 'jia', hanzi: '甲', pinyin: 'jiǎ' },
+  });
+  const FLOWN = {
+    ...LENS,
+    board: 'ziwei',
+    seats: ['zi', 'chen'],
+    pairSeats: ['zi', 'chen'],
+    layers: ['star', 'ground'],
+    phased: ['star', 'ground'],
+    crowded: ['star'],
+    seatbound: ['ground'],
+    things: [
+      { seat: 'zi', layer: 'ground', id: 'zi', element: 'shui' },
+      { seat: 'chen', layer: 'star', id: 'taiyang', element: 'huo' },
+      { seat: 'zi', layer: 'star', id: 'jumen', element: 'shui' },
+    ],
+    linkIds: ['duigong', 'huaji'],
+    directed: ['huaji'],
+    ofSchool: ['huaji'],
+    links: [flight('chen', 'taiyang'), flight('zi', 'jumen')],
+  } as unknown as Lens;
+  const asked = { ...WHOLE, links: ['huaji'], shengke: false, extended: true };
+  const from = (layer: string, id: string) => viewOf(FLOWN, { ...asked, focus: { layer, id } }).links;
+  const words = { nameAt: (_seat: string, _layer: string, id?: string) => id, seatPlace: (seat: string) => `palace ${seat}` };
+  const t = createTranslator('en');
+
+  it('leaves from the ground of the palace and arrives at the star, said alike from either', () => {
+    expect(from('ground', 'zi').map((link) => [link.to, link.way])).toEqual([
+      ['chen:star:taiyang', 'out'],
+      ['zi:star:jumen', 'out'],
+    ]);
+    const [arrived] = from('star', 'taiyang');
+    expect(arrived).toMatchObject({ to: 'zi:ground', way: 'in' });
+    const said = sayRelation(t, arrived!, 'taiyang', words);
+    expect(said).toMatch(/甲 jiǎ, the stem of palace zi, turns taiyang to obstruction$/);
+    expect(sayRelation(t, from('ground', 'zi')[0]!, 'zi', words)).toBe(said);
+  });
+
+  it('says 自化 of the one that lands in the palace it left, and of no other', () => {
+    const [away, home] = from('ground', 'zi').map((link) => sayRelation(t, link, 'zi', words));
+    expect(home).toContain('自化');
+    expect(away).not.toContain('自化');
+  });
+
+  it('is not offered in a pair, which compares no ground', () => {
+    expect(offered(FLOWN, false)).toEqual(['duigong', 'huaji']);
+    expect(offered(FLOWN, true)).toEqual(['duigong']);
   });
 });

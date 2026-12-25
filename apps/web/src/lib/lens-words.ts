@@ -35,8 +35,14 @@ export const relationKey = (link: Pick<ShownLink, 'relation' | 'way'>): MessageK
  * else names both ends and what it holds by, whichever end was pressed: a
  * reader who sees 戊 joined to 申 is told that 戊 lodges in 巳.
  */
-export function sayRelation(t: Translator, link: ShownLink, focusName: string, nameAt: LensWords['nameAt']): string {
+export function sayRelation(
+  t: Translator,
+  link: ShownLink,
+  focusName: string,
+  { nameAt, seatPlace }: Pick<LensWords, 'nameAt' | 'seatPlace'>,
+): string {
   if (!link.through) return t(relationKey(link), { thing: focusName });
+  if (link.through.kind === 'stem') return sayFlight(t, link, link.through, { nameAt, seatPlace });
   const { seat, layer, id } = spotOfKey(link.to);
   const other = nameAt(seat, layer, id) ?? '';
   const [stem, branch] = link.through.end === 'from' ? [focusName, other] : [other, focusName];
@@ -45,6 +51,28 @@ export function sayRelation(t: Translator, link: ShownLink, focusName: string, n
     branch,
     lodging: said(t, `label.branch.${link.through.id}`, link.through),
   });
+}
+
+/**
+ * A transformation a palace's stem sends to a star, in one sentence from
+ * either end: the palace by its name, since the line starts from its ground.
+ */
+function sayFlight(
+  t: Translator,
+  link: ShownLink,
+  through: NonNullable<ShownLink['through']>,
+  { nameAt, seatPlace }: Pick<LensWords, 'nameAt' | 'seatPlace'>,
+): string {
+  const [ground, star] = (through.end === 'from' ? [link.from, link.to] : [link.to, link.from]).map(spotOfKey) as [
+    ReturnType<typeof spotOfKey>,
+    ReturnType<typeof spotOfKey>,
+  ];
+  const flown = t(`lens.flown.${link.relation}` as MessageKey, {
+    stem: said(t, `label.stem.${through.id}`, through),
+    palace: seatPlace(ground.seat, ground.layer),
+    star: nameAt(star.seat, star.layer, star.id) ?? '',
+  });
+  return ground.seat === star.seat ? t('lens.flown.self', { flown }) : flown;
 }
 
 /** What a section holding a lens gives `HeldLens`, besides the lens. */

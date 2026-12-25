@@ -127,7 +127,7 @@ function branchLinks(board: LiurenBoard): LensLink<LiurenLayer, LiurenLinkId>[] 
 /** The day stem to every branch on the board its lodging is joined to; the stem is always `a`. */
 function stemLinks(board: LiurenBoard): LensLink<LiurenLayer, LiurenLinkId>[] {
   const lodging = lodgingOf(board.courses[0].lower as Stem);
-  const through = { id: lodging.id, hanzi: lodging.hanzi, pinyin: lodging.pinyin };
+  const through = { kind: 'branch' as const, id: lodging.id, hanzi: lodging.hanzi, pinyin: lodging.pinyin };
   const stem: LensSpot<LiurenLayer> = { seat: '1', layer: 'lower' };
   return LODGED_LINKS.flatMap((relation) =>
     seatedBranches(board)
@@ -168,6 +168,7 @@ export function liurenLens(board: LiurenBoard): LiurenLens {
     phases: phaseTable(),
     linkIds: LINK_IDS,
     directed: DIRECTED,
+    ofSchool: [],
     links: [...branchLinks(board), ...stemLinks(board)],
     names: lensNames<LiurenLinkId>({
       zhihe: { hanzi: '支合', pinyin: 'zhīhé' },

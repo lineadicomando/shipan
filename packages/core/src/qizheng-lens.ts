@@ -114,6 +114,7 @@ export function qizhengLens(board: QizhengBoard): QizhengLens {
     phases: phaseTable(),
     linkIds: ['guiyuan'],
     directed: [],
+    ofSchool: [],
     links,
     names: lensNames<QizhengLinkId>({ guiyuan: { hanzi: '歸垣', pinyin: 'guīyuán' } }),
   };

@@ -500,6 +500,10 @@ export const en = {
   'label.relation.zhixing': 'punishment',
   'label.relation.zhihai': 'harm',
   'label.relation.zhipo': 'break',
+  'label.relation.hualu': 'turns to emolument',
+  'label.relation.huaquan': 'turns to authority',
+  'label.relation.huake': 'turns to examination',
+  'label.relation.huaji': 'turns to obstruction',
 
   // A lens on a board: the reader keeps some names, or presses one and is
   // shown how the rest stands to it. Every line here names what the control
@@ -580,6 +584,13 @@ export const en = {
   'lens.relation.zhipo': 'mutual break with {thing}',
   // The day stem of a 六壬 board stands in these by the branch it lodges in,
   // which is not where the line starts, so the sentence says it.
+  'lens.flown.hualu': '{stem}, the stem of {palace}, turns {star} to emolument',
+  'lens.flown.huaquan': '{stem}, the stem of {palace}, turns {star} to authority',
+  'lens.flown.huake': '{stem}, the stem of {palace}, turns {star} to examination',
+  'lens.flown.huaji': '{stem}, the stem of {palace}, turns {star} to obstruction',
+  'lens.flown.self': '{flown}. The star stands in that same palace, and this is called 自化 zìhuà, self-transformation',
+  'lens.school.ziwei':
+    'The four transformations sent out by the stem of a palace are the method of one school, the 四化飛星 sìhuà fēixīng of modern Taiwan. Press the lower left corner of a palace, where its stem is written, to see where its four go. Press a star with a single phase to see which palaces reach it.',
   'lens.lodged.zhihe': '{stem} lodges in {lodging}, which combines with {branch}',
   'lens.lodged.zhichong': '{stem} lodges in {lodging}, which is opposite {branch}',
   'lens.lodged.zhihai': '{stem} lodges in {lodging}, which is in mutual harm with {branch}',

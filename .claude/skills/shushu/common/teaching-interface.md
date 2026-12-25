@@ -88,7 +88,7 @@ As checked on 2026-10-25, 紫微斗數 on 2026-12-25:
 | `qimen` with `qimen.system=nianjia` or `yuejia` | as the hour's, checked 2026-11-08 | the palaces `1`–`9` | duigong, wuhe |
 | `liuren` | general, heaven, earth, upper, lower, branch, stem | the twelve branches `zi`…`hai` | zhihe, zhichong, zhixing, zhihai, zhipo; the first, second and fourth from the day stem too, `1:lower`, by its lodging (checked 2026-12-25) |
 | `qizheng` | palace, governor, remainder, house, lodge, motion | the twelve branches | guiyuan |
-| `ziwei` | rings, star, minor, ground, house | the twelve branches | sanfang, duigong |
+| `ziwei` | rings, star, minor, ground, house | the twelve branches | sanfang, duigong; hualu, huaquan, huake, huaji, from `ground` to a star, a school's and not in a pair |
 | `taiyi` | eye, number, taiyi, general, seat, god | none: no pair way | none |
 
 Only the phased layers can be a focus, be `toward`, or be `chosen` (`phased`

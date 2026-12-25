@@ -4610,6 +4610,16 @@ names the 三方四正 — the case on which this geometry stands. The 續道藏
 「詳其時照三方四正」 stays located and unread, it being a digital text with no
 plate held.
 
+**The four 四化 of each palace's stem are drawn too, and as a school's** (§ "The
+四化 a palace's stem sends out"): from the ground of the palace, where the drawing
+writes the stem, to the star each transforms, by the table `sihua` lays the
+year's with. Pressed on its ground a palace shows the four it sends; pressed, a
+star shows the palaces that reach it. 天同 and 貪狼 have two phases and are not
+names a lens starts from, so what reaches them is seen from the palace alone.
+Where the star stands in the palace that sends, the page says 自化. A pair compares
+no ground and offers none of the four. 沖, and what a 祿 or a 忌 means where it lands,
+are not said.
+
 **On 太乙 the lens relates the sixteen gods and the roles in the palaces,
 and 卷六 reads the gods so itself.** The phase of each god is its seat's (the
 row of the sixteen above), and the sentence that states thirteen of them —
@@ -12748,7 +12758,8 @@ on a plate.
 ### The 四化 a palace's stem sends out
 
 Read on the plate 2026-12-25, in three volumes of 《中國絕學》 (1986) already
-held, for the lens's lead on the flights. **Nothing here is computed yet.** The
+held, for the lens's lead on the flights. **`ziweiLens` draws them** (the user's
+word, 2026-12-25), four relations marked as a school's (`Lens.ofSchool`). The
 renders and the two scripts are `texts/ziwei/feihua/`.
 
 **The rule is stated whole.** Each palace has a stem, and that stem transforms

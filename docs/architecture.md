@@ -377,7 +377,7 @@ compares the names pressed inside them. The rule it carries out is
   «Base», which the page opens in, keeps one kind or one phase and draws the
   five relations of the phases alone. «Estesa» combines them and adds the
   board's own relations: 對宮 and 五合 on 奇門, 支合, 支沖, 支刑, 支害 and 支破 on 六壬, 歸垣 on
-  七政四餘, 三方 and 對宮 on 紫微斗數.
+  七政四餘, 三方, 對宮 and the 四化 a palace's stem sends out on 紫微斗數.
 - **On 紫微斗數 a star is related to the ground of its own palace**, by the phase
   `palacePhase` gives it, and to no other ground (`Lens.seatbound`).
 - **The two cycles are coloured**, `--lens-sheng` and `--lens-ke` in `app.css`,
@@ -406,11 +406,13 @@ are documented there; four are easy to miss. `pairSeats` are the seats a pair
 may be laid on: on 六壬 the ring and not the lessons, on 太乙 none, and the page
 then offers two ways and not three. `crowded` are the layers in which a seat
 holds several names, keyed by identifier as well. `directed` are the board's own
-relations that run one way, 支刑 today: a link of one runs from `a` to `b`, the
+relations that run one way, 支刑 on 六壬 and the four 四化 on 紫微斗數: a link of one runs from `a` to `b`, the
 page says which way from the name pressed, and two things that hold it each way
 are two links. A link may also carry `through`, what its `a` holds it by where
-that is not by itself: the branch the day stem of 六壬 lodges in, which the page
-names from either end (`sayRelation`). `seatbound` are the layers
+that is not by itself: the branch the day stem of 六壬 lodges in, the stem of a
+紫微斗數 palace. The page names it from either end (`sayRelation`). `ofSchool` are
+the relations that are one school's method: the panel names the school wherever
+it offers them (`lens.school.<board>`). `seatbound` are the layers
 related only to what shares their seat: the ground of a 紫微斗數 palace, which no
 pair compares.
 

@@ -55,7 +55,7 @@
               layer: t(`label.register.${lens.board}.${item.layer}` as MessageKey),
               where: seatPlace(item.seat, item.layer),
             })})</span>:
-            {sayRelation(t, item.link, focusName, nameAt)}
+            {sayRelation(t, item.link, focusName, { nameAt, seatPlace })}
           </li>
         {/each}
       </ul>

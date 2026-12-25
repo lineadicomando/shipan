@@ -58,6 +58,12 @@ export interface LensThing<Layer extends string = string> extends LensSpot<Layer
   element: Element;
 }
 
+/** A name a link holds by, and which kind of name it is. */
+export interface LensThrough extends LensName {
+  kind: 'branch' | 'stem';
+  id: string;
+}
+
 /**
  * A relation of the board's own, between two seats or two things.
  *
@@ -79,10 +85,11 @@ export interface LensLink<Layer extends string = string, Link extends string = s
   b: LensSpot<Layer>;
   /**
    * What `a` stands in this relation by, where it is not by itself: on 六壬 the
-   * branch the day stem lodges in. A surface says it, since it is not where
-   * the link is drawn from.
+   * branch the day stem lodges in, on 紫微斗數 the stem of the palace a
+   * transformation leaves. A surface says it, the link being drawn from the
+   * mark and not from this.
    */
-  through?: LensName & { id: string };
+  through?: LensThrough;
 }
 
 export interface Lens<Layer extends string = string, Link extends string = string> {
@@ -131,6 +138,11 @@ export interface Lens<Layer extends string = string, Link extends string = strin
    * such a relation each way, both links are listed.
    */
   directed: readonly Link[];
+  /**
+   * Those of them that are one school's method and not the art's common
+   * ground: the page names the school beside the control that asks for one.
+   */
+  ofSchool: readonly Link[];
   /** Every pair those relations hold between on this board. */
   links: LensLink<Layer, Link>[];
   /**

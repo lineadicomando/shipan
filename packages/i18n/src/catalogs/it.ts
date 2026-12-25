@@ -491,6 +491,10 @@ export const it: Record<MessageKey, string> = {
   'label.relation.zhixing': 'punizione',
   'label.relation.zhihai': 'danno',
   'label.relation.zhipo': 'rottura',
+  'label.relation.hualu': 'volge a emolumento',
+  'label.relation.huaquan': 'volge ad autorità',
+  'label.relation.huake': 'volge a esame',
+  'label.relation.huaji': 'volge a ostacolo',
 
   // Una lente sulla tavola. Ogni riga dice che cosa fa il comando, nessuna che
   // cosa significa una relazione: quello spetta a chi legge.
@@ -558,6 +562,13 @@ export const it: Record<MessageKey, string> = {
   'lens.relation.zhipo': 'rottura reciproca con {thing}',
   // Il tronco del giorno sta in queste relazioni per il ramo in cui alloggia,
   // che non è il punto da cui parte la linea: la frase lo dice.
+  'lens.flown.hualu': '{stem}, il tronco del {palace}, volge {star} a emolumento',
+  'lens.flown.huaquan': '{stem}, il tronco del {palace}, volge {star} ad autorità',
+  'lens.flown.huake': '{stem}, il tronco del {palace}, volge {star} a esame',
+  'lens.flown.huaji': '{stem}, il tronco del {palace}, volge {star} a ostacolo',
+  'lens.flown.self': '{flown}. La stella è in quello stesso palazzo, e questa si chiama 自化 zìhuà, autotrasformazione',
+  'lens.school.ziwei':
+    'Le quattro trasformazioni mandate dal tronco di un palazzo sono il metodo di una scuola, la 四化飛星 sìhuà fēixīng della Taiwan moderna. Premi l’angolo in basso a sinistra di un palazzo, dove è scritto il suo tronco, per vedere dove vanno le sue quattro. Premi una stella che ha una sola fase per vedere quali palazzi la raggiungono.',
   'lens.lodged.zhihe': '{stem} alloggia in {lodging}, che si unisce con {branch}',
   'lens.lodged.zhichong': '{stem} alloggia in {lodging}, che ha di fronte {branch}',
   'lens.lodged.zhihai': '{stem} alloggia in {lodging}, che si danneggia a vicenda con {branch}',
@@ -827,7 +838,7 @@ export const it: Record<MessageKey, string> = {
   'label.brightness.budedi': 'senza terreno',
   'label.brightness.luoxian': 'caduto',
 
-  // 四化 — ciò che lo stelo dell'anno di nascita opera su quattro stelle.
+  // 四化 — ciò che il tronco dell'anno di nascita opera su quattro stelle.
   'label.transform.hualu': 'volto a emolumento',
   'label.transform.huaquan': 'volto ad autorità',
   'label.transform.huake': 'volto a esame',
@@ -1094,7 +1105,7 @@ export const it: Record<MessageKey, string> = {
   'label.register.liuren.upper': 'Lezione, il ramo sopra',
   'label.register.liuren.lower': 'Lezione, ciò su cui il ramo poggia',
   'label.register.liuren.branch': 'Trasmissione, il ramo',
-  'label.register.liuren.stem': 'Trasmissione, lo stelo che copre il ramo',
+  'label.register.liuren.stem': 'Trasmissione, il tronco che copre il ramo',
 
   'label.register.qizheng.palace': 'Palazzo, il nome e il ramo',
   'label.register.qizheng.governor': 'Governatore',
@@ -1113,7 +1124,7 @@ export const it: Record<MessageKey, string> = {
   'label.register.ziwei.rings': 'Anelli, e il decennio',
   'label.register.ziwei.star': 'Una delle quattordici stelle maggiori',
   'label.register.ziwei.minor': 'Una delle altre stelle',
-  'label.register.ziwei.ground': 'Terreno: lo stelo e il ramo',
+  'label.register.ziwei.ground': 'Terreno: il tronco e il ramo',
   'label.register.ziwei.house': 'Nome del seggio',
 
   // I tre metodi portano il proprio nome e i due atti no, e la linea fra loro
@@ -2991,7 +3002,7 @@ export const it: Record<MessageKey, string> = {
   // I due trigrammi di cui l'esagramma è fatto, nell'ordine in cui stanno.
   'cli.column.trigrams': 'sopra / sotto',
   'cli.column.pillar': 'pilastro',
-  'cli.column.stem': 'stelo',
+  'cli.column.stem': 'tronco',
   'cli.column.hidden': 'celati',
   'cli.column.god': 'divinità',
   'cli.column.hourGod': 'divinità che calca',

@@ -513,6 +513,7 @@ export {
   type Lens,
   type LensLink,
   type LensName,
+  type LensThrough,
   type LensSpot,
   type LensThing,
 } from './lens.js';

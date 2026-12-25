@@ -128,6 +128,10 @@ const READINGS: Readonly<Record<string, string>> = {
   中州派: 'zhōngzhōupài',
   北派: 'běipài',
   李子陽: 'Lǐ Zǐyáng',
+  // The school whose method the flights of a 紫微 lens are, and its word for
+  // the one that lands where it left.
+  四化飛星: 'sìhuà fēixīng',
+  自化: 'zìhuà',
   // The line that moves 庚's 忌, named where the third value of `sihua` is
   // argued, and the transformation it moves.
   占驗派: 'zhānyànpài',

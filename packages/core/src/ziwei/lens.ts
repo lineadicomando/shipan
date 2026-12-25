@@ -1,6 +1,8 @@
 import { BRANCHES } from '../ganzhi.js';
 import { lensNames, phaseTable, type Lens, type LensLink, type LensThing } from '../lens.js';
-import type { ZiweiBoard } from './index.js';
+import type { ZiweiBoard, ZiweiPalace } from './index.js';
+import { TRANSFORMS, type TransformId } from './stars.js';
+import { sihuaTable } from './tables.js';
 
 /**
  * What a reader may ask a 紫微斗數 board to show them: the board's `Lens`.
@@ -33,6 +35,17 @@ import type { ZiweiBoard } from './index.js';
  * star stands to another across it: the 全書 reads phases between a star and
  * the palace it sits in, and no passage read reads them across palaces.
  *
+ * **And the 四化 a palace's stem sends out, which is a school's.** Each palace's
+ * stem transforms four stars as the birth year's does, and each of the four is
+ * a link from the ground of the palace, where the drawing writes the stem, to
+ * the star, wherever it stands: 「發射宮位：四化飛化出的宮位；接收宮位：四化飛入的
+ * 宮位」, 《中國絕學》第六冊, and 自化 where the two are one palace. By the table
+ * `sihua` lays the birth year's with. Four teachers of one modern anthology
+ * hold it and no passage of the 全書 read so far does, so the lens marks the
+ * four relations as a school's (`Lens.ofSchool`). What a transformation means
+ * where it lands is not said. `docs/sources.md` § "The 四化 a palace's stem
+ * sends out".
+ *
  * A palace holds many stars, so the two layers of stars are `crowded` and a
  * name is told apart by its star. A pair is laid on two palaces.
  */
@@ -49,7 +62,7 @@ export const ZIWEI_STAR_LAYERS: readonly ZiweiLayer[] = ['star', 'minor'];
 export const ZIWEI_LENS_LAYERS: readonly ZiweiLayer[] = [...ZIWEI_STAR_LAYERS, 'ground'];
 
 /** The relations between palaces the art reads across. */
-export type ZiweiLinkId = 'sanfang' | 'duigong';
+export type ZiweiLinkId = 'sanfang' | 'duigong' | TransformId;
 
 export type ZiweiLens = Lens<ZiweiLayer, ZiweiLinkId>;
 
@@ -67,6 +80,29 @@ function palaceLinks(): LensLink<ZiweiLayer, ZiweiLinkId>[] {
   return links;
 }
 
+const layerOf = (star: ZiweiPalace['stars'][number]['star']): ZiweiLayer => (star.starClass === 'main' ? 'star' : 'minor');
+
+/** The four transformations of each palace's stem, kind by kind, from the palace's ground to the star. */
+function flights(board: ZiweiBoard): LensLink<ZiweiLayer, ZiweiLinkId>[] {
+  const table = sihuaTable(board.options.sihua);
+  const seats = board.palaces.flatMap((palace) => palace.stars.map(({ star }) => ({ star, seat: palace.branch.id })));
+  return TRANSFORMS.flatMap((transform, at) =>
+    board.palaces.flatMap(({ branch, stem }) =>
+      seats
+        .filter(({ star }) => star.id === table[stem.id][at])
+        .map(({ star, seat }) => ({
+          relation: transform.id,
+          between: 'things' as const,
+          a: { seat: branch.id, layer: 'ground' as const, id: branch.id },
+          b: { seat, layer: layerOf(star), id: star.id },
+          through: { kind: 'stem' as const, id: stem.id, hanzi: stem.hanzi, pinyin: stem.pinyin },
+        })),
+    ),
+  );
+}
+
+const TRANSFORM_IDS: readonly TransformId[] = TRANSFORMS.map((transform) => transform.id);
+
 const RING: readonly string[] = BRANCHES.map((branch) => branch.id);
 
 /** What a lens may show on this board: every star with one phase, and the ground it stands on. */
@@ -78,7 +114,7 @@ export function ziweiLens(board: ZiweiBoard): ZiweiLens {
       if (!element || more.length > 0) continue;
       things.push({
         seat: palace.branch.id,
-        layer: star.starClass === 'main' ? 'star' : 'minor',
+        layer: layerOf(star),
         id: star.id,
         element,
       });
@@ -95,12 +131,14 @@ export function ziweiLens(board: ZiweiBoard): ZiweiLens {
     seatbound: ['ground'],
     things,
     phases: phaseTable(),
-    linkIds: ['sanfang', 'duigong'],
-    directed: [],
-    links: palaceLinks(),
+    linkIds: ['sanfang', 'duigong', ...TRANSFORM_IDS],
+    directed: TRANSFORM_IDS,
+    ofSchool: TRANSFORM_IDS,
+    links: [...palaceLinks(), ...flights(board)],
     names: lensNames<ZiweiLinkId>({
       sanfang: { hanzi: '三方', pinyin: 'sānfāng' },
       duigong: { hanzi: '對宮', pinyin: 'duìgōng' },
+      ...(Object.fromEntries(TRANSFORMS.map((one) => [one.id, one])) as Record<TransformId, (typeof TRANSFORMS)[number]>),
     }),
   };
 }

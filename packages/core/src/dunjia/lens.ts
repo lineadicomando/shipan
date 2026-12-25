@@ -208,6 +208,7 @@ export function qimenLens(chart: QimenChart | YearChart | MonthChart): QimenLens
     phases: phaseTable(),
     linkIds: LINK_IDS,
     directed: [],
+    ofSchool: [],
     links: [...facingLinks(), ...wuheLinks(things)],
     names: lensNames(LINKS),
   };
@@ -257,6 +258,7 @@ export function dayLens(day: DayChart): DayLens {
     phases: phaseTable(),
     linkIds: DAY_LINK_IDS,
     directed: [],
+    ofSchool: [],
     links,
     names: lensNames({ duigong: LINKS.duigong }),
   };
