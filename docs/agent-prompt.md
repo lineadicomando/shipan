@@ -398,7 +398,10 @@ neither disputed.
   《紫微斗數全書》 卷二 against later lineages, not errors. Two of the four and
   one thing more are choices a caller can move, each named in the block of
   schools: `huoling` counts the two stars on by the hour, `sihua` moves 壬's
-  科, and `daxian` opens the decades in the 命宮 rather than beside it. And a seat named 妻妾 is a **name
+  科, and `daxian` opens the decades in the 命宮 rather than beside it.
+  `palacePhase` moves no star: it says which phase each palace has, its branch's
+  or, under `jielan`, 寅卯辰 wood, 巳申 earth, 午未 fire, 酉戌 metal, 亥子丑
+  water. And a seat named 妻妾 is a **name
   and not an assignment**: which theme is read from which seat is the reader's
   act, said aloud as it is made.
 - **The 七政四餘 board carries four remainders, and the fourth is not measured

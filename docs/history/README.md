@@ -158,6 +158,7 @@ phase.
 | 123 | [three attributions](123-three-attributions.md) | done — 0.60.1: 《三命通會》 leaves `minggong: yuejiang`; 李子陽 joins `sihua: zuofu` and 《命理新論》 `luckGranularity: shichen`; no board moved |
 | 124 | [two relations between branches](124-two-relations-between-branches.md) | done — 0.61.0: the lens of 六壬 draws 支合 and 支沖; a name a layer says twice is held by its seat; the 《捷覽》's own table of the palaces' phases, read |
 | 125 | [a book on the right line](125-a-book-on-the-right-line.md) | done — 0.61.1: the note under a 紫微 board no longer puts the 《捷覽》 on the eighteen-star line; no board moved |
+| 126 | [a star and its palace](126-a-star-and-its-palace.md) | done — 0.62.0: the lens of 紫微斗數 relates a star to the palace it fell in; `palacePhase`, `branch` or `jielan`, which the tint follows; the note under the board says only what no parameter denies |
 
 ## The rest of the record
 

@@ -28,6 +28,7 @@
   import {
     ELEMENTS,
     WAYS,
+    towardOf,
     type LensState,
     type ShownRelation,
     type Way,
@@ -117,7 +118,7 @@
 {#snippet kinds(label: string, chosen: readonly string[])}
   <div class="row" role="group" aria-label={label}>
     <span class="lead">{label}</span>
-    {#each lens.phased as layer (layer)}
+    {#each towardOf(lens, state.focus) as layer (layer)}
       <button
         type="button"
         aria-pressed={chosen.includes(layer)}

@@ -34,17 +34,14 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.61.1** (phase 125) is on `main`, not tagged and not deployed. **0.61.0**
+**0.62.0** (phase 126) is on `main`, not tagged and not deployed. **0.61.0**
 (phase 124) is tagged `v0.61.0` and is what https://shipan.it reads.
 
 ## What to do next, in the user's order
 
-1. **A note that a chosen school makes false**, on 紫微斗數:
-   `docs/open-errands.md` § "A note that is true of the defaults alone". Its
-   shape is the user's.
-2. **The lens elsewhere**: the leads are in `docs/open-errands.md` § "The lens
-   elsewhere". Offered to the user on 2026-12-25 and not answered: a star against
-   its palace on 紫微斗數, which wants a parameter and its default first.
+1. **Release 0.62.0**, on the user's word.
+2. **The lens elsewhere**: the leads left are in `docs/open-errands.md` § "The
+   lens elsewhere", none decided.
 
 ## 1. Parameters that are declared and refused
 

@@ -551,11 +551,15 @@ export interface PlateZiwei {
 export interface PlateZiweiPalace {
   house: Named;
   /**
-   * The ground the seat stands on. The drawing places the cell by this, and
-   * tints it by the phase — 卷二 calls a palace its phase's 鄉, its country,
-   * and tells the reader to weigh a star against the country it fell in.
+   * The ground the seat stands on, which the drawing places the cell by.
    */
-  branch: Named & { element: string };
+  branch: Named;
+  /**
+   * The palace's phase, which the drawing tints the cell by. The book calls a
+   * palace its phase's 鄉, its country, and tells the reader to weigh a star
+   * against the country it fell in; which phase that is, the board says.
+   */
+  element: string;
   stem: Named;
   stars: readonly PlateZiweiSeat[];
   /** True where the 身宮 fell. */

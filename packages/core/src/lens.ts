@@ -97,6 +97,14 @@ export interface Lens<Layer extends string = string, Link extends string = strin
    * in every seat.
    */
   crowded: readonly Layer[];
+  /**
+   * The layers whose names stand in a relation only to what shares their
+   * seat: the ground of a 紫微斗數 palace, whose phase the art reads against
+   * the stars that fell there and against nothing across the board. A pair,
+   * which compares two seats, never compares one of them. Empty on a board
+   * whose names are read against each other wherever they stand.
+   */
+  seatbound: readonly Layer[];
   /** Every thing on the board that has a phase, seat by seat. */
   things: LensThing<Layer>[];
   /**

@@ -172,6 +172,22 @@ export function direction(relation: ShownRelation): 'out' | 'in' | 'none' {
   return 'none';
 }
 
+/**
+ * Whether two names may stand in a relation of the phases: always, unless one
+ * is of a layer read only against what shares its seat (`Lens.seatbound`).
+ */
+function meets(lens: Lens, one: LensThing, other: LensThing): boolean {
+  return one.seat === other.seat || ![one, other].some((thing) => lens.seatbound.includes(thing.layer));
+}
+
+/**
+ * The kinds a pressed name may be related to: every kind with a phase, bar
+ * its own where that is read only against what shares its seat.
+ */
+export function towardOf(lens: Lens, focus: Focus | undefined): readonly string[] {
+  return lens.phased.filter((layer) => layer !== focus?.layer || !lens.seatbound.includes(layer));
+}
+
 /** The things a focus is, on this board: none if it is not on it. */
 function find(lens: Lens, focus: Focus | undefined) {
   if (!focus) return undefined;
@@ -200,6 +216,7 @@ export function viewOf(lens: Lens | undefined, state: LensState): LensView {
     if (state.shengke) {
       for (const thing of lens.things) {
         if (thing === start || !state.toward.includes(thing.layer) || !kept(thing.element)) continue;
+        if (!meets(lens, start, thing)) continue;
         links.push({
           from,
           to: keyOfThing(lens, thing),
@@ -288,7 +305,7 @@ function pairView(lens: Lens, state: LensState): LensView {
     for (const theirs of others) {
       const one = thingAt(lens, mine);
       const other = thingAt(lens, theirs);
-      if (!one || !other) continue;
+      if (!one || !other || !meets(lens, one, other)) continue;
       if (state.shengke) links.push(flow(mine, theirs, lens.phases[one.element][other.element]));
       for (const relation of lens.linkIds) {
         const joined = asked.some(
@@ -368,7 +385,7 @@ export function pairTable(lens: Lens, state: LensState): PairCell[] {
     for (const theirs of chosen.filter((key) => seatOfKey(key) === b)) {
       const column = theirs;
       const other = thingAt(lens, theirs);
-      if (!other) continue;
+      if (!other || !meets(lens, one, other)) continue;
       const relation = lens.phases[one.element][other.element];
       if (relation === 'shengwo') cells.push({ row, column, way: 'in', relation: 'wosheng' });
       else if (relation === 'kewo') cells.push({ row, column, way: 'in', relation: 'woke' });
@@ -381,14 +398,15 @@ export function pairTable(lens: Lens, state: LensState): PairCell[] {
 /**
  * Pressing a name inside one of the two seats of a pair: it is compared, or
  * pressed again, it is not. A name with no phase — a 奇門 spirit — is not one
- * a relation can be drawn to, and nothing happens.
+ * a relation can be drawn to, and nothing happens; nor is one read only
+ * against what shares its seat.
  */
 export function pressedInPair(lens: Lens, state: LensState, seat: string, layer: string, id?: string): LensState {
   const crowded = lens.crowded.includes(layer);
   const thing = lens.things.find(
     (one) => one.seat === seat && one.layer === layer && (!crowded || one.id === id),
   );
-  if (!thing) return state;
+  if (!thing || lens.seatbound.includes(layer)) return state;
   const key = keyOfThing(lens, thing);
   const chosen = state.chosen ?? [];
   const next = chosen.includes(key) ? chosen.filter((one) => one !== key) : [...chosen, key];
@@ -485,7 +503,7 @@ export function readLens(fragment: string, lens?: Lens): LensState {
       const chosen = list('chosen', (key) => {
         if (!/^[a-z0-9]+:[a-z]+(:[A-Za-z0-9]+)?$/.test(key)) return false;
         const { seat, layer: at } = spotOfKey(key as SpotKey);
-        return pair.includes(seat) && isPhased(at);
+        return pair.includes(seat) && isPhased(at) && !lens?.seatbound.includes(at);
       }).map((key) => key as SpotKey);
       if (chosen.length > 0) state.chosen = [...new Set(chosen)];
     }
@@ -497,14 +515,15 @@ export function readLens(fragment: string, lens?: Lens): LensState {
  * Pressing a thing on the board: it becomes the focus, and pressing it again
  * puts the lens away. The kinds it is related to start as its own kind — the
  * gates against the gates — and are the reader's to widen; nothing else is
- * chosen for them.
+ * chosen for them. A name read only against what shares its seat has no kind
+ * of its own there to start from, and starts from none.
  */
-export function pressed(state: LensState, thing: Focus): LensState {
+export function pressed(state: LensState, thing: Focus, lens?: Lens): LensState {
   const held = state.focus;
   if (held && held.layer === thing.layer && held.id === thing.id && held.seat === thing.seat) {
     return { ...state, focus: undefined };
   }
-  const toward = state.focus ? state.toward : [thing.layer];
+  const toward = state.focus ? state.toward : lens?.seatbound.includes(thing.layer) ? [] : [thing.layer];
   return { ...state, focus: thing, toward, pair: undefined, chosen: undefined };
 }
 

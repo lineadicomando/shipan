@@ -396,10 +396,12 @@ compares the names pressed inside them. The rule it carries out is
 **The relations are the engine's.** Each board's endpoint answers with `lens`
 beside the chart, because the client imports only types from `core`: a `Lens`
 (`packages/core/src/lens.ts`), the one descriptor every board fills. Its fields
-are documented there; two are easy to miss. `pairSeats` are the seats a pair
+are documented there; three are easy to miss. `pairSeats` are the seats a pair
 may be laid on: on 六壬 the ring and not the lessons, on 太乙 none, and the page
 then offers two ways and not three. `crowded` are the layers in which a seat
-holds several names, keyed by identifier as well.
+holds several names, keyed by identifier as well. `seatbound` are the layers
+related only to what shares their seat: the ground of a 紫微斗數 palace, which no
+pair compares.
 
 | | |
 |---|---|

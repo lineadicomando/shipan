@@ -16,6 +16,7 @@ import { nayin, type Nayin } from '../bazi/nayin.js';
 import type { Gender } from '../bazi/luck.js';
 import { TWELVE_STAGES, type TwelveStage } from '../bazi/hidden-stems.js';
 import {
+  JIELAN_PALACE_PHASE,
   BODY_MASTER,
   BRIGHTNESS,
   CHANGSHENG_START,
@@ -51,6 +52,7 @@ export * from './stars.js';
 export {
   BRIGHTNESS,
   KUIYUE,
+  JIELAN_PALACE_PHASE,
   LUCUN,
   SIHUA,
   SIHUA_TIANXIANG,
@@ -118,6 +120,17 @@ export interface ZiweiOptions {
    */
   daxian: 'adjacent' | 'ming';
   /**
+   * Which phase of the five each palace has: what a star's phase is read
+   * against where it fell, and what the drawing tints the cell by.
+   *
+   * `branch` gives a palace its branch's. The 《全書》 works one palace and no
+   * more, 「在寅宮，乃木鄉」, and the other eleven are that case carried on, so
+   * no text holds the value. `jielan` is the table 《紫微斗數捷覽》 states whole:
+   * 「寅卯辰屬木，巳申屬土，午未屬火，酉戌屬金，亥子丑屬水，宮分各有所屬」. The two
+   * part at six palaces and agree at 寅. No star moves under either.
+   */
+  palacePhase: 'branch' | 'jielan';
+  /**
    * Which reckoning gives the year its stem and branch.
    *
    * The board counts its month and its day on the lunar calendar, so
@@ -136,6 +149,7 @@ export const DEFAULT_ZIWEI_OPTIONS: ZiweiOptions = Object.freeze({
   sihua: 'quanshu',
   huoling: 'fixed',
   daxian: 'adjacent',
+  palacePhase: 'branch',
   yearBoundary: 'chunjie',
 });
 
@@ -168,6 +182,8 @@ export interface ZiweiPalace {
   /** Which of the twelve seats this is, 命宮 first. */
   house: ZiweiHouse;
   branch: Branch;
+  /** The palace's phase, as `palacePhase` says: its 鄉, the country a star fell in. */
+  element: Element;
   /** The palace's own stem, from 五虎遁 on the year stem. */
   stem: Stem;
   stars: ZiweiSeat[];
@@ -244,6 +260,7 @@ export function computeZiwei(moment: Moment, options: ZiweiOptions): ZiweiBoard 
     'sihua',
     'huoling',
     'daxian',
+    'palacePhase',
     'yearBoundary',
   );
 
@@ -456,6 +473,7 @@ export function computeZiwei(moment: Moment, options: ZiweiOptions): ZiweiBoard 
     return {
       house,
       branch,
+      element: options.palacePhase === 'jielan' ? JIELAN_PALACE_PHASE[branch.id] : branch.element,
       stem: stemAt(branchIndex),
       stars,
       body: branchIndex === bodyIndex,

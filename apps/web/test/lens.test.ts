@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Lens, QimenLens } from '@shipan/core';
-import { WHOLE, activePhases, focusOn, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, viewOf, writeLens, type LensState } from '../src/lib/lens';
+import { WHOLE, activePhases, focusOn, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState } from '../src/lib/lens';
 
 /**
  * A lens is the reader's: these hold that it does nothing until somebody
@@ -19,6 +19,7 @@ const LENS: QimenLens = {
   layers: ['heaven', 'earth', 'palace', 'spirit', 'star', 'gate'],
   phased: ['heaven', 'earth', 'palace', 'star', 'gate'],
   crowded: [],
+  seatbound: [],
   things: [
     { seat: '1', layer: 'heaven', id: 'bing', element: 'huo' },
     { seat: '1', layer: 'palace', id: 'kan', element: 'shui' },
@@ -266,6 +267,7 @@ const CROWDED: Lens = {
   layers: ['palace', 'governor'],
   phased: ['governor'],
   crowded: ['governor'],
+  seatbound: [],
   things: [
     { seat: 'zi', layer: 'governor', id: 'muxing', element: 'mu' },
     { seat: 'zi', layer: 'governor', id: 'jinxing', element: 'jin' },
@@ -349,5 +351,49 @@ describe('a name the board says twice', () => {
     expect(pressed(first, focusOn(TWICE, '3', 'lower', 'wu')!).focus?.seat).toBe('3');
     expect(pressed(first, focusOn(TWICE, '1', 'lower', 'wu')!).focus).toBeUndefined();
     expect(viewOf(TWICE, { ...first, focus: { layer: 'lower', id: 'wu', seat: 'zi' } }).focus).toBe('1:lower');
+  });
+});
+
+/**
+ * A board whose ground is read only against what stands on it, as a 紫微斗數
+ * palace is: a star apiece in 寅 and 午, and the ground of each.
+ */
+const GROUNDED: Lens = {
+  ...CROWDED,
+  board: 'ziwei',
+  seats: ['yin', 'wu'],
+  pairSeats: ['yin', 'wu'],
+  layers: ['star', 'ground'],
+  phased: ['star', 'ground'],
+  crowded: ['star'],
+  seatbound: ['ground'],
+  things: [
+    { seat: 'yin', layer: 'star', id: 'lianzhen', element: 'huo' },
+    { seat: 'yin', layer: 'ground', id: 'yin', element: 'mu' },
+    { seat: 'wu', layer: 'star', id: 'wuqu', element: 'jin' },
+    { seat: 'wu', layer: 'ground', id: 'wu', element: 'huo' },
+  ],
+};
+
+describe('a lens on a board whose ground is read against what stands on it', () => {
+  it('relates a star to the ground of its own palace and to no other', () => {
+    const view = viewOf(GROUNDED, { ...pressed(WHOLE, { layer: 'star', id: 'lianzhen' }, GROUNDED), toward: ['ground'] });
+    expect(view.links).toEqual([{ from: 'yin:star:lianzhen', to: 'yin:ground', relation: 'shengwo' }]);
+  });
+
+  it('starts from a ground toward the stars on it, and offers no ground to it', () => {
+    const start = pressed(WHOLE, { layer: 'ground', id: 'wu' }, GROUNDED);
+    expect(start.toward).toEqual([]);
+    expect(towardOf(GROUNDED, start.focus)).toEqual(['star']);
+    expect(towardOf(GROUNDED, { layer: 'star', id: 'wuqu' })).toEqual(['star', 'ground']);
+    expect(viewOf(GROUNDED, { ...start, toward: ['star', 'ground'] }).links).toEqual([
+      { from: 'wu:ground', to: 'wu:star:wuqu', relation: 'woke' },
+    ]);
+  });
+
+  it('compares no ground in a pair, pressed or written in a fragment', () => {
+    const both = pressedSeat(pressedSeat(WHOLE, 'yin'), 'wu');
+    expect(pressedInPair(GROUNDED, both, 'yin', 'ground', 'yin')).toEqual(both);
+    expect(readLens('#pair=yin,wu&chosen=yin:ground,wu:star:wuqu', GROUNDED).chosen).toEqual(['wu:star:wuqu']);
   });
 });

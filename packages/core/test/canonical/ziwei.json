@@ -86,6 +86,7 @@
           "element": "jin",
           "yang": true
         },
+        "element": "jin",
         "stem": {
           "index": 6,
           "id": "geng",
@@ -131,6 +132,7 @@
           "element": "tu",
           "yang": false
         },
+        "element": "tu",
         "stem": {
           "index": 5,
           "id": "ji",
@@ -190,6 +192,7 @@
           "element": "huo",
           "yang": true
         },
+        "element": "huo",
         "stem": {
           "index": 4,
           "id": "wu",
@@ -267,6 +270,7 @@
           "element": "huo",
           "yang": false
         },
+        "element": "huo",
         "stem": {
           "index": 3,
           "id": "ding",
@@ -367,6 +371,7 @@
           "element": "tu",
           "yang": true
         },
+        "element": "tu",
         "stem": {
           "index": 2,
           "id": "bing",
@@ -472,6 +477,7 @@
           "element": "mu",
           "yang": false
         },
+        "element": "mu",
         "stem": {
           "index": 1,
           "id": "yi",
@@ -567,6 +573,7 @@
           "element": "mu",
           "yang": true
         },
+        "element": "mu",
         "stem": {
           "index": 0,
           "id": "jia",
@@ -726,6 +733,7 @@
           "element": "tu",
           "yang": false
         },
+        "element": "tu",
         "stem": {
           "index": 1,
           "id": "yi",
@@ -864,6 +872,7 @@
           "element": "shui",
           "yang": true
         },
+        "element": "shui",
         "stem": {
           "index": 0,
           "id": "jia",
@@ -962,6 +971,7 @@
           "element": "shui",
           "yang": false
         },
+        "element": "shui",
         "stem": {
           "index": 9,
           "id": "gui",
@@ -1029,6 +1039,7 @@
           "element": "tu",
           "yang": true
         },
+        "element": "tu",
         "stem": {
           "index": 8,
           "id": "ren",
@@ -1104,6 +1115,7 @@
           "element": "jin",
           "yang": false
         },
+        "element": "jin",
         "stem": {
           "index": 7,
           "id": "xin",
@@ -1221,6 +1233,7 @@
       "sihua": "quanshu",
       "huoling": "fixed",
       "daxian": "adjacent",
+      "palacePhase": "branch",
       "yearBoundary": "chunjie"
     }
   },
@@ -1311,6 +1324,7 @@
           "element": "tu",
           "yang": true
         },
+        "element": "tu",
         "stem": {
           "index": 8,
           "id": "ren",
@@ -1399,6 +1413,7 @@
           "element": "jin",
           "yang": false
         },
+        "element": "jin",
         "stem": {
           "index": 7,
           "id": "xin",
@@ -1472,6 +1487,7 @@
           "element": "jin",
           "yang": true
         },
+        "element": "jin",
         "stem": {
           "index": 6,
           "id": "geng",
@@ -1531,6 +1547,7 @@
           "element": "tu",
           "yang": false
         },
+        "element": "tu",
         "stem": {
           "index": 5,
           "id": "ji",
@@ -1635,6 +1652,7 @@
           "element": "huo",
           "yang": true
         },
+        "element": "huo",
         "stem": {
           "index": 4,
           "id": "wu",
@@ -1714,6 +1732,7 @@
           "element": "huo",
           "yang": false
         },
+        "element": "huo",
         "stem": {
           "index": 3,
           "id": "ding",
@@ -1859,6 +1878,7 @@
           "element": "tu",
           "yang": true
         },
+        "element": "tu",
         "stem": {
           "index": 2,
           "id": "bing",
@@ -1942,6 +1962,7 @@
           "element": "mu",
           "yang": false
         },
+        "element": "mu",
         "stem": {
           "index": 1,
           "id": "yi",
@@ -2066,6 +2087,7 @@
           "element": "mu",
           "yang": true
         },
+        "element": "mu",
         "stem": {
           "index": 0,
           "id": "jia",
@@ -2139,6 +2161,7 @@
           "element": "tu",
           "yang": false
         },
+        "element": "tu",
         "stem": {
           "index": 1,
           "id": "yi",
@@ -2218,6 +2241,7 @@
           "element": "shui",
           "yang": true
         },
+        "element": "shui",
         "stem": {
           "index": 0,
           "id": "jia",
@@ -2325,6 +2349,7 @@
           "element": "shui",
           "yang": false
         },
+        "element": "shui",
         "stem": {
           "index": 9,
           "id": "gui",
@@ -2447,6 +2472,7 @@
       "sihua": "quanshu",
       "huoling": "fixed",
       "daxian": "adjacent",
+      "palacePhase": "branch",
       "yearBoundary": "chunjie"
     }
   }

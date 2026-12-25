@@ -14,9 +14,13 @@ import type { ZiweiBoard } from './index.js';
  * same thing the drawing does when it inks a star in one colour. The thirteen
  * the book passes over are kept by kind too.
  *
- * **The palaces have no phase here.** What the art reads between a star and
- * its palace is the grade (廟旺利陷), which the board already carries, and
- * not 生剋 between two phases; a lens relates the stars and nothing else.
+ * **Between a star and the palace it fell in, and no other palace.** 卷三 says
+ * how: 「次看落於何宮，如廉貞屬火在寅宮，乃木鄉能生廉貞之火」, the star's phase
+ * read against the phase of its own palace. So the ground of a palace has a
+ * phase and is `seatbound`: it stands to the stars in it and to nothing across
+ * the board. Which phase it has is `palacePhase` (`ZiweiPalace.element`), the
+ * one the cell is tinted by. 受制 and 得地, the texts' words for two of the
+ * relations, are not said: a lens names the relation and not its worth.
  *
  * **The art's own relations between palaces: 三方 and 對宮, which together
  * are the 三方四正.** Read on the Ming 南陽堂 woodblock of the 全書: 卷五 譚星
@@ -38,8 +42,11 @@ export type ZiweiLayer = 'rings' | 'star' | 'minor' | 'ground' | 'house';
 
 export const ZIWEI_LAYERS: readonly ZiweiLayer[] = ['rings', 'star', 'minor', 'ground', 'house'];
 
-/** The layers whose names may have a phase: the fourteen and the rest of the stars. */
-export const ZIWEI_LENS_LAYERS: readonly ZiweiLayer[] = ['star', 'minor'];
+/** The two layers of stars, of which a palace may hold several names. */
+export const ZIWEI_STAR_LAYERS: readonly ZiweiLayer[] = ['star', 'minor'];
+
+/** The layers whose names may have a phase: the stars, and the ground of a palace. */
+export const ZIWEI_LENS_LAYERS: readonly ZiweiLayer[] = [...ZIWEI_STAR_LAYERS, 'ground'];
 
 /** The relations between palaces the art reads across. */
 export type ZiweiLinkId = 'sanfang' | 'duigong';
@@ -62,7 +69,7 @@ function palaceLinks(): LensLink<ZiweiLayer, ZiweiLinkId>[] {
 
 const RING: readonly string[] = BRANCHES.map((branch) => branch.id);
 
-/** What a lens may show on this board: every star with one phase, where it stands. */
+/** What a lens may show on this board: every star with one phase, and the ground it stands on. */
 export function ziweiLens(board: ZiweiBoard): ZiweiLens {
   const things: LensThing<ZiweiLayer>[] = [];
   for (const palace of board.palaces) {
@@ -76,6 +83,7 @@ export function ziweiLens(board: ZiweiBoard): ZiweiLens {
         element,
       });
     }
+    things.push({ seat: palace.branch.id, layer: 'ground', id: palace.branch.id, element: palace.element });
   }
   return {
     board: 'ziwei',
@@ -83,7 +91,8 @@ export function ziweiLens(board: ZiweiBoard): ZiweiLens {
     pairSeats: RING,
     layers: ZIWEI_LAYERS,
     phased: ZIWEI_LENS_LAYERS,
-    crowded: ZIWEI_LENS_LAYERS,
+    crowded: ZIWEI_STAR_LAYERS,
+    seatbound: ['ground'],
     things,
     phases: phaseTable(),
     linkIds: ['sanfang', 'duigong'],

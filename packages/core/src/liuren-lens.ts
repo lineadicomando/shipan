@@ -124,6 +124,7 @@ export function liurenLens(board: LiurenBoard): LiurenLens {
     layers: LIUREN_LAYERS,
     phased: LIUREN_LENS_LAYERS,
     crowded: [],
+    seatbound: [],
     things,
     phases: phaseTable(),
     linkIds: LINK_IDS,

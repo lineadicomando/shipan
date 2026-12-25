@@ -199,7 +199,7 @@ export class HeldLens {
     const { layer, id } = spot;
     const focus = focusOn(lens, spot.seat, layer, id);
     if (!focus) return;
-    this.state = pressed(this.state, focus);
+    this.state = pressed(this.state, focus, lens);
     this.way = 'focus';
   };
 

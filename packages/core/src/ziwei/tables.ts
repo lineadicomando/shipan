@@ -1,4 +1,5 @@
 import type { BranchId, StemId } from '../ganzhi.js';
+import type { Element } from '../types.js';
 import type { BrightnessId, BureauId, ZiweiStarId } from './stars.js';
 
 /**
@@ -357,4 +358,24 @@ export const BODY_MASTER: Record<BranchId, ZiweiStarId> = {
   mao: 'tiantong', you: 'tiantong',
   chen: 'wenchang', xu: 'wenchang',
   si: 'tianji', hai: 'tianji',
+};
+
+/**
+ * The phase of each palace as 《紫微斗數捷覽》 tabulates it, in its
+ * 十二宮諸星生尅制化論 (the Ming leaf, pdf 56): 「寅卯辰屬木，巳申屬土，午未屬火，
+ * 酉戌屬金，亥子丑屬水，宮分各有所屬」. See `ZiweiOptions.palacePhase`.
+ */
+export const JIELAN_PALACE_PHASE: Readonly<Record<BranchId, Element>> = {
+  yin: 'mu',
+  mao: 'mu',
+  chen: 'mu',
+  si: 'tu',
+  shen: 'tu',
+  wu: 'huo',
+  wei: 'huo',
+  you: 'jin',
+  xu: 'jin',
+  hai: 'shui',
+  zi: 'shui',
+  chou: 'shui',
 };

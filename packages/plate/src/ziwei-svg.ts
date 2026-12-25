@@ -55,7 +55,7 @@ import type {
  * under a phase; it says what to do with the filing —
  * 「星曜全明生剋制化之機，**次看落於何宮**，如廉貞屬火在寅宮，乃木鄉能生
  * 廉貞之火」 — read the star's phase against the phase of the *palace it fell
- * in*, and the palace's phase is its branch's. The book calls that phase the
+ * in*, which is the one the board gives it (`palacePhase`). The book calls that phase the
  * palace's 鄉, its country, which is what a tint depicts; and it closes with
  * the table of what is checked: 「金入火鄉，火入水鄉，水入土鄉，土入木鄉，
  * 俱為受制」. So a reader meeting 廉貞 in fire ink on a wood-tinted 寅 sees
@@ -333,8 +333,8 @@ function seats(
     const x = at.left + column * at.cell;
     const y = at.top + row * at.cell;
 
-    const tint = PHASES.includes(palace.branch.element as (typeof PHASES)[number])
-      ? ` tint-${palace.branch.element}`
+    const tint = PHASES.includes(palace.element as (typeof PHASES)[number])
+      ? ` tint-${palace.element}`
       : '';
     parts.push(
       seated('palace', palace.branch.id, [

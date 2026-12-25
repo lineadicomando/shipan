@@ -35,7 +35,8 @@ function palace(
 ): PlateZiweiPalace {
   return {
     house: { hanzi: house[0], id: house[1], pinyin: house[2] },
-    branch: { hanzi: branch[0], id: branch[1], pinyin: 'zǐ', element: branch[2] },
+    branch: { hanzi: branch[0], id: branch[1], pinyin: 'zǐ' },
+    element: branch[2],
     stem: { hanzi: stem, id: 'jia', pinyin: 'jiǎ' },
     stars,
     body: false,
@@ -177,6 +178,12 @@ describe('renderZiweiSvg', () => {
     for (const [phase, count] of [['mu', 2], ['huo', 2], ['jin', 2], ['shui', 2], ['tu', 4]] as const) {
       expect(svg.match(new RegExp(`class="cell tint-${phase}`, 'g'))).toHaveLength(count);
     }
+  });
+
+  it('tints by the phase the board gives a palace, and not by its branch', () => {
+    const laid = board();
+    const svg = renderZiweiSvg({ ...laid, palaces: laid.palaces.map((palace) => ({ ...palace, element: 'jin' })) });
+    expect(svg.match(/class="cell tint-jin/g)).toHaveLength(12);
   });
 
   it('inks a star in its phase, and only where the book gives exactly one', () => {

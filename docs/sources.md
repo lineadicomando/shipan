@@ -4528,8 +4528,16 @@ on this board (`crowded`).
 phase to every star it places bar thirteen, and three it gives two — 天同屬水金,
 貪狼屬水木, 七殺屬火金 — which the book means both of. A relation wants one phase
 at each end, so `ziweiLens` keeps those three by their kind as it does the
-thirteen, rather than pick one. The palaces have none in the lens, the art
-reading a star's grade where it stands.
+thirteen, rather than pick one.
+
+**A star is related to the palace it fell in, and to no other palace** (since
+2026-12-25). 「次看落於何宮，如廉貞屬火在寅宮，乃木鄉能生廉貞之火」 is the passage,
+and its reach is the star's own seat, so the ground of a palace is `seatbound`:
+a pair of palaces never compares one, and pressed, it is related to the stars
+standing on it alone. Which phase the ground has is `palacePhase` (§ "The five
+phases, which this board reads and does not merely file"). The relation is named
+as one of the five; 受制 and 得地, which the texts call two of them, are a worth
+and are not said, 得地 being a grade of the brightness table besides.
 
 **三方 and 對宮, read on the Ming 南陽堂 woodblock** (2026-10-25; renders and
 the table of passages in `texts/ziwei/quanshu-nanyang-sanfang/`). The 全書
@@ -13063,9 +13071,12 @@ is a slip of its plate. The 《捷覽》 is of the same transmission, so the tex
 settled and no rung moves.
 
 **A relation between a star and its palace is therefore a divergence before it
-is a lens**: which phase a palace has would be a parameter, and neither table
-is implemented as one. The drawing's tint is the branch's phase and says no
-more than that.
+is a lens**, and the divergence is `palacePhase`, since 2026-12-25, on the user's
+word: `branch`, the default, is the branch's phase in all twelve, and `jielan`
+is the table above. The lens reads a star against the one in force and the
+drawing tints the cell by it. **The default has one palace of text behind it**:
+the 《全書》 works 寅 and states no table, and 寅 is wood in both, so its case does
+not choose between them.
 
 The list also gives phases to the 四化 (化祿屬土, 化權屬木, 化科屬水,
 化忌屬水) and to the 博士 ring. Neither is carried yet: those ride on a star
@@ -13130,6 +13141,7 @@ forward, 亥 holds fourteen walking back. For the manual, a 水二局: 命 2–1
 those tests lay were chosen to land on those boards; neither text gives a
 date. Its row is rung 2: two independent texts, four centuries apart, carrying
 one reading.
+| `palacePhase: jielan` | 《紫微斗數捷覽》 (1581) | its 十二宮諸星生尅制化論, 「宮分各有所屬」, the twelve stated whole; added 2026-12-25 |
 | `huoling: hour` | 《中國絕學》第六冊 pp. 405–408 (1986) | the count whole, in four diagrams, in the volume's own plotting chapters |
 
 **`huoling: hour` is computed, since 2026-10-07, and whose it is was read on
@@ -13167,7 +13179,8 @@ Two further births were left out because the two engines seat 紫微 apart for
 them, which is a matter of the calendar and not of these stars. The row is
 rung 1 for that run, on one manual's rule.
 
-**Three values are not yet attributed, which is a state and is said.**
+**These values are not yet attributed, which is a state and is said.**
+`palacePhase: branch`: the 《全書》 works 寅 alone, which both values give as wood.
 `yearBoundary: chunjie` and `yearBoundary: lichun`: the book says nothing
 either way, the default is the reckoning its own month and day are counted in,
 and that it is also the reference's setting makes it nobody's teaching.

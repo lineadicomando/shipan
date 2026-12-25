@@ -1796,6 +1796,31 @@ export const ZIWEI_PARAMETERS: ParameterSet<Omit<ZiweiOptions, 'gender'>> = {
     ],
     default: 'adjacent',
   },
+  palacePhase: {
+    board: 'ziwei',
+    // Which phase a star is read against where it fell, and the tint of the
+    // cell. The default has no holder: the 《全書》 works 寅 alone, which is wood
+    // under both. See `docs/sources.md` § "Whose each value of a 紫微斗數 board
+    // is".
+    label: 'form.ziwei.palacePhase',
+    values: [
+      {
+        id: 'branch',
+        says: 'form.ziwei.palacePhase.branch',
+        note: 'form.ziwei.palacePhase.note',
+        implemented: true,
+      },
+      {
+        id: 'jielan',
+        name: { hanzi: '紫微斗數捷覽', pinyin: 'zǐwēidǒushùjiélǎn' },
+        says: 'form.ziwei.palacePhase.jielan',
+        note: 'form.ziwei.palacePhase.note',
+        implemented: true,
+        heldBy: ['jielan'],
+      },
+    ],
+    default: 'branch',
+  },
   yearBoundary: {
     board: 'ziwei',
     // Both values are implemented. The book says nothing either way and the

@@ -90,6 +90,7 @@ export function taiyiLens(board: TaiyiBoard | TaiyiDayBoard): TaiyiLens {
     phased: TAIYI_LENS_LAYERS,
     // A palace may hold several generals; 太乙 stands alone in its layer.
     crowded: ['general'],
+    seatbound: [],
     things,
     phases: phaseTable(),
     linkIds: [],

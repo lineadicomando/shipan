@@ -1605,6 +1605,12 @@ export const it: Record<MessageKey, string> = {
     'nel 命宮 mìnggōng stesso, come nel 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn',
   'form.ziwei.daxian.note':
     'Le due letture aprono il primo decennio alla stessa età, che è il numero del quadro 五行局 wǔxíngjú, e camminano nello stesso verso. Si separano sul palazzo in cui sta quel decennio, perciò ogni decennio di una vita cade a un palazzo di distanza tra le due. La prima lettura è del 《全書》 quánshū, in tre copie. La seconda è svolta nei due versi in una stampa del 1581 ed enunciata di nuovo in un manuale del 1986.',
+  'form.ziwei.palacePhase': 'La fase di ciascun palazzo è',
+  'form.ziwei.palacePhase.branch': 'la fase del suo ramo terrestre',
+  'form.ziwei.palacePhase.jielan':
+    'la fase che gli dà il 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn, in una tavola dei dodici',
+  'form.ziwei.palacePhase.note':
+    'Questa scelta stabilisce la tinta di ciascun palazzo e che cosa mostra la lente fra una stella e il palazzo in cui si trova. Nessuna stella si sposta. Le due letture concordano su sei palazzi e si separano sugli altri sei, che sono 丑 chǒu, 辰 chén, 巳 sì, 未 wèi, 申 shēn e 戌 xū. Il 《紫微斗數全書》 zǐwēidǒushùquánshū svolge un solo palazzo, 寅 yín, e 寅 yín è legno in entrambe le letture. La prima lettura estende quell’unico caso a tutti e dodici i palazzi, e nessun testo letto qui la enuncia per i dodici. La seconda lettura è enunciata per intero in una stampa del 1581.',
   'form.ziwei.yearBoundary': 'L’anno di questa tavola comincia',
   'form.ziwei.yearBoundary.lichun': 'a 立春 lìchūn, dove gira l’anno solare',
   'form.ziwei.yearBoundary.chunjie':
@@ -2136,6 +2142,7 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.sihua': 'Quale tavola delle quattro trasformazioni.',
   'notes.parameter.huoling': 'Come si collocano 火星 huǒxīng e 鈴星 língxīng.',
   'notes.parameter.daxian': 'Dove si apre il primo decennio dei grandi limiti.',
+  'notes.parameter.palacePhase': 'Quale delle cinque fasi ha ciascun palazzo.',
   'notes.parameter.spirits': 'Che cosa nomina il quinto e il sesto spirito.',
   'notes.parameter.spiritSeat': 'Da dove comincia l’anello degli spiriti.',
   'notes.parameter.spiritPhase': 'Quale delle cinque fasi ha ciascuno spirito, se ne ha una.',
@@ -2831,7 +2838,7 @@ export const it: Record<MessageKey, string> = {
   'cli.field.lunarDate': 'la data lunare',
   // Detto una volta, dove chi legge può soppesarlo. Si veda `docs/history/`, fase 23.
   'cli.value.ziweiSource':
-    'collocazioni dal 《紫微斗數全書》 zǐwēidǒushùquánshū 卷二 juàn èr in ogni punto: la trasmissione delle quattordici stelle, non quella delle diciotto, i 十八飛星 shíbāfēixīng che porta il 《全集》 quánjí. Le sue tavole si scostano da quelle moderne in quattro luoghi (due stelle slegate dall’ora, una coppia insediata dal tronco, una divinità presa dall’anno e una delle quattro trasformazioni), e in ognuno si segue questo libro, con lo scostamento registrato',
+    'Le stelle, le trasformazioni e i decenni seguono il 《紫微斗數全書》 zǐwēidǒushùquánshū 卷二 juàn èr, salvo dove una delle scuole nominate sotto i pilastri dice altro. È la trasmissione delle quattordici stelle, non quella delle diciotto, i 十八飛星 shíbāfēixīng, che porta il 《全集》 quánjí.',
   'form.qizheng.ziqi': 'I complementi sono',
   'form.qizheng.ziqi.off': 'tre, senza 紫氣 zǐqì: solo effemeridi',
   'form.qizheng.ziqi.yinianyisu': 'quattro, con 紫氣 zǐqì: una dimora l’anno 一年一宿 yīniányīxiù',

@@ -371,7 +371,8 @@ Only the phased layers can be a focus, be `toward`, or be `chosen` (`phased`
 in the descriptor the curl above prints). On the hour, year and month 奇門
 that is every layer, `spirit` included unless `qimen.spiritPhase: none`; on 六壬 every layer but
 `general`; on 七政四餘 `governor` and `remainder`; on 太乙 `taiyi`, `general`
-and `god`; on 紫微斗數 `star` and `minor`; on the day 奇門 `palace` and
+and `god`; on 紫微斗數 `star`, `minor` and `ground`, the
+last related only to the stars standing on it and never `chosen` in a pair; on the day 奇門 `palace` and
 `gate`.
 
 ### 6.4 A reading as a sequence of lenses

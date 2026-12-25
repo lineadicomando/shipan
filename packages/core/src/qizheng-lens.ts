@@ -109,6 +109,7 @@ export function qizhengLens(board: QizhengBoard): QizhengLens {
     layers: QIZHENG_LAYERS,
     phased: QIZHENG_LENS_LAYERS,
     crowded: QIZHENG_LENS_LAYERS,
+    seatbound: [],
     things,
     phases: phaseTable(),
     linkIds: ['guiyuan'],

@@ -810,6 +810,19 @@ export const DIVERGENCES: readonly Divergence[] = [
     },
     notes: { adjacent: 'form.ziwei.daxian.note', ming: 'form.ziwei.daxian.note' },
   },
+  {
+    id: 'palacePhase',
+    board: 'ziwei',
+    values: ['branch', 'jielan'],
+    implemented: ['branch', 'jielan'],
+    fallback: 'branch',
+    label: 'form.ziwei.palacePhase',
+    says: {
+      branch: 'form.ziwei.palacePhase.branch',
+      jielan: 'form.ziwei.palacePhase.jielan',
+    },
+    notes: { branch: 'form.ziwei.palacePhase.note', jielan: 'form.ziwei.palacePhase.note' },
+  },
   /**
    * The second `yearBoundary`, and the reason this file has a naming rule.
    *

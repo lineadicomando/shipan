@@ -614,6 +614,12 @@ export function registerComputeZiwei(server: McpServer, context: ToolContext): v
           .describe(
             'Where the first decade of the 大限 opens. Default adjacent, the palace beside the 命宮, which is the Ziwei Doushu Quanshu\'s. ming opens it in the 命宮 itself, as the Ziwei Doushu Jielan of 1581 works it and a manual of 1986 states it. Same opening age and same direction under both; every decade stands one palace apart between them. Needs gender, like the 大限 itself.',
           ),
+        palace_phase: z
+          .enum(['branch', 'jielan'])
+          .optional()
+          .describe(
+            'Which phase of the five each palace has, which is what a star\'s own phase is read against where it fell. No star moves. Default branch: the phase of the palace\'s earthly branch; the Ziwei Doushu Quanshu works one palace so, yin as wood, and no text read states the twelve. jielan is the table the Ziwei Doushu Jielan of 1581 states whole: yin, mao and chen wood; si and shen earth; wu and wei fire; you and xu metal; hai, zi and chou water. The two part at chou, chen, si, wei, shen and xu.',
+          ),
         ziwei_year_boundary: z
           .enum(['lichun', 'chunjie'])
           .optional()
@@ -633,6 +639,7 @@ export function registerComputeZiwei(server: McpServer, context: ToolContext): v
         if (args.sihua) options.sihua = args.sihua;
         if (args.huoling) options.huoling = args.huoling;
         if (args.daxian) options.daxian = args.daxian;
+        if (args.palace_phase) options.palacePhase = args.palace_phase;
         if (args.ziwei_year_boundary) options.yearBoundary = args.ziwei_year_boundary;
 
         const board = computeZiwei(moment, options);

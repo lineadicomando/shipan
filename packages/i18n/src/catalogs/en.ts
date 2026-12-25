@@ -1734,6 +1734,12 @@ export const en = {
     'in the 命宮 mìnggōng itself, as 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn has it',
   'form.ziwei.daxian.note':
     'Both readings open the first decade at the same age, the number of the bureau 五行局 wǔxíngjú, and walk the same way. They part over the palace that decade stands in, so every decade of a life falls one palace apart between the two. The first reading is the 《全書》 quánshū’s, in three copies. The second is worked both ways in a print of 1581 and stated again in a manual of 1986.',
+  'form.ziwei.palacePhase': 'The phase of each palace is',
+  'form.ziwei.palacePhase.branch': 'the phase of its earthly branch',
+  'form.ziwei.palacePhase.jielan':
+    'the phase that 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn gives it, in a table of the twelve',
+  'form.ziwei.palacePhase.note':
+    'This choice sets the tint of each palace and what the lens shows between a star and the palace it stands in. No star moves. The two readings agree on six palaces and part on the other six, which are 丑 chǒu, 辰 chén, 巳 sì, 未 wèi, 申 shēn and 戌 xū. 《紫微斗數全書》 zǐwēidǒushùquánshū works one palace only, 寅 yín, and 寅 yín is wood under both readings. The first reading carries that one case on to all twelve palaces, and no text read here states it for the twelve. The second reading is stated whole in a print of 1581.',
   'form.ziwei.yearBoundary': 'The year of this board begins',
   'form.ziwei.yearBoundary.lichun': 'at 立春 lìchūn, where the solar year turns',
   'form.ziwei.yearBoundary.chunjie':
@@ -2391,6 +2397,7 @@ export const en = {
   'notes.parameter.sihua': 'Which table of the four transformations.',
   'notes.parameter.huoling': 'How 火星 huǒxīng and 鈴星 língxīng are placed.',
   'notes.parameter.daxian': 'Where the first decade of the great limits opens.',
+  'notes.parameter.palacePhase': 'Which phase of the five each palace has.',
   'notes.parameter.spirits': 'What names the fifth and sixth spirits.',
   'notes.parameter.spiritSeat': 'Where the ring of the spirits starts.',
   'notes.parameter.spiritPhase': 'Which phase of the five each spirit has, if any.',
@@ -3233,7 +3240,7 @@ export const en = {
   'cli.field.lunarDate': 'the lunar date',
   // Said once, where a reader can weigh it. See `docs/history/` phase 23.
   'cli.value.ziweiSource':
-    'placed by 《紫微斗數全書》 zǐwēidǒushùquánshū 卷二 juàn èr throughout: the fourteen-star transmission, and not the eighteen-star 十八飛星 shíbāfēixīng line that 《全集》 quánjí carries. Its tables part from the modern ones in four places — two stars taken off the hour, a pair seated off the stem, a god taken off the year, and one of the four transformations — and in each this book is followed and the divergence recorded',
+    'The stars, the transformations and the decades follow 《紫微斗數全書》 zǐwēidǒushùquánshū 卷二 juàn èr, except where one of the schools named under the pillars says otherwise. This is the fourteen-star transmission, and not the eighteen-star 十八飛星 shíbāfēixīng line that 《全集》 quánjí carries.',
   'form.qizheng.ziqi': 'Whether 紫氣 zǐqì enters',
   'form.qizheng.ziqi.off': 'three remainders: ephemeris only',
   'form.qizheng.ziqi.yinianyisu': 'four remainders: one lodge a year 一年一宿 yīniányīxiù',
