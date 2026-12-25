@@ -3233,7 +3233,7 @@ export const en = {
   'cli.field.lunarDate': 'the lunar date',
   // Said once, where a reader can weigh it. See `docs/history/` phase 23.
   'cli.value.ziweiSource':
-    'placed by 《紫微斗數全書》 zǐwēidǒushùquánshū 卷二 juàn èr throughout: the fourteen-star transmission, and not the eighteen-star 十八飛星 shíbāfēixīng line that 《全集》 quánjí and 《捷覽》 jiélǎn carry. Its tables part from the modern ones in four places — two stars taken off the hour, a pair seated off the stem, a god taken off the year, and one of the four transformations — and in each this book is followed and the divergence recorded',
+    'placed by 《紫微斗數全書》 zǐwēidǒushùquánshū 卷二 juàn èr throughout: the fourteen-star transmission, and not the eighteen-star 十八飛星 shíbāfēixīng line that 《全集》 quánjí carries. Its tables part from the modern ones in four places — two stars taken off the hour, a pair seated off the stem, a god taken off the year, and one of the four transformations — and in each this book is followed and the divergence recorded',
   'form.qizheng.ziqi': 'Whether 紫氣 zǐqì enters',
   'form.qizheng.ziqi.off': 'three remainders: ephemeris only',
   'form.qizheng.ziqi.yinianyisu': 'four remainders: one lodge a year 一年一宿 yīniányīxiù',

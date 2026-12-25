@@ -43,13 +43,17 @@ relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
   (寶鏡圖, the one work here printing an element by a day star, prints its
   gate's: `docs/sources.md` § "《御定奇門大全》卷六十–六十四").
 
-## A string that is wrong
+## A note that is true of the defaults alone
 
-`cli.value.ziweiSource`, in both catalogs, says 《捷覽》 carries the eighteen-star
-line. It is a witness of the fourteen-star board this engine lays
-(`docs/sources.md` § "《紫微斗數捷覽》, which was filed on the wrong side"). The fix is
-to name 《全集》 alone, or with the 《萬曆續道藏》's text; found 2026-12-25 and not
-changed, a string a reader reads moving the third term.
+`cli.value.ziweiSource` closes every 紫微斗數 board, printed by `format.ts` and by
+`ZiweiReading.svelte` whatever the options. It says the seats are the 《全書》's
+throughout, and that where its tables part from the modern ones this book is
+followed. Under `huoling: hour`, `sihua: zuofu` or `sihua: tianxiang` that is not
+so: the first takes 火鈴 back to the hour and the others move one transformation.
+The declaration under the pillars names the school in force, so the board
+contradicts itself rather than hiding it. Either the note drops the clauses a
+parameter can move, or it is printed in parts by the options; the wording is the
+user's. Found 2026-12-25.
 
 ## Catalog strings owed a look by the user
 
@@ -57,3 +61,4 @@ changed, a string a reader reads moving the third term.
   `docs/history/roadmap-2026-12-24-phase107.md`.
 - Those of 0.60.1, the `sihua` strings that say «alcune scuole moderne» and name
   李子陽: described to the user and not read.
+- That of 0.61.1, `cli.value.ziweiSource`, which no longer names the 《捷覽》.

@@ -2831,7 +2831,7 @@ export const it: Record<MessageKey, string> = {
   'cli.field.lunarDate': 'la data lunare',
   // Detto una volta, dove chi legge può soppesarlo. Si veda `docs/history/`, fase 23.
   'cli.value.ziweiSource':
-    'collocazioni dal 《紫微斗數全書》 zǐwēidǒushùquánshū 卷二 juàn èr in ogni punto: la trasmissione delle quattordici stelle, non quella delle diciotto, i 十八飛星 shíbāfēixīng che portano 《全集》 quánjí e 《捷覽》 jiélǎn. Le sue tavole si scostano da quelle moderne in quattro luoghi (due stelle slegate dall’ora, una coppia insediata dal tronco, una divinità presa dall’anno e una delle quattro trasformazioni), e in ognuno si segue questo libro, con lo scostamento registrato',
+    'collocazioni dal 《紫微斗數全書》 zǐwēidǒushùquánshū 卷二 juàn èr in ogni punto: la trasmissione delle quattordici stelle, non quella delle diciotto, i 十八飛星 shíbāfēixīng che porta il 《全集》 quánjí. Le sue tavole si scostano da quelle moderne in quattro luoghi (due stelle slegate dall’ora, una coppia insediata dal tronco, una divinità presa dall’anno e una delle quattro trasformazioni), e in ognuno si segue questo libro, con lo scostamento registrato',
   'form.qizheng.ziqi': 'I complementi sono',
   'form.qizheng.ziqi.off': 'tre, senza 紫氣 zǐqì: solo effemeridi',
   'form.qizheng.ziqi.yinianyisu': 'quattro, con 紫氣 zǐqì: una dimora l’anno 一年一宿 yīniányīxiù',

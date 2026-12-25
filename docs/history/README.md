@@ -157,6 +157,7 @@ phase.
 | 122 | [what the review had left](122-what-the-review-had-left.md) | done — the 大運 under `yearBoundary: dongzhi` follow the turned pillar by the holder's own rule; the 入墓 row split by cell; the five phases of 紫微 to rung 4; three attributions put to the user; nothing built |
 | 123 | [three attributions](123-three-attributions.md) | done — 0.60.1: 《三命通會》 leaves `minggong: yuejiang`; 李子陽 joins `sihua: zuofu` and 《命理新論》 `luckGranularity: shichen`; no board moved |
 | 124 | [two relations between branches](124-two-relations-between-branches.md) | done — 0.61.0: the lens of 六壬 draws 支合 and 支沖; a name a layer says twice is held by its seat; the 《捷覽》's own table of the palaces' phases, read |
+| 125 | [a book on the right line](125-a-book-on-the-right-line.md) | done — 0.61.1: the note under a 紫微 board no longer puts the 《捷覽》 on the eighteen-star line; no board moved |
 
 ## The rest of the record
 
