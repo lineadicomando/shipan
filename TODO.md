@@ -34,8 +34,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.68.0** (phase 133) is on `main`, with 0.67.0 under it, neither tagged nor deployed.
-https://shipan.it reads **0.66.0**, tagged `v0.66.0`.
+**0.68.0** (phase 133) is what https://shipan.it reads, tagged `v0.68.0`.
+0.67.0 went out inside it and has no tag.
 
 ## What to do next, in the user's order
 
