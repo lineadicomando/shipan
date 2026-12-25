@@ -38,6 +38,4 @@ relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-Those of the flights on 紫微斗數 (0.65.0): `label.relation.hualu` to `huaji`,
-`lens.flown.*` and `lens.school.ziwei`. Every earlier one was approved on
-2026-12-25.
+None: every string to date was approved by the user on 2026-12-25.
