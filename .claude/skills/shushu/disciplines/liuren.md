@@ -477,7 +477,9 @@ convention matters: 大全卷二 gives 太常 「旺四季各十八日」, which
 the halves of each lesson and the transmissions with their covering stems, and
 draws 支合, 支沖, 支刑, 支害 and 支破 between any two branches of them (大全卷一, 刑 by
 its table and not its article, which refuses 未刑丑 and 申刑寅), and 支合, 支沖 and
-支害 from the day stem by the branch it lodges in, as the 交車格 reads; it keeps the
+支害 from the day stem by the branch it lodges in, as the 交車格 reads, and 五合
+between the day stem and the decade's stem over the branch above it, as the 合歡課
+works it; it keeps the
 generals by kind, unrelated.
 
 | Field | Doctrine (§) |

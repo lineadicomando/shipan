@@ -592,6 +592,7 @@ export const it: Record<MessageKey, string> = {
   'lens.lodged.zhihe': '{stem} alloggia in {lodging}, che si unisce con {branch}',
   'lens.lodged.zhichong': '{stem} alloggia in {lodging}, che ha di fronte {branch}',
   'lens.lodged.zhihai': '{stem} alloggia in {lodging}, che si danneggia a vicenda con {branch}',
+  'lens.covered.wuhe': '{branch} è coperto da {covering}, che si unisce con {stem}',
 
   // Il cavallo di posta, e il ramo da cui è calcolato. La tradizione li nomina
   // entrambi e nessuno dei due sta per l'altro.

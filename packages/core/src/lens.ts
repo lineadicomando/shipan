@@ -92,8 +92,8 @@ export interface LensLink<Layer extends string = string, Link extends string = s
   b: LensSpot<Layer>;
   /**
    * What `a` stands in this relation by, where it is not by itself: on 六壬 the
-   * branch the day stem lodges in, on 紫微斗數 the stem of the palace a
-   * transformation leaves. A surface says it, the link being drawn from the
+   * branch the day stem lodges in, or the stem that covers a branch, on
+   * 紫微斗數 the stem of the palace a transformation leaves. A surface says it, the link being drawn from the
    * mark and not from this.
    */
   through?: LensThrough;

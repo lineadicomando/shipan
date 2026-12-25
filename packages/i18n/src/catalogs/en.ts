@@ -614,6 +614,7 @@ export const en = {
   'lens.lodged.zhihe': '{stem} lodges in {lodging}, which combines with {branch}',
   'lens.lodged.zhichong': '{stem} lodges in {lodging}, which is opposite {branch}',
   'lens.lodged.zhihai': '{stem} lodges in {lodging}, which is in mutual harm with {branch}',
+  'lens.covered.wuhe': '{branch} is covered by {covering}, which combines with {stem}',
 
   // The post horse, and which pillar's branch it was reckoned from. Both are
   // named in the tradition and neither stands for the other.

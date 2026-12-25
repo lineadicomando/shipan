@@ -4427,6 +4427,7 @@ independent sources naming the same thing the same way**.
 | a lens on 六壬: 生剋 | the same five relations, between any two names with a phase: the two plates, the lessons, the transmissions | the 賊剋 the board is drawn by: on every 賊剋 board the 初傳 stands over a lesson the lens names in control |
 | a lens on 六壬: 支合 · 支沖 | the six pairs summing to 子 and 丑, and the branch six apart, between any two branches on the board | 《六壬大全》卷一's six pairs and its worked days, and the six pairs its 冲破課 names one by one |
 | a lens on 六壬: 支刑 · 支害 · 支破 | 卷一's three rows of twelve, between any two branches on the board; 刑 from the branch that punishes, and none for the four that punish themselves | the same work's articles, its 刑傷課, 侵害課 and 冲破課, and the days 卷一 names by them, ten courses and no others |
+| a lens on 六壬: 五合 | the day stem and the stem five places on, where it is the one the decade puts over the branch above the day | the 合歡課's worked board, a 戊申 day with 丑 over the stem and 癸 over 丑, its transmissions as printed |
 | a lens on 七政四餘: 生剋 | the same five relations, between any two of the nine bodies with a phase | 《御定五星精義》's 論恩難仇用: twenty cells, five planets by four relations, each matched |
 | a lens on 七政四餘: 歸垣 | 七政歸垣, a governor to the palaces it is at home in | 十二宮所屬 on the same page, which gives every palace the same owner |
 | a lens on 紫微斗數: 生剋 | the same five relations, between any two stars with one phase | no list; the twenty-five cells against the two cycles |
@@ -4511,8 +4512,8 @@ the transmissions. **They go by 支合 and 支沖 and not 六合 and 六沖**, �
 one of the twelve generals on the same board. 卷一 reads the 合 where the
 lessons and transmissions meet, and its worked days are the test: 「上神亦相合」
 on five days of 返吟, 「如甲申日，干上巳與支合，支上亥與干合，巳亥、寅申又相冲」
-for one board with both. **Left out**: the 五合 between stems, which the same
-passage puts first of its three.
+for one board with both. The 五合 between stems, which the same passage puts
+first of its three, is drawn over the day alone (below).
 
 **支刑, 支害 and 支破 are three rows of the same table** (read 2026-12-25; pdf 4
 for the rows, 27–28 for the articles, and the 四庫 text of 卷一 beside them).
@@ -4557,9 +4558,22 @@ day, has 戌 punish the stem, which lodges in 丑, where the table has 丑 punis
 over the branch. So the first 午 is read as a slip for 子, which is this
 reading's and no copy's.
 
-**五合 stays out.** 卷六's 合歡課 works one, on a 戊申 day: the stem it joins to 戊
-is 癸, hidden under the 丑 that stands over the day, and the drawing shows a
-hidden stem over the transmissions alone.
+**五合 joins the day stem to the stem hidden over it, and nothing else** (the
+user's word, 2026-12-25). 卷一's verses on the courses state it, 「合歡日上遁干合，
+吉將三六合用兼」 (pdf 29), and 卷六's 合歡課 works it on a 戊申 day at 子 under
+申將, 「戊日天干上丑遁得癸作合」 (pdf 164; both read on the page, with the other
+typesetting beside it). It is one work, rung 4. The engine lays the course with
+the three transmissions printed, 子申辰, and 癸 over 丑. The drawing shows a
+hidden stem over the transmissions alone, so the link runs from the branch over
+the day to the day stem and the page says the stem it holds by
+(`LensLink.through`). It holds on one board of the twelve of each day.
+
+**The case does not say which 遁干 it means.** On a 戊 day the count of the hours
+puts 癸 over 丑 as the decade does. The lens takes the decade, the only one the
+engine computes (§ "Which way the generals run, and the stem hidden under a
+transmission"); the two part on 48 of the 60 boards. **The covering stems of
+the transmissions are joined to nothing**: 卷一 says 「凡合與徳同入傳」 of the
+unions together, and no text read works a 五合 there by a hidden stem.
 
 **On 七政四餘 the lens relates the bodies, and draws 歸垣.** The five
 planets and the four remainders have phases (§ "四餘 — four of them, and what

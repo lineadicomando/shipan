@@ -34,7 +34,8 @@ export const relationKey = (link: Pick<ShownLink, 'relation' | 'way'>): MessageK
 /**
  * A relation in words, from the name pressed. One that holds through something
  * else names both ends and what it holds by, whichever end was pressed: a
- * reader who sees 戊 joined to 申 is told that 戊 lodges in 巳.
+ * reader who sees 戊 joined to 申 is told that 戊 lodges in 巳, and one who sees
+ * 戊 joined to 丑 that 癸 covers 丑.
  */
 export function sayRelation(
   t: Translator,
@@ -43,9 +44,13 @@ export function sayRelation(
   { nameAt, seatPlace }: Pick<LensWords, 'nameAt' | 'seatPlace'>,
 ): string {
   if (!link.through) return t(relationKey(link), { thing: focusName });
-  if (link.through.kind === 'stem') return sayFlight(t, link, link.through, { nameAt, seatPlace });
+  if (link.through.kind === 'stem' && link.relation !== 'wuhe') return sayFlight(t, link, link.through, { nameAt, seatPlace });
   const { seat, layer, id } = spotOfKey(link.to);
   const other = nameAt(seat, layer, id) ?? '';
+  if (link.relation === 'wuhe') {
+    const [branch, stem] = link.through.end === 'from' ? [focusName, other] : [other, focusName];
+    return t('lens.covered.wuhe', { branch, stem, covering: said(t, `label.stem.${link.through.id}`, link.through) });
+  }
   const [stem, branch] = link.through.end === 'from' ? [focusName, other] : [other, focusName];
   return t(`lens.lodged.${link.relation}` as MessageKey, {
     stem,

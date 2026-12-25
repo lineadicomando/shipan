@@ -21,7 +21,7 @@ describe('the relations a lens may show on a 六壬 board', () => {
     expect(lens.phased).toEqual(LIUREN_LENS_LAYERS);
     expect(lens.pairSeats).toEqual(BRANCHES.map((branch) => branch.id));
     expect(lens.seats).toEqual([...lens.pairSeats, '1', '2', '3', '4', 'chu', 'zhong', 'mo']);
-    expect(lens.linkIds).toEqual(['zhihe', 'zhichong', 'zhixing', 'zhihai', 'zhipo']);
+    expect(lens.linkIds).toEqual(['wuhe', 'zhihe', 'zhichong', 'zhixing', 'zhihai', 'zhipo']);
     expect(lens.directed).toEqual(['zhixing']);
     expect(lens.names.relations.zhihe.hanzi).toBe('支合');
     expect(lens.names.relations.zhichong.hanzi).toBe('支沖');
@@ -182,7 +182,7 @@ describe('the relations a lens may show on a 六壬 board', () => {
       const lodged = lodgingOf(board.courses[0].lower as Stem);
       const spots = lens.things.filter((thing) => thing.layer !== 'stem' && branchAt(board, thing) !== undefined);
       const held = lens.links.filter((link) => link.a.seat === '1' && link.a.layer === 'lower');
-      expect(held).toEqual(lens.links.filter((link) => link.through));
+      expect(held).toEqual(lens.links.filter((link) => link.through?.kind === 'branch'));
       expect(held.every((link) => link.through?.id === lodged.id)).toBe(true);
       for (const [relation, pairs] of [['zhihe', HE], ['zhichong', CHONG], ['zhihai', HAI]] as const) {
         const drawn = held.filter((link) => link.relation === relation).map((link) => branchAt(board, link.b) as string);
@@ -232,6 +232,35 @@ describe('the relations a lens may show on a 六壬 board', () => {
     expect(between(over('丁丑', '子'), STEM, ['1', 'upper'])).toEqual(['zhihai']);
     // 沖合, a 甲申 day: 「寅申又相沖」, the stem's lodging and the day's branch.
     expect(between(over('甲申', '巳'), STEM, ['3', 'lower'])).toEqual(['zhichong']);
+  });
+
+  it('joins the day stem to the branch over it by the stem hidden there, on one board of each day', () => {
+    // 卷一's verse, 「合歡日上遁干合」, with the ten pairs written out.
+    const PAIRS = ['甲己', '乙庚', '丙辛', '丁壬', '戊癸'];
+    const days: string[] = [];
+    for (const board of boards()) {
+      const drawn = liurenLens(board).links.filter((link) => link.relation === 'wuhe');
+      const { day } = board;
+      const [first] = board.courses;
+      // The pair of the day's decade that ends in the branch over the stem, if one does.
+      const start = day.index - (day.index % 10);
+      const hidden = Array.from({ length: 10 }, (_, step) => ganzhiOf(start + step)).find((one) => one.branch.id === first.upper.id)?.stem;
+      const holds = hidden !== undefined && together(PAIRS, hidden.hanzi, first.lower.hanzi);
+      expect(drawn).toHaveLength(holds ? 1 : 0);
+      if (!holds) continue;
+      days.push(dayOf(board));
+      expect(drawn[0]).toMatchObject({ a: { seat: '1', layer: 'upper' }, b: { seat: '1', layer: 'lower' }, through: { kind: 'stem', id: hidden.id } });
+    }
+    expect(days).toHaveLength(60);
+    expect(new Set(days).size).toBe(60);
+  });
+
+  it("finds the 五合 of the 合歡課's worked board", () => {
+    // 「如戊申日子時申將，子與干上丑作六合，加辰發用。戊日天干上丑遁得癸作合，支辰與三傳合作三合」.
+    const board = [...boards()].find((one) => dayOf(one) === '戊申' && one.courses[0].upper.hanzi === '丑') as LiurenBoard;
+    expect(board.transmissions.map((one) => one.branch.hanzi)).toEqual(['子', '申', '辰']);
+    const link = liurenLens(board).links.find((one) => one.relation === 'wuhe');
+    expect(link?.through?.hanzi).toBe('癸');
   });
 
   it("finds the 刑, the 害 and the 破 of the worked boards", () => {

@@ -206,8 +206,9 @@ export function towardOf(lens: Lens, focus: Focus | undefined): readonly string[
 
 /**
  * The relations of the board's own that can be drawn: all of them from a name
- * pressed, and in a pair only those that hold between names a pair compares,
- * which leaves out what starts from a layer read within its seat alone.
+ * pressed, and in a pair only those that hold between names a pair compares.
+ * That leaves out what starts from a layer read within its seat alone, and
+ * what no two seats of a pair hold: 六壬's 五合 stands on the first lesson.
  */
 export function offered(lens: Lens, pair: boolean): readonly string[] {
   if (!pair) return lens.linkIds;
@@ -216,7 +217,12 @@ export function offered(lens: Lens, pair: boolean): readonly string[] {
       .filter((link) => link.between === 'things' && lens.seatbound.includes(link.a.layer))
       .map((link) => link.relation),
   );
-  return lens.linkIds.filter((id) => !bound.has(id));
+  const paired = new Set(
+    lens.links
+      .filter((link) => lens.pairSeats.includes(link.a.seat) && lens.pairSeats.includes(link.b.seat))
+      .map((link) => link.relation),
+  );
+  return lens.linkIds.filter((id) => paired.has(id) && !bound.has(id));
 }
 
 /** The things a focus is, on this board: none if it is not on it. */

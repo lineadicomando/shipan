@@ -559,6 +559,27 @@ describe('a relation that holds through a branch neither end shows', () => {
   });
 });
 
+/** 六壬's 五合: the day stem and the branch over it, by the stem that covers the branch. */
+describe('a relation that holds through a stem the drawing does not show', () => {
+  it('is offered from a name pressed and not in a pair, which is laid on the ring', () => {
+    const link = (relation: string, a: string, b: string) => ({ relation, between: 'things', a: { seat: a, layer: 'upper' }, b: { seat: b, layer: 'lower' } });
+    const lens = { linkIds: ['wuhe', 'zhihe'], pairSeats: ['zi', 'chou'], seatbound: [], links: [link('wuhe', '1', '1'), link('zhihe', 'zi', 'chou')] } as unknown as Lens;
+    expect(offered(lens, false)).toEqual(['wuhe', 'zhihe']);
+    expect(offered(lens, true)).toEqual(['zhihe']);
+    // Nor on the boards where it does not hold at all.
+    expect(offered({ ...lens, links: lens.links.slice(1) }, true)).toEqual(['zhihe']);
+  });
+
+  it('says the same sentence from either end, the branch named as the one covered', () => {
+    const through = { kind: 'stem' as const, id: 'gui', hanzi: '癸', pinyin: 'guǐ' };
+    const words = { nameAt: (_seat: string, layer: string) => (layer === 'lower' ? 'STEM' : 'BRANCH'), seatPlace: (seat: string) => seat };
+    const t = createTranslator('en');
+    const said = sayRelation(t, { from: '1:upper', to: '1:lower', relation: 'wuhe', through: { ...through, end: 'from' } }, 'BRANCH', words);
+    expect(said).toMatch(/^BRANCH is covered by .*癸 guǐ, which combines with STEM$/);
+    expect(sayRelation(t, { from: '1:lower', to: '1:upper', relation: 'wuhe', through: { ...through, end: 'to' } }, 'STEM', words)).toBe(said);
+  });
+});
+
 /** The 四化 a palace of 紫微斗數 sends out: from its ground, by its stem, to a star. */
 describe('a transformation a palace sends to a star', () => {
   const flight = (seat: string, id: string) => ({
@@ -586,7 +607,11 @@ describe('a transformation a palace sends to a star', () => {
     directed: ['huaji'],
     ofSchool: ['huaji'],
     weighed: [],
-    links: [flight('chen', 'taiyang'), flight('zi', 'jumen')],
+    links: [
+      { relation: 'duigong', between: 'seats', a: { seat: 'zi', layer: 'house' }, b: { seat: 'chen', layer: 'house' } },
+      flight('chen', 'taiyang'),
+      flight('zi', 'jumen'),
+    ],
   } as unknown as Lens;
   const asked = { ...WHOLE, links: ['huaji'], shengke: false, extended: true };
   const from = (layer: string, id: string) => viewOf(FLOWN, { ...asked, focus: { layer, id } }).links;

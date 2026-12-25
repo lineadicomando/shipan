@@ -307,6 +307,14 @@ export function lodgingOf(stem: Stem): Branch {
   return BRANCHES[LODGING[stem.index] as number] as Branch;
 }
 
+/**
+ * 遁干, by the decade of the day (旬遁): the stem that covers a branch, or
+ * nothing over the two branches the decade leaves empty.
+ */
+export function coveringStem(day: Ganzhi, branch: Branch): Stem | undefined {
+  return STEMS[(branch.index - decade(day).head.branch.index + 12) % 12];
+}
+
 /** Where the noble sits by day and by night, under each verse. */
 const GUIREN: Record<LiurenOptions['guiren'], readonly (readonly [number, number])[]> = {
   // 甲戊庚牛羊, 乙己鼠猴鄉, 丙丁豬雞位, 壬癸兔蛇藏, 六辛逢馬虎 — by stem index,
@@ -533,14 +541,14 @@ export function liurenBoard(
   const emptyBranches = new Set(empty.map((branch) => branch.index));
   const positions = ['chu', 'zhong', 'mo'] as const;
   const transmissions = drawn.branches.map((branch, index) => {
-    const offset = (branch.index - decade(day).head.branch.index + 12) % 12;
     const transmission: Transmission = {
       position: positions[index] as 'chu' | 'zhong' | 'mo',
       branch,
       general: generalOver(branch),
       empty: emptyBranches.has(branch.index),
     };
-    if (offset < 10) transmission.hiddenStem = STEMS[offset] as Stem;
+    const covering = coveringStem(day, branch);
+    if (covering) transmission.hiddenStem = covering;
     return transmission;
   }) as unknown as readonly [Transmission, Transmission, Transmission];
 

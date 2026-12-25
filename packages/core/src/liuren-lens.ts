@@ -1,7 +1,8 @@
 import { faces, harms, joins, punishes } from './branch-relations.js';
+import { wuhePartner } from './dunjia/lens.js';
 import { BRANCHES, type Branch, type Stem } from './ganzhi.js';
 import { lensNames, phaseTable, type Lens, type LensLink, type LensSpot, type LensThing } from './lens.js';
-import { lodgingOf, type LiurenBoard } from './liuren.js';
+import { coveringStem, lodgingOf, type LiurenBoard } from './liuren.js';
 
 /**
  * What a reader may ask a 六壬 board to show them: the board's `Lens`.
@@ -42,6 +43,14 @@ import { lodgingOf, type LiurenBoard } from './liuren.js';
  * against its own table, and it has none of 破. Such a link says the branch it
  * holds by (`LensLink.through`), and the stem keeps its own phase.
  *
+ * **五合, between the day stem and the stem hidden over it.** 卷一's verse on the
+ * courses has it, 「合歡日上遁干合」, and 卷六's 合歡課 works it: on a 戊申 day with
+ * 丑 over the stem, 「戊日天干上丑遁得癸作合」. The covering stem is the decade's, as
+ * on the transmissions, and the drawing does not show it on a lesson: so the
+ * link runs between the branch over the day and the day stem, and says the
+ * stem it holds by. Nothing is drawn to the covering stems of the
+ * transmissions, which no text read joins so.
+ *
  * Three kinds of seat, as the drawing marks them, and no two share a name:
  * the twelve palaces of the ring by their branch, the lessons by number, the
  * transmissions by position. A pair is laid on two palaces of the ring.
@@ -56,7 +65,10 @@ export const LIUREN_LAYERS: readonly LiurenLayer[] = ['general', 'heaven', 'eart
 export const LIUREN_LENS_LAYERS: readonly LiurenLayer[] = ['heaven', 'earth', 'upper', 'lower', 'branch', 'stem'];
 
 /** The relations between two branches the art names. */
-export type LiurenLinkId = 'zhihe' | 'zhichong' | 'zhixing' | 'zhihai' | 'zhipo';
+type BranchLinkId = 'zhihe' | 'zhichong' | 'zhixing' | 'zhihai' | 'zhipo';
+
+/** Those, and the one between two stems. */
+export type LiurenLinkId = 'wuhe' | BranchLinkId;
 
 export type LiurenLens = Lens<LiurenLayer, LiurenLinkId>;
 
@@ -68,7 +80,7 @@ const RING: readonly string[] = BRANCHES.map((branch) => branch.id);
  * sum to 子 and 未, and 破 where a yang branch meets the fourth behind it and
  * a yin one the fourth before, both ends counted.
  */
-const HOLDS: Readonly<Record<LiurenLinkId, (a: number, b: number) => boolean>> = {
+const HOLDS: Readonly<Record<BranchLinkId, (a: number, b: number) => boolean>> = {
   zhihe: joins,
   zhichong: faces,
   zhixing: punishes,
@@ -76,13 +88,15 @@ const HOLDS: Readonly<Record<LiurenLinkId, (a: number, b: number) => boolean>> =
   zhipo: (a, b) => (a + (a % 2 === 0 ? 9 : 3)) % 12 === b,
 };
 
-const LINK_IDS: readonly LiurenLinkId[] = ['zhihe', 'zhichong', 'zhixing', 'zhihai', 'zhipo'];
+const BRANCH_LINKS: readonly BranchLinkId[] = ['zhihe', 'zhichong', 'zhixing', 'zhihai', 'zhipo'];
+
+const LINK_IDS: readonly LiurenLinkId[] = ['wuhe', ...BRANCH_LINKS];
 
 /** The one that runs from a branch to another and need not run back. */
-const DIRECTED: readonly LiurenLinkId[] = ['zhixing'];
+const DIRECTED: readonly BranchLinkId[] = ['zhixing'];
 
 /** The ones the day stem stands in, by the branch it lodges in. */
-const LODGED_LINKS: readonly LiurenLinkId[] = ['zhihe', 'zhichong', 'zhihai'];
+const LODGED_LINKS: readonly BranchLinkId[] = ['zhihe', 'zhichong', 'zhihai'];
 
 /** A branch where it stands on the board. */
 interface Seated {
@@ -115,7 +129,7 @@ function seatedBranches(board: LiurenBoard): Seated[] {
 /** The relations between every two branches on the board: each pair of names once, or once each way it runs. */
 function branchLinks(board: LiurenBoard): LensLink<LiurenLayer, LiurenLinkId>[] {
   const seated = seatedBranches(board);
-  return LINK_IDS.flatMap((relation) =>
+  return BRANCH_LINKS.flatMap((relation) =>
     seated.flatMap((one, at) =>
       seated
         .filter((other, place) => (DIRECTED.includes(relation) ? place !== at : place > at))
@@ -137,7 +151,23 @@ function stemLinks(board: LiurenBoard): LensLink<LiurenLayer, LiurenLinkId>[] {
   );
 }
 
-/** What a lens may show on this board: every name with a phase, the five relations, and the art's own between branches. */
+/** The branch over the day stem to the stem, where the stem covering that branch is its 五合 partner. */
+function hiddenLink(board: LiurenBoard): LensLink<LiurenLayer, LiurenLinkId>[] {
+  const [first] = board.courses;
+  const covering = coveringStem(board.day, first.upper);
+  if (!covering || wuhePartner(covering.id) !== first.lower.id) return [];
+  return [
+    {
+      relation: 'wuhe',
+      between: 'things',
+      a: { seat: '1', layer: 'upper' },
+      b: { seat: '1', layer: 'lower' },
+      through: { kind: 'stem', id: covering.id, hanzi: covering.hanzi, pinyin: covering.pinyin },
+    },
+  ];
+}
+
+/** What a lens may show on this board: every name with a phase, the five relations, and the art's own. */
 export function liurenLens(board: LiurenBoard): LiurenLens {
   const things: LensThing<LiurenLayer>[] = [];
   BRANCHES.forEach((ground, index) => {
@@ -171,8 +201,9 @@ export function liurenLens(board: LiurenBoard): LiurenLens {
     directed: DIRECTED,
     ofSchool: [],
     weighed: [],
-    links: [...branchLinks(board), ...stemLinks(board)],
+    links: [...hiddenLink(board), ...branchLinks(board), ...stemLinks(board)],
     names: lensNames<LiurenLinkId>({
+      wuhe: { hanzi: '五合', pinyin: 'wǔhé' },
       zhihe: { hanzi: '支合', pinyin: 'zhīhé' },
       zhichong: { hanzi: '支沖', pinyin: 'zhīchōng' },
       zhixing: { hanzi: '支刑', pinyin: 'zhīxíng' },
