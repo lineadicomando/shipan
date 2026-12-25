@@ -34,18 +34,14 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.67.0** (phase 132) is on `main`, neither tagged nor deployed.
+**0.68.0** (phase 133) is on `main`, with 0.67.0 under it, neither tagged nor deployed.
 https://shipan.it reads **0.66.0**, tagged `v0.66.0`.
 
 ## What to do next, in the user's order
 
 The lens is on every board, and **the next direction is not chosen**. Ask, with
-these as the proposals:
-
-1. **What a drawing leaves out** (recommended), 奇門's lodged centre first: `docs/open.md` §
-   "Surfaces and code".
-2. **The lens's leads**, small or waiting on a text: `docs/open-errands.md` §
-   "The lens elsewhere".
+this as the proposal: **the lens's leads**, small or waiting on a text,
+`docs/open-errands.md` § "The lens elsewhere".
 
 ## 1. Parameters that are declared and refused
 

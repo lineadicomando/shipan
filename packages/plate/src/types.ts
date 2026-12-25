@@ -73,6 +73,14 @@ export interface PlatePalace {
   };
   earth: Named;
   heaven: Named;
+  /**
+   * The centre's stem, on the palace that hosts it (寄宮): read here and still
+   * drawn in the centre. Absent on every palace but one, and on a board that
+   * lodges nothing.
+   */
+  lodged?: Named | undefined;
+  /** The centre's stem above the palace its host's stem has turned to. */
+  heavenLodged?: Named | undefined;
   star: Named;
   /**
    * How the star stands to the season. Absent on a board of the year, which
@@ -645,6 +653,8 @@ export interface PlateTaiyi {
   shiji: PlateTaiyiGod;
   host: PlateTaiyiSide;
   guest: PlateTaiyiSide;
+  /** 定: the third eye, its count and its two generals. No text gives it an accord. */
+  ding?: (PlateTaiyiSide & { eye: PlateTaiyiGod }) | undefined;
   /** The sixteen, in ring order from 子. The drawing seats them by that order. */
   gods: readonly PlateTaiyiGod[];
   patterns: readonly {
@@ -688,6 +698,8 @@ export interface PlateTaiyiSide {
   general: PlateTaiyiPalace;
   /** 參將, which stands in the centre with its 大將 where the count ends in five. */
   assistant: PlateTaiyiPalace;
+  /** 和, 重陽 or 重陰: how the count stands to its eye. */
+  accord?: { hanzi: string; id: string } | undefined;
 }
 
 export interface PlateTaiyiLabels {
@@ -716,6 +728,10 @@ export interface PlateTaiyiLabels {
   shiji?: string;
   hostCount?: string;
   guestCount?: string;
+  dingEye?: string;
+  dingCount?: string;
+  /** The three accords, by identifier. */
+  accord?: Record<string, string>;
   general?: string;
   assistant?: string;
   /**

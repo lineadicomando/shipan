@@ -395,6 +395,35 @@ describe('renderChartSvg', () => {
     expect(svg).toContain('<g data-layer="heaven" data-id="ren">');
   });
 
+  it("draws the centre's stem in the palace that hosts it, smaller, marked and said to come from the fifth", () => {
+    const gui = { hanzi: '癸', id: 'gui', element: 'shui', pinyin: 'guǐ' };
+    const hosting: PlateChart = {
+      ...CHART,
+      palaces: CHART.palaces.map((one) =>
+        one.palace.number === 2 ? { ...one, lodged: gui } : one.palace.number === 9 ? { ...one, heavenLodged: gui } : one,
+      ),
+    };
+    const svg = renderChartSvg(hosting, { labels: { stem: { gui: 'yin water' } } });
+    const seat = (number: number) =>
+      new RegExp(`<g data-unit="palace" data-seat="${number}">[\\s\\S]*?(?=<g data-unit="palace"|$)`).exec(svg)?.[0] ?? '';
+    const names = (number: number, layer: string) =>
+      [...seat(number).matchAll(new RegExp(`<g data-layer="${layer}" data-id="(\\w+)">\\s*(?:<g data-anchor="">)?<text [^>]*font-size="([\\d.]+)"`, 'g'))].map(
+        (one) => ({ id: one[1], size: Number(one[2]) }),
+      );
+
+    expect(names(2, 'earth').map((one) => one.id)).toEqual(['geng', 'gui']);
+    expect(names(9, 'heaven').map((one) => one.id)).toEqual(['ding', 'gui']);
+    // The palace's own stem keeps its size and comes first.
+    const [own, lodged] = names(2, 'earth').map((one) => one.size);
+    expect(lodged as number).toBeLessThan(own as number);
+    // Still drawn in the centre, where it stands.
+    expect(names(5, 'earth').map((one) => one.id)).toEqual(['gui']);
+    expect(svg.match(/>5\s*·\s*yin water</g)).toHaveLength(2);
+    expect(svg).toContain('己庚（癸）');
+    // A board that lodges nothing draws nothing of it.
+    expect(renderChartSvg(CHART, { labels: { stem: { gui: 'yin water' } } })).not.toMatch(/>5\s*·/);
+  });
+
   it('describes itself for a reader who cannot see it', () => {
     const svg = renderChartSvg(CHART);
 

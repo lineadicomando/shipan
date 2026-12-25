@@ -266,12 +266,16 @@ export function renderTaiyiSvg(board: PlateTaiyi, options: PlateTaiyiOptions = {
 }
 
 /**
- * The two eyes and the two counts, above the grid.
+ * The eyes and their counts, above the grid: the two parties', and 定's.
  *
  * Side by side and neither first: 文昌 belongs to the host and 始擊 to the
  * guest, and **which party is which is not on this sheet and never will be**.
  * Deciding that is the reader's first act, for the reason choosing a 用神 is,
  * so the two columns are the same width and carry the same registers.
+ *
+ * 定 has a third column and is nobody's: its eye, its count and its two
+ * generals are said here and not in the palaces, where no text read gives
+ * them a phase. No text gives its count an accord either, so that line is empty.
  */
 function listing(
   board: PlateTaiyi,
@@ -279,13 +283,15 @@ function listing(
   box: { size: number; margin: number; top: number; height: number },
 ): string[] {
   const { size, margin, top, height } = box;
-  const columnWidth = (size - margin * 2) / 2;
   const parts: string[] = [];
 
   const sides: [PlateTaiyiGod, PlateTaiyiSide, string | undefined, string | undefined][] = [
     [board.wenchang, board.host, labels.wenchang, labels.hostCount],
     [board.shiji, board.guest, labels.shiji, labels.guestCount],
   ];
+  if (board.ding) sides.push([board.ding.eye, board.ding, labels.dingEye, labels.dingCount]);
+  const columnWidth = (size - margin * 2) / sides.length;
+  const room = columnWidth * 0.94;
 
   sides.forEach(([eye, side, eyeWord, countWord], index) => {
     const left = margin + columnWidth * index;
@@ -296,8 +302,8 @@ function listing(
         'eye',
         eye,
         [
-          eyeWord ? text(middle, top + height * 0.2, eyeWord, size * 0.019, 'word') : '',
-          text(middle, top + height * 0.5, eye.hanzi, size * 0.042, eye.element),
+          eyeWord ? text(middle, top + height * 0.14, eyeWord, fitted(eyeWord, size * 0.019, room), 'word') : '',
+          text(middle, top + height * 0.42, eye.hanzi, size * 0.042, eye.element),
         ]
           .filter(Boolean)
           .join('\n'),
@@ -309,10 +315,17 @@ function listing(
       `${labels.assistant ?? ''} ${side.assistant.hanzi}${side.assistant.number}`,
     ]
       .filter(Boolean)
-      .join('   ');
+      .join(' · ');
+    const count = `${countWord ?? ''} ${side.count}`.trim();
+    // How the count stands to its eye: a line under it, and an empty one under
+    // the third, for which no text states any.
+    const accord = side.accord
+      ? `${labels.accord?.[side.accord.id] ?? ''} ${side.accord.hanzi}`.trim()
+      : '';
     parts.push(
-      text(middle, top + height * 0.74, `${countWord ?? ''} ${side.count}`, size * 0.022),
-      text(middle, top + height * 0.93, generals, size * 0.019, 'faint'),
+      text(middle, top + height * 0.61, count, fitted(count, size * 0.022, room)),
+      text(middle, top + height * 0.77, accord, fitted(accord, size * 0.019, room), 'word'),
+      text(middle, top + height * 0.93, generals, fitted(generals, size * 0.019, room), 'faint'),
     );
   });
 
@@ -678,7 +691,7 @@ function ariaLabel(board: PlateTaiyi): string {
   return (
     `太乙 ${board.date ?? board.year} ${(board.day ?? board.sui)?.hanzi ?? ''} · ` +
     `太乙${board.taiyi.palace.hanzi}${board.taiyi.palace.number}宮 · ` +
-    `主算${board.host.count} 客算${board.guest.count}`
+    `主算${board.host.count} 客算${board.guest.count}${board.ding ? ` 定算${board.ding.count}` : ''}`
   );
 }
 

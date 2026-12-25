@@ -4,7 +4,7 @@ import { GENERALS, KETI, LIUREN_RULES } from './liuren.js';
 import { HOUR_MARK_LIST, LODGES } from './almanac.js';
 import { CI, HOUSES, MOTIONS, QIZHENG_BODIES, type QizhengBoard } from './qizheng.js';
 import { ZIWEI_HOUSES, ZIWEI_STARS } from './ziwei/stars.js';
-import { TAIYI_GODS, TAIYI_PATTERN_IDS } from './taiyi.js';
+import { TAIYI_ACCORDS, TAIYI_GODS, TAIYI_PATTERN_IDS } from './taiyi.js';
 import {
   DIRECTIONS,
   ALL_GATES,
@@ -273,6 +273,10 @@ export interface TaiyiLabels {
   shiji: string;
   hostCount: string;
   guestCount: string;
+  dingEye: string;
+  dingCount: string;
+  /** How a count stands to its eye, under each of the two that have one. */
+  accord: Record<string, string>;
   general: string;
   assistant: string;
   palaces: string;
@@ -297,6 +301,11 @@ export function taiyiLabels(t: Translator): TaiyiLabels {
     shiji: t('label.taiyi.shiji'),
     hostCount: t('label.taiyi.hostCount'),
     guestCount: t('label.taiyi.guestCount'),
+    dingEye: t('label.taiyi.dingEye'),
+    dingCount: t('label.taiyi.dingCount'),
+    accord: Object.fromEntries(
+      Object.keys(TAIYI_ACCORDS).map((id) => [id, t(`label.taiyiaccord.${id}` as MessageKey)]),
+    ),
     general: t('label.taiyi.general'),
     assistant: t('label.taiyi.assistant'),
     palaces: t('cli.value.taiyiPalaces'),

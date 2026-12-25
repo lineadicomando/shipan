@@ -94,6 +94,8 @@ export interface LensWords {
    * is the entry that stays in view there.
    */
   hanziAt: (seat: string, layer: string, id?: string) => string | undefined;
+  /** Why a name of another seat stands in this one, where it does: 奇門's centre in its host. */
+  lodgedAt?: (seat: string, layer: string, id?: string) => string | undefined;
 }
 
 type Named = { id: string; hanzi: string; pinyin?: string };
@@ -117,13 +119,25 @@ export function qimenWords(chart: QimenChart | DayChart | YearChart | MonthChart
     (chart?.palaces as readonly { palace: { number: number } }[] | undefined)?.find(
       (cell) => String(cell.palace.number) === seat,
     ) as Record<string, Named | undefined> | undefined;
-  const nameAt = (seat: string, layer: string): string | undefined => {
-    const thing = at(seat)?.[layer];
+  // The palace that hosts the centre holds its stem beside its own, told apart by the identifier.
+  const LODGED: Record<string, string> = { heaven: 'heavenLodged', earth: 'lodged' };
+  const thingAt = (seat: string, layer: string, id?: string): Named | undefined => {
+    const cell = at(seat);
+    const lodged = cell?.[LODGED[layer] ?? ''];
+    return lodged && lodged.id === id ? lodged : cell?.[layer];
+  };
+  const nameAt = (seat: string, layer: string, id?: string): string | undefined => {
+    const thing = thingAt(seat, layer, id);
     return thing && said(t, `label.${PREFIX[layer] ?? layer}.${thing.id}`, thing);
   };
   return {
     nameAt,
-    hanziAt: (seat, layer) => at(seat)?.[layer]?.hanzi,
+    hanziAt: (seat, layer, id) => thingAt(seat, layer, id)?.hanzi,
+    lodgedAt: (seat, layer, id) => {
+      const stem = nameAt(seat, layer, id);
+      if (!stem || id === undefined || at(seat)?.[LODGED[layer] ?? '']?.id !== id) return undefined;
+      return t(layer === 'heaven' ? 'cli.field.heavenLodgedShort' : 'cli.field.lodgedShort', { stem });
+    },
     seatName: (seat) => `${seat} ${nameAt(seat, 'palace') ?? ''}`,
     seatPlace: (seat) => t('lens.where.palace', { palace: seat }),
   };

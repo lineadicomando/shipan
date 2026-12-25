@@ -127,20 +127,26 @@ export class HeldLens {
      * a fragment of its own — a link pasted over this page, a step back — is
      * read; a change made here is written. Each side compares before it
      * moves, and the reading side does not watch the state, so neither undoes
-     * the other.
+     * the other. An address written by hand may say a lens in another order
+     * than this page does: it is left as it was written until the lens moves.
      */
     let read = $state(false);
+    let arrived: { hash: string; fragment: string } | undefined;
     $effect(() => {
       const hash = page.url.hash.replace(/^#/, '');
       if (hash !== untrack(() => writeLens(this.state))) {
-        this.state = readLens(hash, untrack(() => this.#options.lens()));
-        this.way = wayOf(this.state) ?? untrack(() => this.way);
+        const state = readLens(hash, untrack(() => this.#options.lens()));
+        this.state = state;
+        this.way = wayOf(state) ?? untrack(() => this.way);
+        arrived = { hash, fragment: writeLens(state) };
       }
       read = true;
     });
     $effect(() => {
       const fragment = writeLens(this.state);
-      if (!read || fragment === untrack(() => page.url.hash.replace(/^#/, ''))) return;
+      const hash = untrack(() => page.url.hash.replace(/^#/, ''));
+      if (!read || fragment === hash) return;
+      if (arrived?.hash === hash && arrived.fragment === fragment) return;
       replaceState(`${page.url.pathname}${page.url.search}${fragment ? `#${fragment}` : ''}`, page.state);
     });
   }
@@ -224,7 +230,10 @@ export class HeldLens {
     this.putAway();
   };
 
-  /** Over a name a relation is drawn to, the relation; over any other, its layer. */
+  /**
+   * Over a name a relation is drawn to, the relation; over a name of another
+   * seat, why it stands here; over any other, its layer.
+   */
   tip = (spot: BoardSpot): string | undefined => {
     const t = this.#options.t();
     const view = this.view;
@@ -255,6 +264,7 @@ export class HeldLens {
         .map((link) => sayRelation(t, link, focusName, this));
       if (said.length > 0) return said.join(' · ');
     }
-    return sayLayer(spot, t);
+    const lodged = spot.seat && spot.layer && this.#options.words().lodgedAt?.(spot.seat, spot.layer, spot.id);
+    return lodged || sayLayer(spot, t);
   };
 }

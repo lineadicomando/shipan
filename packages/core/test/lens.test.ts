@@ -135,6 +135,46 @@ describe('the relations a lens may show on a 奇門 board', () => {
     }
   });
 
+  it("lists the centre's stem in the palace that hosts it as well, on each plate that carries it there", () => {
+    // 陽遁六局: 乙 in the centre, 癸 in 坤, and 坤's stem over 巽 at this hour.
+    const at = (centreStem: ChartOptions['centreStem']) => {
+      const options: ChartOptions = { ...CLOCK, centreStem };
+      return qimenLens(
+        computeQimenChart(
+          resolveMoment({ date: '2026-01-30', time: '02:00', timezone: 'Asia/Shanghai' }, BEIJING, options, context),
+          options,
+        ),
+      );
+    };
+    const lodged = (lens: ReturnType<typeof at>) => lens.things.filter((thing) => thing.lodged);
+
+    const still = at('centre');
+    expect(lodged(still)).toEqual([{ seat: '2', layer: 'earth', id: 'yi', element: 'mu', lodged: true }]);
+    expect(still.crowded).toEqual(['earth']);
+
+    const ridden = at('host');
+    expect(lodged(ridden)).toEqual([
+      { seat: '2', layer: 'earth', id: 'yi', element: 'mu', lodged: true },
+      { seat: '4', layer: 'heaven', id: 'yi', element: 'mu', lodged: true },
+    ]);
+    expect(ridden.crowded).toEqual(['heaven', 'earth']);
+
+    // 乙 and 庚: every 庚 is linked to every place 乙 is read in, and each end
+    // on a crowded plate says which of the two stems it is.
+    const seats = (layer: string) =>
+      ridden.things.filter((thing) => thing.layer === layer && thing.id === 'yi').map((thing) => thing.seat);
+    const ends = ridden.links
+      .filter((link) => link.relation === 'wuhe')
+      .flatMap((link) => [link.a, link.b]);
+    expect(ends.every((end) => end.id !== undefined)).toBe(true);
+    for (const layer of ['heaven', 'earth']) {
+      expect(seats(layer)).toHaveLength(2);
+      for (const seat of seats(layer)) {
+        expect(ends.filter((end) => end.seat === seat && end.layer === layer && end.id === 'yi')).toHaveLength(2);
+      }
+    }
+  });
+
   it('agrees with 門宮 and 星宮 where the two things share a palace', () => {
     // The lens reads the same relation between any two things that the chart
     // already reports between a gate or star and its own palace. Were the two
@@ -352,8 +392,11 @@ describe('the lens of a board of the year and of the month', () => {
           hour.links.filter((link) => link.relation === 'duigong'),
         );
         for (const link of lens.links.filter((one) => one.relation === 'wuhe')) {
-          const stemAt = (end: { seat: string; layer: string }) =>
-            lens.things.find((thing) => thing.seat === end.seat && thing.layer === end.layer)?.id;
+          // The palace that hosts the centre holds two, and the link says which.
+          const stemAt = (end: { seat: string; layer: string; id?: string }) =>
+            lens.things.find(
+              (thing) => thing.seat === end.seat && thing.layer === end.layer && (!end.id || thing.id === end.id),
+            )?.id;
           expect(wuhePartner(stemAt(link.a) as never)).toBe(stemAt(link.b));
         }
       });

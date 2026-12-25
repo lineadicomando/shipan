@@ -165,6 +165,7 @@ phase.
 | 130 | [the flights, drawn](130-the-flights-drawn.md) | done — 0.65.0: the lens of 紫微斗數 draws the four 四化 each palace's stem sends out; `Lens.ofSchool`, a relation that is a school's |
 | 131 | [the pairs of the pillars](131-the-pairs-of-the-pillars.md) | done — 0.66.0: 八字 has a lens, over a grid that is no drawing; 五合, 六合, 三合, 六沖, 三刑, 自刑 and 六害, every pair drawn and none weighed (`Lens.weighed`); `BoardOverlay`, shared by the drawings and the pillars |
 | 132 | [the stems a branch hides](132-the-stems-a-branch-hides.md) | done — 0.67.0: 《淵海子平》 prints the engine's list and the table of 人元司令 as two things, so no parameter; in the four tombs the 餘氣 is the stem of the season that closes, and `rank` says so |
+| 133 | [what the drawings left out](133-what-the-drawings-left-out.md) | done — 0.68.0: 奇門's palace that hosts the centre draws its stem and the lens starts from it there; 太乙's accords and 定's column stand above the grid |
 
 ## The rest of the record
 

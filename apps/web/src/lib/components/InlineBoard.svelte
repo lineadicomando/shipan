@@ -153,10 +153,14 @@
     }
   });
 
-  /** The element of a name on the drawing, for the lens to be laid from. */
+  /**
+   * The element of a name on the drawing, for the lens to be laid from: the
+   * whole of it, or the part the drawing marks to be drawn to (`data-anchor`).
+   */
   function nameAt(key: SpotKey): Element | null {
     const { seat, layer, id } = spotOfKey(key);
-    return root?.querySelector(`[data-seat="${seat}"] > [data-layer="${layer}"]${id ? `[data-id="${id}"]` : ''}`) ?? null;
+    const name = root?.querySelector(`[data-seat="${seat}"] > [data-layer="${layer}"]${id ? `[data-id="${id}"]` : ''}`) ?? null;
+    return name?.querySelector('[data-anchor]') ?? name;
   }
 
   /** The ground of a whole palace, for framing the palaces of a pair. */

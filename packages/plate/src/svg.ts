@@ -481,6 +481,9 @@ const HANZI_SCALE = 0.75;
  */
 const SYMBOL_SCALE = 0.85;
 
+/** How large the centre's stem is drawn beside the stem of the palace that hosts it. */
+const LODGED_SCALE = 0.72;
+
 /** A hair space, which no renderer collapses the way it collapses a space. */
 const GAP = ' ';
 
@@ -541,6 +544,33 @@ function drawCell(
       register(column_, y + side * at_.glyph, y + side * at_.word, thing, from, strength, geometry, column),
     );
 
+  /**
+   * The centre's stem in the palace that hosts it, beside the palace's own.
+   *
+   * Smaller, and to the right of a name that keeps its place: six names each
+   * in the middle of its column are what makes a column. Its word goes on the
+   * second line, which a stem's own word never takes, behind the number of the
+   * palace it comes from, the one the drawing writes in that palace's corner.
+   */
+  const guest = (layer: Layer, at_: Register, thing: Named | undefined): string => {
+    if (!thing) return '';
+    const { glyph, word } = geometry.font;
+    const said_ = labels.stem?.[thing.id];
+    return tagged(
+      layer,
+      thing,
+      [
+        // The glyph is what a line is drawn to: with its word, which lies under
+        // the other stem, its box would hold them both.
+        `<g data-anchor="">${text(left + glyph * 1.02, y + side * at_.glyph, [{ text: thing.hanzi, className: thing.element }], glyph * LODGED_SCALE)}</g>`,
+        text(left, y + side * at_.word + word * 1.08, said_ ? `5${WITHIN}${said_}` : '5', word, {
+          className: 'word',
+          maxWidth: column,
+        }),
+      ].join('\n'),
+    );
+  };
+
   const parts = [
     `<rect x="${x}" y="${y}" width="${side}" height="${side}" fill="${tint}"/>`,
 
@@ -549,6 +579,8 @@ function drawCell(
     // palace itself — the one thing here that never moves.
     entry('heaven', top, left, palace.heaven, labels.stem),
     entry('earth', centre, left, palace.earth, labels.stem),
+    guest('heaven', top, palace.heavenLodged),
+    guest('earth', centre, palace.lodged),
     entry('palace', bottom, left, palace.palace, labels.palace),
 
     // Right: what came to stand over it, in the order it is always recited.
@@ -1076,7 +1108,9 @@ function measure(runs: Run[]): number {
  */
 function ariaLabel(chart: PlateChart): string {
   const dun = chart.ju.yang ? '陽遁' : '陰遁';
+  // The centre's stem in brackets after the stem of the palace that hosts it.
+  const said = (stem: Named, lodged: Named | undefined) => (lodged ? `${stem.hanzi}（${lodged.hanzi}）` : stem.hanzi);
   return `${dun}${chart.ju.number}局 — ${chart.palaces
-    .map((palace) => `${palace.palace.hanzi}: ${palace.heaven.hanzi}${palace.earth.hanzi}`)
+    .map((palace) => `${palace.palace.hanzi}: ${said(palace.heaven, palace.heavenLodged)}${said(palace.earth, palace.lodged)}`)
     .join(', ')}`;
 }

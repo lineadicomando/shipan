@@ -83,7 +83,7 @@ As checked on 2026-10-25, 紫微斗數 and 八字 on 2026-12-25:
 
 | board | layers | pair seats | links |
 |---|---|---|---|
-| `qimen` | heaven, earth, palace, spirit, star, gate | the palaces `1`–`9` | duigong, wuhe |
+| `qimen` | heaven, earth, palace, spirit, star, gate; the centre's stem stands in the palace that hosts it too, `earth.yi.2` beside `earth.yi.5` (checked 2026-12-25) | the palaces `1`–`9` | duigong, wuhe |
 | `qimen` with `qimen.system=rijia` | palace, star, gate | the palaces `1`–`9` | duigong |
 | `qimen` with `qimen.system=nianjia` or `yuejia` | as the hour's, checked 2026-11-08 | the palaces `1`–`9` | duigong, wuhe |
 | `liuren` | general, heaven, earth, upper, lower, branch, stem | the twelve branches `zi`…`hai` | zhihe, zhichong, zhixing, zhihai, zhipo; the first, second and fourth from the day stem too, `1:lower`, by its lodging (checked 2026-12-25) |

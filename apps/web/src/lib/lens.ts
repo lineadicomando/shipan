@@ -187,9 +187,12 @@ export function runs(link: { relation: ShownRelation; way?: 'out' | 'in' }): 'ou
 
 /**
  * Whether two names may stand in a relation of the phases: always, unless one
- * is of a layer read only against what shares its seat (`Lens.seatbound`).
+ * is of a layer read only against what shares its seat (`Lens.seatbound`), or
+ * the two are one name read in two seats (`LensThing.lodged`).
  */
 function meets(lens: Lens, one: LensThing, other: LensThing): boolean {
+  // One name read in two seats stands in no relation to itself.
+  if ((one.lodged || other.lodged) && one.layer === other.layer && one.id === other.id) return false;
   return one.seat === other.seat || ![one, other].some((thing) => lens.seatbound.includes(thing.layer));
 }
 
@@ -220,12 +223,33 @@ export function offered(lens: Lens, pair: boolean): readonly string[] {
 function find(lens: Lens, focus: Focus | undefined) {
   if (!focus) return undefined;
   const named = lens.things.filter((thing) => thing.layer === focus.layer && thing.id === focus.id);
-  return named.find((thing) => thing.seat === focus.seat) ?? named[0];
+  return named.find((thing) => thing.seat === focus.seat) ?? named.find((thing) => !thing.lodged) ?? named[0];
 }
 
 /** The thing standing where a key says, if one with a phase does. */
 function thingAt(lens: Lens, key: SpotKey): LensThing | undefined {
   return lens.things.find((one) => keyOfThing(lens, one) === key);
+}
+
+/**
+ * The key, on this board, of the name an address or a step of the hour asks
+ * for. A key kept from another board may name a stem that has moved on, or
+ * none, where this one says which: it is then the seat's own name in that
+ * layer, as a pair compares palaces and what stands in them. Where a layer's
+ * names have no seat of their own (the bodies of a 七政四餘 palace) one that
+ * has left is not replaced.
+ */
+function settled(lens: Lens, key: SpotKey): SpotKey | undefined {
+  const { seat, layer, id } = spotOfKey(key);
+  const here = lens.things.filter((one) => one.seat === seat && one.layer === layer);
+  const own = !lens.crowded.includes(layer) || lens.things.some((one) => one.layer === layer && one.lodged);
+  const thing = here.find((one) => one.id === id) ?? (own ? here.find((one) => !one.lodged) : undefined);
+  return thing && keyOfThing(lens, thing);
+}
+
+/** The names pressed inside a pair, by their keys on this board, each once. */
+function settledChosen(lens: Lens, state: LensState): SpotKey[] {
+  return [...new Set((state.chosen ?? []).flatMap((key) => settled(lens, key) ?? []))];
 }
 
 /** The board's order of its seats, for sorting by it. */
@@ -373,7 +397,7 @@ function chosenIn(lens: Lens, state: LensState, seats: readonly string[]): SpotK
     const { seat, layer } = spotOfKey(key);
     return seatIndex(lens, seat) * lens.phased.length + lens.phased.indexOf(layer);
   };
-  return (state.chosen ?? [])
+  return settledChosen(lens, state)
     .filter((key) => seats.includes(seatOfKey(key)))
     .sort((x, y) => order(x) - order(y) || (x < y ? -1 : x > y ? 1 : 0));
 }
@@ -441,7 +465,7 @@ export function pressedInPair(lens: Lens, state: LensState, seat: string, layer:
   );
   if (!thing || lens.seatbound.includes(layer)) return state;
   const key = keyOfThing(lens, thing);
-  const chosen = state.chosen ?? [];
+  const chosen = settledChosen(lens, state);
   const next = chosen.includes(key) ? chosen.filter((one) => one !== key) : [...chosen, key];
   return { ...state, chosen: next.length > 0 ? next : undefined };
 }
@@ -572,7 +596,7 @@ export function activePhases(lens: Lens | undefined, state: LensState): Element[
     return thing ? [thing.element] : [];
   }
   if (state.pair?.length === 2 && state.chosen?.length) {
-    const chosen = new Set<string>(state.chosen);
+    const chosen = new Set<string>(settledChosen(lens, state));
     return [...new Set(lens.things.filter((one) => chosen.has(keyOfThing(lens, one))).map((one) => one.element))];
   }
   return [...state.phases];

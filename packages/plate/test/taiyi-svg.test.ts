@@ -177,6 +177,38 @@ describe('the 太乙 drawing', () => {
     expect(svg).not.toMatch(/wins|favou?rs|stronger/i);
   });
 
+  it('says how each count stands to its eye, and gives 定 a column of its own above the grid', () => {
+    const whole = renderTaiyiSvg(
+      {
+        ...BOARD,
+        host: { ...BOARD.host, accord: { hanzi: '重陽', id: 'chongyang' } },
+        guest: { ...BOARD.guest, accord: { hanzi: '和', id: 'he' } },
+        ding: { eye: god('dawu'), count: 22, general: palace(2, '離', 'li', 's'), assistant: palace(6, '兌', 'dui', 'w') },
+      },
+      {
+        labels: {
+          general: 'general',
+          assistant: 'adjutant',
+          dingEye: 'the fixed eye',
+          dingCount: 'the fixed count',
+          accord: { chongyang: 'yang doubled', he: 'in accord' },
+        },
+      },
+    );
+    for (const said of ['yang doubled 重陽', 'in accord 和', 'the fixed eye', 'the fixed count 22', 'general 離2 · adjutant 兌6']) {
+      expect(whole).toContain(`>${said}<`);
+    }
+    expect(whole).toContain('<g data-layer="eye" data-id="dawu">');
+    // Three columns, evenly apart.
+    const eyes = [...whole.matchAll(/<g data-layer="eye" [^>]*>\s*(?:<text [^>]*>[^<]*<\/text>\s*)?<text x="([\d.]+)"/g)].map((one) => Number(one[1]));
+    expect(eyes).toHaveLength(3);
+    expect((eyes[2] as number) - (eyes[1] as number)).toBeCloseTo((eyes[1] as number) - (eyes[0] as number), 0);
+    // Its generals stand in no palace of the drawing: the four are the parties'.
+    expect(whole.match(/data-layer="general"/g)).toHaveLength(4);
+    // A board that carries no 定 keeps its two columns.
+    expect(svg.match(/data-layer="eye"/g)).toHaveLength(2);
+  });
+
   it('carries its standing line on its own face', () => {
     expect(svg).toContain('one seat from the Luoshu');
   });

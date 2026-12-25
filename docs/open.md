@@ -94,9 +94,6 @@ juan's section.
 
 ## Surfaces and code
 
-- **Not on the drawing**, though the transcript prints them: 奇門's `lodged` and
-  `heavenLodged`, so it does not show that 坤 hosts the centre or carries its
-  stem; 太乙's `accord` and `ding`, which `PlateTaiyiSide` and `PlateTaiyi` lack.
 - **No seat of the eye of 太乙's 大遊 is dated**, in either work: `dayouEye:
   tongzong` is held by a printed count, `jinjing` by its transcription alone.
 - **`taiyiYearOf` is exported and no surface calls it**; under `dongzhi` it

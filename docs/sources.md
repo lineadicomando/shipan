@@ -4469,6 +4469,12 @@ palace's, a spirit's what `spiritPhase` gives, which reads on these boards for
 that reason. What the hour board weighs against a season, which a year has
 none of, a lens never read.
 
+**The centre's stem is a thing of the lens in two places**, its own palace and
+the one it is read at, `lodged` on the earth plate and `heavenLodged` above
+(§ "《御定奇門大全》卷五–十, the eighteen 局 hour by hour"). Its 生剋 and its 五合
+are drawn to both (the user's word, 2026-12-25), and never between the two,
+which are one stem.
+
 **The board of a day lends its lens less** (`dayLens`). It has no plate of
 stems, so no 五合; its gates are the hour board's eight and take the phase
 they take there; and **its nine stars have no phase registered**. 太乙 through

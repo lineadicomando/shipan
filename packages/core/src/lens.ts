@@ -56,6 +56,13 @@ export interface LensThing<Layer extends string = string> extends LensSpot<Layer
   /** What stands there: a stem, star, gate, palace, branch, body identifier. */
   id: string;
   element: Element;
+  /**
+   * Set where this is a name of another seat read here as well: the stem of
+   * 奇門's centre, in the palace that hosts it. The seat has a name of its own
+   * in that layer, and the same name stands in the seat it comes from, so the
+   * two are one thing read in two places and are never related to each other.
+   */
+  lodged?: true;
 }
 
 /** A name a link holds by, and which kind of name it is. */
@@ -109,8 +116,9 @@ export interface Lens<Layer extends string = string, Link extends string = strin
   phased: readonly Layer[];
   /**
    * The layers a seat may hold several names in — the governors in one
-   * palace of a 七政四餘 ring — where a name is told apart by its identifier
-   * as well as its seat and layer. Empty on a board with one name to a layer
+   * palace of a 七政四餘 ring, the two stems of the 奇門 palace that hosts the
+   * centre — where a name is told apart by its identifier as well as its seat
+   * and layer. Empty on a board with one name to a layer
    * in every seat.
    */
   crowded: readonly Layer[];

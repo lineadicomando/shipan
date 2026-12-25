@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { Bazi, Lens, QimenLens } from '@shipan/core';
+import type { Bazi, Lens, QimenChart, QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import { WHOLE, activePhases, focusOn, offered, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
-import { baziWords, relationKey, sayRelation } from '../src/lib/lens-words';
+import { baziWords, qimenWords, relationKey, sayRelation } from '../src/lib/lens-words';
 
 /**
  * A lens is the reader's: these hold that it does nothing until somebody
@@ -314,6 +314,71 @@ describe('a lens on a board whose seats hold several names in one layer', () => 
       { row: 'zi:governor:jinxing', column: 'wu:governor:tuxing', way: 'in', relation: 'wosheng' },
     ]);
     expect(readLens(`#${writeLens(chosen)}`, CROWDED)).toEqual(chosen);
+  });
+});
+
+/**
+ * A 奇門 palace that hosts the centre: 坤 holds its own 癸 on the earth plate
+ * and the 乙 of the fifth palace beside it.
+ */
+describe('a palace that holds the stem of the centre beside its own', () => {
+  const HOSTING: Lens = {
+    ...LENS,
+    crowded: ['earth'],
+    things: [
+      { seat: '2', layer: 'heaven', id: 'geng', element: 'jin' },
+      { seat: '2', layer: 'earth', id: 'gui', element: 'shui' },
+      { seat: '2', layer: 'earth', id: 'yi', element: 'mu', lodged: true },
+      { seat: '5', layer: 'earth', id: 'yi', element: 'mu' },
+      { seat: '8', layer: 'earth', id: 'geng', element: 'jin' },
+    ],
+    links: [
+      { relation: 'wuhe', between: 'things', a: { seat: '2', layer: 'earth', id: 'yi' }, b: { seat: '8', layer: 'earth', id: 'geng' } },
+      { relation: 'wuhe', between: 'things', a: { seat: '5', layer: 'earth', id: 'yi' }, b: { seat: '8', layer: 'earth', id: 'geng' } },
+    ],
+  };
+
+  it('is started from where it was pressed, and from its own palace where no seat was said', () => {
+    expect(focusOn(HOSTING, '2', 'earth', 'yi')).toEqual({ layer: 'earth', id: 'yi', seat: '2' });
+    const at = (focus: string) => viewOf(HOSTING, readLens(`#focus=${focus}&links=wuhe`, HOSTING));
+    expect(at('earth.yi.2').focus).toBe('2:earth:yi');
+    expect(at('earth.yi.2').links).toEqual([{ from: '2:earth:yi', to: '8:earth:geng', relation: 'wuhe' }]);
+    expect(at('earth.yi').focus).toBe('5:earth:yi');
+  });
+
+  it('is related to every other name, and not to itself in the other palace', () => {
+    const view = viewOf(HOSTING, readLens('#focus=earth.yi.2&toward=earth', HOSTING));
+    expect(view.links.map((link) => link.to)).toEqual(['2:earth:gui', '8:earth:geng']);
+    const both = readLens('#pair=2,5&chosen=2:earth:yi,2:earth:gui,5:earth:yi', HOSTING);
+    expect(pairTable(HOSTING, both).map((cell) => [cell.row, cell.column])).toEqual([['2:earth:gui', '5:earth:yi']]);
+  });
+
+  it("reads a key that names no stem, or one that has moved on, as the palace's own", () => {
+    // An address written before the plate was told apart, and one kept over a
+    // step of the hour.
+    for (const key of ['2:earth', '2:earth:wu', '2:earth:gui']) {
+      const state = readLens(`#pair=2,8&chosen=${key},8:earth`, HOSTING);
+      expect(pairTable(HOSTING, state).map((cell) => cell.row)).toEqual(['2:earth:gui']);
+      // Pressed again, it is let go of and not added beside itself.
+      expect(pressedInPair(HOSTING, state, '2', 'earth', 'gui').chosen).toEqual(['8:earth:geng']);
+    }
+    // And a key that says a stem reads on a plate that holds one to a palace.
+    const plain = readLens('#pair=2,8&chosen=2:heaven:geng,8:earth:geng', HOSTING);
+    expect(pairTable(HOSTING, plain).map((cell) => cell.row)).toEqual(['2:heaven']);
+  });
+
+  it('is said by its own name, with why it stands there', () => {
+    const stem = (id: string, hanzi: string, pinyin: string) => ({ id, hanzi, pinyin });
+    const chart = {
+      options: { system: 'shijia' },
+      palaces: [{ palace: { number: 2 }, earth: stem('gui', '癸', 'guǐ'), lodged: stem('yi', '乙', 'yǐ') }],
+    } as unknown as QimenChart;
+    const words = qimenWords(chart, createTranslator('en'));
+    expect(words.hanziAt('2', 'earth', 'gui')).toBe('癸');
+    expect(words.hanziAt('2', 'earth', 'yi')).toBe('乙');
+    expect(words.nameAt('2', 'earth', 'yi')).toContain('乙 yǐ');
+    expect(words.lodgedAt?.('2', 'earth', 'yi')).toContain('乙 yǐ');
+    expect(words.lodgedAt?.('2', 'earth', 'gui')).toBeUndefined();
   });
 });
 

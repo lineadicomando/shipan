@@ -400,7 +400,8 @@ are documented there; these are easy to miss:
 | field | |
 |---|---|
 | `pairSeats` | the seats a pair may be laid on: on 六壬 the ring and not the lessons, on 太乙 and 八字 none, and the page then offers two ways and not three |
-| `crowded` | the layers in which a seat holds several names, keyed by identifier as well |
+| `crowded` | the layers in which a seat holds several names, keyed by identifier as well: on 奇門 the plates that carry the centre's stem to its host |
+| `lodged`, on a thing | a name of another seat read here too, 奇門's centre in the palace that hosts it. Its relations are drawn to both places, and it has none with itself |
 | `seatbound` | the layers related only to what shares their seat, which no pair compares: the ground of a 紫微斗數 palace |
 | `directed` | the board's own relations that run one way, from `a` to `b`: 支刑 on 六壬, 三刑 on 八字, the four 四化 on 紫微斗數. The page says which way from the name pressed; two things that hold it each way are two links |
 | `through`, on a link | what its `a` holds it by where that is not itself: the branch 六壬's day stem lodges in, the stem of a 紫微斗數 palace. Named from either end (`sayRelation`) |

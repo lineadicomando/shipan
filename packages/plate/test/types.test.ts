@@ -150,6 +150,11 @@ describe('the redeclared shape', () => {
       // The hour board weighs every star; a board of the year weighs none.
       expect(typeof palace.starStrength?.hanzi).toBe('string');
     }
+
+    // One palace hosts the centre, and carries the stem that stands there.
+    const hosts = plate.palaces.filter((palace) => palace.lodged);
+    expect(hosts).toHaveLength(1);
+    expect(hosts[0]?.lodged?.id).toBe(plate.palaces.find((palace) => palace.palace.number === 5)?.earth.id);
   });
 
   it('hands over a reading for every name the band under it says aloud', () => {
@@ -345,6 +350,12 @@ describe('the redeclared 太乙 board', () => {
       expect(god.pinyin).toMatch(/\S/);
       expect(god.element).toMatch(/^(mu|huo|tu|jin|shui)$/);
     }
+
+    // Each party's count stands somehow to its eye; 定's is said without.
+    expect(plate.host.accord?.id).toMatch(/^(he|chongyang|chongyin)$/);
+    expect(plate.guest.accord?.id).toMatch(/^(he|chongyang|chongyin)$/);
+    expect(plate.ding?.eye.hanzi).toMatch(/^.{2}$/);
+    expect(plate.ding?.accord).toBeUndefined();
 
     // The direction is what the palace is; the number is this board's own and
     // places nothing.

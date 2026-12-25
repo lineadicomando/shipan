@@ -23,6 +23,10 @@ import { RELATION_IDS, type RelationId } from './relation.js';
  * - **五合** between stems, 甲己 · 乙庚 · 丙辛 · 丁壬 · 戊癸: a link between
  *   two stems of either plate, wherever they stand.
  *
+ * The centre's stem is read in two places, its own palace and the one that
+ * hosts it (`lodged`, `heavenLodged`), so it is listed in both and its
+ * relations are drawn to both.
+ *
  * A seat is a palace by its Luoshu number, as the drawing marks it.
  */
 
@@ -144,9 +148,17 @@ export function wuhePartner(stem: StemId): StemId {
   return (STEMS[(index + 5) % 10] as (typeof STEMS)[number]).id;
 }
 
+/** The plates on which a palace holds the centre's stem beside its own. */
+function crowdedLayers(things: readonly LensThing<QimenLayer>[]): QimenLayer[] {
+  return QIMEN_LAYERS.filter((layer) => things.some((thing) => thing.layer === layer && thing.lodged));
+}
+
 /** Every pair of stems on the two plates that are each other's 五合, once. */
 function wuheLinks(things: readonly LensThing<QimenLayer>[]): LensLink<QimenLayer, LinkId>[] {
   const stems = things.filter((thing) => thing.layer === 'heaven' || thing.layer === 'earth');
+  const crowded = crowdedLayers(things);
+  const spot = ({ seat, layer, id }: LensThing<QimenLayer>) =>
+    crowded.includes(layer) ? { seat, layer, id } : { seat, layer };
   const links: LensLink<QimenLayer, LinkId>[] = [];
   for (let i = 0; i < stems.length; i++) {
     const one = stems[i] as LensThing<QimenLayer>;
@@ -156,8 +168,8 @@ function wuheLinks(things: readonly LensThing<QimenLayer>[]): LensLink<QimenLaye
       links.push({
         relation: 'wuhe',
         between: 'things',
-        a: { seat: one.seat, layer: one.layer },
-        b: { seat: other.seat, layer: other.layer },
+        a: spot(one),
+        b: spot(other),
       });
     }
   }
@@ -187,6 +199,11 @@ export function qimenLens(chart: QimenChart | YearChart | MonthChart): QimenLens
     };
     add('heaven', contents.heaven);
     add('earth', contents.earth);
+    const lodge = (layer: 'heaven' | 'earth', stem: { id: string; element: Element } | undefined): void => {
+      if (stem) things.push({ seat, layer, id: stem.id, element: stem.element, lodged: true });
+    };
+    lodge('heaven', contents.heavenLodged);
+    lodge('earth', contents.lodged);
     add('palace', contents.palace);
     if (phasedSpirits && contents.spirit && contents.spirit.id !== 'taichang') {
       add('spirit', { id: contents.spirit.id, element: phasedSpirits[contents.spirit.id] });
@@ -202,7 +219,7 @@ export function qimenLens(chart: QimenChart | YearChart | MonthChart): QimenLens
     pairSeats: SEATS,
     layers: QIMEN_LAYERS,
     phased: phasedSpirits ? LENS_LAYERS_WITH_SPIRITS : LENS_LAYERS,
-    crowded: [],
+    crowded: crowdedLayers(things),
     seatbound: [],
     things,
     phases: phaseTable(),
