@@ -24,7 +24,7 @@ import type { Lens } from '@shipan/core';
 import type { MessageKey, Translator } from '@shipan/i18n';
 import { sayLayer, type BoardSpot } from './board';
 import { glyph } from './glyph';
-import { relationKey, type LensWords } from './lens-words';
+import { sayRelation, type LensWords } from './lens-words';
 import {
   WHOLE,
   focusOn,
@@ -252,7 +252,7 @@ export class HeldLens {
     if (view.focus && focusName && keys.length > 0) {
       const said = view.links
         .filter((link) => keys.includes(link.to))
-        .map((link) => t(relationKey(link), { thing: focusName }));
+        .map((link) => sayRelation(t, link, focusName, this.nameAt));
       if (said.length > 0) return said.join(' · ');
     }
     return sayLayer(spot, t);

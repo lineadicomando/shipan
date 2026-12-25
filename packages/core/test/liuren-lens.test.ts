@@ -93,7 +93,9 @@ describe('the relations a lens may show on a 六壬 board', () => {
   it('joins every two branches on the board that the text joins, and nothing else', () => {
     let wuDays = 0;
     for (const board of boards()) {
-      const lens = liurenLens(board);
+      const whole = liurenLens(board);
+      // The day stem's links hold by its lodging, and are asserted apart.
+      const lens = { ...whole, links: whole.links.filter((link) => !link.through) };
       // Every place a branch stands, the day stem and the covering stems left out.
       const spots = lens.things.filter((thing) => thing.layer !== 'stem' && branchAt(board, thing) !== undefined);
       const each = spots.map((spot) => branchAt(board, spot) as string);
@@ -170,6 +172,66 @@ describe('the relations a lens may show on a 六壬 board', () => {
     expect(broken.sort()).toEqual(['丙寅', '丙寅', '壬申', '壬申', '戊寅', '戊寅'].sort());
     // 「干支相害，上神相合，無刑破者…乙卯、辛酉二日四課」.
     expect(whole.sort()).toEqual(['乙卯', '乙卯', '辛酉', '辛酉'].sort());
+  });
+
+  const STEM: [string, string] = ['1', 'lower'];
+
+  it('joins the day stem by the branch it lodges in, in three relations, and says which branch', () => {
+    for (const board of boards()) {
+      const lens = liurenLens(board);
+      const lodged = lodgingOf(board.courses[0].lower as Stem);
+      const spots = lens.things.filter((thing) => thing.layer !== 'stem' && branchAt(board, thing) !== undefined);
+      const held = lens.links.filter((link) => link.a.seat === '1' && link.a.layer === 'lower');
+      expect(held).toEqual(lens.links.filter((link) => link.through));
+      expect(held.every((link) => link.through?.id === lodged.id)).toBe(true);
+      for (const [relation, pairs] of [['zhihe', HE], ['zhichong', CHONG], ['zhihai', HAI]] as const) {
+        const drawn = held.filter((link) => link.relation === relation).map((link) => branchAt(board, link.b) as string);
+        expect(drawn.filter((branch) => !together(pairs, lodged.hanzi, branch))).toEqual([]);
+        expect(drawn).toHaveLength(spots.filter((spot) => together(pairs, lodged.hanzi, branchAt(board, spot) as string)).length);
+      }
+      // 刑 and 破 are not the stem's here.
+      expect(held.filter((link) => link.relation === 'zhixing' || link.relation === 'zhipo')).toEqual([]);
+    }
+  });
+
+  it('finds the 交車格 of 卷一, one course to a day, and the days whose stem and branch meet', () => {
+    const jiaoche = new Map<string, string[]>();
+    const met = new Set<string>();
+    for (const board of boards()) {
+      const day = dayOf(board);
+      const [first, , third] = board.courses;
+      if (between(board, STEM, ['3', 'lower']).includes('zhihe')) met.add(day);
+      // 「凡日干與支上神相合，支辰與干上神相合，名交車格」.
+      if (!between(board, STEM, ['3', 'upper']).includes('zhihe')) continue;
+      if (!between(board, ['1', 'upper'], ['3', 'lower']).includes('zhihe')) continue;
+      jiaoche.set(day, [...(jiaoche.get(day) ?? []), first.upper.hanzi + third.upper.hanzi]);
+    }
+    // 「除甲寅、庚申、丁未、己未、癸丑五日，支干同處，交車不合，餘則一日一課」: on the
+    // five the two lessons are one lesson, and what is left is one to a day.
+    const APART = ['甲寅', '庚申', '丁未', '己未', '癸丑'];
+    const together5 = [...jiaoche].filter(([, over]) => over.some((pair) => pair[0] === pair[1])).map(([day]) => day);
+    expect(together5.sort()).toEqual([...APART].sort());
+    const rest = [...jiaoche].filter(([day]) => !APART.includes(day));
+    expect(rest).toHaveLength(55);
+    expect(rest.every(([, over]) => over.length === 1)).toBe(true);
+    // The worked days, each with what stands over the stem and over the branch.
+    // 丁丑 is printed 「干上午…支上午」: 午 is not joined to 丑, and 子, which is, harms 未.
+    for (const [day, over] of [['甲申', '巳亥'], ['辛丑', '子卯'], ['戊辰', '酉申'], ['丁丑', '子午'], ['辛亥', '寅卯'], ['癸卯', '戌子'], ['庚子', '丑巳'], ['乙丑', '子酉']] as const) {
+      expect(jiaoche.get(day)).toEqual([over]);
+    }
+    // 「如乙酉、丙申、戊申、辛卯、壬寅五日返吟，干支相合」, and no sixth day.
+    expect([...met].sort()).toEqual(['乙酉', '丙申', '戊申', '辛卯', '壬寅'].sort());
+  });
+
+  it('finds the 害 and the 沖 卷一 reads from the stem', () => {
+    const over = (day: string, upper: string): LiurenBoard => {
+      for (const board of boards()) if (dayOf(board) === day && board.courses[0].upper.hanzi === upper) return board;
+      throw new Error(`no board of ${day} with ${upper} over the day`);
+    };
+    // 害合, a 丁丑 day: what stands over the stem harms it.
+    expect(between(over('丁丑', '子'), STEM, ['1', 'upper'])).toEqual(['zhihai']);
+    // 沖合, a 甲申 day: 「寅申又相沖」, the stem's lodging and the day's branch.
+    expect(between(over('甲申', '巳'), STEM, ['3', 'lower'])).toEqual(['zhichong']);
   });
 
   it("finds the 刑, the 害 and the 破 of the worked boards", () => {

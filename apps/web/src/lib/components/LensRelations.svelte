@@ -14,7 +14,7 @@
   import type { MessageKey, Translator } from '@shipan/i18n';
   import type { Lens } from '@shipan/core';
   import { spotOfKey, type LensView } from '$lib/lens';
-  import { relationKey } from '$lib/lens-words';
+  import { sayRelation } from '$lib/lens-words';
 
   let {
     t,
@@ -36,7 +36,7 @@
 
   const items = $derived(
     [...view.links]
-      .map((link) => ({ ...spotOfKey(link.to), relation: link.relation, way: link.way }))
+      .map((link) => ({ ...spotOfKey(link.to), relation: link.relation, way: link.way, link }))
       .sort((a, b) => lens.seats.indexOf(a.seat) - lens.seats.indexOf(b.seat)),
   );
 </script>
@@ -55,7 +55,7 @@
               layer: t(`label.register.${lens.board}.${item.layer}` as MessageKey),
               where: seatPlace(item.seat, item.layer),
             })})</span>:
-            {t(relationKey(item), { thing: focusName })}
+            {sayRelation(t, item.link, focusName, nameAt)}
           </li>
         {/each}
       </ul>

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Lens, QimenLens } from '@shipan/core';
+import { createTranslator } from '@shipan/i18n';
 import { WHOLE, activePhases, focusOn, inPair, keyOf, oneAtATime, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
-import { relationKey } from '../src/lib/lens-words';
+import { relationKey, sayRelation } from '../src/lib/lens-words';
 
 /**
  * A lens is the reader's: these hold that it does nothing until somebody
@@ -440,5 +441,46 @@ describe('a lens on a board whose ground is read against what stands on it', () 
     const both = pressedSeat(pressedSeat(WHOLE, 'yin'), 'wu');
     expect(pressedInPair(GROUNDED, both, 'yin', 'ground', 'yin')).toEqual(both);
     expect(readLens('#pair=yin,wu&chosen=yin:ground,wu:star:wuqu', GROUNDED).chosen).toEqual(['wu:star:wuqu']);
+  });
+});
+
+/** A relation held through something else, as 六壬's day stem holds its own by the branch it lodges in. */
+describe('a relation that holds through a branch neither end shows', () => {
+  const LODGED = {
+    ...LENS,
+    board: 'liuren',
+    seats: ['shen', '1'],
+    pairSeats: ['shen'],
+    layers: ['earth', 'lower'],
+    phased: ['earth', 'lower'],
+    things: [
+      { seat: 'shen', layer: 'earth', id: 'shen', element: 'jin' },
+      { seat: '1', layer: 'lower', id: 'wu', element: 'tu' },
+    ],
+    linkIds: ['zhihe'],
+    directed: [],
+    links: [
+      {
+        relation: 'zhihe',
+        between: 'things',
+        a: { seat: '1', layer: 'lower' },
+        b: { seat: 'shen', layer: 'earth' },
+        through: { id: 'si', hanzi: '巳', pinyin: 'sì' },
+      },
+    ],
+  } as unknown as Lens;
+  const from = (layer: string, id: string) =>
+    viewOf(LODGED, { ...WHOLE, links: ['zhihe'], shengke: false, extended: true, focus: { layer, id } }).links;
+  const nameAt = (seat: string) => (seat === '1' ? 'STEM' : 'BRANCH');
+
+  it('says the same sentence from either end, the stem named as the one that lodges', () => {
+    const [outward] = from('lower', 'wu');
+    const [inward] = from('earth', 'shen');
+    expect(outward?.through?.end).toBe('from');
+    expect(inward?.through?.end).toBe('to');
+    const t = createTranslator('en');
+    const said = sayRelation(t, outward!, 'STEM', nameAt);
+    expect(said).toMatch(/^STEM lodges in .*巳 sì, which combines with BRANCH$/);
+    expect(sayRelation(t, inward!, 'BRANCH', nameAt)).toBe(said);
   });
 });

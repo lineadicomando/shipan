@@ -4505,10 +4505,8 @@ the transmissions. **They go by 支合 and 支沖 and not 六合 and 六沖**, �
 one of the twelve generals on the same board. 卷一 reads the 合 where the
 lessons and transmissions meet, and its worked days are the test: 「上神亦相合」
 on five days of 返吟, 「如甲申日，干上巳與支合，支上亥與干合，巳亥、寅申又相冲」
-for one board with both. **Left out**: the day stem, which the 交車格 joins
-through the branch it lodges in, a branch the drawing does not show there; the
-五合 between stems, which the same passage puts first of its three; and 丁丑's case of 害合, whose words name one
-branch on both sides and cannot be laid as printed.
+for one board with both. **Left out**: the 五合 between stems, which the same
+passage puts first of its three.
 
 **支刑, 支害 and 支破 are three rows of the same table** (read 2026-12-25; pdf 4
 for the rows, 27–28 for the articles, and the 四庫 text of 卷一 beside them).
@@ -4531,6 +4529,27 @@ It is one work, rung 4, and the article is not made a value of a parameter: it
 names no holder but its own reasoning. 刑 runs one way (`Lens.directed`), save
 between 子 and 卯, which the article calls 互刑. **辰, 午, 酉 and 亥 are joined to
 nothing by it**, 「是四位無所相刑」.
+
+**The day stem stands in 支合, 支沖 and 支害 by the branch it lodges in** (the
+user's word, 2026-12-25; read on the page, pdf 25–26, with the other
+typesetting and the 四庫 text beside it). 卷一 reads it there: 「凡日干與支上神相合，
+支辰與干上神相合，名交車格」, with 亥 joined to 甲 on a 甲申 day because 甲 lodges
+in 寅. It tests itself twice. 「除甲寅、庚申、丁未、己未、癸丑五日，支干同處，交車不合，
+餘則一日一課」: the engine finds one course on each of the other fifty-five days.
+And it calls stem and branch joined, 「干支相合」, on five days of 返吟, 乙酉, 丙申, 戊申,
+辛卯 and 壬寅: the engine finds those five days and no sixth. 害 is read so in
+「干支相害」 and in the 害合, 沖 in the 沖合 of 甲申, 「寅申又相冲」, one worked day
+each beside the rule. The link carries the branch it holds by
+(`LensLink.through`) and the page says it. The stem keeps its own phase, 戊
+earth though it lodges in 巳: a 生剋 is between what is written.
+
+**刑 and 破 are not drawn from the stem.** The one case of 刑, the 刑合 of a 癸卯
+day, has 戌 punish the stem, which lodges in 丑, where the table has 丑 punish
+戌; the passage has no case of 破. **The 害合 of 丁丑 is printed 「干上午害干與支合，
+支上午害支與干合」** in all three copies, 午 on both sides. 午 is not joined to 丑;
+子 is, and it harms 未, where 丁 lodges, and with 子 over the stem 午 does stand
+over the branch. So the first 午 is read as a slip for 子, which is this
+reading's and no copy's.
 
 **五合 stays out.** 卷六's 合歡課 works one, on a 戊申 day: the stem it joins to 戊
 is 癸, hidden under the 丑 that stands over the day, and the drawing shows a

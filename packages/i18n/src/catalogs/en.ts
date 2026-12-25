@@ -578,6 +578,11 @@ export const en = {
   'lens.relation.zhixing.in': 'punishment, from this to {thing}',
   'lens.relation.zhihai': 'mutual harm with {thing}',
   'lens.relation.zhipo': 'mutual break with {thing}',
+  // The day stem of a 六壬 board stands in these by the branch it lodges in,
+  // which is not where the line starts, so the sentence says it.
+  'lens.lodged.zhihe': '{stem} lodges in {lodging}, which combines with {branch}',
+  'lens.lodged.zhichong': '{stem} lodges in {lodging}, which is opposite {branch}',
+  'lens.lodged.zhihai': '{stem} lodges in {lodging}, which is in mutual harm with {branch}',
 
   // The post horse, and which pillar's branch it was reckoned from. Both are
   // named in the tradition and neither stands for the other.

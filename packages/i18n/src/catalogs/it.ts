@@ -556,6 +556,11 @@ export const it: Record<MessageKey, string> = {
   'lens.relation.zhixing.in': 'punizione: ciò che sta qui punisce {thing}',
   'lens.relation.zhihai': 'danno reciproco con {thing}',
   'lens.relation.zhipo': 'rottura reciproca con {thing}',
+  // Il tronco del giorno sta in queste relazioni per il ramo in cui alloggia,
+  // che non è il punto da cui parte la linea: la frase lo dice.
+  'lens.lodged.zhihe': '{stem} alloggia in {lodging}, che si unisce con {branch}',
+  'lens.lodged.zhichong': '{stem} alloggia in {lodging}, che ha di fronte {branch}',
+  'lens.lodged.zhihai': '{stem} alloggia in {lodging}, che si danneggia a vicenda con {branch}',
 
   // Il cavallo di posta, e il ramo da cui è calcolato. La tradizione li nomina
   // entrambi e nessuno dei due sta per l'altro.

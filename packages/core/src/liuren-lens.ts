@@ -1,6 +1,6 @@
-import { BRANCHES, type Branch } from './ganzhi.js';
+import { BRANCHES, type Branch, type Stem } from './ganzhi.js';
 import { lensNames, phaseTable, type Lens, type LensLink, type LensSpot, type LensThing } from './lens.js';
-import { PUNISHES, type LiurenBoard } from './liuren.js';
+import { PUNISHES, lodgingOf, type LiurenBoard } from './liuren.js';
 
 /**
  * What a reader may ask a 六壬 board to show them: the board's `Lens`.
@@ -25,14 +25,21 @@ import { PUNISHES, type LiurenBoard } from './liuren.js';
  * 辰與酉合，巳與申合，午與未合」 and 「支沖　即對宮」. They are said under those
  * names, since on this board 六合 is also one of the twelve generals. Each is
  * a link between two names, wherever on the board the two branches stand; the
- * day stem under the first lesson and the stem covering a transmission are
- * stems and stand in none of these, and a general rides a branch and is none.
+ * stem covering a transmission stands in none of these, and a general rides a
+ * branch and is none.
  *
  * **支刑, 支害 and 支破, from the tables of the same 卷一.** 害 and 破 hold both
  * ways. 刑 runs one way, from the branch that punishes, save 子 and 卯 which
  * punish each other; it is the table the 伏吟 board is drawn by, with 未刑丑
  * and 申刑寅, which the article 刑 of 卷一 refuses. The four that punish
  * themselves punish no other and are joined to nothing by it.
+ *
+ * **The day stem stands in three of them by the branch it lodges in**, 寄宮,
+ * as 卷一 reads it: 「凡日干與支上神相合，支辰與干上神相合，名交車格」, where 亥 is
+ * joined to 甲 because 甲 lodges in 寅. The same passage reads 害 and 沖 so.
+ * 刑 and 破 are not drawn from the stem: its one case of 刑, on a 癸卯 day, runs
+ * against its own table, and it has none of 破. Such a link says the branch it
+ * holds by (`LensLink.through`), and the stem keeps its own phase.
  *
  * Three kinds of seat, as the drawing marks them, and no two share a name:
  * the twelve palaces of the ring by their branch, the lessons by number, the
@@ -72,6 +79,9 @@ const LINK_IDS: readonly LiurenLinkId[] = ['zhihe', 'zhichong', 'zhixing', 'zhih
 
 /** The one that runs from a branch to another and need not run back. */
 const DIRECTED: readonly LiurenLinkId[] = ['zhixing'];
+
+/** The ones the day stem stands in, by the branch it lodges in. */
+const LODGED_LINKS: readonly LiurenLinkId[] = ['zhihe', 'zhichong', 'zhihai'];
 
 /** A branch where it stands on the board. */
 interface Seated {
@@ -114,6 +124,18 @@ function branchLinks(board: LiurenBoard): LensLink<LiurenLayer, LiurenLinkId>[] 
   );
 }
 
+/** The day stem to every branch on the board its lodging is joined to; the stem is always `a`. */
+function stemLinks(board: LiurenBoard): LensLink<LiurenLayer, LiurenLinkId>[] {
+  const lodging = lodgingOf(board.courses[0].lower as Stem);
+  const through = { id: lodging.id, hanzi: lodging.hanzi, pinyin: lodging.pinyin };
+  const stem: LensSpot<LiurenLayer> = { seat: '1', layer: 'lower' };
+  return LODGED_LINKS.flatMap((relation) =>
+    seatedBranches(board)
+      .filter((other) => HOLDS[relation](lodging.index, other.branch.index))
+      .map((other) => ({ relation, between: 'things' as const, a: stem, b: other.spot, through })),
+  );
+}
+
 /** What a lens may show on this board: every name with a phase, the five relations, and the art's own between branches. */
 export function liurenLens(board: LiurenBoard): LiurenLens {
   const things: LensThing<LiurenLayer>[] = [];
@@ -146,7 +168,7 @@ export function liurenLens(board: LiurenBoard): LiurenLens {
     phases: phaseTable(),
     linkIds: LINK_IDS,
     directed: DIRECTED,
-    links: branchLinks(board),
+    links: [...branchLinks(board), ...stemLinks(board)],
     names: lensNames<LiurenLinkId>({
       zhihe: { hanzi: '支合', pinyin: 'zhīhé' },
       zhichong: { hanzi: '支沖', pinyin: 'zhīchōng' },

@@ -408,7 +408,9 @@ then offers two ways and not three. `crowded` are the layers in which a seat
 holds several names, keyed by identifier as well. `directed` are the board's own
 relations that run one way, 支刑 today: a link of one runs from `a` to `b`, the
 page says which way from the name pressed, and two things that hold it each way
-are two links. `seatbound` are the layers
+are two links. A link may also carry `through`, what its `a` holds it by where
+that is not by itself: the branch the day stem of 六壬 lodges in, which the page
+names from either end (`sayRelation`). `seatbound` are the layers
 related only to what shares their seat: the ground of a 紫微斗數 palace, which no
 pair compares.
 

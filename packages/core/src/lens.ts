@@ -68,12 +68,21 @@ export interface LensThing<Layer extends string = string> extends LensSpot<Layer
  *
  * Listed once per pair, in either order, since a link has no direction unless
  * the board says its relation has (`Lens.directed`): then it runs from `a` to `b`.
+ *
+ * A link may hold through something that is not at either end, and then it
+ * says what (`through`), always standing for `a`.
  */
 export interface LensLink<Layer extends string = string, Link extends string = string> {
   relation: Link;
   between: 'seats' | 'things';
   a: LensSpot<Layer>;
   b: LensSpot<Layer>;
+  /**
+   * What `a` stands in this relation by, where it is not by itself: on 六壬 the
+   * branch the day stem lodges in. A surface says it, since it is not where
+   * the link is drawn from.
+   */
+  through?: LensName & { id: string };
 }
 
 export interface Lens<Layer extends string = string, Link extends string = string> {

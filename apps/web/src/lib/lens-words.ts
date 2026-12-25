@@ -24,11 +24,28 @@ import type {
 } from '@shipan/core';
 import type { MessageKey, Translator } from '@shipan/i18n';
 import { glyph } from './glyph';
-import type { ShownLink } from './lens';
+import { spotOfKey, type ShownLink } from './lens';
 
 /** The words a relation is said in from the name pressed: one sentence, or one for each way it may run. */
 export const relationKey = (link: Pick<ShownLink, 'relation' | 'way'>): MessageKey =>
   `lens.relation.${link.relation}${link.way ? `.${link.way}` : ''}` as MessageKey;
+
+/**
+ * A relation in words, from the name pressed. One that holds through something
+ * else names both ends and what it holds by, whichever end was pressed: a
+ * reader who sees 戊 joined to 申 is told that 戊 lodges in 巳.
+ */
+export function sayRelation(t: Translator, link: ShownLink, focusName: string, nameAt: LensWords['nameAt']): string {
+  if (!link.through) return t(relationKey(link), { thing: focusName });
+  const { seat, layer, id } = spotOfKey(link.to);
+  const other = nameAt(seat, layer, id) ?? '';
+  const [stem, branch] = link.through.end === 'from' ? [focusName, other] : [other, focusName];
+  return t(`lens.lodged.${link.relation}` as MessageKey, {
+    stem,
+    branch,
+    lodging: said(t, `label.branch.${link.through.id}`, link.through),
+  });
+}
 
 /** What a section holding a lens gives `HeldLens`, besides the lens. */
 export interface LensWords {

@@ -146,6 +146,11 @@ export interface ShownLink {
   relation: ShownRelation;
   /** Which way it runs, for a relation of the board's own that runs one way (`Lens.directed`). */
   way?: 'out' | 'in';
+  /**
+   * What one end holds it by where it is not by itself (`LensLink.through`),
+   * and which end that is: on 六壬 the day stem, by the branch it lodges in.
+   */
+  through?: { id: string; hanzi: string; pinyin: string; end: 'from' | 'to' };
 }
 
 /** What a lens leaves on the board. */
@@ -244,7 +249,8 @@ export function viewOf(lens: Lens | undefined, state: LensState): LensView {
         const other = outward ? link.b : reaches(link.b) ? link.a : undefined;
         if (!other) continue;
         const way = lens.directed.includes(relation) ? { way: outward ? ('out' as const) : ('in' as const) } : {};
-        links.push({ from, to: keyOfThing(lens, other), relation, ...way });
+        const through = link.through ? { through: { ...link.through, end: outward ? ('from' as const) : ('to' as const) } } : {};
+        links.push({ from, to: keyOfThing(lens, other), relation, ...way, ...through });
       }
     }
     return {
