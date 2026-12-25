@@ -31,7 +31,7 @@
   aria-label={t('rain.switch', { current: name(rain.mode), next: name(nextRainMode(rain.mode, rain.turning)) })}
   title="{t('rain.label')}: {name(rain.mode)}"
 >
-  <span aria-hidden="true">雨</span>
+  <span class="glyph" aria-hidden="true">雨</span>
 </button>
 
 <style>
@@ -48,6 +48,10 @@
     line-height: 1;
     font-size: 1.05rem;
   }
+  /* Set on its own face's line and not on the page's, whose baseline carried it
+     two pixels above the marks on either side; the rest is where the ink of the
+     character sits within its square. */
+  span { display: inline-block; transform: translateY(-0.06em); }
   button:hover, button:focus-visible { color: var(--ink); background: none; }
   /* Set, once it is on, in the ink the page is read in — the same way the
      current language and the filled circle say where a switch stands. */

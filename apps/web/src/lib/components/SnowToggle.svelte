@@ -25,17 +25,17 @@
 >
   <svg viewBox="0 0 24 24" aria-hidden="true">
     {#each ARMS as turn (turn)}
-      <path d="M12 12V2M9.6 3.6 12 6l2.4-2.4" transform="rotate({turn} 12 12)" />
+      <path d="M12 12V2.8M9.7 4.1 12 6.4l2.3-2.3" transform="rotate({turn} 12 12)" />
     {/each}
   </svg>
 </button>
 
 <style>
-  /* The appearance button's metrics, as the rain's are, but for the drawing: it
-     is larger by what the padding gives up, since the barbs need the room. */
+  /* The appearance button's metrics, as the rain's are, and the flake is drawn as
+     tall as that circle, stroke included: the three stand as one row. */
   button {
     display: inline-flex;
-    padding: 0.175rem;
+    padding: 0.25rem;
     border: 0;
     background: none;
     color: var(--faint);
@@ -45,11 +45,11 @@
   button:hover, button:focus-visible { color: var(--ink); background: none; }
   button[data-on='true'] { color: var(--ink); }
   svg {
-    width: 1.3rem;
-    height: 1.3rem;
+    width: 1.15rem;
+    height: 1.15rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.4;
+    stroke-width: 1.35;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
