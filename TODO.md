@@ -36,6 +36,7 @@ the direction from § "What to do next". Read a section of a file, not the file.
 ## Where it stands, 2026-12-25
 
 **0.80.1** (phase 154) is what https://shipan.it reads, tagged `v0.80.1`.
+**0.80.2** (phase 155) is on `main` and not published.
 
 ## What to do next, in the user's order
 

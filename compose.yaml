@@ -16,6 +16,9 @@ x-runtime: &runtime
     # site telling search engines it lives somewhere it does not. Override it
     # for a real deployment; the default is what `npm start` answers at.
     ORIGIN: "${WEB_ORIGIN:-http://localhost:3000}"
+    # Where the source of this copy is, which the licence owes its readers. Empty
+    # is this project's own repository; a modified copy sets its own.
+    PUBLIC_SOURCE_URL: "${PUBLIC_SOURCE_URL:-}"
     # The first and the last day of the snow, MM-DD. Read when the page is
     # served, so changing them takes a restart and not a build.
     PUBLIC_SNOW_FROM: "${PUBLIC_SNOW_FROM:-12-21}"

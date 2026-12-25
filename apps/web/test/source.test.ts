@@ -28,6 +28,12 @@ describe('the address of the source', () => {
     expect(SOURCE).toContain('env.PUBLIC_SOURCE_URL');
   });
 
+  // Compose reads `.env` for its own interpolation and hands the container only
+  // what the file names, so a variable missing there is one set to no effect.
+  it('reaches the container', () => {
+    expect(read('../../../compose.yaml')).toContain('PUBLIC_SOURCE_URL: "${PUBLIC_SOURCE_URL:-}"');
+  });
+
   /**
    * A fork sets `PUBLIC_SOURCE_URL` to its own repository. One that has not
    * set it yet still owes its readers an address, and an unset variable that

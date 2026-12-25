@@ -675,8 +675,9 @@ reader who put it away meets it again on a reload.
 
 The rest is the rain's: no print, one still picture under
 `prefers-reduced-motion`, the same veil under the text. Its colour is `--snow`,
-which is water's ink on a light page and the page's own ink on a dark one,
-white on warm paper being no colour at all.
+a light blue of its own on a light page, where white would not show and water's
+ink, drawn half transparent, turns to ash; on a dark page it is the page's own
+ink.
 
 ## `geo`, and the dataset it stands on
 
@@ -729,7 +730,8 @@ The address is written once, in `apps/web/src/lib/source.ts`, and read from
 deployed with changes owes its readers *its own* source, and a footer pointing
 at this repository is a host in violation until it is corrected — which should
 be a variable to set, not a build to redo. Unset, it falls back to this
-project's repository, the true answer for every unmodified copy: an offer that
+project's repository, the true answer for every unmodified copy, and
+`compose.yaml` hands the container the value from `.env`: an offer that
 vanishes when a variable is missing is the outcome the licence does not allow.
 Nothing carrying the footer is prerendered, which is what leaves a per-request
 read available at all — `[lang]/offline` is built ahead of time and wears none.

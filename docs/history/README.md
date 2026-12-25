@@ -187,6 +187,7 @@ phase.
 | 152 | [the board of the day takes a question](152-the-board-of-the-day-takes-a-question.md) | done — 0.79.0: a prompt for 奇門's board of the day, read for the direction the person brings, on the consultation, the CLI and the API |
 | 153 | [a scan that goes by the day](153-a-scan-that-goes-by-the-day.md) | done — 0.80.0: the scan walks 奇門's boards of the day and answers with dates, asked of a gate, a star, a direction and 喜神 |
 | 154 | [snow around the new year](154-snow-around-the-new-year.md) | done — 0.80.1: snow behind the page from 21 December to 6 January, lit when the page opens, with a button beside the rain's and the two days in the environment |
+| 155 | [the snow is blue, and a fork names its source](155-the-snow-is-blue.md) | done — 0.80.2: a light blue for the snow on a light page, and `PUBLIC_SOURCE_URL` handed to the container |
 
 ## The rest of the record
 

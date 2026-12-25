@@ -70,7 +70,7 @@
   --element-ink-tu: #8a6620;
   --element-ink-jin: #556170;
   --element-ink-shui: #2a4c7d;
-  --snow: var(--element-ink-shui);
+  --snow: #5b9be0;
   color-scheme: light;
 }
 
@@ -123,7 +123,7 @@
   --element-ink-tu: #8a6620;
   --element-ink-jin: #556170;
   --element-ink-shui: #2a4c7d;
-  --snow: var(--element-ink-shui);
+  --snow: #5b9be0;
   color-scheme: light;
 }
 
