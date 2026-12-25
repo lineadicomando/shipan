@@ -28,7 +28,7 @@
    * figure written on the picture is a placeholder. `--board` is worked out
    * from it, so the whole board stands in the window under the bar.
    */
-  let aspect = $state(1450 / 900);
+  let aspect = $state(1);
   const t = $derived(data.t);
 
   // svelte-ignore state_referenced_locally
@@ -167,14 +167,17 @@
           <InlineBoard
             src={plate}
             width={900}
-            height={1450}
+            height={900}
             tip={held.tip}
             onpick={held.pick}
             lens={held.view}
             ondrawn={(drawing) => (aspect = drawing.height / drawing.width)}
           />
         </div>
-        {#if onPaper}<img src={paper} alt="" width="900" height="1450" class="paper" />{/if}
+        {#if onPaper}<img src={paper} alt="" width="900" height="900" class="paper" />{/if}
+        {#if moment}
+          <p class="laid">{moment.input.date} {moment.input.time} · {moment.input.timezone}</p>
+        {/if}
         <LayerLegend {t} board="qizheng" />
       </div>
       <div class="side">
@@ -257,6 +260,6 @@
        none, and hiding the board would print a sheet with a hole in it. */
     .swapped .screen { display: none; }
     .board .paper { display: block; }
-    .board img, .screen { max-width: 26rem; }
+    .board img, .screen { inline-size: min(100%, 17cm); }
   }
 </style>

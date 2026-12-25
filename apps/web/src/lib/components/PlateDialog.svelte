@@ -427,7 +427,8 @@
        * the bench's gap from the board, as it does on the section, rather
        * than across whatever the window had to spare.
        */
-      --dialog-board: min(var(--bench-board), calc(96vw - var(--side) - 4rem), calc(100svh - var(--above)));
+      --dialog-room: min(var(--bench-board), calc(96vw - var(--side) - 4rem));
+      --dialog-board: min(var(--dialog-room), max(40rem, calc(100svh - var(--above))));
       grid-template-columns: var(--dialog-board) var(--side);
       grid-template-rows: auto 1fr;
       column-gap: 2rem;

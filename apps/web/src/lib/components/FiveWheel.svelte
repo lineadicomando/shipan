@@ -80,7 +80,7 @@
 </script>
 
 <figure class="wheel">
-  <svg width={SIZE} height={SIZE} viewBox="0 0 {SIZE} {SIZE}" role="img" aria-label={t('lens.wheel')}>
+  <svg width={SIZE} height={SIZE} viewBox="0 0 {SIZE} {SIZE}" overflow="visible" role="img" aria-label={t('lens.wheel')}>
     <defs>
       <marker id="wheel-sheng" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M 0 0 L 10 5 L 0 10 z" style:fill="var(--lens-sheng)" />
@@ -115,7 +115,7 @@
 
 <style>
   .wheel { margin: 0; display: grid; justify-items: center; gap: 0.3rem; }
-  svg { display: block; max-inline-size: 100%; block-size: auto; }
+  svg { display: block; overflow: visible; max-inline-size: 100%; block-size: auto; }
   line { stroke-width: 1.8; fill: none; transition: opacity 0.15s ease-out; }
   circle { stroke: var(--edge); stroke-width: 1; }
   g { transition: opacity 0.15s ease-out; }

@@ -116,10 +116,10 @@ describe('renderZiweiSvg', () => {
 
     // 寅 is the lower left of a four by four and 申 the upper right; a board
     // laid the other way round, or laid by palace order, would put 命宮 there
-    // instead. The grid is 800 − 2×36 = 728 wide, so a cell is 182.
-    const cell = (800 - 2 * 800 * 0.045) / 4;
-    const left = 800 * 0.045;
-    const top = 800 * 0.045;
+    // instead. The grid is 800 − 2×16 = 768 wide, so a cell is 192.
+    const cell = (800 - 2 * 800 * 0.02) / 4;
+    const left = 800 * 0.02;
+    const top = 800 * 0.02;
     expect(svg).toContain(`x="${left}" y="${top + cell * 3}"`); // 寅, lower left
     expect(svg).toContain(`x="${left + cell * 3}" y="${top}"`); // 申, upper right
   });

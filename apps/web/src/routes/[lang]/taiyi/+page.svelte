@@ -54,7 +54,7 @@
    * figure written on the picture is a placeholder. `--board` is worked out
    * from it, so the whole board stands in the window under the bar.
    */
-  let aspect = $state(1360 / 900);
+  let aspect = $state(1);
   const t = $derived(data.t);
 
   const board = $derived<TaiyiBoard | TaiyiDayBoard | undefined>(data.result?.taiyi);
@@ -269,14 +269,21 @@
           <InlineBoard
             src={plate}
             width={900}
-            height={1360}
+            height={900}
             tip={held.tip}
             onpick={held.pick}
             lens={held.view}
             ondrawn={(drawing) => (aspect = drawing.height / drawing.width)}
           />
         </div>
-        {#if onPaper}<img src={paper} alt="" width="900" height="1360" class="paper" />{/if}
+        {#if onPaper}<img src={paper} alt="" width="900" height="900" class="paper" />{/if}
+        <p class="laid">
+          {#if 'date' in board}
+            {board.date} · <span class="glyph">{board.day.hanzi} {board.day.pinyin}</span>
+          {:else}
+            {board.year} · <span class="glyph">{board.sui.hanzi} {board.sui.pinyin}</span>
+          {/if}
+        </p>
         <LayerLegend {t} board="taiyi" />
       </div>
       <div class="side">
@@ -386,6 +393,6 @@
        none, and hiding the board would print a sheet with a hole in it. */
     .swapped .screen { display: none; }
     .board .paper { display: block; }
-    .board img, .screen { max-width: 26rem; }
+    .board img, .screen { inline-size: min(100%, 17cm); }
   }
 </style>

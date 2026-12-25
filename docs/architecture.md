@@ -182,13 +182,15 @@ width**: the window, less the bar the board is stepped from (`--above`),
 divided by how much taller than wide the drawing is (`--aspect`). A board is
 read by stepping it, and the steps are in the bar above it, so a board taller
 than the window under that bar is read by scrolling up to step and down to
-look, every time. The nine palaces are a square; the rings of 六壬, 太乙 and
-七政四餘 and the grid of 紫微 are taller and come out narrower, so the boards
-of the six sections are one height and not one width. The proportion is read
+look, every time. **Every drawing asked for `bare` is a square**, so the five
+drawn boards are one height and one width both: what 六壬 and 七政四餘 carry
+beside their ring stands inside it, and 太乙's cells are wider than tall by what
+its two eyes take over the grid. One line may still lengthen a sheet, 六壬's under
+a rule nothing could check, and that board comes out narrower. The proportion is read
 off each drawing when it arrives, since what a board holds under its ring
 moves its height, and each section declares it on its wrapper, which carries
 `board-measure` so the measure is worked out there. The column bounds it too,
-and 30rem is its floor, under which the names in a palace stop being legible:
+and 40rem is its floor, under which the words in a palace stop being legible:
 a board that cannot fit above that floor is scrolled. The caption under a
 drawing takes the same measure — `wide` in `ChartReading` — because the plate
 of four pillars inside it is derived from the drawing's own geometry.
@@ -240,15 +242,16 @@ rules are `.bench`, `.side` and `.under` in `app.css`, once.
 - **Under the board, the key to its names** (`.under`), in the second row of a
   grid the column spans. That row is `1fr`, so the key is placed by the board
   alone: set in the column, it moved with every press.
-- **The width is paid for by the board and not by the margins**: the shell
-  stays 72rem. Below 64rem, or on a window standing upright, the column goes
+- **The page grows only for the board**: the shell is 72rem, and wider, up to
+  96, by what a board needs to stand as tall as the window beside its column
+  (`--shell`), the seal keeping its margin. Below 64rem, or on a window standing upright, the column goes
   under the board, for the reason it is not over it.
 - What is read off the board, the relations in words, the tables and the
   schools, stays under the bench at the page's measure.
 
 **奇門 alone sets something over its board**: the Four Pillars' plate of the
 instant (`PillarPlate`, whole: the gods, the stages, what the branches
-conceal), at the width of the drawing's frame, 0.86 of the paper (`margin -
+conceal), at the width of the drawing's frame, 0.96 of the paper (`margin -
 compass.band` in `geometry.ts`), and the pairs nowhere else on the page. Its
 board starts lower than its column, so the column is held under the top of the
 window while the pillars scroll past, and let go where the frame reaches it
@@ -269,6 +272,9 @@ drawing keeps its numerals (`band: false`).
 - **`bare` leaves out what the page sets in type**: the band, the lines naming
   the schools, 太乙's conditions and the line on how its palaces are numbered,
   七政四餘's two lines on the remainders and the frame.
+- **What a board was laid on is one line under the drawing** (`.laid`), and a
+  bare drawing has no heading: a line over the board is height taken from every
+  name on it.
 - **What the lens points at stays drawn whatever the page repeats**, 六壬's
   lessons and transmissions and the rows over the 七政四餘 ring: a seat taken
   out of the drawing is one the lens can no longer show.

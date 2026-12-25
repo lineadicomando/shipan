@@ -146,13 +146,18 @@ export function renderTaiyiSvg(board: PlateTaiyi, options: PlateTaiyiOptions = {
   const size = options.size ?? DEFAULT_TAIYI_SIZE;
   const labels = options.labels ?? {};
 
-  const margin = size * 0.045;
+  const margin = size * 0.02;
   const headingRoom = options.heading ? size * 0.055 : 0;
   // Four rows: the two eyes and the two counts. Fixed, because this board
   // produces exactly two of each at every year there has ever been.
   const upper = size * 0.15;
   const grid = size - margin * 2;
   const cell = grid / 5;
+  // The cells are wider than they are tall by what the block over them takes,
+  // so the figure is a square: a board is bounded by the height of the window
+  // it is read in, and a word wants the width of a cell and not its height.
+  const row = (grid - upper) / 5;
+  const gridDepth = row * 5;
 
   const listed = options.conditions !== false && board.patterns.length > 0;
   const conditions = listed ? size * 0.028 * (board.patterns.length + 1) : 0;
@@ -186,7 +191,7 @@ export function renderTaiyiSvg(board: PlateTaiyi, options: PlateTaiyiOptions = {
   const gridTop = margin + headingRoom + upper;
   const schools = options.schools ?? [];
   const schoolBand = schoolDepth(schools, grid / reading, readingStep, size * 0.026);
-  const height = gridTop + grid + conditions + band + schoolBand + margin + foot;
+  const height = gridTop + gridDepth + conditions + band + schoolBand + margin + foot;
 
   const parts: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${round(height)}" ` +
@@ -214,15 +219,15 @@ export function renderTaiyiSvg(board: PlateTaiyi, options: PlateTaiyiOptions = {
   }
 
   parts.push(...listing(board, labels, { size, margin, top: margin + headingRoom, height: upper }));
-  parts.push(...palaces(board, labels, { left: margin, top: gridTop, cell }));
-  parts.push(...ring(board, labels, key, { left: margin, top: gridTop, cell }));
+  parts.push(...palaces(board, labels, { left: margin, top: gridTop, cell, row }));
+  parts.push(...ring(board, labels, key, { left: margin, top: gridTop, cell, row }));
 
   if (listed) {
-    parts.push(...conditionsOf(board, labels, { size, margin, top: gridTop + grid }));
+    parts.push(...conditionsOf(board, labels, { size, margin, top: gridTop + gridDepth }));
   }
 
   if (bandLines > 0) {
-    const top = gridTop + grid + conditions + size * 0.05;
+    const top = gridTop + gridDepth + conditions + size * 0.05;
     parts.push(
       ...drawReadingColumns(aloud, options.readings as string, {
         columns: COLUMNS,
@@ -240,7 +245,7 @@ export function renderTaiyiSvg(board: PlateTaiyi, options: PlateTaiyiOptions = {
     parts.push(
       ...drawSchools(schools, {
         x: margin,
-        first: gridTop + grid + conditions + band + size * 0.026,
+        first: gridTop + gridDepth + conditions + band + size * 0.026,
         step: readingStep,
         size: reading,
         maxWidth: grid,
@@ -351,10 +356,10 @@ function listing(
 function palaces(
   board: PlateTaiyi,
   labels: PlateTaiyiLabels,
-  box: { left: number; top: number; cell: number },
+  box: { left: number; top: number; cell: number; row: number },
 ): string[] {
   const parts: string[] = [];
-  const { left, top, cell } = box;
+  const { left, top, cell, row: depth } = box;
 
   // Which number each direction carries, taken from the eight gods that stand
   // at a palace rather than from the numbers themselves. This is the one
@@ -388,7 +393,7 @@ function palaces(
   for (const [direction, seat] of Object.entries(PALACE_SEAT)) {
     const [row, column] = seat;
     const x = left + column * cell;
-    const y = top + row * cell;
+    const y = top + row * depth;
     const middle = x + cell / 2;
 
     // The colour of the paper where the caller handed over no phase, never a
@@ -397,23 +402,24 @@ function palaces(
     const phase = phaseAt.get(direction);
     const trigram = TRIGRAM_AT[direction] as string;
     const cellParts = [
-      `<rect x="${round(x)}" y="${round(y)}" width="${round(cell)}" height="${round(cell)}" ` +
+      `<rect x="${round(x)}" y="${round(y)}" width="${round(cell)}" height="${round(depth)}" ` +
         `fill="${phase ? `var(--qmdj-element-${phase})` : 'var(--qmdj-ground)'}" class="cell"/>`,
     ];
 
     const number = numberAt.get(direction);
     if (number !== undefined) {
       cellParts.push(
-        tagged('number', { id: trigram }, text(middle, y + cell * 0.3, String(number), cell * 0.24, 'faint')),
+        tagged('number', { id: trigram }, text(x + cell * 0.14, y + depth * 0.25, String(number), cell * 0.19, 'faint')),
       );
 
-      // Under the number, and never over it: the number is how a palace is
-      // named and the stack is what happens to be standing in it this year.
+      // The number in the corner and the stack beside it: the number is how a
+      // palace is named, and the stack is what happens to be standing in it
+      // this year and wants the whole depth of the cell.
       cellParts.push(
         ...stacked(standing.get(number) ?? [], {
           middle,
-          top: y + cell * 0.34,
-          room: cell * 0.63,
+          top: y + depth * 0.03,
+          room: depth * 0.92,
           cell,
         }),
       );
@@ -435,13 +441,13 @@ function palaces(
   const centre = left + cell * 2;
   parts.push(
     seated('palace', 'zhong', [
-      `<rect x="${round(centre)}" y="${round(top + cell * 2)}" width="${round(cell)}" ` +
-        `height="${round(cell)}" fill="var(--qmdj-ground)" class="cell"/>`,
-      text(centre + cell / 2, top + cell * 2.42, '中', cell * 0.2, 'faint'),
+      `<rect x="${round(centre)}" y="${round(top + depth * 2)}" width="${round(cell)}" ` +
+        `height="${round(depth)}" fill="var(--qmdj-ground)" class="cell"/>`,
+      text(centre + cell * 0.14, top + depth * 2.25, '中', cell * 0.16, 'faint'),
       ...stacked(standing.get(5) ?? [], {
         middle: centre + cell / 2,
-        top: top + cell * 2.5,
-        room: cell * 0.46,
+        top: top + depth * 2.03,
+        room: depth * 0.92,
         cell,
       }),
     ]),
@@ -508,7 +514,8 @@ function stacked(
   }
 
   const parts: string[] = [];
-  let y = top;
+  // Centred in the depth it has, so one name stands in the middle of its cell.
+  let y = top + (room - depth(stack) * scale) / 2;
   for (const entry of stack) {
     const size = entry.size * scale;
     const wordSize = entry.wordSize * scale;
@@ -549,20 +556,20 @@ function ring(
   board: PlateTaiyi,
   labels: PlateTaiyiLabels,
   key: ReadonlyMap<string, number>,
-  box: { left: number; top: number; cell: number },
+  box: { left: number; top: number; cell: number; row: number },
 ): string[] {
   const parts: string[] = [];
-  const { left, top, cell } = box;
+  const { left, top, cell, row: depth } = box;
   const room = cell * 0.88;
 
   board.gods.forEach((god, index) => {
     const [row, column] = RING_SEAT[index] as readonly [number, number];
     const x = left + column * cell;
-    const y = top + row * cell;
+    const y = top + row * depth;
     const middle = x + cell / 2;
 
     const cellParts = [
-      `<rect x="${round(x)}" y="${round(y)}" width="${round(cell)}" height="${round(cell)}" ` +
+      `<rect x="${round(x)}" y="${round(y)}" width="${round(cell)}" height="${round(depth)}" ` +
         `fill="var(--qmdj-element-${god.element})" class="cell"/>`,
     ];
 
@@ -570,7 +577,7 @@ function ring(
       const inset = cell * 0.06;
       cellParts.push(
         `<rect x="${round(x + inset)}" y="${round(y + inset)}" ` +
-          `width="${round(cell - inset * 2)}" height="${round(cell - inset * 2)}" class="rule"/>`,
+          `width="${round(cell - inset * 2)}" height="${round(depth - inset * 2)}" class="rule"/>`,
       );
     }
 
@@ -583,14 +590,14 @@ function ring(
     const seat = RIM_IDS[index] as string;
 
     cellParts.push(
-      tagged('seat', { id: seat }, text(middle, y + cell * 0.28, SEAT_GLYPH[index] as string, cell * 0.17, 'faint')),
+      tagged('seat', { id: seat }, text(middle, y + depth * 0.25, SEAT_GLYPH[index] as string, cell * 0.155, 'faint')),
       tagged(
         'god',
         god,
         [
-          numeral !== undefined ? ringed(numeral, x + cell * 0.06, y + cell * 0.18, cell * 0.085) : '',
-          text(middle, y + cell * 0.6, god.hanzi, cell * 0.17, god.element),
-          ...worded(middle, y + cell * 0.78, labels.god?.[god.id], cell * 0.085, room),
+          numeral !== undefined ? ringed(numeral, x + cell * 0.06, y + depth * 0.17, cell * 0.085) : '',
+          text(middle, y + depth * 0.56, god.hanzi, cell * 0.18, god.element),
+          ...worded(middle, y + depth * 0.745, labels.god?.[god.id], cell * 0.085, room),
         ]
           .filter(Boolean)
           .join('\n'),

@@ -45,9 +45,11 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
       // The day and the hour the board was laid for, and the general that
       // turned it. Without them the picture is a ring of branches nobody can
       // date — and the picture is what gets sent on.
-      heading:
-        `${sayGanzhi(board.day, t)} ${board.day.hanzi} · ${board.hour.hanzi} · ` +
-        `${t('cli.field.yuejiang')} ${board.yuejiang.hanzi} ${board.yuejiang.branch.hanzi}`,
+      // Bare, the page sets that line in its own type under the board.
+      heading: bare
+        ? undefined
+        : `${sayGanzhi(board.day, t)} ${board.day.hanzi} · ${board.hour.hanzi} · ` +
+          `${t('cli.field.yuejiang')} ${board.yuejiang.hanzi} ${board.yuejiang.branch.hanzi}`,
       // The twelve branches, the twelve generals and the stems the board turned
       // up, each said aloud under the ring — for the same reason the chart's
       // plate carries them: the picture is the half of this that travels.

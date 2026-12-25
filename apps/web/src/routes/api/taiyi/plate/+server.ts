@@ -55,9 +55,12 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
       conditions: !bare,
       // The year or the day and its pair, which is the whole of what this board is laid
       // on — no instant, no place, and nobody's birth.
-      heading: isTaiyiDay(board)
-        ? `${board.date} · ${board.day.hanzi} ${board.day.pinyin}`
-        : `${board.year} · ${board.sui.hanzi} ${board.sui.pinyin}`,
+      // Bare, the page sets that line in its own type under the board.
+      heading: bare
+        ? undefined
+        : isTaiyiDay(board)
+          ? `${board.date} · ${board.day.hanzi} ${board.day.pinyin}`
+          : `${board.year} · ${board.sui.hanzi} ${board.sui.pinyin}`,
       readings: t('cli.heading.readings'),
       // Bare, the numerals stay in the board and the key to them is set by
       // the page beside it, read off the same numbering — see `lib/key.ts`.

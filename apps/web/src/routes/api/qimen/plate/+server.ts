@@ -51,7 +51,7 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
           ),
         },
         compass: labels.direction,
-        captions: {
+        captions: bare ? undefined : {
           between: t('cli.between.items'),
           ju: `${day.yang ? t('cli.value.yangDun') : t('cli.value.yinDun')} · ${t(`label.term.${day.term.id}` as MessageKey)} ${day.term.hanzi}`,
           pillars: [
@@ -62,7 +62,7 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
           ]
             .map((pair) => `${sayGanzhi(pair, t)} ${pair.hanzi}`)
             .join(' / '),
-          ...(bare ? {} : { readings: t('cli.heading.readings') }),
+          readings: t('cli.heading.readings'),
         },
       });
       setHeaders(headers);
@@ -87,15 +87,13 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
         scheme,
         labels,
         compass: labels.direction,
-        captions: {
+        captions: bare ? undefined : {
           between: t('cli.between.items'),
           ju: `${t('cli.value.yinDun')} ${year.ju.number} · ${yuan}`,
           pillars: `${sayGanzhi(laidOn, t)} ${laidOn.hanzi}`,
-          ...(bare ? {} : {
-            chief: `${t('cli.field.chief')} ${labels.star[year.chief.star.id]} ${year.chief.star.hanzi}`,
-            chiefGate: `${t('cli.field.chiefGate')} ${labels.gate[year.chiefGate.gate.id]} ${year.chiefGate.gate.hanzi}`,
-            readings: t('cli.heading.readings'),
-          }),
+          chief: `${t('cli.field.chief')} ${labels.star[year.chief.star.id]} ${year.chief.star.hanzi}`,
+          chiefGate: `${t('cli.field.chiefGate')} ${labels.gate[year.chiefGate.gate.id]} ${year.chiefGate.gate.hanzi}`,
+          readings: t('cli.heading.readings'),
         },
       });
       setHeaders(headers);
@@ -131,13 +129,12 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
       // often as for an hour, and the picture is what travels: sent on
       // without the page around it, it still has to say which way it faces.
       compass: labels.direction,
-      captions: {
+      // All of it is what a page sets in type round the board and asks to be
+      // spared in the picture. See `readPlateOptions`.
+      captions: bare ? undefined : {
         between: t('cli.between.items'),
         ju: `${chart.ju.yang ? t('cli.value.yangDun') : t('cli.value.yinDun')} ${chart.ju.number}`,
         pillars: PILLARS,
-        // Everything from here down is what a page sets in type under the
-        // board and asks to be spared in the picture. See `readPlateOptions`.
-        ...(bare ? {} : {
         chief: `${t('cli.field.chief')} ${labels.star[chart.chief.star.id]} ${chart.chief.star.hanzi}`,
         chiefGate: `${t('cli.field.chiefGate')} ${labels.gate[chart.chiefGate.gate.id]} ${chart.chiefGate.gate.hanzi}`,
         // The configurations, each once, with the fortune the tradition gives
@@ -149,7 +146,6 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
         // drawing, and this endpoint is also what a reader saves, prints or
         // sends on — where a glyph with no sound is unsayable and unlookupable.
         readings: t('cli.heading.readings'),
-        }),
       },
     });
 

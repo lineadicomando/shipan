@@ -1559,16 +1559,12 @@
      * page. 17cm is what A4 has between its margins with a little to spare.
      *
      * And a bound on the other side, which a width alone cannot give: this is
-     * the one page that prints four different boards, and they are not the
-     * same shape. The palaces are a square, 17cm either way, which a sheet
-     * takes with room to spare; a ring of twelve is half again taller
-     * than it is wide and would run off the bottom at the same measure. So the
-     * height is what is capped — at what is left of an A4 sheet under the
+     * the one page that prints five different boards. They are squares, which
+     * a sheet takes at 17cm with room to spare, but a line under a ring makes
+     * one taller. So the height is what is capped — at what is left of an A4 sheet under the
      * question and the instant that head it, so the board starts on the first
      * sheet rather than leaving it nearly blank — and a picture too tall for
-     * it narrows until it fits. The ring used
-     * to be held to 34rem on screen and inherited that on paper; on screen it
-     * no longer is, and this is where that job actually belonged.
+     * it narrows until it fits.
      *
      * Both bounds are maxima and the size itself is `auto`, which is the whole
      * trick: a replaced element keeps its ratio under a pair of maxima, and

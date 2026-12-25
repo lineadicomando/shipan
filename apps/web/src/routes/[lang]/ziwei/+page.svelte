@@ -31,7 +31,7 @@
    * figure written on the picture is a placeholder. `--board` is worked out
    * from it, so the whole board stands in the window under the bar.
    */
-  let aspect = $state(1150 / 900);
+  let aspect = $state(1);
   const t = $derived(data.t);
 
   // The fields are edited, so they are state; the address is what they were
@@ -177,7 +177,7 @@
    * comes from `plate`, which owns it.
    */
   const boxes = $derived(
-    sheet ? ziweiSeatBoxes(sheet.width, sheet.height, { heading: true }) : {},
+    sheet ? ziweiSeatBoxes(sheet.width, sheet.height) : {},
   );
 
   /**
@@ -320,7 +320,7 @@
           <InlineBoard
             src={plate}
             width={900}
-            height={1150}
+            height={900}
             tip={held.tip}
             pin={false}
             lens={held.view}
@@ -335,45 +335,50 @@
               live = inline;
             }}
           />
-        </div>
-        {#if onPaper}<img src={paper} alt="" width="900" height="1150" class="paper" />{/if}
-        <LayerLegend {t} board="ziwei" />
 
-        <!--
-          Twelve hit-areas over the picture, and nothing drawn in them.
-
-          A picture cannot be asked what is where, so the seats are laid over it
-          from the geometry `plate` exports. They are buttons rather than bare
-          divs because they do something — they take the reader to the row that
-          says what is in the seat — and because a reader who does not use a
-          mouse has to be able to reach them at all. Once the board is held in
-          the page the pointer passes through them (`through`) and they are the
-          keyboard's.
-        -->
-        {#each overlay as { palace, box } (palace.branch.id)}
           <!--
-            `data-branch` is the half of the pairing the DOM can be asked about
-            and `data-seat` on the table row is the other. Nothing reads either
-            at runtime; they are how the link is inspected when it stops working,
-            and it did — see the note on `overlay` above.
+            Twelve hit-areas over the picture, and nothing drawn in them.
+
+            A picture cannot be asked what is where, so the seats are laid over it
+            from the geometry `plate` exports. They are buttons rather than bare
+            divs because they do something — they take the reader to the row that
+            says what is in the seat — and because a reader who does not use a
+            mouse has to be able to reach them at all. Once the board is held in
+            the page the pointer passes through them (`through`) and they are the
+            keyboard's.
           -->
-          <button
-            type="button"
-            class="seat"
-            class:pointed={pointed === palace.branch.id}
-            class:found={found === palace.branch.id}
-            class:through={live}
-            data-branch={palace.branch.id}
-            style="left: {box.left * 100}%; top: {box.top * 100}%; width: {box.width *
-              100}%; height: {box.height * 100}%"
-            aria-label={t('board.seatLink', { seat: palace.house.hanzi })}
-            onmouseenter={() => (pointed = palace.branch.id)}
-            onmouseleave={() => (pointed = null)}
-            onfocus={() => (pointed = palace.branch.id)}
-            onblur={() => (pointed = null)}
-            onclick={() => go(palace.branch.id)}
-          ></button>
-        {/each}
+          {#each overlay as { palace, box } (palace.branch.id)}
+            <!--
+              `data-branch` is the half of the pairing the DOM can be asked about
+              and `data-seat` on the table row is the other. Nothing reads either
+              at runtime; they are how the link is inspected when it stops working,
+              and it did — see the note on `overlay` above.
+            -->
+            <button
+              type="button"
+              class="seat"
+              class:pointed={pointed === palace.branch.id}
+              class:found={found === palace.branch.id}
+              class:through={live}
+              data-branch={palace.branch.id}
+              style="left: {box.left * 100}%; top: {box.top * 100}%; width: {box.width *
+                100}%; height: {box.height * 100}%"
+              aria-label={t('board.seatLink', { seat: palace.house.hanzi })}
+              onmouseenter={() => (pointed = palace.branch.id)}
+              onmouseleave={() => (pointed = null)}
+              onfocus={() => (pointed = palace.branch.id)}
+              onblur={() => (pointed = null)}
+              onclick={() => go(palace.branch.id)}
+            ></button>
+          {/each}
+        </div>
+        {#if onPaper}<img src={paper} alt="" width="900" height="900" class="paper" />{/if}
+        {#if result.moment}
+          <p class="laid">
+            {result.moment.input.date} {result.moment.input.time} · {result.moment.input.timezone}
+          </p>
+        {/if}
+        <LayerLegend {t} board="ziwei" />
       </div>
       <div class="side">
         <!-- The circle, the mode and the lens. -->
@@ -497,6 +502,9 @@
   }
 
   .board img, .screen { width: 100%; height: auto; display: block; }
+  /* The hit-areas are in per cent of the drawing, so they stand in its box
+     and not in the frame, which holds the line under it as well. */
+  .screen { position: relative; }
   /* Both selectors carry the frame, and that is not decoration: `.board img`
      above sets `display: block`, and a bare `.paper` loses to it on
      specificity — one class against a class and a type — so the copy drawn for
@@ -511,8 +519,8 @@
        none, and hiding the board would print a sheet with a hole in it. */
     .swapped .screen { display: none; }
     .board .paper { display: block; }
-    /* Narrower than the frame on paper, so centred in it: the frame is at
-       the page's measure and the board under the heading is not. */
-    .board img, .screen { max-width: 26rem; margin-inline: auto; }
+    /* The frame is measured against a window, which a sheet has not. */
+    .board { inline-size: auto; }
+    .board img, .screen { inline-size: min(100%, 17cm); margin-inline: auto; }
   }
 </style>

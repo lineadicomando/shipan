@@ -114,6 +114,9 @@ const { board: BOARD, tagged, seated } = marks('ziwei');
 /** The five phases, as classes the sheet turns into tints and inks. */
 const PHASES = ['mu', 'huo', 'tu', 'jin', 'shui'] as const;
 
+/** The paper round the grid, as a share of the side: the boards share one. */
+const MARGIN = 0.02;
+
 /** Side of the square, in pixels, unless told otherwise. */
 export const DEFAULT_ZIWEI_SIZE = 900;
 
@@ -169,7 +172,7 @@ export function ziweiSeatBoxes(
   height: number,
   options: { heading?: boolean } = {},
 ): Record<string, ZiweiSeatBox> {
-  const margin = width * 0.045;
+  const margin = width * MARGIN;
   const gridTop = margin + (options.heading ? width * 0.055 : 0);
   const cell = (width - margin * 2) / 4;
 
@@ -190,7 +193,7 @@ export function renderZiweiSvg(board: PlateZiwei, options: PlateZiweiOptions = {
   const size = options.size ?? DEFAULT_ZIWEI_SIZE;
   const labels = options.labels ?? {};
 
-  const margin = size * 0.045;
+  const margin = size * MARGIN;
   const headingRoom = options.heading ? size * 0.055 : 0;
   const grid = size - margin * 2;
   const cell = grid / 4;

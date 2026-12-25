@@ -141,7 +141,7 @@
    * put that below the contrast the rest of the stylesheet argues for would
    * be a veil that costs somebody the one line they must be able to read.
    *
-   * Only the shell takes it. Outside 72rem the margins are bare, which is
+   * Only the shell takes it. Outside it the margins are bare, which is
    * where the rain is actually visible — and where nothing is being read.
    */
   .veiled {
@@ -196,7 +196,8 @@
    * Where a 印 belongs on a scroll: outside the field that is read, not inside
    * it — and it stays put while the page moves under it, which is the same
    * relation a stamp has to a scroll being unrolled. The threshold is the
-   * shell (72rem) plus room on both sides for the mark and its gap; below it
+   * shell at its narrowest (72rem) plus room on both sides for the mark and
+   * its gap, which `--shell` keeps as it grows; below it
    * there is no margin to move into and a fixed element would sit on top of
    * the text instead of beside it, so the header keeps it inline.
    *
@@ -211,7 +212,7 @@
       top: 1rem;
       /* 6.5rem wide, half a rem clear of the shell's edge — which also leaves
          a rem of air outside it at exactly 88rem, where the margin is 8. */
-      left: calc(50% - 36rem - 7rem);
+      left: calc(50% - var(--shell) / 2 - 7rem);
       margin: 0;
       width: 6.5rem;
       flex-direction: column;

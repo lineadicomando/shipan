@@ -111,12 +111,8 @@ export function renderQizhengSvg(board: PlateQizheng, options: PlateQizhengOptio
   const size = options.size ?? DEFAULT_QIZHENG_SIZE;
   const labels = options.labels ?? {};
 
-  const margin = size * 0.045;
+  const margin = size * 0.02;
   const headingRoom = options.heading ? size * 0.055 : 0;
-  // Seven rows on the left and four on the right, so the block is set by the
-  // seven: the governors are the same seven at every instant, which is the
-  // one thing about this board that never varies in height.
-  const upper = size * 0.26;
   const ring = size - margin * 2;
   const cell = ring / 4;
   // Two lines, always: how many remainders the board carries, and where the
@@ -143,7 +139,7 @@ export function renderQizhengSvg(board: PlateQizheng, options: PlateQizhengOptio
     : 0;
   const band = bandLines ? size * 0.05 + readingStep * bandLines + size * 0.012 : 0;
 
-  const ringTop = margin + headingRoom + upper;
+  const ringTop = margin + headingRoom;
   const schools = options.schools ?? [];
   const schoolBand = schoolDepth(schools, ring / reading, readingStep, size * 0.026);
   const height = ringTop + ring + band + schoolBand + margin + foot;
@@ -170,17 +166,11 @@ export function renderQizhengSvg(board: PlateQizheng, options: PlateQizhengOptio
     parts.push(text(size / 2, margin + headingRoom * 0.62, options.heading, size * 0.028, 'faint'));
   }
 
-  parts.push(
-    ...listing(board, labels, key, {
-      size,
-      margin,
-      top: margin + headingRoom,
-      height: upper,
-      key: reading,
-    }),
-  );
   parts.push(...ringOf(board, labels, key, { left: margin, top: ringTop, cell, key: reading }));
   parts.push(...middle(board, labels, { left: margin, top: ringTop, cell }));
+  parts.push(
+    ...listing(board, labels, key, { size, left: margin + cell, top: ringTop + cell, cell, key: reading }),
+  );
 
   if (bandLines > 0) {
     parts.push(
@@ -257,9 +247,13 @@ function numbered(groups: Said[][]): Said[][] {
 }
 
 /**
- * The eleven, listed and glossed, over the ring they were placed on.
+ * The eleven, listed and glossed, inside the ring they were placed on.
  *
- * Governors on the left and remainders on the right, which is the order the
+ * Inside and not over it, so the figure is a square: a board is bounded by the
+ * height of the window it is read in, and a block over the ring took a quarter
+ * of that height from every name on the board.
+ *
+ * Governors first and remainders under them, which is the order the
  * tradition counts them in and also the order of certainty: the seven are
  * bodies somebody can point at, and the four are 隱曜, computed positions
  * that were never seen. 紫氣 is the fourth and is placed by rule rather than
@@ -277,13 +271,16 @@ function listing(
   board: PlateQizheng,
   labels: PlateQizhengLabels,
   key: ReadonlyMap<string, number>,
-  box: { size: number; margin: number; top: number; height: number; key: number },
+  box: { size: number; left: number; top: number; cell: number; key: number },
 ): string[] {
   const parts: string[] = [];
-  const { size, margin, top, height } = box;
-  const columnWidth = (size - margin * 2) / 2;
-  const rows = Math.max(board.governors.length, board.remainders.length);
-  const step = height / (rows + 0.6);
+  const { size, cell } = box;
+  const pad = cell * 0.05;
+  const left = box.left + pad;
+  const columnWidth = cell * 2 - pad * 2;
+  // Eleven rows at the most, under the 命宮 written at the head of the space.
+  const top = box.top + cell * 0.42;
+  const step = cell * 0.135;
   const glyph = size * 0.026;
   const small = size * 0.0185;
   const indent = ringRoom(box.key);
@@ -300,9 +297,9 @@ function listing(
   const LODGE = 0.545;
   const MOTION = 0.775;
 
-  const column = (placed: readonly PlatePlacement[], left: number, layer: 'governor' | 'remainder'): void => {
+  const column = (placed: readonly PlatePlacement[], from: number, layer: 'governor' | 'remainder'): void => {
     placed.forEach((one, index) => {
-      const y = top + step * (index + 0.9);
+      const y = from + step * (index + 0.7);
       const row: string[] = [];
 
       const gloss = labels.body?.[one.body.id];
@@ -380,8 +377,10 @@ function listing(
     });
   };
 
-  column(board.governors, margin, 'governor');
-  column(board.remainders, margin + columnWidth, 'remainder');
+  column(board.governors, top, 'governor');
+  // Half a row of air between the bodies somebody can point at and the four
+  // that were never seen.
+  column(board.remainders, top + step * (board.governors.length + 0.4), 'remainder');
   return parts;
 }
 
@@ -572,8 +571,8 @@ function middle(
   const glyphs = `${board.minggong.palace.hanzi} ${board.minggong.ci.hanzi}`;
 
   return [
-    text(centre, top + box.cell * 0.95, glyphs, fitted(glyphs, box.cell * 0.22, room)),
-    text(centre, top + box.cell * 1.22, word ?? '', fitted(word ?? '', box.cell * 0.15, room), 'word'),
+    text(centre, top + box.cell * 0.2, glyphs, fitted(glyphs, box.cell * 0.15, room)),
+    text(centre, top + box.cell * 0.33, word ?? '', fitted(word ?? '', box.cell * 0.095, room), 'word'),
   ];
 }
 

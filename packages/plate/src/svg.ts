@@ -617,7 +617,7 @@ function drawCell(
   // The whole of each line is the mark's colour, names included: two colours
   // on one foot would read as two different things having happened.
   if (marks.length > 0) {
-    const size = geometry.font.word;
+    let size = geometry.font.word * 0.92;
     const room = side * 0.9;
     const runsOf = (group: PlatePattern[]): Run[] =>
       group.flatMap((mark, index) => [...(index > 0 ? [{ text: ' · ' }] : []), ...named(mark, labels.pattern, '', '')]);
@@ -627,6 +627,8 @@ function drawCell(
       if (last && (lines.length === 3 || measure(runsOf([...last, mark])) * size <= room)) last.push(mark);
       else lines.push([mark]);
     }
+    // Three lines have only the room under the last register to stand in.
+    if (lines.length === 3) size *= 0.9;
     const step = size * 1.06;
     const foot = lines.length === 1 ? at(geometry.line.marks) : y + side * 0.975;
     lines.forEach((group, index) => {

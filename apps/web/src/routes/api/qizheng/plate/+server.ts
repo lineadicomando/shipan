@@ -59,7 +59,10 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
       // because a pillar *is* that board's ground; here the ground is the sky
       // at a moment, and the moment is the whole of it. 紫微斗數 heads the same
       // way this does, for its own reason — see that endpoint.
-      heading: `${moment.input.date} ${moment.input.time} · ${moment.input.timezone}`,
+      // Bare, the page sets that line in its own type under the board.
+      heading: bare
+        ? undefined
+        : `${moment.input.date} ${moment.input.time} · ${moment.input.timezone}`,
       readings: t('cli.heading.readings'),
       // Bare, the numerals stay in the board and the key to them is set by
       // the page beside it, read off the same numbering — see `lib/key.ts`.

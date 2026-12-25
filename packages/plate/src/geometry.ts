@@ -209,7 +209,7 @@ export function layout(size: number, around: Around = {}): Layout {
   // 0.58 of it from the far edge: at 0.085 the line had two of its own heights
   // of air above it and the grid paid for all of it, twice over. Enough to
   // stand the line clear of the frame, and no more.
-  const margin = (around.captions ? size * 0.07 : size * 0.03) + band;
+  const margin = (around.captions ? size * 0.07 : size * 0.02) + band;
 
   // The heading, then one line per configuration, then the air that keeps the
   // last of them off the caption below. Zero lines is no band at all rather
@@ -280,7 +280,7 @@ export function layout(size: number, around: Around = {}): Layout {
     // the same thing in the same place, so the reader stops reading labels
     // and starts reading positions.
     column: { left: 0.27, right: 0.73 },
-    columnWidth: 0.42,
+    columnWidth: 0.455,
     // The registers are spaced for the worst case, which is a word that went
     // to a second line: 巽 has one word under it and 坤 has "Guerriero
     // Oscuro", and the two have to be laid out alike or the palaces stop
@@ -290,15 +290,15 @@ export function layout(size: number, around: Around = {}): Layout {
     line: {
       number: 0.07,
       row: [
-        { glyph: 0.23, word: 0.295 },
-        { glyph: 0.485, word: 0.55 },
-        { glyph: 0.74, word: 0.805 },
+        { glyph: 0.205, word: 0.274 },
+        { glyph: 0.475, word: 0.544 },
+        { glyph: 0.745, word: 0.812 },
       ],
       marks: 0.95,
     },
     font: {
       glyph: cell * 0.12,
-      word: cell * 0.055,
+      word: cell * 0.066,
       number: cell * 0.07,
       caption: size * 0.021,
       // Off the side and not off the palace: the band is a fraction of the

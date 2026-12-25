@@ -133,11 +133,9 @@ export interface Instrument {
    * the page is `PillarPlate`, a component rather than an image, so nothing
    * here has a size to declare.
    *
-   * **A hint and not a promise.** The drawings grow downward by what they have
-   * to say — a chart with six configurations is taller than one with two, and
-   * every board grew again when the block naming the schools landed under it —
-   * so what is written here is the measure a typical board comes out at, which
-   * is what the `<img>` needs to reserve the right shape before the picture
+   * **A hint and not a promise.** A page asks for its board bare, which is a
+   * square, and a line under a ring may still make one taller: this is
+   * what the `<img>` needs to reserve the right shape before the picture
    * arrives.
    */
   readonly plate?: {
@@ -243,7 +241,7 @@ export const INSTRUMENTS: readonly Instrument[] = [
     takesBirth: false,
     takesGender: false,
     strengths: false,
-    plate: { width: 900, height: 1379 },
+    plate: { width: 900, height: 900 },
     option: 'form.instrument.liuren',
     asks: 'form.questionPlaceholder.liuren',
     name: { hanzi: '大六壬', pinyin: 'Dà Liù Rén' },
@@ -260,7 +258,7 @@ export const INSTRUMENTS: readonly Instrument[] = [
     takesBirth: false,
     takesGender: false,
     strengths: false,
-    plate: { width: 900, height: 1360 },
+    plate: { width: 900, height: 900 },
     option: 'form.instrument.taiyi',
     asks: 'form.matterPlaceholder',
     name: { hanzi: '太乙神數', pinyin: 'Tài Yǐ Shén Shù' },
@@ -272,7 +270,7 @@ export const INSTRUMENTS: readonly Instrument[] = [
     takesBirth: false,
     takesGender: false,
     strengths: false,
-    plate: { width: 900, height: 1450 },
+    plate: { width: 900, height: 900 },
     option: 'form.instrument.qizheng',
     name: { hanzi: '七政四餘', pinyin: 'Qī Zhèng Sì Yú' },
   },
@@ -289,7 +287,7 @@ export const INSTRUMENTS: readonly Instrument[] = [
     strengths: false,
     // Taller than it is wide even bare, and its key to forty names is set in
     // the column beside it.
-    plate: { width: 900, height: 1150 },
+    plate: { width: 900, height: 900 },
     option: 'form.instrument.ziwei',
     name: { hanzi: '紫微斗數', pinyin: 'Zǐ Wēi Dǒu Shù' },
   },

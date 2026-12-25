@@ -5,6 +5,7 @@
   import { HeldLens } from '$lib/held-lens.svelte';
   import { qimenWords } from '$lib/lens-words';
   import type { DayLens, QimenLens } from '@shipan/core';
+  import type { MessageKey } from '@shipan/i18n';
   import LensReading from '$lib/components/LensReading.svelte';
   import LensSide from '$lib/components/LensSide.svelte';
   import { carried } from '$lib/parameters';
@@ -174,12 +175,12 @@
    * The pillars stand over the board, so the board starts lower than the
    * column does. The column is held under the top of the window while they
    * scroll past, and released where the frame of the drawing reaches it: the
-   * height of the pillars, and then the 0.07 of the paper the frame stands in
+   * height of the pillars, and then the 0.02 of the paper the frame stands in
    * from its top edge (`margin - compass.band` in `geometry.ts`).
    */
   let pillarsHeight = $state(0);
   let paperWidth = $state(0);
-  const lead = $derived(pillarsHeight + paperWidth * 0.07);
+  const lead = $derived(pillarsHeight + paperWidth * 0.02);
 
   /**
    * Asking is navigating, and the answer arrives as the page's own data.
@@ -383,6 +384,17 @@
         {#if onPaper}
           <img src={paper} alt="" width="900" height="900" class="paper" />
         {/if}
+        <p class="laid">
+          {#if ofTheDay}
+            {chart.yang ? t('cli.value.yangDun') : t('cli.value.yinDun')} ·
+            {t(`label.term.${chart.term.id}` as MessageKey)} <span class="glyph">{chart.term.hanzi}</span>
+          {:else if ofTheYear}
+            {t('cli.value.yinDun')} {chart.ju.number} ·
+            {t(`label.yuan.${chart.yuan.id}` as MessageKey)} <span class="glyph">{chart.yuan.hanzi}</span>
+          {:else}
+            {chart.ju.yang ? t('cli.value.yangDun') : t('cli.value.yinDun')} {chart.ju.number}
+          {/if}
+        </p>
         {#if !ofTheDay}<LayerLegend {t} board="qimen" />{/if}
         <!-- The key to the marks of strength, under the board whose marks
              it reads, which a day board has not. -->
@@ -489,13 +501,13 @@
   /*
    * The pillars at the width of the board's frame.
    *
-   * The frame of directions stands 0.07 of the paper in from each edge
-   * (`margin - compass.band` in `geometry.ts`), so the plate takes 0.86 of
+   * The frame of directions stands 0.02 of the paper in from each edge
+   * (`margin - compass.band` in `geometry.ts`), so the plate takes 0.96 of
    * the board and meets the frame edge to edge. `flow-root`, so the plate's
    * own margin is inside the height `lead` measures.
    */
   .pillars { display: flow-root; }
-  .pillars :global(.plate) { inline-size: calc(var(--board) * 0.86); }
+  .pillars :global(.plate) { inline-size: calc(var(--board) * 0.96); }
   .held { display: grid; gap: 1.25rem; align-content: start; }
   .lead { display: none; }
   @media (min-width: 64rem) and (orientation: landscape) {
@@ -507,7 +519,7 @@
     .held { position: static; }
     .lead { display: none; }
     /* The board on paper is `min(100%, 17cm)`: see below. */
-    .pillars :global(.plate) { inline-size: calc(min(100%, 17cm) * 0.86); }
+    .pillars :global(.plate) { inline-size: calc(min(100%, 17cm) * 0.96); }
   }
   .result, img { transition: opacity 0.15s ease-out; }
   .stale { opacity: 0.5; }

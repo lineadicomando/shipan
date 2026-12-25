@@ -229,7 +229,7 @@ export function readPlateOptions(params: URLSearchParams): {
   size: number;
   scheme: 'light' | 'dark' | 'auto';
   /**
-   * The board and its caption, and none of the bands under it.
+   * The board alone: no heading over it and none of the bands under it.
    *
    * A drawing fetched by itself carries what it needs to be read alone: the
    * configurations, how its names are said, the schools it was laid by. A page

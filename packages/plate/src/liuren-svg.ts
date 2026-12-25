@@ -2,7 +2,7 @@ import { broken, escape, fitted, round } from './fit.js';
 import { FONT_STACK, styleSheet } from './palette.js';
 import { drawReadingColumns, readingDepth, said, type Said } from './readings.js';
 import { drawSchools, schoolDepth } from './schools.js';
-import { marks } from './marks.js';
+import { marks, type BoardLayer } from './marks.js';
 import type {
   PlateCourse,
   PlateLiuren,
@@ -67,6 +67,9 @@ const PHASES = ['mu', 'huo', 'tu', 'jin', 'shui'] as const;
  */
 const COLUMNS = 4;
 
+/** The size of a word in the reader's language, as a share of a cell. */
+const WORD = 0.082;
+
 /** Side of the square, in pixels, unless told otherwise. */
 export const DEFAULT_LIUREN_SIZE = 900;
 
@@ -98,9 +101,8 @@ export function renderLiurenSvg(board: PlateLiuren, options: PlateLiurenOptions 
 
   // Every measurement is a fraction of the side, so `size` settles the
   // intrinsic size and nothing else — as on the other board.
-  const margin = size * 0.045;
+  const margin = size * 0.02;
   const headingRoom = options.heading ? size * 0.055 : 0;
-  const upper = size * 0.3;
   const ring = size - margin * 2;
   const cell = ring / 4;
   const foot = board.unverified && labels.unverified ? size * 0.05 : 0;
@@ -121,9 +123,9 @@ export function renderLiurenSvg(board: PlateLiuren, options: PlateLiurenOptions 
 
   const schools = options.schools ?? [];
   const schoolBand = schoolDepth(schools, ring / reading, readingStep, size * 0.026);
-  const height = margin + headingRoom + upper + ring + band + schoolBand + margin + foot;
+  const height = margin + headingRoom + ring + band + schoolBand + margin + foot;
 
-  const ringTop = margin + headingRoom + upper;
+  const ringTop = margin + headingRoom;
 
   const parts: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${round(height)}" ` +
@@ -149,9 +151,9 @@ export function renderLiurenSvg(board: PlateLiuren, options: PlateLiurenOptions 
     parts.push(text(size / 2, margin + headingRoom * 0.62, options.heading, size * 0.028, 'faint'));
   }
 
-  parts.push(...upperBlock(board, labels, { size, margin, top: margin + headingRoom, height: upper }));
   parts.push(...ringOf(board, labels, { left: margin, top: ringTop, cell }));
   parts.push(...middle(board, labels, { left: margin, top: ringTop, cell }));
+  parts.push(...drawnFrom(board, labels, { left: margin + cell, top: ringTop + cell, cell }));
 
   if (bandLines > 0) {
     parts.push(
@@ -228,120 +230,112 @@ function saidOnBoard(board: PlateLiuren): Said[][] {
 }
 
 /**
- * The four lessons and the three transmissions, over the ring they came from.
+ * The three transmissions and the four lessons, in the space the ring leaves.
  *
- * The lessons take the right of the block because they are written right to
- * left — 一課 outermost, where a reader of the tradition looks for it first —
- * and the transmissions take the left, read downwards, because that is the
- * order they were drawn in.
+ * Inside the ring and not over it, so the whole figure is a square: a board is
+ * bounded by the height of the window it is read in, and a block standing over
+ * the ring was a third of that height taken from every name on the board.
+ *
+ * The transmissions first, read downwards in the order they were drawn, under
+ * the name of the rule that drew them. The lessons under those, written right
+ * to left — 一課 outermost, where a reader of the tradition looks for it.
  */
-function upperBlock(
+function drawnFrom(
   board: PlateLiuren,
   labels: PlateLiurenLabels,
-  box: { size: number; margin: number; top: number; height: number },
+  box: { left: number; top: number; cell: number },
 ): string[] {
   const parts: string[] = [];
-  const { size, margin, top, height } = box;
+  const { cell } = box;
+  const pad = cell * 0.06;
+  const left = box.left + pad;
+  const width = cell * 2 - pad * 2;
 
-  const glyph = size * 0.04;
-  const small = size * 0.019;
-  const column = (size - margin * 2) / 9;
+  const glyph = cell * 0.165;
+  const small = cell * WORD;
+  const under = small * 1.3;
 
-  // 四課, right to left: the first lesson takes the rightmost column, which is
-  // where a reader of the tradition looks for it. What stands over, what it
-  // stands on, and a word under each — the lower of the first lesson is the
-  // day stem and takes a stem's word, which is why the two maps are separate,
-  // and why the lesson chooses between them: 戊 and 午 are both `wu`.
-  board.courses.forEach((course: PlateCourse, index) => {
-    const x = size - margin - column * (index + 0.5);
-    parts.push(
-      seated('course', course.number, [
-        tagged(
-          'upper',
-          course.upper,
-          joined(
-            text(x, top + height * 0.22, course.upper.hanzi, glyph, course.upper.element),
-            worded(x, top + height * 0.33, labels.branch?.[course.upper.id], small, column * 0.95),
-          ),
-        ),
-        tagged(
-          'lower',
-          course.lower,
-          joined(
-            text(x, top + height * 0.62, course.lower.hanzi, glyph, course.lower.element),
-            worded(
-              x,
-              top + height * 0.73,
-              (course.number === 1 ? labels.stem : labels.branch)?.[course.lower.id],
-              small,
-              column * 0.95,
-            ),
-          ),
-        ),
-        text(x, top + height * 0.95, String(course.number), small, 'faint'),
-      ]),
-    );
-  });
-
-  // 三傳, downwards on the left, each on one baseline: the name of the
-  // position, the branch, the general riding it, and the stem covering it —
-  // or the word for the absence of one, which is what 空亡 is. Each name takes
-  // its word underneath, so the picture says in the reader's own language
-  // what it says in glyphs.
-  const rows = board.transmissions.length;
+  // Each on one baseline: the name of the position, the branch, the general
+  // riding it, and the stem covering it — or the word for the absence of one,
+  // which is what 空亡 is. Each name takes its word underneath, on one line and
+  // never two: a second would stand on the next row's names.
+  const SLOTS = { branch: 0.168, general: 0.352, stem: 0.745 };
   board.transmissions.forEach((transmission: PlateTransmission, index) => {
-    // Three rows over the block, with the room a two-line word needs left
-    // under each: `Metallo yin` and `il serpente alato` are what a European
-    // language does to four characters.
-    const y = top + height * (0.18 + (index * 0.6) / Math.max(1, rows - 1));
-    let x = margin;
+    const y = box.top + cell * (0.46 + index * 0.285);
     const row: string[] = [];
 
     const name = labels.transmission?.[transmission.position];
-    if (name) row.push(text(x, y, name, small, 'faint', 'start'));
-    x += column * 1.1;
+    if (name) {
+      row.push(text(left, y, name, fitted(name, small * 0.9, width * (SLOTS.branch - 0.02)), 'faint', 'start'));
+    }
 
-    row.push(
+    const slot = (
+      layer: BoardLayer<'liuren'>,
+      one: { id: string; hanzi: string },
+      at: number,
+      to: number,
+      size: number,
+      fill: string | undefined,
+      word: string | undefined,
+    ): string =>
       tagged(
-        'branch',
-        transmission.branch,
+        layer,
+        one,
         joined(
-          text(x, y, transmission.branch.hanzi, glyph, transmission.branch.element, 'start'),
-          worded(x, y + small * 1.5, labels.branch?.[transmission.branch.id], small, column, 'start'),
+          text(left + width * at, y, one.hanzi, size, fill, 'start'),
+          word
+            ? text(left + width * at, y + under, word, fitted(word, small, width * (to - at - 0.012)), 'word', 'start')
+            : [],
         ),
-      ),
-    );
-    x += column * 0.85;
+      );
 
+    const { branch, general, hiddenStem } = transmission;
     row.push(
-      tagged(
-        'general',
-        transmission.general,
-        joined(
-          text(x, y, transmission.general.hanzi, small * 1.3, 'faint', 'start'),
-          worded(x, y + small * 1.5, labels.general?.[transmission.general.id], small, column * 1.7, 'start'),
-        ),
-      ),
+      slot('branch', branch, SLOTS.branch, SLOTS.general, glyph, branch.element, labels.branch?.[branch.id]),
+      slot('general', general, SLOTS.general, SLOTS.stem, small * 1.4, 'faint', labels.general?.[general.id]),
     );
-    x += column * 1.75;
-
-    if (transmission.hiddenStem) {
+    if (hiddenStem) {
       row.push(
-        tagged(
-          'stem',
-          transmission.hiddenStem,
-          joined(
-            text(x, y, transmission.hiddenStem.hanzi, small * 1.3, transmission.hiddenStem.element, 'start'),
-            worded(x, y + small * 1.5, labels.stem?.[transmission.hiddenStem.id], small, column * 1.25, 'start'),
-          ),
-        ),
+        slot('stem', hiddenStem, SLOTS.stem, 1.02, small * 1.4, hiddenStem.element, labels.stem?.[hiddenStem.id]),
       );
     } else if (labels.empty) {
       // The absence of a stem is a word and nothing stands there to point at.
-      row.push(text(x, y, labels.empty, small, 'faint', 'start'));
+      row.push(text(left + width * SLOTS.stem, y, labels.empty, small, 'faint', 'start'));
     }
 
     parts.push(seated('transmission', transmission.position, row));
+  });
+
+  // What stands over, what it stands on, and a word under each. The lower of
+  // the first lesson is the day stem and takes a stem's word, which is why the
+  // two maps are separate and why the lesson chooses between them: 戊 and 午
+  // are both `wu`.
+  const column = width / 4;
+  const top = box.top + cell * 1.38;
+  board.courses.forEach((course: PlateCourse, index) => {
+    const x = left + width - column * (index + 0.5);
+    const name = (
+      layer: BoardLayer<'liuren'>,
+      one: PlateCourse['upper'],
+      y: number,
+      words: Record<string, string> | undefined,
+    ): string =>
+      tagged(
+        layer,
+        one,
+        joined(
+          text(x, y, one.hanzi, glyph, one.element),
+          // One line and shrunk, never two: the lesson's number stands under it.
+          text(x, y + under * 0.95, words?.[one.id] ?? '', fitted(words?.[one.id] ?? '', small, column * 0.96), 'word'),
+        ),
+      );
+    parts.push(
+      seated('course', course.number, [
+        name('upper', course.upper, top, labels.branch),
+        name('lower', course.lower, top + cell * 0.295, course.number === 1 ? labels.stem : labels.branch),
+        text(x, top + cell * 0.525, String(course.number), small, 'faint'),
+      ]),
+    );
   });
 
   return parts;
@@ -396,7 +390,7 @@ function ringOf(
           general,
           joined(
             text(middleX, y + cell * 0.145, general?.hanzi ?? '', cell * 0.13, 'faint'),
-            worded(middleX, y + cell * 0.26, labels.general?.[general?.id ?? ''], cell * 0.082, room),
+            worded(middleX, y + cell * 0.26, labels.general?.[general?.id ?? ''], cell * WORD, room),
           ),
         ),
         tagged(
@@ -404,7 +398,7 @@ function ringOf(
           over,
           joined(
             text(middleX, y + cell * 0.68, over?.hanzi ?? '', cell * 0.24, over?.element),
-            worded(middleX, y + cell * 0.8, labels.branch?.[over?.id ?? ''], cell * 0.082, room),
+            worded(middleX, y + cell * 0.8, labels.branch?.[over?.id ?? ''], cell * WORD, room),
           ),
         ),
         tagged('earth', ground, text(middleX, y + cell * 0.95, HANZI[branch] as string, cell * 0.115, 'faint')),
@@ -440,7 +434,7 @@ function worded(
 }
 
 /**
- * What the board turned out to be, written in the space the ring leaves.
+ * What the board turned out to be, at the head of the space the ring leaves.
  *
  * The room is two cells wide and no wider, and the words arrive from a caller
  * in a language this file does not know — an English gloss is three times the
@@ -464,8 +458,8 @@ function middle(
   const keti = named === rule ? undefined : named;
 
   return [
-    text(centre, top + box.cell * (keti ? 0.86 : 1.05), rule ?? '', fitted(rule ?? '', box.cell * 0.2, room)),
-    text(centre, top + box.cell * 1.3, keti ?? '', fitted(keti ?? '', box.cell * 0.17, room), 'faint'),
+    text(centre, top + box.cell * (keti ? 0.135 : 0.18), rule ?? '', fitted(rule ?? '', box.cell * 0.13, room)),
+    text(centre, top + box.cell * 0.245, keti ?? '', fitted(keti ?? '', box.cell * 0.095, room), 'faint'),
   ];
 }
 

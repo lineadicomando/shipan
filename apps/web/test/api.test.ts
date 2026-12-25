@@ -7,11 +7,13 @@ import { GET as prompt } from '../src/routes/api/qimen/prompt/+server';
 import { GET as text_ } from '../src/routes/api/qimen/text/+server';
 import { GET as bazi } from '../src/routes/api/bazi/+server';
 import { GET as liuren } from '../src/routes/api/liuren/+server';
+import { GET as liurenPlate } from '../src/routes/api/liuren/plate/+server';
 import { GET as liurenPrompt } from '../src/routes/api/liuren/prompt/+server';
 import { GET as liurenText } from '../src/routes/api/liuren/text/+server';
 import { GET as baziPrompt } from '../src/routes/api/bazi/prompt/+server';
 import { GET as baziText } from '../src/routes/api/bazi/text/+server';
 import { GET as qizheng } from '../src/routes/api/qizheng/+server';
+import { GET as qizhengPlate } from '../src/routes/api/qizheng/plate/+server';
 import { GET as qizhengPrompt } from '../src/routes/api/qizheng/prompt/+server';
 import { GET as qizhengText } from '../src/routes/api/qizheng/text/+server';
 import { GET as ziwei } from '../src/routes/api/ziwei/+server';
@@ -1363,6 +1365,23 @@ describe('GET /api/moments', () => {
   });
 });
 
+describe('a board drawn bare', () => {
+  it.each([
+    ['qimen', plate, MOMENT],
+    ['qimen of the day', plate, `${MOMENT}&qimen.system=rijia`],
+    ['liuren', liurenPlate, MOMENT],
+    ['qizheng', qizhengPlate, MOMENT],
+    ['ziwei', ziweiPlate, `${MOMENT}&gender=male`],
+    ['taiyi', taiyiPlate, 'year=2026'],
+  ])('is a square, so every section draws it at one width: %s', async (_, endpoint, query) => {
+    for (const lang of ['en', 'it']) {
+      const { status, text } = await call(endpoint, `${query}&lang=${lang}&bare=true`);
+      expect(status).toBe(200);
+      expect(text).toMatch(/viewBox="0 0 900 900"/);
+    }
+  });
+});
+
 describe('GET /api/qimen/plate', () => {
   it('returns an SVG', async () => {
     const { status, headers, text } = await call(plate, `${MOMENT}&size=400`);
@@ -1376,11 +1395,12 @@ describe('GET /api/qimen/plate', () => {
     const whole = await call(plate, `${MOMENT}&lang=en`);
     const bare = await call(plate, `${MOMENT}&lang=en&bare=true`);
 
-    // The grid and its caption stay: the names in the palaces, the ju above.
+    // The grid stays: the names in the palaces.
     expect(bare.text).toContain('休門');
-    expect(bare.text).toMatch(/dun \d/);
-    // What the page says under the drawing is gone from it: how the names
-    // are said, the chief along the foot, the schools.
+    // What the page says under the drawing is gone from it: the ju, how the
+    // names are said, the chief along the foot, the schools.
+    expect(whole.text).toMatch(/dun \d/);
+    expect(bare.text).not.toMatch(/dun \d/);
     expect(whole.text).toContain('How the names are said');
     expect(bare.text).not.toContain('How the names are said');
     expect(bare.text).not.toMatch(/chief gate/);

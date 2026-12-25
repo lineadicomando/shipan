@@ -156,18 +156,14 @@
  * bar is a board read by scrolling between the two, up to step and down to
  * look, every time. The measure is therefore a height before it is a width:
  * the window, less what stands above the board (`--above`), divided by how
- * much taller than wide the drawing is (`--aspect`). The nine palaces are a
- * square; the rings of 六壬, 太乙 and 七政四餘 and the grid of 紫微 are taller,
- * and come out narrower for it.
+ * much taller than wide the drawing is (`--aspect`). Every drawing asked for
+ * `bare` is a square, so the boards are one height and one width both, and
+ * nothing resizes between two sections; a line under a ring makes one taller,
+ * and it comes out narrower for it.
  *
- * So the boards are one *height* and not one width. They were one width once,
- * so that nothing resized between two sections; but the rings were then half
- * again taller than the window, and a board that does not fit is a board
- * nobody can take in at once, which is the whole reason it is drawn.
- *
- * Bounded by the column as well, and never under 30rem, where the names in a
- * palace stop being legible: on a window too short for that the board is
- * scrolled, which is the lesser loss.
+ * Bounded by the column as well, and never under 40rem, where the words in a
+ * palace come out at twelve pixels: on a window too short for that the board
+ * is scrolled, which is the lesser loss.
  *
  * `--aspect` is declared where the board is known — on the wrapper of each
  * section, which carries `board-measure` so the measure is worked out there
@@ -187,7 +183,7 @@
 
 :root,
 .board-measure {
-  --board: max(min(30rem, 100%), min(100%, (100svh - var(--above)) / var(--aspect, 1)));
+  --board: max(min(40rem, 100%), min(100%, (100svh - var(--above)) / var(--aspect, 1)));
 }
 
 /*
@@ -206,13 +202,17 @@
 :root { --side: 22rem; }
 
 /*
- * The page's own measure, and the board's column in it: what the shell leaves
+ * The page's own measure. 72rem, and past it only by what a board needs to
+ * stand as tall as the window beside its column: 4.5rem are the shell's two
+ * gutters and the bench's gap, and 16rem what the seal takes in the margins.
+ *
+ * And the board's column in it: what the shell leaves
  * a board once the column beside it and the bench's gap are taken. Said here
  * so that a board drawn outside a page — the scan's dialog — can be drawn at
  * the size the section draws it, and not at a size of its own.
  */
 :root {
-  --shell: 72rem;
+  --shell: max(72rem, min(96rem, 100vw - 16rem, 100svh - var(--above) + var(--side) + 4.5rem));
   --bench-board: calc(var(--shell) - 2.5rem - var(--side) - 2rem);
 }
 
@@ -250,6 +250,8 @@
   .bench > .side { grid-column: 2; grid-row: 1 / span 2; }
   .bench > .under { grid-column: 1; grid-row: 2; }
 }
+/* What a board was laid on, in one line under the drawing. */
+.bench .laid { margin: 0.6rem 0 0; text-align: center; color: var(--faint); font-size: 0.9rem; }
 @media print {
   .bench { display: block; }
 }
