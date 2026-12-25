@@ -38,4 +38,6 @@ Every board has one. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-None: every string to date was approved by the user on 2026-12-25.
+One, `lens.on` (phase 141): «Lens on» / «Lente su», at the head of the lens's
+column on 奇門, before the two buttons that name the boards. Every other string to
+date was approved by the user on 2026-12-25.

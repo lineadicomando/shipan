@@ -11,8 +11,11 @@
   so the two cannot disagree. 六壬's and 奇門's keys number nothing: they say
   how the names are said, and they are set here for the same reason.
 
-  **The key follows the lens, as the board does.** Where the reader has laid
-  one, the entries for the names it keeps in view stay as they are and the
+  **On those three it is the printed sheet's alone** (`keyOnPaper` in
+  `instruments.ts`): on screen a press or a pointer says what it says.
+
+  **Under 六壬 and 奇門 it follows the lens, as the board does.** Where the reader
+  has laid one, the entries for the names it keeps in view stay as they are and the
   rest recede — matched on the hanzi, `inView` in `HeldLens`. Nothing is added
   and nothing moves: the key is under the board, and a reader who wants the
   words for what they pressed scrolls to it.

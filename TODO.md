@@ -21,7 +21,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
   the `shushu` skill's `common/development.md`.
 - **Before proposing** a value, a default or a refusal: `docs/open.md` § "Held
   on the user's word".
-- **Checks, version, release**: `docs/architecture.md` § "Running the checks",
+- **Checks, version, release**: `docs/architecture.md` § "What the dev server is
+  looking at" (a page or a print by hand), § "Running the checks",
   § "Which term moves" and § "Releasing". Tag, push and deploy only on the
   user's word.
 - **Do not open whole** `docs/sources.md`, `texts/README.md`,
@@ -40,7 +41,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 The lens is on every board, and **the next direction is not chosen**. Ask, with
 this as the proposal: **the lens's leads**, small or waiting on a text,
-`docs/open-errands.md` § "The lens elsewhere".
+`docs/open-errands.md` § "The lens elsewhere". Ask too about the one string owed a
+look, § "Catalog strings owed a look by the user" there.
 
 ## 1. Parameters that are declared and refused
 

@@ -259,7 +259,8 @@ has one. A reader can keep some kinds of name or some phases and let the rest
 of the board fade. They can press a name to see how everything else on the
 board stands to it in the five phases. On the boards whose palaces hold
 several names, they can also press two palaces and then the names inside
-them to compare those names. The relations are computed by the engine and
+them to compare those names. On 紫微斗數 and 七政四餘 they can press one palace and
+read, beside the board, everything it holds. The relations are computed by the engine and
 drawn as arrows beside the circle of the five phases. A name the sources give
 no phase to stays on the board and is related to nothing. Which relations to
 look at is the reader's choice, and the page always opens on the whole board. The lens is kept in the
@@ -267,13 +268,13 @@ part of the address after `#`, which a browser never sends, so where somebody
 looked does not reach the server.
 
 **Every board fits the window.** Each section draws its board as tall as the
-window under the bar with the date, and sets what is used on the board in a
-column beside it: the lens, and on the boards that number their names, the
-key to those numbers.
+window under the bar with the date, and sets the lens in a column beside it.
 
 **And there is a printer.** A stylesheet for paper redraws the board in paper
 colours whichever appearance is on screen, drops the fields and the switches,
-and sets the nine palaces to a width that fits a sheet.
+and sets the nine palaces to a width that fits a sheet. A sheet cannot be
+pressed, so on 紫微斗數, 七政四餘 and 太乙 the printed board numbers its names and a
+list under it gives the word and the reading of each.
 
 ## Docker
 

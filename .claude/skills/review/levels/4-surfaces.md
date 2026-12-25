@@ -61,8 +61,9 @@ drawing and its caption, `.reading` for everything read off it. A table or a
 note that invents its own width is the finding, and slack in a table goes to one
 column rather than being shared out.
 
-**Paper.** Print the section — every component says whether it belongs on a
-sheet, and the drawn board is the exception CSS cannot reach. Check that the
+**Paper.** Print the section, in Chrome and in Firefox — every component says
+whether it belongs on a sheet, and the drawn board is the exception CSS cannot
+reach. No heading alone at the foot of a sheet, no line cut between two. Check that the
 footer's address is set after the anchor, where an anchor offers nothing.
 
 **A place read as a name.** `readPlace`, `resolvePlace`,

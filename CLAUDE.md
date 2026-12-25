@@ -57,14 +57,13 @@ without it the engine falls back to Moshier. Running the suites side by side:
   and numbers. Its printers (`labels.ts`, `format.ts`, `prompt.ts`) are handed
   a `Translator` and never choose a language; the CLI, a surface, may.
 - **Hanzi are not a locale, and a name carries its reading.** Both travel in
-  the output always, except in a `prompt.` message, whose reader is a model;
-  the catalog supplies only the gloss. Identifiers are toneless pinyin, with a
-  tone number only where they would collide (`jing1men`, `jing3men`).
+  the output always, except in a `prompt.` message; the catalog supplies only
+  the gloss. Identifiers are toneless pinyin, with a tone number only where they
+  would collide (`jing1men`, `jing3men`).
 - **Errors carry a `code` and `params`, never a sentence**; `message` is
   English for logs. Over HTTP they cross as `code` + `messageKey` + `params`
   (`GeoError`, `lib/server/errors.ts`).
-- **How many vernaculars there are is a state**, English and Italian today, and
-  never written as closed at two.
+- **How many vernaculars there are is a state**, never written as closed at two.
 - **The reader does not read Chinese.** Hanzi stand beside a gloss and a
   reading; whatever is operated or decided from leads in the reader's language,
   and a `title` does not rescue a glyph or an option reading `zishi`. A face
@@ -150,38 +149,36 @@ without it the engine falls back to Moshier. Running the suites side by side:
 - **A chart is cacheable `private`, never `public`**: its URL holds somebody's
   birth. `public` are the solar terms and a 太乙 歲計 board with its prompt; its
   board of a day is `private`.
-- **An installed copy keeps the site and nothing asked of it.** The service
-  worker never touches `/api` and never writes a page back
-  (`lib/cacheable.ts`); no notification of any kind.
+- **An installed copy keeps the site and nothing asked of it**: the service
+  worker never touches `/api` nor writes a page back (`lib/cacheable.ts`), and
+  notifies of nothing.
 - **An address carrying a question gets `noindex` and nothing else**; the bare
   section address gets the canonical, the alternates and a card. `robots.txt`
   forbids `/api` and not the chart addresses (`lib/indexable.ts`).
 - **A page says what it is in `lib/meta.ts` and nowhere else**, kept short.
 - **Two measures on a section page**: the drawing and its caption at `--board`,
-  everything read off it at `.reading`, wall to wall. No component invents a
-  third. Slack in a table goes to one column.
+  everything read off it at `.reading`, wall to wall, and no third. Slack in a
+  table goes to one column.
 - **A board is bounded by the window's height, and what is used on it stands
   beside it** at `--side`, under it on a narrow screen, never over it. Nothing
-  pressed there moves the board or anything under it, but for what a palace
-  holds, which on a narrow screen opens directly under the board; what chooses
-  the board stays in the bar above. The key is set in type under a `bare`
-  drawing, and on 紫微斗數, 七政四餘 and 太乙 it and its numerals are the
-  printed sheet's alone.
+  pressed there moves the board or anything under it, but for a palace's
+  contents, directly under the board on a narrow screen. What chooses the board
+  stays in the bar above. The key is set in type under a `bare` drawing; on
+  紫微斗數, 七政四餘 and 太乙 it and its numerals are the printed sheet's alone.
 - **What a lens relates is in `core`'s descriptor and in the register**, never
   worked out on a page (§ "What a new relation reaches").
 - **Paper is the fourth appearance**, not light: each component says whether it
-  belongs on a sheet.
+  belongs on a sheet, and no heading or line is parted from its own across two.
 - **A link that leaves** spreads `lib/external.ts`: a new tab, no referrer.
 - **Licence AGPL-3.0-or-later**, imposed by Swiss Ephemeris: every dependency
   must be compatible, and the footer links the source (`lib/source.ts`,
   `PUBLIC_SOURCE_URL`).
 - **The repository is one version**, in every manifest; the tag repeats it and
   `PRERELEASE` is derived from the leading zero.
-- **Which term moves**: an address that answers differently moves the second;
-  something shipping that no address answered for moves the third; shipping
-  nothing moves neither; the first ends the alpha. The bump rides in the commit
-  that earned it. The canonical boards in `packages/core/test/canonical/`
-  answer the first question.
+- **Which term moves**: the second, where an address answers differently (the
+  canonical boards in `packages/core/test/canonical/` say so); the third, where
+  something ships that no address answered for; none, where nothing ships; the
+  first ends the alpha. The bump rides in the commit that earned it.
 
 ### Handing a board over → [`docs/readings.md`](docs/readings.md)
 
@@ -211,17 +208,12 @@ without it the engine falls back to Moshier. Running the suites side by side:
 
 ## Style
 
-Commit messages in English, third person present, saying what the code does and
-not what was done. No conventional prefixes. «Finds the twenty-four solar
-terms», «Exposes the chart over HTTP».
+Commit messages in English, third person present, saying what the code does:
+«Exposes the chart over HTTP». No conventional prefixes.
 
-**On `main`, one commit a session**, however many surfaces it crossed: the
-subject says what the change does, the body takes a paragraph a movement. **On
-any other branch, one commit a step**, each standing alone. The session may say
-otherwise.
-
-Domain identifiers are toneless pinyin where the domain is Chinese (`ganzhi`,
-`zhifu`, `xiumen`); everything else is English.
+**On `main`, one commit a session**: the subject says what the change
+does, the body takes a paragraph a movement. **On any other branch, one commit a
+step**, each standing alone. The session may say otherwise.
 
 ## Writing documentation
 

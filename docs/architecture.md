@@ -48,39 +48,31 @@ ephemerides and a native module into the browser bundle.
 ### What the dev server is looking at
 
 Every package above resolves to its `dist/`, and `vite dev` does not build
-them. So a message edited in `packages/i18n/src` does not reach
-`http://localhost:5173` until somebody compiles it, and what stands on the
-screen in the meantime is the last build — which looks exactly like a change
-that did not work. It cost an afternoon once: a catalog was edited, the page
-was reloaded, the old string came back, and the edit was hunted for in the
-component that prints it.
+them: a message edited in `packages/i18n/src` reaches the page only once
+compiled, and until then the last build stands there looking like a change that
+did not work. So `npm run dev -w @shipan/web` runs `predev` first and builds the
+four packages the app depends on, in seconds. Two things it leaves out on purpose:
 
-`npm run dev -w @shipan/web` therefore runs `predev` first and builds the four
-packages the app depends on. Two and a half seconds, and the dev server is
-never showing yesterday's output. Two things it does not do, both on purpose:
-it does not watch, so a package edited *during* a session still wants a build
-or a restart; and it does not alias the packages to their sources, which
-would fix the watching and open a worse hole — the browser bundle would read
-`src` while `core`, which is external to the SSR bundle and resolves through
-node, would go on reading `dist`, so the two halves of one page could print
-two versions of the same message.
+- it does not watch, so a package edited *during* a session wants a build and a
+  restart;
+- it does not alias the packages to their sources: the browser bundle would read
+  `src` while `core`, external to the SSR bundle, went on reading `dist`, and the
+  two halves of one page could print two versions of one message.
 
-The tests are not affected: `npm test` builds along the way, and every test
-that reads a catalog reads the source.
+`npm test` builds along the way, and a test that reads a catalog reads the source.
 
-**Checking a page by hand** has three traps and two tools. A dev server
-started before a package was rebuilt does not see a new export or a changed
-drawing until it is restarted — `pkill -f "node.*vite"`, never
-`pkill -f vite`, which matches the shell running it. A board's SVG is cached
-`private` for a day, so a page reloaded normally can show a drawing from
-before the change. And a section's lens is laid for a check by its fragment
-alone, e.g. `#extended=1&focus=governor.jinxing&toward=governor`. Paper is
-checked with `google-chrome --headless=new --no-pdf-header-footer
---virtual-time-budget=8000 --print-to-pdf=out.pdf` against the dev server,
-which is how a blank first sheet and sheets cut short were found; the
-consultation lays nothing until a press, so it is printed by driving Chrome
-over the DevTools protocol (`--remote-debugging-port`, fill the form, press,
-print to PDF), for which Node's built-in WebSocket is enough.
+**Checking a page by hand** has three traps. A dev server started before a
+package was rebuilt does not see the change until it is restarted (`pkill -f
+"node.*vite"`, never `pkill -f vite`, which matches the shell running it). A
+board's SVG is cached `private` for a day, so check on another minute or year.
+And a section's lens is laid for a check by its fragment alone, e.g.
+`#extended=1&focus=governor.jinxing&toward=governor`.
+
+**Paper is checked by printing**, in both browsers, since they break sheets
+differently: `google-chrome --headless=new --no-pdf-header-footer
+--virtual-time-budget=8000 --print-to-pdf=out.pdf` against the server, and
+Firefox through whatever drives it. The consultation lays nothing until a press,
+so there the form is filled and pressed first, over the DevTools protocol.
 
 ### Running the checks
 
@@ -202,11 +194,9 @@ stood. It carries the dressing of the tables with it — the cell, the rule unde
 a row, the heading over one — so that six components reading six boards out are
 not six copies of one table drifting apart in the padding.
 
-Each of those readings used to cap itself instead, at a width invented where it
-stood: 46rem in the pillars, 44 in three others, 40 again on the tables inside
-them, and the whole block centred in the page. Boxes of different widths
-centred inside one another have no edge in common, so a reader met three or
-four left margins on the way down a section and none of them was the page's.
+A reading never caps itself at a width of its own: boxes of different widths
+centred inside one another have no edge in common, and the page gains a left
+margin for each.
 
 **The slack a table has left over goes to one column, never shared out among
 them.** A table told to fill the shell spreads its columns to do it, which puts
@@ -243,7 +233,8 @@ rules are `.bench`, `.side` and `.under` in `app.css`, once.
   telephone's screen, and pressing a palace would show nothing.
 - **The steps of the moment stay in the bar above, with the date**: they choose
   which board is laid, and the column holds how it is looked at.
-- **Under the board, the key to its names** (`.under`), in the second row of a
+- **Under the board, the key to its names** (`.under`, on three boards the sheet's
+  alone: below), in the second row of a
   grid the column spans. That row is `1fr`, so the key is placed by the board
   alone: set in the column, it moved with every press.
 - **The page grows only for the board**: the shell is 72rem, and wider, up to
@@ -263,8 +254,8 @@ window while the pillars scroll past, and let go where the frame reaches it
 
 **The key to a board's names is set in type under the board, not in the
 drawing.** A band of it under the figure made each drawing nearly twice as tall
-as wide, which no window holds. So a section asks for its board `bare`, and the
-drawing keeps its numerals (`band: false`).
+as wide, which no window holds. So a section asks for its board `bare`, which
+leaves the band out (`band: false`).
 
 - **The key is read off the drawing's own numbering**, by `taiyiKey`,
   `qizhengKey`, `ziweiKey` and `liurenReadings`, so the two cannot disagree.
@@ -298,12 +289,12 @@ drawing keeps its numerals (`band: false`).
 - **A drawing fetched on its own keeps its band**, the PNG, what the MCP server
   hands over, an address without `bare`: it travels with no page to key it.
 
-**The key follows the lens, as the board does.** Every entry carries the word
-in the reader's language beside the hanzi and the reading, supplied by the page
-for 六壬 and 奇門 (`liurenKeyOf`, `qimenKeyOf`). Under a lens the entries for the
-names it keeps in view stay as they are and the rest recede, matched on the
-hanzi (`inView` in `HeldLens`). Nothing is added to the column for it: a list
-growing there would move the controls about to be pressed.
+**Where the key is on screen, under 六壬 and 奇門, it follows the lens.** Its
+entries carry the word beside the hanzi and the reading, supplied by the page
+(`liurenKeyOf`, `qimenKeyOf`), and those for the names the lens keeps in view
+stay as they are while the rest recede, matched on the hanzi (`inView` in
+`HeldLens`). Nothing is added to the column for it: a list growing there would
+move the controls about to be pressed.
 
 Paper takes the bench as a block: the board, what the column held, the key. The
 lens stays off it and nothing in the key recedes. The key to the marks of
@@ -321,9 +312,18 @@ and the table of palaces drops its scrolling frame — a frame that still clips
 on paper prints three palaces of nine and gives no sign of the other six.
 
 The board is the exception the CSS cannot reach: an `<img>` carries its
-colours in its address, so both pages draw a second copy at `scheme=light`,
-hidden on screen and warmed as soon as the chart is cast, since `beforeprint`
-cannot wait for a picture.
+colours in its address, so every page draws a second copy at `scheme=light`,
+hidden on screen and warmed as soon as the board is laid, since `beforeprint`
+cannot wait for a picture. Where the sheet has numerals the screen has not, the
+copy is drawn in every scheme; elsewhere, only where the screen is not light.
+
+**What breaks across sheets is laid as blocks**, since a grid that does not fit
+is carried whole to the next sheet, or cut through a line by its tracks. Firefox
+ignores `break-after: avoid`, so a heading is kept with what it heads by a box
+around both with `break-inside: avoid` (`.whole` in `TaiyiReading`), or, where
+that is longer than a sheet, by a `break-before: page` on the heading:
+紫微斗數's table of twelve seats, its rows whole, and its key, which never fits
+under the board (`.long` in `NameKey`).
 
 **The consultation prints from the page and never from a route of its own**,
 because a route would have to be told the question. See `docs/readings.md`.
@@ -376,7 +376,8 @@ same words are set once, as an empty seat under the board (`LayerLegend`).
 grid of the page, so there is nothing to fetch and no shadow root: a cell is its
 seat and its name at once, `PillarBoard` lays the overlay on it, and a relation is
 drawn to the name inside the cell, two cells that touch leaving an arrow no
-length. Over the 奇門 board the same plate is laid without a lens.
+length. Over the 奇門 board the same plate answers the
+board's lens; in the consultation the bare pairs answer none.
 
 ### What the lens does
 
@@ -753,58 +754,38 @@ here is published to a registry, so the tag is a mark in the history and not a
 build.
 
 **Nothing writes the number twice.** `apps/web/src/lib/version.ts` imports it
-from `apps/web/package.json`, which Vite resolves at build time, so the string
-ships and the manifest does not; `packages/mcp/src/version.ts` reads its own
-manifest at startup, the file sitting beside `src` and `dist` alike, which is
-what the MCP handshake announces. That constant used to be typed out as
-`0.0.0` and stayed `0.0.0` through every change this project has had — the
-failure a second copy of a fact always has.
+from `apps/web/package.json`, which Vite resolves at build time;
+`packages/mcp/src/version.ts` reads its own manifest at startup, and the MCP
+handshake announces that.
 
-**Alpha is derived, not declared.** `PRERELEASE` is a leading zero, because
-that is already what a leading zero means, and a flag beside the number could
-disagree with the number. The footer prints the byline, the name and the
-number on one line — `lineadicomando · shipan 0.1.20 (alpha)` as this is
-written — and carries the parenthesis while the leading zero holds and drops it
-after, and the notes page shows what an alpha is free to change for exactly as
-long. No page has to be edited when the state ends, and the number in that
-example is the one thing here that is a snapshot: it is what the line looked
-like, not what it says.
+**Alpha is derived, not declared.** `PRERELEASE` is a leading zero, since a flag
+beside the number could disagree with it. The footer prints the byline, the name
+and the number on one line (`lineadicomando · shipan 0.1.20 (alpha)`), with the
+parenthesis while the zero holds, and the notes page shows what an alpha is free
+to change for exactly as long: no page is edited when the state ends.
 
-**Who wrote this and which copy answered are one line**, since each is a fact
-about the page rather than about a board, and two lines of three words read as
-two claims. The handle stands without «written by» in front of it: a name at
-the foot of a page is read as the person behind the page, and the catalogs
-hold the version label and never the name — `author.ts` is still where the
-name is written.
-
-The version is the half of that line a reader can act on, so it is the half
-that is a link. It goes to `#release` on `[lang]/notes`, which is where the
-number is spent: what this release is, what a release before 1.0.0 may change
-under a saved link or a script written against the API, and where an error is
-reported. `apps/web/test/version.test.ts` holds every workspace to the one
-number, the two constants to their manifests, and the footer to the paragraph
-it points at.
+**Who wrote this and which copy answered are one line**, each being a fact about
+the page. The handle stands without «written by», the name living in `author.ts`
+and never in the catalogs. The version is a link to `#release` on
+`[lang]/notes`: what this release is, what one before 1.0.0 may change under a
+saved link or a script, and where an error is reported.
+`apps/web/test/version.test.ts` holds every workspace to the one number, the two
+constants to their manifests, and the footer to that paragraph.
 
 ### Which term moves, and the three questions that settle it
 
-**The number is about answers and not about work.** What `#release` promises a
-reader is the only thing it can promise before 1.0.0 — that an update may change
-a parameter, move an address, alter the structure of an API answer or rearrange
-the site — so the version's job is to let them say *when it happened*, and the
-four are the definition rather than four examples. A session that read a
-thousand pages and changed no answer has not moved the number; one that changed
-a single palace has.
-
-Three questions, in this order, and the first «yes» takes it:
+**The number is about answers and not about work.** `#release` promises that
+before 1.0.0 an update may change a parameter, move an address, alter an API
+answer or rearrange the site, and the version says *when it happened*. A session
+that read a thousand pages and changed no answer has not moved it; one that
+changed a single palace has. Three questions, in this order, and the first «yes»
+takes it, so a session that does both moves the second term:
 
 | | | |
 |---|---|---|
 | 1 | **Does an address that answered before answer differently?** A different value, a field that appeared or went, a different status | the **second** term |
-| 2 | **Does something ship that no existing address answered for?** A section, an endpoint, a row in the register, a sentence a reader reads | the **third** |
-| 3 | **Does nothing ship?** A comment, a test, a file under `texts/` | **nothing moves**, and the manifests stay where they are |
-
-The order is what makes it mechanical: a session that does both — and most do —
-moves the second, because the stronger promise is the one that broke.
+| 2 | **Does something ship that no existing address answered for?** A section, an endpoint, a parameter an address did not take, a row in the register, a sentence a reader reads, a change to the page alone | the **third** |
+| 3 | **Does nothing ship?** A comment, a test, a file under `texts/` | **nothing moves** |
 
 **The first term is the state and not a size.** It moves once, 0 to 1, when the
 four freedoms above end, and `PRERELEASE` stops deriving an alpha from the
@@ -812,28 +793,19 @@ leading zero on the same day. A large release is not a major one; the end of the
 alpha is.
 
 **Question 1 is answered by the machine.** `packages/core/test/canonical/`
-holds six files, one an art, each carrying two boards laid on fixed inputs — the
-canonical instant every example here uses, and one input apiece chosen to sit on
-the branch that art turns on and the canonical instant misses: the other 遁, the
-night 貴人, a 太乙 count that seats both generals in the centre, a birth between
-New Year and 立春, two bodies retrograde, a birth in an intercalary month. 奇門's
-carries three more, the boards of the day, the month and the year at the
-canonical instant. **A
-diff to one of those files is question 1 answered, printed rather than judged.**
-`packages/core/test/canonical.test.ts` writes them, and pins them to the Moshier
-ephemeris so that a fixture cannot diff on a download; the same file asserts that
-Swiss Ephemeris, where its files are present, agrees over every number on every
-canonical board to under an arc-second.
+holds six files, one an art, each with two boards on fixed inputs: the canonical
+instant, and one chosen to sit on the branch that art turns on and the instant
+misses. 奇門's carries three more, the day's, the month's and the year's. **A diff
+to one of them is question 1 answered, printed rather than judged.**
+`packages/core/test/canonical.test.ts` writes them, pinned to the Moshier
+ephemeris so that no download moves a fixture, and asserts that Swiss Ephemeris,
+where present, agrees to under an arc-second. A drawing is not in them: `plate`
+answers for itself. Nor do they replace the suites beside them, each of which
+checks a rule over its domain; they catch the change nobody thought to assert.
 
-The fascicle is not a domain sweep and does not replace one. Each suite beside
-it checks a rule over its domain — 太乙 against 864 printed cells, the pillars
-against two centuries — and this catches the change nobody thought to assert,
-which is the kind a version has to name.
-
-**The bump rides with the change that earned it.** On `main` one commit a
-session is enough, and a commit that moves seven manifests and nothing else is
-exactly the commit that cannot stand up alone. There is no changelog either:
-what changed is `docs/history/`'s subject and what holds is `docs/`'s.
+**The bump rides with the change that earned it**, never in a commit of its own.
+There is no changelog: what changed is `docs/history/`'s subject and what holds
+is `docs/`'s.
 
 ### Releasing
 
@@ -844,3 +816,5 @@ only**: the annotated tag `v<version>`, whose message is `shipan <version> —
 <commit subject>`; `git push origin main` and then the tag; `ssh -tt
 shipan.deploy`, which builds and restarts `origin/main` and nothing local; and
 last the footer of https://shipan.it, which has to read the new number.
+Then `TODO.md` § "Where it stands" says so, in a commit of its own: «Says that
+<version> is what the site reads».
