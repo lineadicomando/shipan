@@ -34,13 +34,11 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.62.0** (phase 126) is on `main`, not tagged and not deployed. **0.61.0**
-(phase 124) is tagged `v0.61.0` and is what https://shipan.it reads.
+**0.62.0** (phase 126) is tagged `v0.62.0` and is what https://shipan.it reads.
 
 ## What to do next, in the user's order
 
-1. **Release 0.62.0**, on the user's word.
-2. **The lens elsewhere**: the leads left are in `docs/open-errands.md` § "The
+1. **The lens elsewhere**: the leads left are in `docs/open-errands.md` § "The
    lens elsewhere", none decided.
 
 ## 1. Parameters that are declared and refused

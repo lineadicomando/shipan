@@ -44,5 +44,3 @@ relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
   `docs/history/roadmap-2026-12-24-phase107.md`.
 - Those of 0.60.1, the `sihua` strings that say «alcune scuole moderne» and name
   李子陽: described to the user and not read.
-- Those of 0.62.0: `cli.value.ziweiSource`, rewritten, and `form.ziwei.palacePhase`
-  with its values and its note.
