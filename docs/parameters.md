@@ -75,8 +75,8 @@ The audit that followed the narrowing put every admission of divergence in
 
 Most of what the audit met was the rule already working. The 用神 mapping is
 refused in `scan.ts` in as many words; 六壬's 課體 reports nothing where the
-sources disagree; `leapMonth`, `huoling` and `centreLodging` each carry their
-alternatives declared and refused. What it found is in `TODO.md` § 1 and
+sources disagree; `leapMonth` carries its alternatives
+declared and refused. What it found is in `TODO.md` § 1 and
 `docs/open.md`.
 
 ## What a school value must show
@@ -262,7 +262,7 @@ rather than kept as a second way of saying `method`: an address carrying
 `qimen.yuan` is refused by name rather than answered under a school it did not
 choose. → [`docs/history/40-the-default-was-maoshan.md`](history/40-the-default-was-maoshan.md)
 
-**`centreLodging` has five values and two of them are reported, not held.**
+**`centreLodging` has five values and one of them, `siyu`, is reported, not held.**
 Each is what one text says the lodging is, and the two that divide it by the
 dun divide it the opposite way round: 《漢陰居士歌》 sends yang to 坤 and yin to
 艮 as its own rule and works a board on it, which 《御定奇門寶鑑》 reports of a
@@ -342,7 +342,7 @@ hour board's procedure.** `system: nianjia` is answered by `computeYearChart`,
 which lays the earth plate of a 陰遁 局, turns the heaven plate to the year's
 stem and counts the 直使 by its branch, with the same step functions the hour
 board calls. So the four parameters that say how a turned plate treats its
-centre and names its spirits are read on both, and `family` lists the two:
+centre and names its spirits are read on both, and `family` lists them:
 `centreLodging`, `centreTravel`, `centreStem`, `spirits`. `spiritPhase` is
 read on both as well, a spirit's phase being the spirit's and not the hour's:
 it moves nothing on the board, and the lens `qimenLens` lays on it relates
@@ -387,7 +387,7 @@ the cost is not one column wide. →
 These three are declared in `ChartOptions` beside dunjia's own, because that
 is the type a chart carries, and they are not dunjia's. They say how an
 *instant* is read into pillars, and every board built on those pillars
-inherits the answer: 八字 stands on these and adds one of its own,
+inherits the answer: 八字 stands on these and adds two of its own,
 奇門 and 六壬 are cast at an hour these decide the stem of, and a board that
 read the day differently from the pillars printed beside it would be two
 calendars in one output.

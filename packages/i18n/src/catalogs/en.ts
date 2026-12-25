@@ -1468,7 +1468,7 @@ export const en = {
   // nine rows with `n/a` twice on the fifth, so the count a reader is given
   // before they arrive should be the count they meet.
   'meta.description.qimen':
-    'Cast a Qi Men Dun Jia chart for any instant and place: nine palaces, earth and heaven plates, the nine stars, eight gates and spirits, the ju by chaibu.',
+    'Cast a Qi Men Dun Jia chart for any instant and place: nine palaces, earth and heaven plates, the nine stars, eight gates and spirits.',
   'meta.intro.qimen.a':
     'Considered among the most sophisticated systems of ancient Chinese imperial divination, 奇門遁甲 qímén dùnjiǎ maps the interaction between Space, Time and Action. Developed for military strategy, it integrates the influence of the nine stars, eight gates, eight spirits and the celestial stems of its two plates, earth and heaven, over geographic and temporal coordinates.',
   // The school is not named here, and is no more implicit for that: the
@@ -2326,7 +2326,7 @@ export const en = {
   'notes.lead':
     'This section describes what the engine computes, what each number is based on, and how strong that basis is. It contains no interpretations or readings: it reports only how the instrument works.',
   'notes.claim':
-    'Every quantity here was checked against a reference outside itself, but not every reference is equally strong. This section says which is which. A solar term and a transmitted table, for example, are two different kinds of fact. Stating that difference is necessary, because otherwise the presentation of the instrument makes data of unequal strength look equivalent.',
+    'Every quantity in this section is listed with the reference it was checked against, and not every reference is equally strong. A few quantities have no source yet, and the list says which. A solar term and a transmitted table, for example, are two different kinds of fact. Stating that difference is necessary, because otherwise the presentation of the instrument makes data of unequal strength look equivalent.',
   // Not decoration: it is the line the whole section is arranged by. A derived
   // page cannot fall behind the engine, and saying so is the whole of what the
   // label does. The other half of the division wears no label, because a
@@ -2365,7 +2365,7 @@ export const en = {
   'notes.release.impact':
     'A link you saved or a script written against the API can therefore stop working. The number at the foot of every page tells you which version you are reading.',
   'notes.release.bugs':
-    'Every calculation is checked against an independent implementation, and an error can still get through.',
+    'The notes on the sources say how each calculation was checked, and an error can still get through.',
   'notes.release.report': 'Report a bug on GitHub',
 
   // The layers. Six of the nine are instruments and are named in
@@ -2421,7 +2421,7 @@ export const en = {
   'notes.parameter.gateSeats': 'On the flying plate, whether the gates have eight seats or nine.',
   'notes.parameter.spiritRing': 'On the flying plate, whether the spirits are eight laid round the palaces or nine flown through them.',
   'notes.parameter.centreLodging':
-    'Where the centre lodges, having no direction, no gate and no spirit of its own.',
+    'Where the centre lodges, since it has no direction of its own.',
   'notes.parameter.earthPlate': 'How often the earth plate is laid anew: once for sixty hours, or at every decade of them.',
   'notes.parameter.system':
     'Which family of chart: the hour’s, the day’s, the month’s or the year’s.',
@@ -2562,7 +2562,7 @@ export const en = {
   'notes.refusals.latitude.title': 'The latitude, in any calculation',
   'notes.refusals.latitude.asks': 'anyone who assumes a chart uses both coordinates.',
   'notes.refusals.latitude.body':
-    'The longitude is what moves a board. The latitude is carried and printed and enters no calculation. The one method that would read it — cutting the twelve palaces of 七政四餘 qīzhèng sìyú by houses — is a declared parameter with that value refused. The bound is stated here and not in the form: a control somebody opens on purpose to type a longitude into is opened by somebody who knows what one is.',
+    'The longitude is what moves a board. The latitude is carried and printed and enters no calculation. The one method that would read it belongs to 七政四餘 qīzhèng sìyú: it takes the palace of the life 命宮 mìnggōng from the degree rising on the horizon. It is a declared value, and the engine refuses it. The bound is stated here and not in the form: a control somebody opens on purpose to type a longitude into is opened by somebody who knows what one is.',
   'notes.refusals.twoBoards.title': 'Two boards of one instant, in one prompt',
   'notes.refusals.twoBoards.asks': 'the obvious feature request.',
   'notes.refusals.twoBoards.body':
@@ -2575,7 +2575,7 @@ export const en = {
     'What a school is here, what it takes to name one, and which one laid the board you are looking at.',
   'notes.schools.title': 'Schools',
   'notes.schools.lead':
-    'Different schools draw different boards from the same instant. Every divergence between practitioners is a parameter here, with a declared default, present in the engine’s input type from the first release. A value the engine has not implemented is refused by name: it is never quietly replaced with the nearest value the engine does compute.',
+    'Different schools draw different boards from the same instant. Every divergence between practitioners that the engine follows is a parameter here, with a declared default. A value the engine has not implemented is refused by name: it is never quietly replaced with the nearest value the engine does compute.',
   'notes.schools.implicit':
     'Every board is therefore laid by a school, including the one nobody chose. The school that was followed is stated under the board, on the picture, in the transcript and inside a prompt, and the default is stated like every other value. That is deliberate: a reader who moved nothing is the reader least likely to know a choice was made for them.',
 
@@ -2657,7 +2657,7 @@ export const en = {
   'notes.rung.5.means': 'A single source, with nothing available to check it against.',
   'notes.rung.none': 'Nothing registered',
   'notes.rung.none.means':
-    'The engine carries the quantity and no source stands behind it. Where that happens the drawing says so too — those names are left uncoloured until one does.',
+    'The engine uses the quantity, and no source read so far states it. The row says what the engine follows in the meantime.',
   'notes.ladder.notAVerdict':
     'A rung is not a verdict. It says what could go wrong unnoticed, which is a different thing from how wrong anything is: the frame of the twenty-eight lodges is carried on over-determination and is accurate to a seventieth of the narrowest question it is ever asked. Nor is a rung a property of the quantity itself — it moves when the shelf moves, in either direction, and a source that merely confirms moves it as surely as one that contradicts.',
   // Attribution beside the evidence, and the dash is the part that needs

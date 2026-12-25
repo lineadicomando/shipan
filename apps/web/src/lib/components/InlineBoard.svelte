@@ -217,5 +217,8 @@
   }
   @media print {
     .settling { opacity: 1; }
+    /* A drawing in the page is not a picture to a printer: Firefox cuts it
+       through a palace where the sheet ends. */
+    .frame { break-inside: avoid; }
   }
 </style>

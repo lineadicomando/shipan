@@ -1,12 +1,15 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
+  CHART_PARAMETERS,
+  ALL_GATES,
   GATES,
+  implementedValues,
   PALACES,
   PURPOSES,
   SOLAR_TERMS,
-  SPIRITS_YANG,
-  SPIRITS_YIN,
   STARS,
+  TAICHANG,
+  spiritRing,
 } from '@shipan/core';
 import { createTranslator, type MessageKey } from '@shipan/i18n';
 import {
@@ -97,8 +100,9 @@ export function createServer(context: ToolContext = {}): McpServer {
         'its own with a declared default, and each names them in its own tool — where an ' +
         'argument is bare because a tool answers for one board, except where a board and the ' +
         'layer under it want the same word: `year_boundary` is where the four pillars are cut, ' +
-        'asked at every tool, and `ziwei_year_boundary` is where that board counts its own year ' +
-        'from, which is a different question with a different default.',
+        'asked at every tool that lays pillars, while `ziwei_year_boundary` and ' +
+        '`taiyi_year_boundary` are where those two boards count their own year from, which is a ' +
+        'different question.',
     },
   );
 
@@ -137,7 +141,7 @@ function registerReferences(server: McpServer): void {
     [
       'gates-stars-spirits',
       'Gates, stars and spirits',
-      'The eight gates, the nine stars and the eight spirits, with the palace each belongs to at rest. Consult it to explain why a chart is said to have come home or turned about.',
+      'The gates, the nine stars and the spirits, with the palace each gate and star belongs to at rest. Consult it to explain why a chart is said to have come home or turned about.',
       layerReference,
     ],
     [
@@ -181,8 +185,10 @@ function palaceReference(): string {
     '# The nine palaces',
     '',
     'A chart is drawn three by three with **south at the top**, as a Chinese map is.',
-    'The centre has no direction, no gate and no spirit; what falls there is read at',
-    'the palace of Kun.',
+    'The centre has no direction. On most boards it has no gate and no spirit either,',
+    'and what falls there is read at another palace: `centre_lodging` says which, Kun',
+    'unless it is moved. Under `gate_seats: nine` and `spirit_ring: nine` the centre',
+    'takes a gate and a spirit like any other palace. The board says which it was laid on.',
     '',
     '| Luoshu | Trigram | Phase | Direction |',
     '|---|---|---|---|',
@@ -202,11 +208,13 @@ function layerReference(): string {
     'stands in its own palace, and turned about when every one stands in the palace',
     'facing it.',
     '',
-    '## The eight gates',
+    '## The gates',
+    '',
+    'Eight, and a ninth at the centre only under `gate_seats: nine`.',
     '',
     '| Gate | Home |',
     '|---|---|',
-    ...GATES.map((gate) => `| ${gate.hanzi} ${gate.pinyin} \`${gate.id}\` | ${gate.home} |`),
+    ...ALL_GATES.map((gate) => `| ${gate.hanzi} ${gate.pinyin} \`${gate.id}\` | ${gate.home} |`),
     '',
     '## The nine stars',
     '',
@@ -214,13 +222,19 @@ function layerReference(): string {
     '|---|---|',
     ...STARS.map((star) => `| ${star.hanzi} ${star.pinyin} \`${star.id}\` | ${star.home} |`),
     '',
-    '## The eight spirits',
+    '## The spirits',
     '',
-    'The fifth and sixth differ between the halves of the year in the convention',
-    'this engine follows.',
+    'Eight, in the order they follow the chief. The schools part over the fifth and',
+    `sixth, and \`spirits\` says which one a board was laid by, \`${CHART_PARAMETERS.spirits.default}\` unless it is moved.`,
+    `Under \`spirit_ring: nine\` ${TAICHANG.hanzi} ${TAICHANG.pinyin} stands between those two.`,
     '',
-    `- yang dun: ${SPIRITS_YANG.map((spirit) => `${spirit.hanzi} ${spirit.pinyin}`).join(' · ')}`,
-    `- yin dun: ${SPIRITS_YIN.map((spirit) => `${spirit.hanzi} ${spirit.pinyin}`).join(' · ')}`,
+    ...implementedValues(CHART_PARAMETERS.spirits).flatMap((value) =>
+      ([true, false] as const).map(
+        (yang) =>
+          `- \`${value}\`, ${yang ? 'yang' : 'yin'} dun: ` +
+          spiritRing(yang, value).map((spirit) => `${spirit.hanzi} ${spirit.pinyin}`).join(' · '),
+      ),
+    ),
   ].join('\n');
 }
 

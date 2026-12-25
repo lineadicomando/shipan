@@ -713,6 +713,16 @@ describe('scan_moments', () => {
 });
 
 
+describe('the reference on gates, stars and spirits', () => {
+  it('names the ring under every value and calls none the method', async () => {
+    const { contents } = await client.readResource({ uri: 'shipan://reference/gates-stars-spirits' });
+    const text = String(contents[0]?.text ?? '');
+    for (const value of ['dun', 'fixed', 'baihu', 'huwu']) expect(text).toContain(`\`${value}\`, yang dun`);
+    expect(text).toContain('gate_seats: nine');
+    expect(text).toContain('太常');
+  });
+});
+
 describe('the errands', () => {
   it('are a resource an agent reads, not an argument the server applies', async () => {
     const { tools } = await client.listTools();

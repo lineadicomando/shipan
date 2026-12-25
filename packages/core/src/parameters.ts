@@ -51,7 +51,7 @@ import type { ZiweiOptions } from './ziwei/index.js';
 /** Which layer of the engine a divergence belongs to. */
 export type ParameterBoard =
   | 'qimen'
-  /** 八字, which shares the pillars' three and decides one thing for itself. */
+  /** 八字, which shares the pillars' three and decides two things for itself. */
   | 'bazi'
   | 'liuren'
   | 'qizheng'
@@ -364,9 +364,9 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
   centreLodging: {
     board: 'qimen',
     family: ['shijia', 'yuejia', 'nianjia'],
-    // Five readings of which palace the centre is read in. Three are held and
-    // two are known only from a text that sets the reading out and argues
-    // it down, which `reportedBy` says and a board laid on one of them repeats.
+    // Five readings of which palace the centre is read in. Four are held and
+    // one, `siyu`, is known only from a text that sets the reading out and argues
+    // it down, which `reportedBy` says and a board laid on it repeats.
     // See `docs/sources.md` § "The 折衷 on the plate, chapter by chapter".
     label: 'form.qimen.centreLodging',
     values: [
@@ -1969,7 +1969,7 @@ const entriesOf = <O>(set: ParameterSet<O>): ParameterEntry[] =>
 /**
  * Every parameter of every board, flat.
  *
- * The six sets above are keyed by option because that is how a refusal
+ * The sets above are keyed by option because that is how a refusal
  * reaches one; this is the same table as a list, because that is how a
  * surface prints one. Neither is the copy: both are the sets, and this is
  * built from them.
@@ -2077,9 +2077,8 @@ export function refuseOtherFamily(
  *
  * **The board is a string and not a `ParameterBoard`**, because the boards
  * that have divergences and the boards that are laid are two lists that nearly
- * agree: 八字 has no parameter of its own — it *is* the pillars, and it shares
- * all three of theirs — so it is named here and declares nothing, and asking
- * for it returns the layers'.
+ * agree: `nianming` and the layers declare parameters and are laid by no
+ * section, and a board that declared nothing would still stand on the layers'.
  *
  * `docs/parameters.md` § "A declared default is not a hidden school" is the
  * rule: what is in force travels whether or not anybody moved it, because a

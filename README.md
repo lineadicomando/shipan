@@ -299,8 +299,7 @@ empty boxes — a picture that looks like a chart and says nothing.
 ## No school is implicit
 
 Different schools produce different charts from identical input, so every
-divergence is a parameter with a declared default, present in the input type
-from the first release. The Qi Men chart's, in brief:
+divergence the engine follows is a parameter with a declared default. The Qi Men chart's, in brief:
 
 |                 |                                                                                    | default  |
 |-----------------|------------------------------------------------------------------------------------|----------|

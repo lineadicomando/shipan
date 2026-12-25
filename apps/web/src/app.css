@@ -538,6 +538,9 @@ input[type='checkbox'], input[type='radio'] { flex-shrink: 0; }
    */
   .scroller { overflow-x: visible; }
 
+  /* A note is two or three lines, and none of them goes to the next sheet. */
+  p { break-inside: avoid; }
+
   /* The tints are the board grouped at a glance, and a browser that drops
      backgrounds prints five white squares where five phases were. */
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }

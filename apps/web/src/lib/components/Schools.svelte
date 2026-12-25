@@ -60,8 +60,10 @@
     {#if standing.length > 0}
     <dl>
       {#each standing as { row, value } (row.board + row.id)}
-        <dt><Named text={t(row.label!)} /></dt>
-        <dd><Named text={t(row.says![value]!)} /></dd>
+        <div class="pair">
+          <dt><Named text={t(row.label!)} /></dt>
+          <dd><Named text={t(row.says![value]!)} /></dd>
+        </div>
       {/each}
     </dl>
     {/if}
@@ -103,6 +105,9 @@
     grid-template-columns: auto 1fr;
     margin: 0;
   }
+  /* The pair is a box for paper's sake; on screen its two halves are the
+     grid's own cells. */
+  .pair { display: contents; }
   dt, dd {
     margin: 0;
     padding: 0.35rem 0.6rem;
@@ -115,6 +120,12 @@
 
   /* It belongs on a sheet: the paper copy travels furthest from the page. */
   @media print {
-    .schools { color: var(--ink); }
+    /* Whole on one sheet with its heading, and a row at a time where it is
+       longer than one: blocks, since a grid is cut through its rows. The
+       columns are fixed, the longest question having taken the answers' room. */
+    .schools { color: var(--ink); break-inside: avoid; }
+    dl { display: block; }
+    .pair { display: grid; grid-template-columns: 2fr 3fr; break-inside: avoid; }
+    .laid { break-inside: avoid; }
   }
 </style>

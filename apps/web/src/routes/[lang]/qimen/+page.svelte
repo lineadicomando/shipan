@@ -402,7 +402,7 @@
         <!-- The same board in the colours of paper, drawn only where the two
              differ and shown only by a printer. -->
         {#if onPaper}
-          <img src={paper} alt="" width="900" height="900" class="paper" />
+          <div class="paper"><img src={paper} alt="" width="900" height="900" /></div>
         {/if}
         <p class="laid">
           {#if ofTheDay}
@@ -604,6 +604,8 @@
        page. 17cm is what A4 has between its margins with a little to spare. */
     img, .screen { inline-size: min(100%, 17cm); }
     .swapped .screen { display: none; }
-    .paper { display: block; }
+    /* The box is what keeps the board whole: Firefox slices a picture where
+       the sheet ends, and does not read `break-inside` on the picture. */
+    .paper { display: block; break-inside: avoid; }
   }
 </style>

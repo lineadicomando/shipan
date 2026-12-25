@@ -1346,7 +1346,7 @@ export const it: Record<MessageKey, string> = {
   // Nove stelle e otto delle altre due: il conteggio sbagliato che stava qui e
   // nel paragrafo sotto è argomentato in `en.ts`.
   'meta.description.qimen':
-    'Poni una carta Qi Men Dun Jia per un istante e un luogo: nove palazzi, tavola di terra e di cielo, nove stelle, otto porte e spiriti, ju per chaibu.',
+    'Poni una carta Qi Men Dun Jia per un istante e un luogo: nove palazzi, tavola di terra e di cielo, nove stelle, otto porte e otto spiriti.',
   // **L'articolo davanti al nome, che l'inglese non mette e l'italiano
   // vuole.** «奇門遁甲 qímén dùnjiǎ divide un istante» è la costruzione
   // inglese portata di peso: in italiano un nome d'arte in posizione di
@@ -2059,7 +2059,7 @@ export const it: Record<MessageKey, string> = {
   'notes.lead':
     'Questa sezione descrive che cosa calcola il motore, su quali elementi si basa ciascun numero e quale grado di solidità ha il relativo riferimento. Non contiene interpretazioni o letture: riporta esclusivamente il funzionamento dello strumento.',
   'notes.claim':
-    'Ogni quantità riportata è stata verificata attraverso un riferimento esterno, ma non tutti i riferimenti hanno lo stesso grado di solidità. Questa sezione serve a distinguerli. Un termine solare e una tavola tramandata, per esempio, appartengono a due categorie di dati differenti. Rendere chiara questa distinzione è necessario per evitare che la presentazione dello strumento faccia apparire come equivalenti dati che non lo sono.',
+    'Ogni quantità di questa sezione è riportata con il riferimento su cui è stata verificata, e non tutti i riferimenti hanno lo stesso grado di solidità. Alcune quantità non hanno ancora una fonte, e l’elenco dice quali. Un termine solare e una tavola tramandata, per esempio, appartengono a due categorie di dati differenti. Rendere chiara questa distinzione è necessario per evitare che la presentazione dello strumento faccia apparire come equivalenti dati che non lo sono.',
   'notes.kind.derived': 'derivata',
   // Una didascalia aggiunge al titolo del link e non lo ripete: quando il
   // titolo si è accorciato, queste tre aprivano con le stesse parole a un
@@ -2097,7 +2097,7 @@ export const it: Record<MessageKey, string> = {
   'notes.release.impact':
     'Link salvati o script scritti per l’API potrebbero quindi smettere di funzionare. Il numero in fondo a ogni pagina indica la versione che stai leggendo.',
   'notes.release.bugs':
-    'Tutti i calcoli sono verificati tramite un’implementazione indipendente, ma un errore può comunque sfuggire.',
+    'Le note sulle fonti dicono come è stato verificato ogni calcolo, ma un errore può comunque sfuggire.',
   'notes.release.report': 'Segnala un errore su GitHub',
 
   'notes.layer.pillars': 'Lo strato calendariale',
@@ -2163,7 +2163,7 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.gateSeats': 'Sulla tavola volante, se le porte hanno otto posti o nove.',
   'notes.parameter.spiritRing': 'Sulla tavola volante, se gli spiriti sono otto disposti intorno ai palazzi o nove che volano attraverso di essi.',
   'notes.parameter.centreLodging':
-    'Dove alloggia il centro, che non ha direzione, né porta, né spirito propri.',
+    'Dove alloggia il centro, che non ha una direzione propria.',
   'notes.parameter.earthPlate': 'Ogni quanto si stende di nuovo la tavola di terra: una volta per sessanta ore, oppure a ogni decade.',
   'notes.parameter.system': 'Quale famiglia di carta: dell’ora, del giorno, del mese o dell’anno.',
   'notes.parameter.dayGates':
@@ -2307,7 +2307,7 @@ export const it: Record<MessageKey, string> = {
   'notes.refusals.latitude.title': 'La latitudine, in qualunque calcolo',
   'notes.refusals.latitude.asks': 'chi dà per scontato che una carta usi entrambe le coordinate.',
   'notes.refusals.latitude.body':
-    'È la longitudine a spostare una tavola. La latitudine viene portata e stampata, e non entra in nessun calcolo. L’unico metodo che la leggerebbe, tagliare i dodici palazzi del 七政四餘 qīzhèng sìyú per case, è un parametro dichiarato con quel valore non implementato. Il limite è detto qui e non nel modulo: un controllo che si apre apposta per digitarci una longitudine lo apre chi sa che cosa sia.',
+    'È la longitudine a spostare una tavola. La latitudine viene portata e stampata, e non entra in nessun calcolo. L’unico metodo che la leggerebbe è del 七政四餘 qīzhèng sìyú: prende il palazzo della vita 命宮 mìnggōng dal grado che sorge all’orizzonte. È un valore dichiarato, e il motore lo rifiuta. Il limite è detto qui e non nel modulo: un controllo che si apre apposta per digitarci una longitudine lo apre chi sa che cosa sia.',
   'notes.refusals.twoBoards.title': 'Due tavole di uno stesso istante, in un solo prompt',
   'notes.refusals.twoBoards.asks': 'la richiesta di funzionalità più ovvia.',
   'notes.refusals.twoBoards.body':
@@ -2317,7 +2317,7 @@ export const it: Record<MessageKey, string> = {
     'Che cos’è qui una scuola, che cosa serve per nominarne una, e quale ha steso la tavola che stai guardando.',
   'notes.schools.title': 'Scuole',
   'notes.schools.lead':
-    'Scuole diverse traggono tavole diverse dallo stesso istante. Ogni divergenza fra praticanti è qui un parametro con un valore predefinito dichiarato, presente nel tipo d’ingresso del motore fin dalla prima versione. Un valore che il motore non implementa viene rifiutato per nome: non viene mai sostituito in silenzio con il valore più vicino fra quelli che calcola.',
+    'Scuole diverse traggono tavole diverse dallo stesso istante. Ogni divergenza fra praticanti che il motore segue è qui un parametro, con un valore predefinito dichiarato. Un valore che il motore non implementa viene rifiutato per nome: non viene mai sostituito in silenzio con il valore più vicino fra quelli che calcola.',
   'notes.schools.implicit':
     'Ogni tavola è quindi stesa da una scuola, compresa quella che nessuno ha scelto. La scuola seguita è dichiarata sotto la tavola, sull’immagine, nel trascritto e dentro un prompt, e il valore predefinito è dichiarato come tutti gli altri. La scelta è deliberata: chi non ha toccato nessun parametro è la persona che più facilmente ignora che una scelta è stata fatta al posto suo.',
 
@@ -2404,7 +2404,7 @@ export const it: Record<MessageKey, string> = {
   'notes.rung.5.means': 'Una fonte sola, senza nulla di disponibile su cui verificarla.',
   'notes.rung.none': 'Nulla registrato',
   'notes.rung.none.means':
-    'Il motore porta la quantità e nessuna fonte la sostiene. Dove accade lo dice anche il disegno: quei nomi restano senza colore finché una non arriva.',
+    'Il motore usa la quantità, e nessuna fonte letta finora la enuncia. La riga dice che cosa segue il motore nel frattempo.',
   'notes.ladder.notAVerdict':
     'Un rung non è un verdetto. Dice che cosa potrebbe andare storto senza che nessuno se ne accorga, che è cosa diversa da quanto storto sia qualcosa: il telaio delle ventotto dimore è retto da sovradeterminazione ed è esatto a un settantesimo della domanda più stretta che gli si ponga mai. E un rung non è nemmeno una proprietà della quantità: si sposta quando si sposta lo scaffale, in entrambe le direzioni, e una fonte che si limita a confermare lo sposta quanto una che contraddice.',
   'notes.ladder.attributed':

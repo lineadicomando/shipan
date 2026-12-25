@@ -455,6 +455,7 @@ export {
 export {
   ALL_GATES,
   TAICHANG,
+  spiritRing,
   GATES,
   SPIRITS_YANG,
   SPIRITS_YIN,

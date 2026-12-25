@@ -324,6 +324,9 @@ around both with `break-inside: avoid` (`.whole` in `TaiyiReading`), or, where
 that is longer than a sheet, by a `break-before: page` on the heading:
 紫微斗數's table of twelve seats, its rows whole, and its key, which never fits
 under the board (`.long` in `NameKey`).
+A picture is sliced by Firefox, which does not read `break-inside` on it either:
+a board that does not open its sheet stands in a box that has it (`.paper` on
+奇門's section).
 
 **The consultation prints from the page and never from a route of its own**,
 because a route would have to be told the question. See `docs/readings.md`.

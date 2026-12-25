@@ -114,6 +114,7 @@
     relations where the engine had computed eleven, and the largest half of
     what a set of pillars holds was on no surface anywhere.
   -->
+  <section class="whole">
   <h2>{t('cli.column.hidden')} <small>{t('cli.value.byWeight')}</small></h2>
   <div class="scroller">
     <table>
@@ -149,8 +150,10 @@
       {/each}
     </table>
   </div>
+  </section>
 
   {#if bazi.luck}
+    <section class="whole">
     <h2>{t('cli.heading.luck')}</h2>
     <ul class="cycles">
       {#each bazi.luck.cycles as cycle}
@@ -165,6 +168,7 @@
         </li>
       {/each}
     </ul>
+    </section>
   {:else}
     <!-- Not `cli.error.genderRequired`: that one names `--gender`, which is a
          flag nobody reading a web page has. -->
@@ -194,5 +198,8 @@
     gap: 0.3rem 1rem;
   }
   .cycles li { display: flex; align-items: baseline; }
+  /* A heading goes to the next sheet with what it heads: Firefox ignores
+     `break-after: avoid`. */
+  @media print { .whole { break-inside: avoid; } }
   .cycles small { color: var(--faint); margin-right: 0.4rem; min-inline-size: 2ch; text-align: end; }
 </style>

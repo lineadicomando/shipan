@@ -51,27 +51,37 @@
   const long = $derived(groups.flat().filter((one) => one.index !== undefined).length > 50);
 </script>
 
+{#snippet names(group: (typeof groups)[number])}
+  <ul class:plain={group.every((one) => one.index === undefined)}>
+    {#each group as one, at (at)}
+      <li class:receded={inView.size > 0 && !inView.has(one.hanzi)}>
+        {#if one.index !== undefined}<span class="number">{one.index}</span>{/if}
+        <span class="entry">
+          {#if one.word}<span class="word">{one.word}</span>{/if}
+          <span class="glyph">{one.hanzi} <i>{one.pinyin}</i></span>
+        </span>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
+
 {#if groups.length > 0}
   <section class="key" class:long aria-label={t('cli.heading.readings')}>
-    <p class="heading">{t('cli.heading.readings')}</p>
-    {#each groups as group, index (index)}
-      <ul class:plain={group.every((one) => one.index === undefined)}>
-        {#each group as one, at (at)}
-          <li class:receded={inView.size > 0 && !inView.has(one.hanzi)}>
-            {#if one.index !== undefined}<span class="number">{one.index}</span>{/if}
-            <span class="entry">
-              {#if one.word}<span class="word">{one.word}</span>{/if}
-              <span class="glyph">{one.hanzi} <i>{one.pinyin}</i></span>
-            </span>
-          </li>
-        {/each}
-      </ul>
+    <!-- The heading and the first group are one box, so that paper cannot leave
+         the heading alone at the foot of a sheet. -->
+    <div class="opening">
+      <p class="heading">{t('cli.heading.readings')}</p>
+      {@render names(groups[0] ?? [])}
+    </div>
+    {#each groups.slice(1) as group, index (index)}
+      {@render names(group)}
     {/each}
   </section>
 {/if}
 
 <style>
   .key { font-size: 0.85rem; display: grid; gap: 0.6rem; }
+  .opening { display: contents; }
   .heading { margin: 0; color: var(--faint); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
   li { display: grid; grid-template-columns: 2ch minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
@@ -97,6 +107,8 @@
        begun under the board, it could leave its heading there alone, Firefox
        not honouring `break-after: avoid`. */
     .long { break-before: page; }
+    .opening { display: block; break-inside: avoid; }
+    .long .opening { break-inside: auto; }
     .heading { margin-block-end: 0.6rem; }
     ul { margin-block-end: 0.6rem; }
     .receded { opacity: 1; }

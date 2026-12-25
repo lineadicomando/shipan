@@ -30,7 +30,7 @@ import type { RequestHandler } from './$types';
  *
  * **And one board is in the fence, never two.** A model handed a Qi Men chart
  * and a Liu Ren board of one instant reads their agreement as corroboration,
- * when the two share the day pillar, the decade, the void branches and seven
+ * when the two share the day pillar, the decade, the void branches and five
  * of the eight spirits — where they agree it is frequently one fact printed
  * twice. See `docs/readings.md`, and `docs/history/` phase 14.
  *
