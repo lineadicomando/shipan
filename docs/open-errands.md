@@ -39,5 +39,4 @@ relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-Those of 支刑, 支害 and 支破 (0.63.0): `label.relation.*`, `lens.relation.*` and
-`lens.flow.zhixing.said`. Every earlier one was approved on 2026-12-25.
+None: every string to date was approved by the user on 2026-12-25.

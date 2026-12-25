@@ -34,8 +34,7 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.63.0** (phase 127) is on `main`, neither tagged nor deployed. **0.62.0** is
-tagged `v0.62.0` and is what https://shipan.it reads.
+**0.63.0** (phase 127) is tagged `v0.63.0` and is what https://shipan.it reads.
 
 ## What to do next, in the user's order
 
