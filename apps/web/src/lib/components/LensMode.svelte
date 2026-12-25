@@ -11,17 +11,22 @@
 -->
 <script lang="ts">
   import type { Translator } from '@shipan/i18n';
-  import { WHOLE, oneAtATime, type LensState } from '$lib/lens';
+  import { oneAtATime, type LensState } from '$lib/lens';
 
   let {
     t,
     state,
+    laid,
     onchange,
-  }: { t: Translator; state: LensState; onchange: (next: LensState) => void } = $props();
-
-  const laid = $derived(
-    Boolean(state.focus || state.pair || state.layers.length > 0 || state.phases.length > 0),
-  );
+    onwhole,
+  }: {
+    t: Translator;
+    state: LensState;
+    /** Whether there is anything to put away. */
+    laid: boolean;
+    onchange: (next: LensState) => void;
+    onwhole: () => void;
+  } = $props();
 </script>
 
 <div class="mode" role="group" aria-label={t('lens.mode')}>
@@ -36,7 +41,7 @@
     type="button"
     class="whole"
     disabled={!laid}
-    onclick={() => onchange({ ...WHOLE, extended: state.extended })}
+    onclick={onwhole}
   >{t('lens.whole')}</button>
 </div>
 

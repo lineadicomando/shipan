@@ -24,7 +24,7 @@ import type { Lens } from '@shipan/core';
 import type { MessageKey, Translator } from '@shipan/i18n';
 import { sayLayer, type BoardSpot } from './board';
 import { glyph } from './glyph';
-import { sayRelation, type LensWords } from './lens-words';
+import { sayRelation, type LensWords, type SeatContents } from './lens-words';
 import {
   WHOLE,
   emptySeats,
@@ -34,6 +34,7 @@ import {
   pairSeatOf,
   pressed,
   pressedInPair,
+  pressedOpen,
   pressedSeat,
   readLens,
   spotOfKey,
@@ -69,6 +70,10 @@ export class HeldLens {
   way = $state<Way | undefined>();
 
   readonly #options: HeldLensOptions;
+  /** Whether a seat of this board can be read beside it (`LensWords.contents`). */
+  readonly opens: boolean;
+  /** What stands in the seat being read, while one is and nothing is laid over it. */
+  readonly opened: SeatContents | undefined;
   readonly view: LensView;
   /** Whether a lens is laid at all, so there is something to put away. */
   readonly laid: boolean;
@@ -87,9 +92,16 @@ export class HeldLens {
 
   constructor(options: HeldLensOptions) {
     this.#options = options;
-    this.view = $derived(viewOf(options.lens(), this.state));
+    this.opens = $derived(options.lens() !== undefined && options.words().contents !== undefined);
+    // An address may ask to open a seat on a board that reads none: it opens nothing.
+    this.view = $derived(viewOf(options.lens(), this.opens ? this.state : { ...this.state, open: undefined }));
+    this.opened = $derived(
+      this.opens && this.state.open && wayOf(this.state) === 'seat'
+        ? options.words().contents?.(this.state.open)
+        : undefined,
+    );
     this.laid = $derived(
-      Boolean(this.state.focus || this.state.pair || this.state.layers.length > 0 || this.state.phases.length > 0),
+      Boolean(this.opened || this.state.focus || this.state.pair || this.state.layers.length > 0 || this.state.phases.length > 0),
     );
     this.focusName = $derived.by(() => {
       if (!this.view.focus) return undefined;
@@ -97,6 +109,7 @@ export class HeldLens {
       return options.words().nameAt(seat, layer, id);
     });
     this.pairSaid = $derived.by(() => {
+      if (!this.state.pair) return undefined;
       const seats = this.view.seats;
       const t = options.t();
       const { seatName } = options.words();
@@ -153,7 +166,9 @@ export class HeldLens {
     });
     $effect(() => {
       const fragment = writeLens(this.state);
-      const hash = untrack(() => page.url.hash.replace(/^#/, ''));
+      // The address itself and not `page.url`, which `replaceState` leaves as
+      // it was: against that, a lens put away would stay written.
+      const hash = window.location.hash.replace(/^#/, '');
       if (!read || fragment === hash) return;
       if (arrived?.hash === hash && arrived.fragment === fragment) return;
       replaceState(`${page.url.pathname}${page.url.search}${fragment ? `#${fragment}` : ''}`, page.state);
@@ -187,6 +202,14 @@ export class HeldLens {
       this.putAway();
       return;
     }
+    // Where a seat can be read, that is what a press does until the reader
+    // chooses another way; inside the seat being read, a name is pressed to
+    // start from it, as inside a pair it is pressed to be compared.
+    if (this.opens && spot.seat && (this.way ?? 'seat') === 'seat') {
+      if (this.opened && this.state.open === spot.seat && spot.layer && spot.id) this.start(spot.seat, spot.layer, spot.id);
+      else this.open(spot.seat);
+      return;
+    }
     // A seat a pair may be laid on: on 六壬 a palace of the ring, and not a
     // lesson or a transmission; on 太乙 a palace, and not the corner of the
     // rim that shares its name.
@@ -212,11 +235,36 @@ export class HeldLens {
     if (!spot.layer || !spot.id) return;
     // Only a name with a phase can be started from: on 七政四餘 the Sun and
     // the Moon stand in a layer that has phases and have none themselves.
-    const { layer, id } = spot;
-    const focus = focusOn(lens, spot.seat, layer, id);
+    this.start(spot.seat, spot.layer, spot.id);
+  };
+
+  /** Whether a name can be started from: it has one phase on this board. */
+  starts = (seat: string, layer: string, id: string): boolean => {
+    const lens = this.lens;
+    return lens !== undefined && focusOn(lens, seat, layer, id) !== undefined;
+  };
+
+  /** Start from a name; let go of, it gives back the seat it was started from. */
+  start = (seat: string | undefined, layer: string, id: string): void => {
+    const lens = this.lens;
+    const focus = lens && focusOn(lens, seat, layer, id);
     if (!focus) return;
     this.state = pressed(this.state, focus, lens);
-    this.way = 'focus';
+    this.way = wayOf(this.state) ?? 'focus';
+  };
+
+  /** Read what stands in a seat, or close it if it is the one being read. */
+  open = (seat: string): void => {
+    if (!this.opens) return;
+    this.state = pressedOpen(this.state, seat);
+    this.way = 'seat';
+  };
+
+  /** Compare the seat being read with another: it is the first of a pair. */
+  compare = (): void => {
+    if (!this.opened || !this.state.open) return;
+    this.state = pressedSeat(this.state, this.state.open);
+    this.way = 'pair';
   };
 
   /** The whole board again, in the mode the reader was in. */
@@ -242,7 +290,8 @@ export class HeldLens {
 
   /**
    * Over a name a relation is drawn to, the relation; over a name of another
-   * seat, why it stands here; over any other, its layer.
+   * seat, why it stands here; over any other, its layer, or
+   * the name itself where the board's words say more than that.
    */
   tip = (spot: BoardSpot): string | undefined => {
     const t = this.#options.t();
@@ -275,6 +324,15 @@ export class HeldLens {
       if (said.length > 0) return said.join(' · ');
     }
     const lodged = spot.seat && spot.layer && this.#options.words().lodgedAt?.(spot.seat, spot.layer, spot.id);
-    return lodged || sayLayer(spot, t);
+    const own = spot.seat && spot.layer && this.#options.words().tipAt?.(spot.seat, spot.layer, spot.id);
+    // From the seat being read to one it is joined to: the name, then how.
+    const joined =
+      this.opened && this.state.open
+        ? view.links
+            .filter((link) => keys.includes(link.to))
+            .map((link) => sayRelation(t, link, this.seatName(this.state.open as string), this))
+        : [];
+    if (joined.length > 0) return [own, ...joined].filter(Boolean).join(' · ');
+    return lodged || own || sayLayer(spot, t);
   };
 }

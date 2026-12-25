@@ -82,6 +82,23 @@ function sayFlight(
   return ground.seat === star.seat ? t('lens.flown.self', { flown }) : flown;
 }
 
+/** A word in the reader's language, and the name it renders where there is one. */
+export interface SaidName {
+  word: string;
+  glyph?: string;
+}
+
+/** What stands in a seat, said whole, for the column beside the board. */
+export interface SeatContents {
+  name: SaidName;
+  /** The ground of the seat, as it is written and read. */
+  ground: string;
+  /** Every name in the seat in the board's order, by its marks, with what the board hangs on it. */
+  names: readonly (SaidName & { layer: string; id: string; notes: readonly SaidName[] })[];
+  /** What is true of the whole seat, a line each. */
+  lines: readonly SaidName[];
+}
+
 /** What a section holding a lens gives `HeldLens`, besides the lens. */
 export interface LensWords {
   /** A name on the board in words, from where the drawing marks it. */
@@ -102,6 +119,13 @@ export interface LensWords {
   hanziAt: (seat: string, layer: string, id?: string) => string | undefined;
   /** Why a name of another seat stands in this one, where it does: 奇門's centre in its host. */
   lodgedAt?: (seat: string, layer: string, id?: string) => string | undefined;
+  /**
+   * What stands in a seat. Only a board whose seats hold more than their
+   * drawing can say gives it, and it is what offers the way «one palace».
+   */
+  contents?: (seat: string) => SeatContents | undefined;
+  /** What a pointer is told over a name, where that is more than its layer. */
+  tipAt?: (seat: string, layer: string, id?: string) => string | undefined;
 }
 
 type Named = { id: string; hanzi: string; pinyin?: string; symbol?: string };
@@ -242,11 +266,44 @@ export function ziweiWords(board: ZiweiBoard | undefined, t: Translator): LensWo
     return at && said(t, `label.${at.prefix}.${at.thing.id}`, at.thing);
   };
   const seatName = (seat: string): string => nameAt(seat, 'house') ?? seat;
+  const word = (key: string): string => t(key as MessageKey);
+  const contents = (seat: string): SeatContents | undefined => {
+    const palace = board?.palaces.find((one) => one.branch.id === seat);
+    if (!palace) return undefined;
+    const { house, stem, branch, changsheng, boshi, majorLimit } = palace;
+    return {
+      name: { word: word(`label.ziweihouse.${house.id}`), glyph: glyph(house) },
+      ground: `${stem.hanzi}${branch.hanzi} ${stem.pinyin}${branch.pinyin}`,
+      names: palace.stars.map(({ star, brightness, transform, contested }) => ({
+        layer: star.starClass === 'main' ? 'star' : 'minor',
+        id: star.id,
+        word: word(`label.ziwei.${star.id}`),
+        glyph: glyph(star),
+        notes: [
+          ...(brightness ? [{ word: word(`label.brightness.${brightness.id}`), glyph: brightness.hanzi }] : []),
+          ...(transform ? [{ word: word(`label.transform.${transform.id}`), glyph: transform.hanzi }] : []),
+          ...(contested ? [{ word: t('label.contested') }] : []),
+        ],
+      })),
+      lines: [
+        ...(palace.body ? [{ word: t('cli.field.shengong'), glyph: '身 shēn' }] : []),
+        ...(changsheng ? [{ word: word(`label.stage.${changsheng.id}`), glyph: glyph(changsheng) }] : []),
+        ...(boshi ? [{ word: word(`label.boshi.${boshi.id}`), glyph: glyph(boshi) }] : []),
+        ...(majorLimit ? [{ word: `${t('cli.column.limit')} ${majorLimit.from}–${majorLimit.to}` }] : []),
+      ],
+    };
+  };
   return {
     nameAt,
     hanziAt: (seat, layer, id) => thingAt(seat, layer, id)?.thing.hanzi,
     seatName,
     seatPlace: (seat) => t('lens.where.palace', { palace: seatName(seat) }),
+    contents,
+    tipAt: (seat, layer, id) => {
+      if (layer === 'house') return nameAt(seat, layer);
+      const star = contents(seat)?.names.find((one) => one.layer === layer && one.id === id);
+      return star && [star, ...star.notes].map((one) => (one.glyph ? `${one.word} ${one.glyph}` : one.word)).join(' · ');
+    },
   };
 }
 

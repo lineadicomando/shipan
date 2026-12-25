@@ -169,6 +169,7 @@ phase.
 | 134 | [the union over the day](134-the-union-over-the-day.md) | done — 0.69.0: 六壬's lens joins the day stem to the stem hidden over it by 五合, from the 合歡課; the drawing unchanged |
 | 135 | [two palaces of 太乙](135-two-palaces-of-taiyi.md) | done — 0.70.0: 太乙's lens takes a pair on its nine palaces, in the board's own numbering; an empty palace is said to be empty |
 | 136 | [every board a square](136-every-board-a-square.md) | done — 0.71.0: the five drawn boards come out one width, with larger words, and the page grows for them |
+| 137 | [a palace read beside the board](137-a-palace-read-beside-the-board.md) | done — 0.71.1: a press on a 紫微斗數 palace says what it holds in the column of the lens, where it scrolled the page to a table |
 
 ## The rest of the record
 

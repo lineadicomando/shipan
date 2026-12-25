@@ -29,12 +29,13 @@
     ELEMENTS,
     WAYS,
     offered,
+    offeredToSeat,
     towardOf,
     type LensState,
     type ShownRelation,
     type Way,
   } from '$lib/lens';
-  import { colourOf, dashOf, doubled } from './LensLinks.svelte';
+  import LensStroke from './LensStroke.svelte';
 
   let {
     t,
@@ -44,6 +45,8 @@
     pairSaid,
     emptySaid,
     way,
+    opens = false,
+    opened = false,
     onchange,
     onway,
   }: {
@@ -58,6 +61,9 @@
     emptySaid: readonly string[];
     /** The way a lens is being laid one at a time, where one was chosen. */
     way: Way | undefined;
+    /** Whether a seat can be read beside the board, and whether one is. */
+    opens?: boolean;
+    opened?: boolean;
     onchange: (next: LensState) => void;
     onway: (next: Way | undefined) => void;
   } = $props();
@@ -78,6 +84,7 @@
       ...state,
       focus: chosen === 'focus' ? state.focus : undefined,
       pair: chosen === 'pair' ? state.pair : undefined,
+      open: chosen === 'seat' ? state.open : undefined,
       chosen: chosen === 'pair' ? state.chosen : undefined,
       phases: chosen === 'phase' ? state.phases : [],
       layers: chosen === 'phase' ? state.layers : [],
@@ -93,18 +100,19 @@
 
 
   /**
-   * The ways this board offers: all three, bar the pair on a board whose
+   * The ways this board offers: a seat to read only where the board's words
+   * say what one holds, and no pair on a board whose
    * seats hold one name each, where a pair would say again what a name
    * pressed says (`pairSeats` empty, as on 八字).
    */
-  const ways = $derived(WAYS.filter((one) => one !== 'pair' || lens.pairSeats.length > 0));
+  const ways = $derived(WAYS.filter((one) => (one !== 'pair' || lens.pairSeats.length > 0) && (one !== 'seat' || opens)));
 
   const focused = $derived(Boolean(state.focus && focusName));
   const paired = $derived(Boolean(state.pair && pairSaid));
   const relating = $derived(focused || state.pair?.length === 2);
 
   /** The board's own relations this way of laying a lens can draw. */
-  const own = $derived(offered(lens, Boolean(state.pair)));
+  const own = $derived(opened ? offeredToSeat(lens) : offered(lens, Boolean(state.pair)));
 
   /**
    * The relations the key shows. A pair draws every relation as a flow, so
@@ -138,11 +146,15 @@
 {#snippet relations()}
   <div class="row" role="group" aria-label={t('lens.kinds')}>
     <span class="lead">{t('lens.kinds')}</span>
-    <button
-      type="button"
-      aria-pressed={state.shengke}
-      onclick={() => onchange({ ...state, shengke: !state.shengke })}
-    >{t('lens.shengke')}</button>
+    <!-- A phase is a name's and not a palace's: a palace being read has the
+         board's own relations alone. -->
+    {#if !opened}
+      <button
+        type="button"
+        aria-pressed={state.shengke}
+        onclick={() => onchange({ ...state, shengke: !state.shengke })}
+      >{t('lens.shengke')}</button>
+    {/if}
     {#each own as link (link)}
       <button
         type="button"
@@ -179,16 +191,7 @@
     <ul>
       {#each KEYED as relation (relation)}
         <li>
-          <svg width="44" height="10" aria-hidden="true" style:color={colourOf(relation)}>
-            {#if doubled(relation)}
-              <line x1="2" y1="3.5" x2="36" y2="3.5" stroke-dasharray={dashOf(relation)} />
-              <line x1="2" y1="6.5" x2="36" y2="6.5" stroke-dasharray={dashOf(relation)} />
-            {:else}
-              <line x1="2" y1="5" x2="36" y2="5" stroke-dasharray={dashOf(relation)} />
-            {/if}
-            {#if relation === 'wosheng' || relation === 'woke' || lens.directed.includes(relation)}<path d="M 36 1 L 43 5 L 36 9 Z" />{/if}
-            {#if relation === 'shengwo' || relation === 'kewo'}<path d="M 9 1 L 2 5 L 9 9 Z" />{/if}
-          </svg>
+          <LensStroke {relation} directed={lens.directed.includes(relation)} />
           {#if flowWord(relation)}
             {t(`lens.flow.${relation}` as MessageKey)}
           {:else}
@@ -214,7 +217,7 @@
       {/each}
     </div>
 
-    {#if way}<p class="hint">{t(`${wayKey(way)}.said` as MessageKey)}</p>{/if}
+    {#if way && !opened}<p class="hint">{t(`${wayKey(way)}.said` as MessageKey)}</p>{/if}
 
     {#if way === 'pair' && paired}
       <div class="row">
@@ -234,10 +237,16 @@
     {:else if way === 'focus' && focused}
       <div class="row">
         <span class="lead">{t('lens.focus', { thing: focusName ?? '' })}</span>
-        <button type="button" onclick={() => onchange({ ...state, focus: undefined })}>{t('lens.release')}</button>
+        <button type="button" onclick={() => {
+          onchange({ ...state, focus: undefined });
+          // Back to the seat the name was started from, where it was.
+          if (opens && state.open) onway('seat');
+        }}>{t('lens.release')}</button>
       </div>
       {@render kinds(t('lens.toward'), state.toward)}
       {#if state.extended}{@render relations()}{/if}
+    {:else if opened && state.extended && own.length > 0}
+      {@render relations()}
     {:else if way === 'phase'}
       {#if state.extended}
         <div class="row" role="group" aria-label={t('lens.layers')}>
@@ -288,9 +297,6 @@
   .glyph { color: var(--faint); font-size: 0.85em; }
   .key p { margin: 0 0 0.2rem; color: var(--faint); }
   .key ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
-  .key svg { vertical-align: middle; }
-  .key line { stroke: currentColor; stroke-width: 1.8; }
-  .key path { fill: currentColor; }
   @media print {
     .lens { display: none; }
   }

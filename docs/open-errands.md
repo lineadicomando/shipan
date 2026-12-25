@@ -38,4 +38,6 @@ Every board has one. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-None: every string to date was approved by the user on 2026-12-25.
+Those of phase 137, in both catalogs: `lens.way.seat`, `lens.way.seat.said`,
+`lens.seat.pick`, `lens.seat.empty`, `lens.seat.compare`. Every string before
+them was approved by the user on 2026-12-25.

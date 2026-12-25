@@ -108,33 +108,18 @@
   /**
    * Which seat the reader is pointing at, by the branch it stands on.
    *
-   * **The bridge between the picture and the table, and it is a bridge rather
-   * than a panel on purpose.** A cell of this board holds up to eleven names
-   * and the drawing can afford the word for one of them; the table below says
-   * all of them and has no room to be a picture. Neither is complete alone.
-   * What was refused instead is the obvious thing — a panel that opens over
-   * the board — because this art reads a seat *against* the others, the one
-   * opposite it and the three it stands in aspect to, and a panel covering the
-   * board to explain one cell puts out the light it was read by. So both stay
-   * visible and only the emphasis moves. See `docs/history/` phase 23.
+   * Pointing at a seat lights its row in the table, and pointing at a row lights
+   * the seat. A press opens the seat in the column beside the board and moves
+   * nothing: this art reads a seat *against* the others, the one opposite it and
+   * the three it stands in aspect to, so what a seat holds is said where the
+   * board is still in view (`LensSeat`).
    */
   let pointed = $state<string | null>(null);
 
   /**
-   * Where the last press landed, held for a moment after the pointer has gone.
-   *
-   * `pointed` follows the pointer and clears on `mouseleave` — which is the
-   * very instant the page finishes scrolling somewhere else. So a reader who
-   * pressed a cell arrived at their destination with nothing marked on it: the
-   * bridge carried them over and then took the far end down. This outlives the
-   * gesture instead. Quick to appear, held long enough to be found, then let
-   * go and faded out by the transitions at each end.
-   *
-   * **One value serves both directions**, and that is not a shortcut: in
-   * either of them the origin is off screen by the time it is set. Press a
-   * cell and the drawing scrolls away; press the arrow in a row and the table
-   * does. Marking both ends therefore only ever shows the reader the
-   * destination, and needs no second variable to say which end that is.
+   * The seat the reader came back to from its row, held for a moment after the
+   * pointer has gone: `pointed` clears on `mouseleave`, which is the instant the
+   * page scrolls, and would leave them on the board with nothing marked.
    */
   let found = $state<string | null>(null);
   let fading: ReturnType<typeof setTimeout> | undefined;
@@ -143,14 +128,6 @@
     clearTimeout(fading);
     found = branch;
     fading = setTimeout(() => (found = null), 2200);
-  }
-
-  /** From a seat on the board to the row that says what stands in it. */
-  function go(branch: string) {
-    mark(branch);
-    document
-      .querySelector(`[data-seat="${branch}"]`)
-      ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
   /** The drawing's own box, read off it rather than assumed. */
@@ -215,15 +192,6 @@
   const words = $derived(ziweiWords(result?.ziwei as ZiweiBoard | undefined, t));
 
   const held = new HeldLens({ lens: () => lens, t: () => t, words: () => words });
-
-  /**
-   * A press on the board is shared. Until the reader takes up the lens — a
-   * way chosen in the column, or a lens already laid — it goes to the row
-   * that says what stands in the seat, as it always did; from then on it is
-   * the lens's. The buttons over the seats, which the keyboard reaches, go
-   * to the row either way.
-   */
-  const lensing = $derived(Boolean(held.way || held.laid));
 
   /** Reading is navigating: the address holds the moment, here and on the chart. */
   async function submit(event: SubmitEvent): Promise<void> {
@@ -312,10 +280,8 @@
          `docs/architecture.md` § "The bench". -->
     <div class="bench">
       <div class="board" class:swapped={onPaper}>
-        <!-- A press on a seat goes to its row, as it did before the board
-             was held in the page, until the reader takes up the lens
-             (`lensing`); so a tap pins no tip here, and the layer of a name
-             is said to a mouse alone. -->
+        <!-- A press opens the seat in the column, so a tap pins no tip here:
+             what it would say is said there. -->
         <div class="screen" bind:this={screen}>
           <InlineBoard
             src={plate}
@@ -325,10 +291,7 @@
             pin={false}
             lens={held.view}
             onhover={(spot) => (pointed = spot?.seat ?? null)}
-            onpick={(spot) => {
-              if (lensing) held.pick(spot);
-              else if (spot?.seat) go(spot.seat);
-            }}
+            onpick={held.pick}
             ondrawn={({ width, height, inline }) => {
               sheet = { width, height };
               aspect = height / width;
@@ -341,8 +304,8 @@
 
             A picture cannot be asked what is where, so the seats are laid over it
             from the geometry `plate` exports. They are buttons rather than bare
-            divs because they do something — they take the reader to the row that
-            says what is in the seat — and because a reader who does not use a
+            divs because they do something — they open the seat in the column beside
+            the board — and because a reader who does not use a
             mouse has to be able to reach them at all. Once the board is held in
             the page the pointer passes through them (`through`) and they are the
             keyboard's.
@@ -363,12 +326,13 @@
               data-branch={palace.branch.id}
               style="left: {box.left * 100}%; top: {box.top * 100}%; width: {box.width *
                 100}%; height: {box.height * 100}%"
+              aria-pressed={held.opened !== undefined && held.state.open === palace.branch.id}
               aria-label={t('board.seatLink', { seat: palace.house.hanzi })}
               onmouseenter={() => (pointed = palace.branch.id)}
               onmouseleave={() => (pointed = null)}
               onfocus={() => (pointed = palace.branch.id)}
               onblur={() => (pointed = null)}
-              onclick={() => go(palace.branch.id)}
+              onclick={() => held.open(palace.branch.id)}
             ></button>
           {/each}
         </div>
@@ -398,7 +362,6 @@
         moment={result.moment}
         {t}
         bind:pointed
-        {found}
         onfind={(branch) => {
           pointed = branch;
           mark(branch);
@@ -492,7 +455,7 @@
     box-shadow: 0 0 0 1px var(--ink) inset;
     outline: none;
   }
-  /* Where a press landed, and it stays a ring for the reason the ring exists:
+  /* The seat a reader came back to, and it stays a ring for the reason the ring exists:
      a wash here would sit on the cell's phase colour. Doubling the inset is
      the whole of the difference, which is enough because nothing else on the
      picture is emphasised at the same time. */

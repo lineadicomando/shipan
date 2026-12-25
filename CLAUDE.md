@@ -162,8 +162,9 @@ without it the engine falls back to Moshier. Running the suites side by side:
   third. Slack in a table goes to one column.
 - **A board is bounded by the window's height, and what is used on it stands
   beside it** at `--side`, under it on a narrow screen, never over it. Nothing
-  pressed there moves the board or anything under it; what chooses the board
-  stays in the bar above. The key is set in type under a `bare` drawing.
+  pressed there moves the board or anything under it, but for what a palace
+  holds, which on a narrow screen opens directly under the board; what chooses
+  the board stays in the bar above. The key is set in type under a `bare` drawing.
 - **What a lens relates is in `core`'s descriptor and in the register**, never
   worked out on a page (§ "What a new relation reaches").
 - **Paper is the fourth appearance**, not light: each component says whether it

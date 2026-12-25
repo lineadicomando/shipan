@@ -61,6 +61,13 @@ export interface LensState {
    * ground pressed starts a pair.
    */
   pair?: readonly string[];
+  /**
+   * The seat whose contents are read beside the board, on a board whose words
+   * say what a seat holds (`LensWords.contents`). Nothing recedes for it. It
+   * stays under a focus started from it, so letting the name go comes back to
+   * the seat.
+   */
+  open?: string;
   /** The kinds of thing a focus is related to. */
   toward: readonly string[];
   /**
@@ -82,14 +89,15 @@ export interface LensState {
   extended: boolean;
 }
 
-/** The three ways a lens is laid when it is laid one at a time. */
-export type Way = 'pair' | 'focus' | 'phase';
-export const WAYS: readonly Way[] = ['pair', 'focus', 'phase'];
+/** The ways a lens is laid when it is laid one at a time. `seat` only where a seat can be read (`LensWords.contents`). */
+export type Way = 'seat' | 'pair' | 'focus' | 'phase';
+export const WAYS: readonly Way[] = ['seat', 'pair', 'focus', 'phase'];
 
 /** Which way the state is laid, where it says. */
 export function wayOf(state: LensState): Way | undefined {
   if (state.pair) return 'pair';
   if (state.focus) return 'focus';
+  if (state.open) return 'seat';
   if (state.phases.length > 0 || state.layers.length > 0) return 'phase';
   return undefined;
 }
@@ -227,6 +235,25 @@ export function offered(lens: Lens, pair: boolean): readonly string[] {
   return lens.linkIds.filter((id) => paired.has(id) && !bound.has(id));
 }
 
+/** The relations of the board's own that hold between whole seats: what a seat being read can be joined by. */
+export function offeredToSeat(lens: Lens): readonly string[] {
+  return lens.linkIds.filter((id) => lens.links.some((link) => link.relation === id && link.between === 'seats'));
+}
+
+/** The relations asked for from a seat to other seats, kind by kind, whatever stands in them. */
+function seatLinks(lens: Lens, state: LensState, seat: string): ShownLink[] {
+  return offeredToSeat(lens)
+    .filter((relation) => state.links.includes(relation))
+    .flatMap((relation) =>
+      lens.links
+        .filter((link) => link.relation === relation && link.between === 'seats')
+        .flatMap((link) => {
+          const [mine, other] = link.a.seat === seat ? [link.a, link.b] : [link.b, link.a];
+          return mine.seat === seat ? [{ from: keyOfThing(lens, mine), to: keyOfThing(lens, other), relation }] : [];
+        }),
+    );
+}
+
 /** The things a focus is, on this board: none if it is not on it. */
 function find(lens: Lens, focus: Focus | undefined) {
   if (!focus) return undefined;
@@ -334,6 +361,12 @@ export function viewOf(lens: Lens | undefined, state: LensState): LensView {
   }
 
   if (state.pair && state.pair.length > 0) return pairView(lens, state);
+
+  // A seat being read is framed, and the board round it stays whole: it is
+  // read against the others.
+  if (state.open && lens.seats.includes(state.open)) {
+    return { ...INACTIVE, seats: [state.open], links: seatLinks(lens, state, state.open) };
+  }
 
   if (state.layers.length === 0 && state.phases.length === 0) return INACTIVE;
 
@@ -525,8 +558,26 @@ export function pressedSeat(state: LensState, seat: string): LensState {
   return {
     ...state,
     focus: undefined,
+    open: undefined,
     pair: next.length > 0 ? next : undefined,
     chosen: chosen.length > 0 ? chosen : undefined,
+  };
+}
+
+/**
+ * Pressing a seat to read what stands in it: it is opened in place of whatever
+ * else was laid, and pressing the one being read closes it.
+ */
+export function pressedOpen(state: LensState, seat: string): LensState {
+  const reading = wayOf(state) === 'seat' && state.open === seat;
+  return {
+    ...state,
+    layers: [],
+    phases: [],
+    focus: undefined,
+    pair: undefined,
+    chosen: undefined,
+    open: reading ? undefined : seat,
   };
 }
 
@@ -546,6 +597,7 @@ export function writeLens(state: LensState): string {
   if (state.extended) parts.push('extended=1');
   if (state.layers.length > 0) parts.push(`layers=${state.layers.join(',')}`);
   if (state.phases.length > 0) parts.push(`phases=${state.phases.join(',')}`);
+  if (state.open) parts.push(`open=${state.open}`);
   if (state.focus) {
     const { layer, id, seat } = state.focus;
     parts.push(`focus=${layer}.${id}${seat ? `.${seat}` : ''}`);
@@ -557,7 +609,7 @@ export function writeLens(state: LensState): string {
     if (state.chosen?.length) parts.push(`chosen=${state.chosen.join(',')}`);
     if (!state.shengke) parts.push('shengke=0');
     if (state.links.length > 0) parts.push(`links=${state.links.join(',')}`);
-  }
+  } else if (state.open && state.links.length > 0) parts.push(`links=${state.links.join(',')}`);
   return parts.join('&');
 }
 
@@ -581,6 +633,8 @@ export function readLens(fragment: string, lens?: Lens): LensState {
     links: list('links', known(lens?.linkIds)),
     extended: fields.get('extended') === '1',
   };
+  const open = fields.get('open') ?? '';
+  if (known(lens?.seats)(open)) state.open = open;
   const [layer, id, seat] = (fields.get('focus') ?? '').split('.');
   if (layer && id && isPhased(layer) && WORD.test(id)) {
     const stands = seat !== undefined && WORD.test(seat) && (!lens || lens.seats.includes(seat));
@@ -589,6 +643,7 @@ export function readLens(fragment: string, lens?: Lens): LensState {
     const pair = [...new Set((fields.get('pair') ?? '').split(','))].filter((seat) => seat !== '' && isSeat(seat)).slice(0, 2);
     if (pair.length > 0) {
       state.pair = pair;
+      delete state.open;
       const chosen = list('chosen', (key) => {
         if (!/^[a-z0-9]+:[a-z]+(:[A-Za-z0-9]+)?$/.test(key)) return false;
         const { seat, layer: at } = spotOfKey(key as SpotKey);

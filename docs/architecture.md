@@ -237,6 +237,10 @@ rules are `.bench`, `.side` and `.under` in `app.css`, once.
   phases first, where nothing that grows under it can move it, then the lens
   and the key to its arrows. It scrolls with the page, being the board's
   companion, and nothing pressed in it can move the board.
+- **In one column, what a palace holds opens directly under the board**
+  (`LensSeat`, first in the column there and last beside the board), and what
+  follows moves down for it. Under the circle and the controls it would be off a
+  telephone's screen, and pressing a palace would show nothing.
 - **The steps of the moment stay in the bar above, with the date**: they choose
   which board is laid, and the column holds how it is looked at.
 - **Under the board, the key to its names** (`.under`), in the second row of a
@@ -347,7 +351,8 @@ reads the marks back off an event and is the one place that knows their names;
 what is done with a spot is the page's. The copy for paper stays a picture.
 
 **The first thing done with a spot is saying its layer**
-(`label.register.<board>.<layer>`, through `sayLayer`), over the name while a
+(`label.register.<board>.<layer>`, through `sayLayer`), or on 紫微斗數 a star's
+or a palace's own name (`tipAt` in `LensWords`), over the name while a
 mouse rests on it or after a tap, because the drawing says it by position
 alone. The keys are scoped by board because one word names different things on
 two boards. The cursor is a link's hand, since a name is pressed to lay the
@@ -365,13 +370,23 @@ length. Over the 奇門 board the same plate is laid without a lens.
 On every board, in its section and in the consultation alike, the reader
 keeps a kind of name or a phase and the rest recedes, presses a name and is
 shown how the rest stands to it, or presses the ground of two palaces and
-compares the names pressed inside them. The rule it carries out is
+compares the names pressed inside them. On 紫微斗數 the reader also presses a
+palace and reads all it holds. The rule it carries out is
 `docs/refusals.md` § "Where to look first".
 
 - **A pair is held in the board's order and drawn as a flow**, from what
   generates or controls to what is generated or controlled, so neither palace
   is made the asker's. Nothing is compared until a name is pressed in each, and
   a palace with nothing to compare is said to be so (`emptySeats`).
+- **A palace is read beside the board** where its drawing cannot say all it holds:
+  on 紫微斗數 alone, whose words give `contents` (`LensWords`). It is framed and
+  nothing recedes, since a palace is read against the others. It is what a press
+  does there until another way is chosen. In the column a name with a phase
+  starts the lens, which gives the palace back when the name is let go, and
+  «compare with another palace» makes it the first of a pair. In the extended
+  mode it is joined to other palaces by what holds between seats (`offeredToSeat`:
+  三方 and 對宮), whatever stands in it, and the column names them; still nothing
+  recedes.
 - **Two modes, named for what each offers and not for who might use it.**
   «Base», which the page opens in, keeps one kind or one phase and draws the
   five relations of the phases alone. «Estesa» combines them and adds the
@@ -421,7 +436,7 @@ are documented there; these are easy to miss:
 | the descriptors | `qimenLens` (hour, year, month) and `dayLens` in `dunjia/lens.ts`; `liuren-lens.ts`, `qizheng-lens.ts`, `taiyi-lens.ts`, `ziwei/lens.ts`, `bazi/lens.ts`; the tables of branches two of them share, `branch-relations.ts` |
 | the state and what it leaves lit | `lib/lens.ts`, which knows no board |
 | the press and the fragment | `HeldLens` in `lib/held-lens.svelte.ts` |
-| the panel, and what is read under the board | `LensSide` (`LensBar`, `LensMode`, `FiveWheel`); `LensReading` (`LensRelations`, `LensPair`) |
+| the panel, and what is read under the board | `LensSide` (`LensBar`, `LensMode`, `FiveWheel`, `LensSeat`); `LensReading` (`LensRelations`, `LensPair`) |
 | the arrows and the tip | `BoardOverlay`, over a drawing (`InlineBoard`) and over the four pillars (`PillarBoard`) alike; `LensLinks` |
 | how a name and a seat are said | `lib/lens-words.ts`, one function a board |
 
@@ -432,9 +447,9 @@ mode with it, and in no storage.
 
 **A name pressed is held by what it is**, so a step of the hour follows it;
 where the board says it twice in one layer, the seat pressed is held too
-(`focusOn`) and is the third part of `focus=`. On 紫微斗數 a press on the board
-also goes to the row that says what is in the seat, until the reader takes up
-the lens; the buttons the keyboard reaches go to the row either way.
+(`focusOn`) and is the third part of `focus=`. A palace being read is `open=`,
+and follows its branch across a step. On 紫微斗數 the buttons the keyboard reaches
+open the palace whatever way is chosen.
 
 ### What a new relation reaches
 

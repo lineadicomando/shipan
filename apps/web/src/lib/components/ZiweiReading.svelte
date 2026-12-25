@@ -25,15 +25,12 @@
     t,
     moment = null,
     pointed = $bindable(null),
-    found = null,
     onfind = undefined,
   }: {
     board: ZiweiBoard;
     t: Translator;
     moment?: Moment | null;
     pointed?: string | null;
-    /** Where the last press landed. Owned by the page; see the note there. */
-    found?: string | null;
     /** Take the reader back to this seat on the drawing above. */
     onfind?: ((branch: string) => void) | undefined;
   } = $props();
@@ -90,7 +87,6 @@
           <tr
             class:body={palace.body}
             class:pointed={pointed === palace.branch.id}
-            class:found={found === palace.branch.id}
             data-seat={palace.branch.id}
             onmouseenter={() => (pointed = palace.branch.id)}
             onmouseleave={() => (pointed = null)}
@@ -320,32 +316,11 @@
      mistaken for the other. */
   tbody tr {
     box-shadow: inset 3px 0 0 0 transparent;
-    transition: box-shadow 120ms ease, background-color 640ms ease;
+    transition: box-shadow 120ms ease;
   }
   tbody tr.pointed { box-shadow: inset 3px 0 0 0 var(--ink); }
 
-  /* The mark left where a press landed, and here it *is* a wash.
-
-     The rule above refuses a second wash on this row, and that refusal is
-     about two washes standing at once — one would be read as qualifying the
-     other. This one does not stand: it arrives in 90ms, holds while the reader
-     finds the row, and is faded out over 640ms by the transition on the base
-     rule, uncovering the 身宮's tint again exactly as it was. Nothing else is
-     competing with it for the moment it is there, which is what lets it be the
-     loudest thing on the page and still cost nothing.
-
-     `--rule` because it is the palette's structural neutral and reads as a
-     band rather than as a state: `--tint` is spoken for by the 身宮, and
-     `--alarm` would tell a reader something had gone wrong. */
-  tbody tr.found { background-color: var(--rule); transition: background-color 90ms ease; }
-
   @media (prefers-reduced-motion: reduce) {
-    tbody tr, tbody tr.found { transition: none; }
-  }
-
-  @media print {
-    /* A mark that says "you pressed here" is about a gesture, and no gesture
-       reaches a sheet of paper. */
-    tbody tr.found { background-color: transparent; }
+    tbody tr { transition: none; }
   }
 </style>

@@ -70,7 +70,7 @@
   const laid = $derived.by(() => {
     void size;
     void drawn;
-    if (!lens?.active || drawn === undefined || !frame) return undefined;
+    if (!lens || drawn === undefined || !frame) return undefined;
     if (lens.links.length === 0 && lens.seats.length === 0) return undefined;
     const origin = frame.getBoundingClientRect();
     const focus = lens.focus ? boxIn(nameAt(lens.focus), origin) : undefined;

@@ -15,7 +15,8 @@
 
   **Two carriers, so that neither is the only one.** The stroke says the kind
   — whole for 生, dashed for 剋, dotted for 比和, broken twice for 對宮,
-  doubled for 五合, in long dashes for 歸垣 and dash-dot for 三方; 六壬's 支合
+  doubled for 五合, in long dashes for 歸垣, in dots by threes for 三方 and
+  dash-dot for 三合; 六壬's 支合
   is doubled and its 支沖 broken twice, as a union and a facing are on the
   boards that name those, its 支刑 a dash and two dots with a head, its 支害 in
   paired dots and its 支破 in short dashes far apart; on 紫微斗數 the four
@@ -50,6 +51,7 @@
       case 'huaquan':
         return '14 4';
       case 'sanfang':
+        return '2 3 2 3 2 10';
       case 'sanhe':
         return '6 3 1.5 3';
       case 'zhixing':

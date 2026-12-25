@@ -58,13 +58,14 @@ for the board (`qimen.method=zhirun`): see `docs/parameters.md`.
 The lens (`docs/architecture.md` § "What the lens does") recedes everything but what the reader picks, and draws the
 relations the engine computed. It lives in the **fragment** after `#`, which is
 never sent to the server, so a teacher can write a link that opens the board
-with the lens already laid. Three ways, one at a time:
+with the lens already laid. Three ways, one at a time, and a fourth on 紫微斗數:
 
 | way | what the learner sees | fragment |
 |---|---|---|
 | one kind or one phase | only the gates, or only what is wood | `#layers=gate` · `#phases=mu` |
 | one name and the rest | how every other name of the chosen kinds stands to it | `#focus=gate.shengmen&toward=gate` |
 | two palaces | how the names pressed in one stand to those in the other | `#pair=1,9&chosen=1:gate:shengmen,9:gate:simen` |
+| one palace, on 紫微斗數 alone | everything the palace holds, said in words beside the board, which stays whole | `#open=zi`, and with its 三方四正 `#extended=1&open=zi&links=sanfang,duigong` |
 
 Add `extended=1` for the extended mode («Estesa»), which keeps several kinds
 or phases at once (`layers=gate,star`) and adds the board's own relations to

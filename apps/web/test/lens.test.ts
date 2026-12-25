@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_TAIYI_OPTIONS, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
+import { DEFAULT_OPTIONS, DEFAULT_TAIYI_OPTIONS, DEFAULT_ZIWEI_OPTIONS, computeZiwei, initEphemeris, resolveMoment, ziweiLens, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
-import { WHOLE, activePhases, emptySeats, focusOn, offered, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
-import { baziWords, qimenWords, relationKey, sayRelation, taiyiWords } from '../src/lib/lens-words';
+import { WHOLE, activePhases, emptySeats, focusOn, offered, offeredToSeat, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, pressedOpen, wayOf, pressed, pressedSeat, readLens, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
+import { baziWords, qimenWords, relationKey, sayRelation, taiyiWords, ziweiWords } from '../src/lib/lens-words';
 
 /**
  * A lens is the reader's: these hold that it does nothing until somebody
@@ -724,5 +724,106 @@ describe('a pair on the palaces of 太乙', () => {
     expect(words.seatName('zhong')).toBe('centre 中 zhōng');
     expect(words.seatName('qian')).toBe('northwest ☰ 乾 qián');
     expect(words.seatPlace('li', 'general')).toBe('palace south ☲ 離 lí');
+  });
+});
+
+describe('a seat read beside the board', () => {
+  it('is framed, and nothing on the board recedes for it', () => {
+    const state = pressedOpen(WHOLE, '9');
+    const view = viewOf(LENS, state);
+    expect(wayOf(state)).toBe('seat');
+    expect(view.seats).toEqual(['9']);
+    expect(view.active).toBe(false);
+    expect(view.lit.size).toBe(0);
+  });
+
+  it('gives way to another, closes when pressed again, and replaces whatever was laid', () => {
+    const first = pressedOpen({ ...WHOLE, phases: ['jin'] }, '9');
+    expect(first.phases).toEqual([]);
+    expect(pressedOpen(first, '1').open).toBe('1');
+    expect(pressedOpen(first, '9').open).toBeUndefined();
+    expect(pressedOpen({ ...WHOLE, pair: ['1', '9'] }, '1')).toMatchObject({ open: '1', pair: undefined });
+  });
+
+  it('stays under a name started from it, and comes back when the name is let go or the seat pressed', () => {
+    const gate = { layer: 'gate', id: 'kaimen' };
+    const started = pressed(pressedOpen(WHOLE, '1'), gate, LENS);
+    expect(wayOf(started)).toBe('focus');
+    expect(wayOf(pressed(started, gate, LENS))).toBe('seat');
+    expect(wayOf(pressedOpen(started, '1'))).toBe('seat');
+  });
+
+  it('is joined to other seats by what holds between seats, asked for, with nothing receding', () => {
+    expect(offeredToSeat(LENS)).toEqual(['duigong']);
+    const open = pressedOpen({ ...WHOLE, extended: true, links: ['duigong', 'wuhe'] }, '9');
+    const view = viewOf(LENS, open);
+    expect(view.links).toEqual([{ from: '9:palace', to: '1:palace', relation: 'duigong' }]);
+    expect(view.active).toBe(false);
+    expect(viewOf(LENS, oneAtATime(open)).links).toEqual([]);
+    expect(readLens(writeLens(open), LENS)).toEqual({ ...open, focus: undefined, pair: undefined, chosen: undefined });
+  });
+
+  it('becomes the first of a pair and is no longer read', () => {
+    expect(pressedSeat(pressedOpen(WHOLE, '9'), '9')).toMatchObject({ pair: ['9'], open: undefined });
+  });
+
+  it('travels in the fragment, and only as a seat of the board', () => {
+    const state = pressedOpen(WHOLE, '9');
+    expect(writeLens(state)).toBe('open=9');
+    expect(readLens('open=9', LENS).open).toBe('9');
+    expect(readLens('open=12', LENS).open).toBeUndefined();
+    expect(readLens('open=1&pair=1,9', LENS).open).toBeUndefined();
+  });
+});
+
+describe('what a 紫微斗數 palace holds, said beside the board', () => {
+  const board = computeZiwei(
+    resolveMoment(
+      { date: '1978-05-11', time: '19:30', timezone: 'Europe/Rome' },
+      { latitude: 41.89, longitude: 12.48, timezone: 'Europe/Rome' },
+      DEFAULT_OPTIONS,
+      initEphemeris(),
+    ),
+    DEFAULT_ZIWEI_OPTIONS,
+  );
+  const words = ziweiWords(board, createTranslator('it'));
+
+  it('says every star of every palace, under the marks the drawing gives it', () => {
+    const things = new Set(ziweiLens(board).things.map((one) => `${one.seat}:${one.layer}:${one.id}`));
+    for (const palace of board.palaces) {
+      const contents = words.contents?.(palace.branch.id);
+      expect(contents?.names.map((one) => one.id)).toEqual(palace.stars.map(({ star }) => star.id));
+      // A star with one phase can be started from, so its layer has to be the lens's.
+      palace.stars.forEach(({ star }, at) => {
+        const said = contents?.names[at];
+        expect(things.has(`${palace.branch.id}:${said?.layer}:${said?.id}`)).toBe(star.elements.length === 1);
+      });
+    }
+  });
+
+  it('says the grade and the transformation with the star, in the column and over its name', () => {
+    const palace = board.palaces.find((one) => one.stars.some((seat) => seat.brightness && seat.transform));
+    const at = palace?.stars.findIndex((seat) => seat.brightness && seat.transform) ?? -1;
+    const seat = palace?.stars[at];
+    const said = words.contents?.(palace?.branch.id ?? '')?.names[at];
+    expect(said?.notes.map((note) => note.glyph)).toEqual([seat?.brightness?.hanzi, seat?.transform?.hanzi]);
+    const tip = words.tipAt?.(palace?.branch.id ?? '', said?.layer ?? '', said?.id);
+    for (const part of [seat?.star.hanzi, seat?.star.pinyin, seat?.brightness?.hanzi, seat?.transform?.hanzi]) {
+      expect(tip).toContain(part);
+    }
+  });
+
+  it('is joined to its triad and the palace facing it, whatever stands in it', () => {
+    const lens = ziweiLens(board);
+    for (const { branch } of board.palaces) {
+      const { links } = viewOf(lens, { ...pressedOpen(WHOLE, branch.id), links: ['sanfang', 'duigong'], extended: true });
+      expect(links.map((link) => link.relation)).toEqual(['sanfang', 'sanfang', 'duigong']);
+      expect(new Set(links.map((link) => link.to)).size).toBe(3);
+      expect(links.every((link) => link.from === `${branch.id}:house`)).toBe(true);
+    }
+  });
+
+  it('is offered by no board that does not say what a seat holds', () => {
+    expect(qimenWords(undefined, createTranslator('it')).contents).toBeUndefined();
   });
 });

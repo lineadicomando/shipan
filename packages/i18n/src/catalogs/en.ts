@@ -550,11 +550,18 @@ export const en = {
   'lens.mode.basic': 'Basic',
   'lens.mode.extended': 'Extended',
   'lens.choose': 'Look at',
+  'lens.way.seat': 'one palace',
   'lens.way.pair': 'two palaces',
   'lens.way.focus': 'one name and the rest',
   'lens.way.phase': 'one phase',
   'lens.way.filter': 'kinds and phases',
   'lens.way.filter.said': 'Keep kinds of name and phases, as many as you like, and the rest of the board fades.',
+  'lens.way.seat.said': 'Press a palace on the board to read everything it holds.',
+  // What is said in the column of the palace being read. An underlined name
+  // is one with a phase, which the lens can be laid from.
+  'lens.seat.pick': 'Press an underlined name to relate it to the rest of the board.',
+  'lens.seat.empty': 'No star stands in this palace.',
+  'lens.seat.compare': 'Compare with another palace',
   'lens.way.pair.said': 'Press two palaces on the board, then press in each of them the names to compare.',
   'lens.way.focus.said': 'Press a name on the board, then choose which names to relate it to.',
   'lens.way.phase.said': 'Choose a phase: what belongs to it stays as drawn, and the rest of the board fades.',
