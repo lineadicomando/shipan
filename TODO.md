@@ -34,9 +34,7 @@ below unless the user says otherwise. Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-25
 
-**0.64.0** (phase 128) is committed, neither tagged nor deployed, and its strings
-(`docs/open-errands.md` § "Catalog strings owed a look by the user") are
-unread. https://shipan.it reads **0.63.0**, tagged `v0.63.0`.
+**0.64.0** (phase 128) is tagged `v0.64.0` and is what https://shipan.it reads.
 
 ## What to do next, in the user's order
 

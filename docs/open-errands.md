@@ -38,5 +38,4 @@ relations (合, 沖, the ten gods) being a different lens. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-Those of the day stem on 六壬 (0.64.0): `lens.lodged.*`. Every earlier one was
-approved on 2026-12-25.
+None: every string to date was approved by the user on 2026-12-25.
