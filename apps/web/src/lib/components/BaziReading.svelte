@@ -23,7 +23,11 @@
   // into the browser bundle — the rule `TaiyiReading` states for all four.
   import type { Bazi, ElementCount, Ganzhi } from '@shipan/core';
 
-  let { bazi, t }: { bazi: Bazi; t: Translator } = $props();
+  /**
+   * `side` is this reading's share of what a sheet sets beside the pillars'
+   * plate, and nothing else of it: `.facts` in `app.css`.
+   */
+  let { bazi, t, side = false }: { bazi: Bazi; t: Translator; side?: boolean } = $props();
 
   const say = (pair: Ganzhi): string =>
     `${t(`label.stem.${pair.stem.id}` as MessageKey)} · ${t(`label.branch.${pair.branch.id}` as MessageKey)}`;
@@ -37,6 +41,26 @@
       .join(' · ');
 </script>
 
+{#snippet theMaster()}
+  <p class="master" class:on-side={!side}>
+    {t('cli.field.dayMaster')}: {t(`label.stem.${bazi.dayMaster.id}` as MessageKey)}
+    <span class="glyph">{glyph(bazi.dayMaster)}</span>
+  </p>
+{/snippet}
+
+{#if side}
+  {@render theMaster()}
+  <!-- One to a line, where the five are compared down a column. -->
+  <div>
+    <p class="count">{t('cli.field.distribution')}</p>
+    <ul class="phases">
+      {#each elements as element (element)}
+        <li><span>{t(`label.element.${element}` as MessageKey)}</span> <span>{bazi.distribution[element]}</span></li>
+      {/each}
+    </ul>
+  </div>
+{:else}
+
 <!--
   The reading as one block, at the page's own measure.
 
@@ -47,12 +71,9 @@
   schools under it already stood.
 -->
 <div class="reading">
-  <p class="master">
-    {t('cli.field.dayMaster')}: {t(`label.stem.${bazi.dayMaster.id}` as MessageKey)}
-    <span class="glyph">{glyph(bazi.dayMaster)}</span>
-  </p>
+  {@render theMaster()}
 
-  <p class="master">{t('cli.field.distribution')}: {counted(bazi.distribution)}</p>
+  <p class="master on-side">{t('cli.field.distribution')}: {counted(bazi.distribution)}</p>
 
   <!-- Five columns that do not break: on a narrow screen it is the table that
        scrolls, not the page.
@@ -117,7 +138,7 @@
   <section class="whole">
   <h2>{t('cli.column.hidden')} <small>{t('cli.value.byWeight')}</small></h2>
   <div class="scroller">
-    <table>
+    <table class="hidden">
       <thead>
         <tr>
           <th scope="col"></th>
@@ -175,6 +196,7 @@
     <p class="note">{t('form.needed.gender')}</p>
   {/if}
 </div>
+{/if}
 
 <style>
   /* The order is the whole of what ranks the concealed stems, so it is said
@@ -189,6 +211,8 @@
   th, td { white-space: nowrap; }
   .glyph { display: block; color: var(--faint); font-size: 0.8em; }
   .master { margin: 0 0 1rem; }
+  .phases { list-style: none; padding: 0; }
+  .phases li { display: grid; grid-template-columns: 5rem auto; justify-content: start; font-variant-numeric: tabular-nums; }
   .cycles {
     list-style: none;
     padding: 0;
@@ -200,6 +224,11 @@
   .cycles li { display: flex; align-items: baseline; }
   /* A heading goes to the next sheet with what it heads: Firefox ignores
      `break-after: avoid`. */
-  @media print { .whole { break-inside: avoid; } }
+  @media print {
+    .whole { break-inside: avoid; }
+    /* A name and its reading on one line: the table is half as tall, and
+       stands under the pillars it reads. */
+    .hidden .glyph { display: inline; margin-inline-start: 0.35rem; }
+  }
   .cycles small { color: var(--faint); margin-right: 0.4rem; min-inline-size: 2ch; text-align: end; }
 </style>

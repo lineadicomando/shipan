@@ -322,7 +322,12 @@ copy is drawn in every scheme; elsewhere, only where the screen is not light.
 `--paper-board` in `app.css`, and beside it, in what is left of the width, the
 line on what the board was laid on and the keys to how a seat is set (`.leaf`).
 It is what lets 奇門's pillars and board share the first sheet, on A4 and on
-Letter. A sheet says which moment its board is of, in `.cast-at` or in `.laid`.
+Letter. Beside the pillars' plate stands what the page says of them further down,
+moved and not repeated: on 奇門 the 局, the calendar, the chief and the horses, on
+八字 the day master, the five elements counted and the calendar. The reading
+components render that share of themselves under `side`, in `.facts`, and mark
+the same thing `.on-side` where the screen has it, which a sheet leaves out.
+A sheet says which moment its board is of, in `.cast-at` or in `.laid`.
 **Nothing may be wider than a sheet**: the browser shrinks every sheet to fit
 the widest table, so a table that may not wrap on screen wraps on paper
 (`.eyes` in `TaiyiReading`).

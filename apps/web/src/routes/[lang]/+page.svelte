@@ -1306,7 +1306,14 @@
       -->
       {#if chart.id === 'bazi'}
         <div class="bench">
-          <PillarBoard pillars={chart.board.pillars} {t} {held} />
+          <div class="plate-row">
+            <PillarBoard pillars={chart.board.pillars} {t} {held} />
+            <!-- On a sheet alone: the pillars in brief, and what they were cast from. -->
+            <div class="facts">
+              <BaziReading bazi={chart.board} {t} side />
+              <CalendarAndAlmanac moment={castMoment ?? null} {t} almanac={false} />
+            </div>
+          </div>
           <div class="side"><LensSide {t} {held} /></div>
         </div>
         <LensReading {t} {held} />
@@ -1383,7 +1390,7 @@
           <BaziReading bazi={chart.board} {t} />
           <!-- The calendar and not the almanac, as in the section: see
                `CalendarAndAlmanac`. -->
-          <CalendarAndAlmanac moment={castMoment ?? null} {t} almanac={false} />
+          <CalendarAndAlmanac moment={castMoment ?? null} {t} almanac={false} onSide />
         {:else if chart.id === 'taiyi'}
           <TaiyiReading board={chart.board} {t} />
         {:else if chart.id === 'ziwei'}

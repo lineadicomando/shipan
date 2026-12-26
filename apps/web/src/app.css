@@ -263,6 +263,10 @@
 /* The drawing and what is set beside it on a sheet. On screen the box is not
    there: its children are the board's own. */
 .leaf:not(.board) { display: contents; }
+/* The Four Pillars' plate and what is set beside it on a sheet, `.facts`, which
+   the screen says under the board instead. */
+.plate-row { display: contents; }
+.facts { display: none; }
 /* Which moment a board is of, where only a printer has to be told. */
 .cast-at { display: none; }
 @media print {
@@ -296,9 +300,34 @@
     max-inline-size: none;
     margin: 0;
   }
-  .bench .leaf > .laid { margin: 0 0 0.6rem; text-align: center; }
-  .bench .leaf > .legend { margin: 0 0 1rem; text-align: center; }
-  .bench .leaf > .legend ul { column-gap: 0.8rem; }
+  /* On one left edge with what stands beside the pillars. */
+  .bench .leaf > .laid { margin: 0 0 0.6rem; text-align: start; }
+  .bench .leaf > .legend { margin: 0 0 1rem; justify-items: start; text-align: start; }
+  .bench .leaf > .legend ul { column-gap: 0.8rem; flex-direction: column; }
+
+  /*
+   * Beside the pillars, what the reading says of them and of the board's
+   * footing, moved there and not repeated: `.on-side` is the same thing in the
+   * place the screen has it, and a sheet leaves it out.
+   */
+  .plate-row {
+    display: grid;
+    grid-template-columns: min(100%, var(--paper-board)) minmax(0, 1fr);
+    column-gap: 0.6cm;
+    align-items: start;
+    break-inside: avoid;
+  }
+  .on-side { display: none !important; }
+  .plate-row .facts { display: grid; gap: 0.7rem; font-size: 0.8rem; line-height: 1.35; }
+  .plate-row .facts :is(p, ul, dl, h3, .beside) { margin: 0; font-size: inherit; }
+  .plate-row .facts :is(dl, ul) { display: grid; gap: 0.15rem; grid-template-columns: minmax(0, 1fr); }
+  .plate-row .facts dl div { display: block; }
+  .plate-row .facts :is(dt, dd) { grid-column: 1; margin: 0; white-space: normal; }
+  .plate-row .facts dt { color: var(--faint); font-size: 0.9em; }
+  .plate-row .facts :is(dt, dd) { line-height: 1.2; }
+  .plate-row .facts :is(dd + dt, div + div > dt) { margin-block-start: 0.25rem; }
+  .plate-row .facts :is(dd, li, p) { color: var(--ink); }
+  .plate-row .facts .glyph { display: inline; margin: 0; white-space: nowrap; }
 }
 
 * { box-sizing: border-box; }

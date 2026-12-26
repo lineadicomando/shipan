@@ -17,8 +17,16 @@
    * The board as data, not as a type: see `ChartReading`, and for `pillars`
    * too — the section sets the Four Pillars' plate over the board.
    */
-  let { chart, t, pillars = true }: { chart: DayChart; t: Translator; pillars?: boolean } =
-    $props();
+  /**
+   * `side` is this reading's share of what a sheet sets beside the pillars'
+   * plate, and nothing else of it: `.facts` in `app.css`.
+   */
+  let {
+    chart,
+    t,
+    pillars = true,
+    side = false,
+  }: { chart: DayChart; t: Translator; pillars?: boolean; side?: boolean } = $props();
 
   const PILLARS = ['year', 'month', 'day', 'hour'] as const;
   const squares = $derived(
@@ -32,20 +40,16 @@
   );
 </script>
 
-<!-- What the board was laid off, as the caption the ju is to an hour board. -->
-<div class="cast">
-  <p class="half">
+{#snippet theHalf()}
+  <p class="half" class:on-side={!pillars && !side}>
     {chart.yang ? t('cli.value.yangDun') : t('cli.value.yinDun')} ·
     {gloss('term', chart.term.id)}
     <span class="glyph">{chart.term.hanzi} {chart.term.pinyin}</span>
   </p>
-  {#if pillars}<PillarPlate pillars={squares} {t} wide />{/if}
-  <CalendarAndAlmanac moment={chart.moment} {t} />
-</div>
+{/snippet}
 
-<!-- The two things that move, each said once before the table shows where
-     everything else stands behind it. -->
-<dl class="anchors">
+{#snippet theAnchors()}
+<dl class="anchors" class:on-side={!pillars && !side}>
   <div>
     <dt>{t('cli.field.dayGate')}</dt>
     <dd>
@@ -76,6 +80,24 @@
     </div>
   {/if}
 </dl>
+{/snippet}
+
+{#if side}
+{@render theHalf()}
+<CalendarAndAlmanac moment={chart.moment} {t} almanac={false} />
+{@render theAnchors()}
+{:else}
+
+<!-- What the board was laid off, as the caption the ju is to an hour board. -->
+<div class="cast">
+  {@render theHalf()}
+  {#if pillars}<PillarPlate pillars={squares} {t} wide />{/if}
+  <CalendarAndAlmanac moment={chart.moment} {t} onSide={!pillars} />
+</div>
+
+<!-- The two things that move, each said once before the table shows where
+     everything else stands behind it. -->
+{@render theAnchors()}
 
 <table class="palaces">
   <thead>
@@ -139,6 +161,7 @@
       {/each}
     </tbody>
   </table>
+{/if}
 {/if}
 
 <style>

@@ -173,7 +173,14 @@
       })}{where ? ` · ${where}` : ''}
     </p>
     <div class="bench">
-      <PillarBoard pillars={result.bazi.pillars} {t} {held} />
+      <div class="plate-row">
+        <PillarBoard pillars={result.bazi.pillars} {t} {held} />
+        <!-- On a sheet alone: the pillars in brief, and what they were cast from. -->
+        <div class="facts">
+          <BaziReading bazi={result.bazi} {t} side />
+          <CalendarAndAlmanac moment={result.moment} {t} almanac={false} />
+        </div>
+      </div>
       <div class="side"><LensSide {t} {held} /></div>
     </div>
     <!-- What the lens draws, said in words, at the page's measure. -->
@@ -196,7 +203,7 @@
       the page too: the reading above it and the schools below it both run
       wall to wall, so it needs no box to keep it on their axis.
     -->
-    <CalendarAndAlmanac moment={result.moment} {t} almanac={false} />
+    <CalendarAndAlmanac moment={result.moment} {t} almanac={false} onSide />
     <!-- Which schools laid the pillars, last, as in every section. -->
     <Schools
       {t}

@@ -55,18 +55,24 @@
    * The 奇門 section sets the Four Pillars' own plate over its board, whole,
    * and the pairs drawn again under it would be the same four twice.
    */
+  /**
+   * `side` is this reading's share of what a sheet sets beside the pillars'
+   * plate, and nothing else of it: `.facts` in `app.css`.
+   */
   let {
     chart,
     t,
     palaces = true,
     wide = false,
     pillars = true,
+    side = false,
   }: {
     chart: QimenChart;
     t: Translator;
     palaces?: boolean;
     wide?: boolean;
     pillars?: boolean;
+    side?: boolean;
   } = $props();
 
   /** Largest to smallest, as every almanac and the drawing's caption have it. */
@@ -85,17 +91,8 @@
 
 </script>
 
-<!--
-  The ju and the four pillars, as one block with a measure of its own.
-
-  What the chart was cast from, and under a board it is the board's caption:
-  the drawing sets its own caption centred over the grid, and these two do the
-  same under it. Which is what the box is for — the ju is centred on the
-  pillars because the two are one thing, not because a line of text was
-  centred on a page.
--->
-<div class="cast" class:wide>
-<p class="ju">
+{#snippet theJu()}
+<p class="ju" class:on-side={!pillars && !side}>
   {chart.ju.yang ? t('cli.value.yangDun') : t('cli.value.yinDun')}
   {chart.ju.number} · {t(`label.yuan.${chart.ju.yuan}` as MessageKey)}
   <!-- Under zhirun the ju's term deserves saying: it can be one the Sun has
@@ -107,6 +104,57 @@
       : t(`label.term.${chart.ju.term.id}` as MessageKey)}
   {/if}
 </p>
+{/snippet}
+
+{#snippet theHorses()}
+<ul class="horses" class:on-side={!pillars && !side}>
+  <!-- The chief and the chief gate, which the drawing closes on when it
+       travels alone. Guarded like the horses below, and for their reason. -->
+  {#if chart.chief && chart.chiefGate}
+    <li>
+      {t('cli.field.chief')}:
+      {t(`label.star.${chart.chief.star.id}` as MessageKey)}
+      <span class="glyph">{glyph(chart.chief.star)}</span>
+    </li>
+    <li>
+      {t('cli.field.chiefGate')}:
+      {t(`label.gate.${chart.chiefGate.gate.id}` as MessageKey)}
+      <span class="glyph">{glyph(chart.chiefGate.gate)}</span>
+    </li>
+  {/if}
+  {#each chart.horses ?? [] as horse}
+    <li>
+      {t(`label.horse.${horse.from}` as MessageKey)}:
+      {t(`label.branch.${horse.branch.id}` as MessageKey)}
+      <span class="glyph">{glyph(horse.branch)}</span>
+      <!-- A middle dot and not a dash, because what stands on the other side
+           of it is a glyph. A dash beside hanzi is read as one of them — 一 is
+           a character this engine prints, inside 知一 — and the mark is here
+           joining a name to the palace it stands in, where nothing is lost by
+           using the separator the footer and the titles already use. -->
+      · {horse.palace}
+    </li>
+  {/each}
+</ul>
+{/snippet}
+
+{#if side}
+{@render theJu()}
+<CalendarAndAlmanac moment={chart.moment} {t} almanac={false} />
+{@render theHorses()}
+{:else}
+
+<!--
+  The ju and the four pillars, as one block with a measure of its own.
+
+  What the chart was cast from, and under a board it is the board's caption:
+  the drawing sets its own caption centred over the grid, and these two do the
+  same under it. Which is what the box is for — the ju is centred on the
+  pillars because the two are one thing, not because a line of text was
+  centred on a page.
+-->
+<div class="cast" class:wide>
+{@render theJu()}
 
 <!--
   The four pillars of the instant.
@@ -137,7 +185,7 @@
   beside — named apart, because they are two relations and not one list. See
   `CalendarAndAlmanac`.
 -->
-<CalendarAndAlmanac moment={chart.moment} {t} />
+<CalendarAndAlmanac moment={chart.moment} {t} onSide={!pillars} />
 </div>
 
 <!--
@@ -154,35 +202,7 @@
   the dialog sits on «working» for ever — which is exactly what it did, once,
   against a response left over from before the field was built.
 -->
-<ul class="horses">
-  <!-- The chief and the chief gate, which the drawing closes on when it
-       travels alone. Guarded like the horses below, and for their reason. -->
-  {#if chart.chief && chart.chiefGate}
-    <li>
-      {t('cli.field.chief')}:
-      {t(`label.star.${chart.chief.star.id}` as MessageKey)}
-      <span class="glyph">{glyph(chart.chief.star)}</span>
-    </li>
-    <li>
-      {t('cli.field.chiefGate')}:
-      {t(`label.gate.${chart.chiefGate.gate.id}` as MessageKey)}
-      <span class="glyph">{glyph(chart.chiefGate.gate)}</span>
-    </li>
-  {/if}
-  {#each chart.horses ?? [] as horse}
-    <li>
-      {t(`label.horse.${horse.from}` as MessageKey)}:
-      {t(`label.branch.${horse.branch.id}` as MessageKey)}
-      <span class="glyph">{glyph(horse.branch)}</span>
-      <!-- A middle dot and not a dash, because what stands on the other side
-           of it is a glyph. A dash beside hanzi is read as one of them — 一 is
-           a character this engine prints, inside 知一 — and the mark is here
-           joining a name to the palace it stands in, where nothing is lost by
-           using the separator the footer and the titles already use. -->
-      · {horse.palace}
-    </li>
-  {/each}
-</ul>
+{@render theHorses()}
 
 <!-- Six columns of two lines each: on a narrow screen the table scrolls
      inside its frame rather than taking the page with it. -->
@@ -232,7 +252,7 @@
   </ul>
   </section>
 {/if}
-
+{/if}
 
 <style>
   /*

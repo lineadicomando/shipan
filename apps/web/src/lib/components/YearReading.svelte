@@ -13,16 +13,21 @@
   import type { MessageKey, Translator } from '@shipan/i18n';
   import type { MonthChart, YearChart } from '@shipan/core';
 
-  /** The board as data, not as a type: see `ChartReading`. */
-  let { chart, t }: { chart: YearChart | MonthChart; t: Translator } = $props();
+  /** The board as data, not as a type: see `ChartReading`, and for `side`. */
+  let {
+    chart,
+    t,
+    side = false,
+  }: { chart: YearChart | MonthChart; t: Translator; side?: boolean } = $props();
 
   const gloss = (prefix: string, id: string): string => t(`label.${prefix}.${id}` as MessageKey);
   /** The palace the centre lodges in, where its stem is read. */
   const host = $derived(chart.palaces.find((cell) => cell.lodged));
 </script>
 
+{#snippet theFooting()}
 <!-- What the board was laid off, as the caption the ju is to an hour board. -->
-<div class="cast">
+<div class="cast" class:on-side={!side}>
   {#if 'month' in chart}
     <p class="year">
       {t('cli.field.monthPillar')}
@@ -53,7 +58,7 @@
   {/if}
 </div>
 
-<dl class="anchors">
+<dl class="anchors" class:on-side={!side}>
   <div>
     <dt>{t('cli.field.chief')}</dt>
     <dd>
@@ -71,6 +76,11 @@
     </dd>
   </div>
 </dl>
+{/snippet}
+
+{@render theFooting()}
+
+{#if !side}
 
 <table class="palaces">
   <thead>
@@ -125,6 +135,7 @@
       stem: `${gloss('stem', host.lodged.id)} ${glyph(host.lodged)}`,
     })}
   </p>
+{/if}
 {/if}
 
 <style>

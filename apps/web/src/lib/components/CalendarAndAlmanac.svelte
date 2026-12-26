@@ -38,7 +38,16 @@
    * derives otherwise, and no source reads this page against a nativity. That
    * is the graft the natal Qi Men was made of. See `docs/history/` phase 15.
    */
-  let { moment, t, almanac = true }: { moment: Moment | null; t: Translator; almanac?: boolean } = $props();
+  /**
+   * `onSide` is whether a sheet has the calendar beside the pillars' plate, by
+   * another copy of this, and leaves it out here.
+   */
+  let {
+    moment,
+    t,
+    almanac = true,
+    onSide = false,
+  }: { moment: Moment | null; t: Translator; almanac?: boolean; onSide?: boolean } = $props();
 
   /**
    * Every field is guarded on its own, and the guard is not superstition.
@@ -50,7 +59,7 @@
   const page = $derived(almanac ? moment?.almanac : undefined);
 </script>
 
-<div class="beside">
+<div class="beside" class:on-side={onSide && !page}>
   <!--
     The calendar: what the chart was cast from. The term is first because it is
     what the ju is counted from, and the jie beside it because that is the one
@@ -64,7 +73,7 @@
     is not a mistake a reader could have caught — it is a plausible number in
     the right place.
   -->
-  <section>
+  <section class:on-side={onSide}>
     <h3>{t('web.calendar.heading')}</h3>
     <dl>
       {#if moment?.solarTerm}

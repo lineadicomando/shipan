@@ -393,7 +393,16 @@
         -->
         {#if data.bazi}
           <div class="pillars" bind:clientHeight={pillarsHeight}>
-            <PillarBoard pillars={data.bazi.pillars} {t} held={onPillars} />
+            <div class="plate-row">
+              <PillarBoard pillars={data.bazi.pillars} {t} held={onPillars} />
+              <!-- On a sheet alone: what the board was cast from, between the
+                   pillars it comes out of and the board it gives. -->
+              <div class="facts">
+                {#if ofTheYear}<YearReading {chart} {t} side />
+                {:else if ofTheDay}<DayReading {chart} {t} side />
+                {:else}<ChartReading {chart} {t} side />{/if}
+              </div>
+            </div>
           </div>
         {/if}
         <!-- The drawing and its keys, side by side on a sheet: `.leaf` in `app.css`. -->
@@ -406,7 +415,7 @@
         {#if onPaper}
           <div class="paper"><img src={paper} alt="" width="900" height="900" /></div>
         {/if}
-        <p class="laid">
+        <p class="laid" class:on-side={data.bazi}>
           {#if ofTheDay}
             {chart.yang ? t('cli.value.yangDun') : t('cli.value.yinDun')} ·
             {t(`label.term.${chart.term.id}` as MessageKey)} <span class="glyph">{chart.term.hanzi}</span>
