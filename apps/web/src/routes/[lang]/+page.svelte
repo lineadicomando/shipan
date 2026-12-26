@@ -1316,7 +1316,9 @@
              `docs/architecture.md` § "The bench". -->
         <div class="bench">
           <div class="board" class:swapped={onPaper}>
-            <div class="screen" style:--ratio={shown.plate.width / shown.plate.height}>
+            <!-- The drawing and its keys, side by side on a sheet: `.leaf` in `app.css`. -->
+            <div class="leaf">
+            <div class="screen">
               <InlineBoard
                 src={plate}
                 width={shown.plate.width}
@@ -1337,6 +1339,7 @@
             {/if}
             {#if isMarkedBoard(chart.id) && !castOfTheDay}<LayerLegend {t} board={chart.id} />{/if}
             {#if shown.strengths && !castOfTheDay}<StrengthLegend {t} />{/if}
+            </div>
           </div>
           <div class="side">
             <LensSide {t} {held} />
@@ -1599,34 +1602,8 @@
     .board { margin-bottom: 1.2rem; }
     .posed { margin-bottom: 0.8rem; }
     .asked { font-size: 1.05rem; }
-    /*
-     * A picture on a sheet of paper, not one fitted to a window: `svh` means
-     * nothing to a printer, and left the board at the full measure of the
-     * page. 17cm is what A4 has between its margins with a little to spare.
-     *
-     * And a bound on the other side, which a width alone cannot give: this is
-     * the one page that prints five different boards. They are squares, which
-     * a sheet takes at 17cm with room to spare, but a line under a ring makes
-     * one taller. So the height is what is capped — at what is left of an A4 sheet under the
-     * question and the instant that head it, so the board starts on the first
-     * sheet rather than leaving it nearly blank — and a picture too tall for
-     * it narrows until it fits.
-     *
-     * Both bounds are maxima and the size itself is `auto`, which is the whole
-     * trick: a replaced element keeps its ratio under a pair of maxima, and
-     * gives it up under a width it was *told*. `inline-size: 17cm` with a
-     * `max-block-size` under it prints the board squashed — 17 wide by 21
-     * tall out of a picture that is neither.
-     */
-    img {
-      inline-size: auto;
-      max-inline-size: min(100%, 17cm);
-      max-block-size: 21cm;
-    }
-    /* The board held in the page is a box and not a replaced element, so it
-       keeps no ratio of its own under a pair of maxima: the height bound is
-       turned into a width through the drawing's ratio instead. */
-    .screen { inline-size: min(100%, 17cm, calc(21cm * var(--ratio))); }
+    /* The box beside it says how wide: `.leaf` in `app.css`. */
+    img { inline-size: 100%; }
     .swapped .screen { display: none; }
     /* Boxed, since Firefox slices a picture where the sheet ends and does not
        read `break-inside` on it: a long question can push the board there. */

@@ -324,13 +324,13 @@
     tbody tr { transition: none; }
   }
 
-  /* The table on paper: every seat whole on one sheet. It opens on a sheet of
-     its own, since a first row that did not fit left the heading and the column
-     names alone at the foot of the last; and it is set smaller, with room for a
-     ring to a line, which wins back the sheet that costs. Last, so that it
+  /* The table on paper: every seat whole on one sheet. Its heading
+     reserves the room of the column names and the longest first row, which would
+     otherwise leave both alone at the foot of a sheet; and it is set smaller,
+     with room for a ring to a line. Last, so that it
      overrides the measures above. */
   @media print {
-    .opening { break-before: page; }
+    .opening { break-inside: avoid; padding-block-end: 11rem; margin-block-end: -10.6rem; }
     .seats { font-size: 0.8em; }
     .seats tr { break-inside: avoid; }
     .seats :is(th, td) { padding-block: 0.2rem; }

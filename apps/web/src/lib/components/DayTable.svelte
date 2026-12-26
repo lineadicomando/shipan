@@ -69,8 +69,8 @@
       <th>{t('cli.column.palace')}</th>
       <th>{t('cli.column.gate')}</th>
       <th>{t('cli.column.star')}</th>
-      <th>{t('form.keep')}</th>
-      <th><span class="hidden">{t('form.showPlate')}</span></th>
+      <th class="act">{t('form.keep')}</th>
+      <th class="act"><span class="hidden">{t('form.showPlate')}</span></th>
     </tr>
   </thead>
   <tbody>
@@ -100,7 +100,7 @@
             <span>{gloss('dayStar', cell.star.id)}</span>
             <span class="glyph">{glyph(cell.star)}</span>
           </td>
-          <td>
+          <td class="act">
             <input
               type="checkbox"
               aria-label={t('form.keepMoment', {
@@ -112,7 +112,7 @@
             />
           </td>
           {#if index === 0}
-            <td rowspan={day.palaces.length}>
+            <td class="act" rowspan={day.palaces.length}>
               <a
                 href={href(day.at)}
                 aria-current={isPicked(day.at) ? 'true' : undefined}
@@ -154,4 +154,17 @@
   .picked th, .picked td { background: var(--tint); }
   .picked th:first-child { box-shadow: inset 2px 0 0 var(--ink); }
   .hidden { display: block; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* On paper there is nothing to press and nothing to scroll: the box to keep
+     an hour and the link to its board go, no cell is stuck over another, and
+     the table is as wide as its sheet. */
+  @media print {
+    .act { display: none; }
+    table { min-width: 0; font-size: 0.75rem; }
+    th, td { padding: 0.2rem 0.4rem; }
+    tr { break-inside: avoid; }
+    thead th, tbody th { position: static; }
+    .picked th, .picked td { background: none; }
+    .picked th:first-child { box-shadow: none; }
+  }
 </style>

@@ -287,7 +287,7 @@
     <!-- The bench: the board, and beside it the key to its names. See
          `docs/architecture.md` § "The bench". -->
     <div class="bench">
-      <div class="board">
+      <div class="board leaf">
         <div class="screen">
           <InlineBoard
             src={plate}
@@ -413,6 +413,5 @@
     .result { display: block; }
     .screen { display: none; }
     .board .paper { display: block; }
-    .board img { inline-size: min(100%, 17cm); }
   }
 </style>

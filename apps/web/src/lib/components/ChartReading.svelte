@@ -206,6 +206,7 @@
 {/if}
 
 {#if chart.patterns.length > 0}
+  <section class="whole">
   <h2>{t('cli.heading.patterns')}</h2>
   <ul class="patterns">
     {#each chart.patterns as pattern}
@@ -229,6 +230,7 @@
       </li>
     {/each}
   </ul>
+  </section>
 {/if}
 
 
@@ -265,18 +267,19 @@
   }
   .wide .ju { text-align: center; }
   /*
-   * On paper the board is 17cm and not a fraction of a window: the caption
-   * follows it there too, or it hangs off both sides of the drawing.
+   * On paper the board stands at the left of its sheet, narrower than it, and
+   * what is read off it takes the sheet's own width.
    *
    * And it stays with what it captions. A page break fell between the ju and
    * the four pillars, which left a line centred at the foot of one sheet over
    * a plate at the head of the next — a caption to nothing, twice.
    */
   @media print {
-    .wide { inline-size: min(100%, 17cm); break-inside: avoid; }
+    .wide { inline-size: auto; break-inside: avoid; }
+    .wide .ju { text-align: start; }
     /* Nine rows fit a sheet, and Firefox leaves the heads of the columns alone
        at the foot of one and sets the first row on the next. */
-    .scroller { break-inside: avoid; }
+    .scroller, .whole, .horses { break-inside: avoid; }
   }
   /* Under the ju and above the board: they qualify the whole chart, as the ju
      does, and neither belongs to any one palace of it. */

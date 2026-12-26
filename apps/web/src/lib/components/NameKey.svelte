@@ -103,16 +103,19 @@
     /* Blocks, since a grid is broken across sheets by its tracks and cuts an
        entry in two. */
     .key { break-inside: auto; display: block; }
-    /* A key too long for what a board leaves of its sheet starts on the next:
-       begun under the board, it could leave its heading there alone, Firefox
-       not honouring `break-after: avoid`. */
-    .long { break-before: page; }
+    /* A key too long for what a board leaves of its sheet begins under the
+       board all the same and runs on. Its heading reserves the room of a few
+       rows, so as not to be left there alone: Firefox does not honour
+       `break-after: avoid`. */
+    .long .heading { break-inside: avoid; padding-block-end: 8rem; margin-block-end: -7.4rem; }
     .opening { display: block; break-inside: avoid; }
     .long .opening { break-inside: auto; }
     .heading { margin-block-end: 0.6rem; }
     ul { margin-block-end: 0.6rem; }
     .receded { opacity: 1; }
     ul { columns: 3; display: block; }
+    .key:not(.long) ul { break-inside: avoid; }
+    .key ul:not(.plain) { columns: 3; column-gap: 1rem; font-size: 0.8rem; }
     li { break-inside: avoid; }
   }
 </style>

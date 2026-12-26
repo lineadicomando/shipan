@@ -88,7 +88,7 @@
   <section class="whole">
     <h2>{t('cli.field.taiyiEyes')}</h2>
     <div class="scroller">
-      <table>
+      <table class="eyes">
         <thead>
           <tr>
             <th scope="col"></th>
@@ -238,6 +238,11 @@
   .glyph { color: var(--faint); font-size: 0.85em; }
   .count { font-variant-numeric: tabular-nums; }
   @media print {
+    /* Six columns, and none may wrap on screen: a third wider than a sheet, so
+       here they wrap, a name never parted from its reading. */
+    .eyes :is(th, td) { white-space: normal; }
+    .eyes tr > :last-child { inline-size: auto; }
+    .eyes .glyph, .eyes td:nth-last-child(-n + 2) { white-space: nowrap; }
     /* A heading and its table on one sheet. Each is a few rows long, so it goes
        whole to the next where it does not fit. */
     .whole { break-inside: avoid; }

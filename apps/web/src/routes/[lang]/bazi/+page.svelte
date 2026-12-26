@@ -167,6 +167,11 @@
   <div class="result board-measure" class:stale={busy} aria-busy={busy}>
     <!-- The bench: the four pillars at a glance and the lens beside them,
          then the same four read out in full. -->
+<p class="cast-at">
+      {t('consult.castAt', {
+        when: `${result.moment.input.date} ${result.moment.input.time.slice(0, 5)}`,
+      })}{where ? ` · ${where}` : ''}
+    </p>
     <div class="bench">
       <PillarBoard pillars={result.bazi.pillars} {t} {held} />
       <div class="side"><LensSide {t} {held} /></div>

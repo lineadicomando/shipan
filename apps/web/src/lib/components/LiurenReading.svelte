@@ -73,6 +73,7 @@
     {/if}
   </p>
 
+  <section class="whole">
   <h2>{t('cli.field.transmissions')}</h2>
   <ol class="chuan">
     {#each board.transmissions as transmission}
@@ -97,7 +98,9 @@
       </li>
     {/each}
   </ol>
+  </section>
 
+  <section class="whole">
   <h2>{t('cli.field.courses')}</h2>
   <!-- Left to right here, and right to left in the drawing. The picture
        is a 課式 and follows the tradition's hand; a list in a European
@@ -111,6 +114,7 @@
       </li>
     {/each}
   </ol>
+  </section>
 
   <section class="whole">
   <h2>{t('cli.field.plate')}</h2>

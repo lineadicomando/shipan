@@ -547,15 +547,16 @@
     .plate { break-inside: avoid; }
     /* `--board` is measured against the window's height, which is not a
        quantity a sheet has. The plate takes the measure it is handed. */
-    .plate:not(.bare):not(.wide) { inline-size: 100%; }
+    .plate:not(.bare):not(.wide) { inline-size: min(100%, var(--paper-board)); margin-inline: 0; }
+    .wide { inline-size: min(100%, var(--paper-board)); margin-inline: 0; }
     .cell { aspect-ratio: auto; }
     .registers,
     .full .registers,
     .wide .registers {
       position: static;
       justify-content: flex-start;
-      padding: 0.5rem 0.35rem;
-      gap: 0.2rem;
+      padding: 0.25rem 0.35rem;
+      gap: 0.1rem;
       overflow: visible;
     }
     .corner,
@@ -568,7 +569,10 @@
     .stage { font-size: 0.7rem; }
     .full .head { font-size: 0.8rem; padding: 0.25rem; }
     /* The band is in the flow already; only its type leaves the container. */
-    .concealed { padding: 0.3rem; gap: 0.1rem; }
+    .concealed { padding: 0.15rem 0.3rem; gap: 0; }
+    .caption { padding-block: 0.15rem; }
+    /* The plate shares 奇門's first sheet with the board under it. */
+    .plate p { line-height: 1.15; }
     .band .word { font-size: 0.8rem; }
     .band .glyph { font-size: 0.7rem; }
     .band .god { font-size: 0.65rem; }

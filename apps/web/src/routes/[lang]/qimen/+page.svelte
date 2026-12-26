@@ -353,7 +353,7 @@
       consultation says the same thing over its board, where it is also the
       answer to a question.
     -->
-    <p class="onPaper">
+    <p class="cast-at">
       {t('consult.castAt', {
         when: `${cast?.date ?? ''} ${cast?.time?.slice(0, 5) ?? ''}`,
       })}{where ? ` · ${where}` : ''}
@@ -396,6 +396,8 @@
             <PillarBoard pillars={data.bazi.pillars} {t} held={onPillars} />
           </div>
         {/if}
+        <!-- The drawing and its keys, side by side on a sheet: `.leaf` in `app.css`. -->
+        <div class="leaf">
         <div class="screen" bind:clientWidth={paperWidth}>
           <InlineBoard src={plate} width={900} height={900} tip={onBoard.tip} onpick={onBoard.pick} lens={onBoard.view} />
         </div>
@@ -419,6 +421,7 @@
         <!-- The key to the marks of strength, under the board whose marks
              it reads, which a day board has not. -->
         {#if !ofTheDay && !ofTheYear}<StrengthLegend {t} />{/if}
+        </div>
       </div>
       <div class="side" style:--lead="{lead}px">
         <!-- Held under the top of the window while the pillars scroll past,
@@ -496,9 +499,6 @@
 
 <style>
   .failure { color: var(--alarm); }
-  /* Dressed as the button beside it: neither of the two leads. */
-  /* Said only by a printer: on screen the panel says which moment this is. */
-  .onPaper { display: none; }
   .paper { display: none; }
   /* In the closed bar, beside text rather than under a label of its own. */
   .day { font-size: 0.9rem; padding: 0.15rem 0.35rem; color: var(--ink); }
@@ -539,8 +539,11 @@
   @media print {
     .held { position: static; }
     .lead { display: none; }
-    /* The board on paper is `min(100%, 17cm)`: see below. */
-    .pillars :global(.plate) { inline-size: calc(min(100%, 17cm) * 0.96); }
+    /* Over the frame of the drawing, which stands at the left of the sheet. */
+    .pillars :global(.plate) {
+      inline-size: calc(var(--paper-board) * 0.96);
+      margin: 0 0 0.6rem calc(var(--paper-board) * 0.02);
+    }
   }
   .result, img { transition: opacity 0.15s ease-out; }
   .stale { opacity: 0.5; }
@@ -597,12 +600,9 @@
      */
     .result { display: block; }
     .board { margin-bottom: 1.2rem; }
-    .onPaper { display: block; margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--faint); }
     .stale { opacity: 1; }
-    /* A picture on a sheet of paper, not one fitted to a window: `svh` means
-       nothing to a printer, and left the board at the full measure of the
-       page. 17cm is what A4 has between its margins with a little to spare. */
-    img, .screen { inline-size: min(100%, 17cm); }
+    /* The box beside it says how wide: `.leaf` in `app.css`. */
+    img { inline-size: 100%; }
     .swapped .screen { display: none; }
     /* The box is what keeps the board whole: Firefox slices a picture where
        the sheet ends, and does not read `break-inside` on the picture. */

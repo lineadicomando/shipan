@@ -160,8 +160,13 @@
   <div class="result board-measure" class:stale={busy} aria-busy={busy} style:--aspect={aspect}>
     <!-- The bench: the board, and beside it the key to its names. See
          `docs/architecture.md` § "The bench". -->
+<p class="cast-at">
+      {t('consult.castAt', {
+        when: `${moment.input.date} ${moment.input.time.slice(0, 5)}`,
+      })}{where ? ` · ${where}` : ''}
+    </p>
     <div class="bench">
-      <div class="board" class:swapped={onPaper}>
+      <div class="board leaf" class:swapped={onPaper}>
         <div class="screen">
           <InlineBoard
             src={plate}
@@ -256,6 +261,5 @@
        none, and hiding the board would print a sheet with a hole in it. */
     .swapped .screen { display: none; }
     .board .paper { display: block; }
-    .board img, .screen { inline-size: min(100%, 17cm); }
   }
 </style>

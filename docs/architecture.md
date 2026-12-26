@@ -84,7 +84,8 @@ shelf).
 
 To save time the suites can run side by side, within two limits. **Share the
 cores out**, `npx vitest run --maxWorkers=N` in each package: six default pools
-at once pass vitest's five seconds a test and read as failures. **Keep
+at once slow the heaviest tests past vitest's five seconds, which is why `core`
+and `web` allow twenty. **Keep
 `npm run typecheck` apart from any suite**: it rebuilds `i18n`, and a suite
 reading a half-written `dist` fails on missing Italian. With everything built,
 `npm run typecheck --workspaces --if-present` writes nothing and can run beside
@@ -317,16 +318,28 @@ hidden on screen and warmed as soon as the board is laid, since `beforeprint`
 cannot wait for a picture. Where the sheet has numerals the screen has not, the
 copy is drawn in every scheme; elsewhere, only where the screen is not light.
 
+**A drawing on paper does not fill the sheet.** One measure for every board,
+`--paper-board` in `app.css`, and beside it, in what is left of the width, the
+line on what the board was laid on and the keys to how a seat is set (`.leaf`).
+It is what lets 奇門's pillars and board share the first sheet, on A4 and on
+Letter. A sheet says which moment its board is of, in `.cast-at` or in `.laid`.
+**Nothing may be wider than a sheet**: the browser shrinks every sheet to fit
+the widest table, so a table that may not wrap on screen wraps on paper
+(`.eyes` in `TaiyiReading`).
+
 **What breaks across sheets is laid as blocks**, since a grid that does not fit
 is carried whole to the next sheet, or cut through a line by its tracks. Firefox
 ignores `break-after: avoid`, so a heading is kept with what it heads by a box
 around both with `break-inside: avoid` (`.whole` in `TaiyiReading`), or, where
-that is longer than a sheet, by a `break-before: page` on the heading:
-紫微斗數's table of twelve seats, its rows whole, and its key, which never fits
-under the board (`.long` in `NameKey`).
+that is longer than what a sheet has left, by a heading that reserves the room of
+the first rows, a padding under it taken back by a negative margin:
+紫微斗數's table of twelve seats, its rows whole, its key (`.long` in `NameKey`)
+and a long list of schools (`.long` in `Schools`). The line that closes the
+schools reserves the foot of the page in the same way, so the foot is never
+alone on a sheet.
 A picture is sliced by Firefox, which does not read `break-inside` on it either:
 a board that does not open its sheet stands in a box that has it (`.paper` on
-奇門's section and in the consultation).
+奇門's section and in the consultation, `.leaf` around every one).
 
 **The consultation prints from the page and never from a route of its own**,
 because a route would have to be told the question. See `docs/readings.md`.

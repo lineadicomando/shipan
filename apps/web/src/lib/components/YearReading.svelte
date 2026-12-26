@@ -149,7 +149,7 @@
   .glyph { display: block; color: var(--faint); font-size: 0.8em; }
   .lodged { color: var(--faint); }
   @media print {
-    .cast { inline-size: min(100%, 17cm); break-inside: avoid; }
-    tr { break-inside: avoid; }
+    .cast { inline-size: auto; break-inside: avoid; text-align: start; }
+    tr, .anchors { break-inside: avoid; }
   }
 </style>

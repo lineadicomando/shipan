@@ -281,7 +281,7 @@
     <!-- The bench: the board, and beside it the key to its names. See
          `docs/architecture.md` § "The bench". -->
     <div class="bench">
-      <div class="board">
+      <div class="board leaf">
         <!-- A press opens the seat in the column, so a tap pins no tip here:
              what it would say is said there. -->
         <div class="screen" bind:this={screen}>
@@ -487,6 +487,5 @@
     .board .paper { display: block; }
     /* The frame is measured against a window, which a sheet has not. */
     .board { inline-size: auto; }
-    .board img { inline-size: min(100%, 17cm); margin-inline: auto; }
   }
 </style>

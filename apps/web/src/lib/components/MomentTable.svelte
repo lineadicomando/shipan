@@ -155,8 +155,8 @@
       <th>{t('cli.column.gate')}</th>
       <th>{t('cli.column.star')}</th>
       <th>{t('cli.column.spirit')}</th>
-      {#if onkeep}<th>{t('form.keep')}</th>{/if}
-      <th><span class="hidden">{t('form.showPlate')}</span></th>
+      {#if onkeep}<th class="act">{t('form.keep')}</th>{/if}
+      <th class="act"><span class="hidden">{t('form.showPlate')}</span></th>
     </tr>
   </thead>
   {#each days as day (day.date)}
@@ -203,7 +203,7 @@
                  The column is headed with a word, and each box names the hour
                  and the palace it stands for — the row is not its label. -->
             {#if onkeep}
-              <td class="keep">
+              <td class="keep act">
                 <input
                   type="checkbox"
                   aria-label={t('form.keepMoment', {
@@ -216,7 +216,7 @@
               </td>
             {/if}
             {#if palace === 0}
-              <td rowspan={moment.palaces.length}>
+              <td class="act" rowspan={moment.palaces.length}>
                 <a
                   href={href(moment.start)}
                   aria-current={isPicked(moment.start) ? 'true' : undefined}
@@ -327,4 +327,17 @@
    * it, and the page stays where it is.
    */
   .hidden { display: block; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* On paper there is nothing to press and nothing to scroll: the box to keep
+     an hour and the link to its board go, no cell is stuck over another, and
+     the table is as wide as its sheet. */
+  @media print {
+    .act { display: none; }
+    table { min-width: 0; font-size: 0.85rem; }
+    th, td { padding: 0.2rem 0.4rem; }
+    tr { break-inside: avoid; }
+    thead th, tbody th, .day th, .day th span { position: static; }
+    .picked th, .picked td { background: none; }
+    .picked th:first-child { box-shadow: none; }
+  }
 </style>

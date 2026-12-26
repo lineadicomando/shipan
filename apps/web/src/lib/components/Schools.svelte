@@ -52,10 +52,13 @@
   } = $props();
 
   const standing = $derived(inForce(board, options, layers));
+
+  /** Past this many rows the list is broken across sheets rather than carried whole to the next. */
+  const LONG = 10;
 </script>
 
 {#if standing.length > 0 || laidBy}
-  <section class="schools">
+  <section class="schools" class:long={standing.length > LONG}>
     <h2>{t('cli.heading.divergences')}</h2>
     {#if standing.length > 0}
     <dl>
@@ -126,6 +129,15 @@
     .schools { color: var(--ink); break-inside: avoid; }
     dl { display: block; }
     .pair { display: grid; grid-template-columns: 2fr 3fr; break-inside: avoid; }
-    .laid { break-inside: avoid; }
+    /* The last thing over the foot of the page, whose room it reserves: the
+       foot is never alone on a sheet. */
+    .laid { break-inside: avoid; padding-block-end: 3cm; margin-block-end: -3cm; }
+    /* A list as long as a sheet opens under what comes before it and runs on,
+       a row at a time: carried whole, it left half a sheet blank and the foot
+       of the page alone on another. The heading reserves the room of the first
+       rows, since Firefox does not read `break-after: avoid`. */
+    .long { break-inside: auto; }
+    .long h2 { break-inside: avoid; padding-block-end: 6rem; margin-block-end: -5.6rem; }
+    dt, dd { padding-block: 0.22rem; }
   }
 </style>

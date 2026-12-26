@@ -242,7 +242,7 @@
   /* A sheet does not scroll, and a fixed element on one either repeats on
      every page or lands off it. */
   @media print {
-    .mark { position: static; width: fit-content; flex-direction: row; margin: 0 auto 0.6rem; }
+    .mark { position: static; width: fit-content; flex-direction: row; margin: 0 auto 0.3rem; }
     .mark img { height: 34px; }
   }
   /*
@@ -309,11 +309,12 @@
        `<nav>` that is rendered in a component of its own. */
     .controls { display: none; }
     .mark { text-decoration: none; }
-    header { margin-bottom: 1rem; }
+    header { margin-bottom: 0.7rem; padding-bottom: 0.3rem; }
     /* Close under what it qualifies, and never split: the disclaimer is two
        lines and half a disclaimer is worse than none. Tight, because it is
        what decides whether a report runs to one sheet more than it needs. */
-    footer { margin-top: 0.8rem; break-inside: avoid; }
+    footer { margin-top: 0.6rem; padding-top: 0.5rem; break-inside: avoid; }
+    footer p { margin: 0.1rem 0; }
     /* The one link on the sheet that has to survive not being a link. A
        printed chart travels furthest from the page that cast it, and «source
        code under AGPL-3.0» with nowhere to go is exactly the offer the

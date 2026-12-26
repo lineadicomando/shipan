@@ -260,8 +260,45 @@
 }
 /* What a board was laid on, in one line under the drawing. */
 .bench .laid { margin: 0.6rem 0 0; text-align: center; color: var(--faint); font-size: 0.9rem; }
+/* The drawing and what is set beside it on a sheet. On screen the box is not
+   there: its children are the board's own. */
+.leaf:not(.board) { display: contents; }
+/* Which moment a board is of, where only a printer has to be told. */
+.cast-at { display: none; }
 @media print {
   .bench { display: block; }
+  .cast-at { display: block; margin: 0 0 0.6rem; font-size: 0.85rem; color: var(--faint); }
+
+  /*
+   * A drawing on a sheet does not fill it.
+   *
+   * One measure for every board, `--paper-board`, and what is left of the
+   * width beside it holds the line on what it was laid on and the keys to how
+   * a seat is set: under the drawing they took the height that carried the
+   * next block to another sheet. The drawing spans every row, and the last
+   * row takes what the others leave. A few centimetres short of a sheet, so
+   * the whole is never cut.
+   */
+  .bench .leaf {
+    display: grid;
+    grid-template-columns: min(100%, var(--paper-board)) minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: 0.6cm;
+    align-items: start;
+    break-inside: avoid;
+    margin-block-end: 1rem;
+  }
+  .bench .leaf > * { grid-column: 2; }
+  .bench .leaf > :is(.screen, .paper) {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    inline-size: 100%;
+    max-inline-size: none;
+    margin: 0;
+  }
+  .bench .leaf > .laid { margin: 0 0 0.6rem; text-align: center; }
+  .bench .leaf > .legend { margin: 0 0 1rem; text-align: center; }
+  .bench .leaf > .legend ul { column-gap: 0.8rem; }
 }
 
 * { box-sizing: border-box; }
@@ -527,9 +564,18 @@ input[type='checkbox'], input[type='radio'] { flex-shrink: 0; }
     --element-jin: #eff1f4;
     --element-shui: #e9eef3;
     color-scheme: light;
+    /* The width of a drawing on a sheet: 奇門's stands under its four pillars
+       on the first one, and its smallest word is still read. */
+    --paper-board: 13cm;
   }
 
   body { background: #ffffff; }
+
+  /* A shade smaller than on screen, where a table has a window to itself. A
+     table wider than the sheet makes the browser shrink every sheet with it. */
+  .reading table { font-size: 0.85rem; }
+  .reading :is(th, td) { padding: 0.25rem 0.45rem; }
+  .reading tr { break-inside: avoid; }
 
   /*
    * The one rule here that is about losing data rather than about ink.

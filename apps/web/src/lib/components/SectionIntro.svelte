@@ -393,7 +393,8 @@
   @media print {
     .intro p,
     .intro a { display: none; }
-    .intro h1 { margin: 0 0 0.6rem; }
+    .intro { margin-block-end: 0; }
+    .intro h1 { margin: 0 0 0.3rem; }
     .mark { display: none; }
   }
 </style>

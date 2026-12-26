@@ -658,6 +658,10 @@
 
 {#if scan}
   <div class="result" class:stale={busy} aria-busy={busy}>
+    <!-- What was asked, which on screen the closed bar says. -->
+    <p class="cast-at">
+      {data.interval.from} → {data.interval.to}{where ? ` · ${where}` : ''}{#each said as criterion}{` · ${criterion}`}{/each}
+    </p>
     <p class="count">
       {t(walkedByDay ? 'form.scannedDays' : 'form.scanned', { runs: scan.scanned, matched: scan.moments.length })}
     </p>
@@ -817,6 +821,8 @@
    * nothing but the page's foot, so the scrolling does not strand anything.
    */
   .frame { max-height: 70vh; }
+  /* A sheet is not a window: bounded, the table ran under what follows it. */
+  @media print { .frame { max-height: none; } }
 
   /*
    * The shortlist: a rule and a heading, and nothing that competes with the
