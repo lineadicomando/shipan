@@ -35,8 +35,9 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-26
 
-**0.80.6** (phase 155, and after it the marks of the header redrawn and the
-printed sheets revised) is what https://shipan.it reads, tagged `v0.80.6`.
+**0.80.7** (phase 155, and after it the marks of the header redrawn, the
+printed sheets revised and a birth kept a birth from one section to the next)
+is what https://shipan.it reads, tagged `v0.80.7`.
 
 ## What to do next, in the user's order
 
