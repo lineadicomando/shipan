@@ -1,5 +1,5 @@
 import type { MessageKey } from '@shipan/i18n';
-import { genderBelongsToBoard } from '$lib/instruments';
+import { INSTRUMENTS, genderBelongsToBoard } from '$lib/instruments';
 import { belongsTo } from '$lib/parameters';
 
 /**
@@ -139,6 +139,19 @@ export function href(locale: string, slug: string, search = ''): string {
  * nothing in a section that is one board already. Carried, it would write a
  * parameter into every address that reads it that nothing there reads.
  *
+ * **Towards the consultation a birth goes with the board it was laid under.**
+ * There `date=` has two readings, a birth under an instrument of 命 and another
+ * instant to ask at under one of 卜, and `instrument` is what tells them apart.
+ * Left out, the birth of a 紫微斗數 board stood in the consultation as the
+ * instant of a question. So from a board of 命 the link names it, and the sex
+ * and the divergences that board reads go with it. With no date there is no
+ * birth to name, and the consultation opens on its default.
+ *
+ * **Towards any other board not of 命 it does not go at all.** The date and the
+ * time of a 紫微斗數 board, read by 奇門 or 六壬, are the instant of the board:
+ * a natal chart of an art that has none, which nobody asked for. Those
+ * sections open on the present, and the place still travels.
+ *
  * **And a divergence somebody moved on another board is dropped by its name.**
  * `qimen.method` means nothing on `/it/liuren`, and it used to travel there
  * and be ignored — harmless while the names were bare and each was one board's
@@ -148,18 +161,38 @@ export function href(locale: string, slug: string, search = ''): string {
  * every board, a prefixed one belongs to the board it names, and the pillars'
  * three cross with the moment as they always did.
  */
-export function carriedSearch(search: string, section: string): string {
+export function carriedSearch(search: string, section: string, from: string): string {
   const params = new URLSearchParams(search);
+  const birth = params.get('date') ? birthBoard(params, from) : undefined;
+  const bornUnder = section === '' ? birth : undefined;
+  // The board whose parameters the destination reads.
+  const reader = bornUnder ?? section;
   const dropped = ['born', 'bornTime', 'bornTz', 'instrument'];
-  if (!genderBelongsToBoard(section)) dropped.push('gender');
+  if (!genderBelongsToBoard(reader)) dropped.push('gender');
+  if (birth && section !== '' && !laidOnBirth(section)) dropped.push('date', 'time');
   for (const only of dropped) {
     params.delete(only);
   }
   for (const name of [...params.keys()]) {
-    if (!belongsTo(name, section)) params.delete(name);
+    if (!belongsTo(name, reader)) params.delete(name);
   }
+  if (bornUnder) params.set('instrument', bornUnder);
   const query = params.toString();
   return query ? `?${query}` : '';
+}
+
+/**
+ * The board of 命 whose birth the address being left holds, if it holds one:
+ * the section's own, or on the consultation the instrument it is set to.
+ */
+function birthBoard(params: URLSearchParams, from: string): string | undefined {
+  const board = from || params.get('instrument');
+  return board && laidOnBirth(board) ? board : undefined;
+}
+
+/** Whether a section is a board of 命, whose moment is a birth. */
+function laidOnBirth(section: string): boolean {
+  return INSTRUMENTS.some((one) => one.id === section && one.needs === 'birth');
 }
 
 /**

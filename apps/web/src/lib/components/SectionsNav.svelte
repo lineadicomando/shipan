@@ -45,6 +45,11 @@
   let open = $state(false);
   let button: HTMLButtonElement | undefined = $state();
 
+  /** The section being left, which says whether the date in its address is a birth. */
+  const from = $derived(
+    SECTIONS.find((section) => isCurrent(t.locale, section.slug, page.url.pathname))?.slug ?? '',
+  );
+
   /** One `id` per instance, since the button says which list it opens. */
   const named = $props.id();
 
@@ -98,7 +103,7 @@
            folded, the same space is measured downwards. -->
       <li class:opens={index > 0 && SECTIONS[index - 1].group !== section.group}>
         <a
-          href={href(t.locale, section.slug, carriedSearch(page.url.search, section.slug))}
+          href={href(t.locale, section.slug, carriedSearch(page.url.search, section.slug, from))}
           aria-current={current ? 'page' : undefined}
           class:current
         >

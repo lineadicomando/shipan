@@ -1,6 +1,6 @@
 {
   "name": "shipan",
-  "version": "0.80.6",
+  "version": "0.80.7",
   "private": true,
   "description": "The diviner's boards: calculation engine, command line, REST API and MCP server",
   "license": "AGPL-3.0-or-later",

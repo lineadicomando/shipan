@@ -138,8 +138,12 @@ a board two kilobytes smaller than the one it was cited under.
 The address a prompt cites, and the setup the nav carries from one section to
 the next: a reader going from 八字 to 紫微斗數 meets the board they asked for
 rather than the field they already filled, and one going to 奇門 carries no
-half of a birth. It reads `takesBirth` and `takesGender` together rather than
-standing as a third column, which could contradict the two it comes from.
+half of a birth. Towards the consultation the nav names the board of 命 a birth
+was laid under (`carriedSearch`), since `date=` alone reads there as the instant
+of a question; towards 奇門, 六壬 and every other section not of 命 it leaves the
+date and the hour behind, and they open on the present. `genderBelongsToBoard`
+reads `takesBirth` and `takesGender` together rather than standing as a third
+column, which could contradict the two it comes from.
 
 The property is asserted rather than the list: **the address lays the board the
 message printed**, checked per art in `apps/web/test/api.test.ts`, with the
