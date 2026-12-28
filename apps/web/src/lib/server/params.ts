@@ -25,6 +25,7 @@ import {
   taiyiBoard,
   taiyiDateAt,
   taiyiDayBoard,
+  taiyiHourBoard,
   taiyiYearAt,
   yearsLived,
   zoneMeridian,
@@ -48,7 +49,7 @@ import {
   type StemId,
   type StrengthId,
   type TaiyiBoard,
-  type TaiyiDayBoard,
+  type AnyTaiyiBoard,
   type TaiyiOptions,
   type BaziOptions,
   type ZiweiOptions,
@@ -148,8 +149,11 @@ export function readTaiyiYear(params: URLSearchParams): { year: number; named: b
 
 /** What a 太乙 address lays, and what a surface owes to its being laid. */
 export interface ReadTaiyi {
-  board: TaiyiBoard | TaiyiDayBoard;
-  /** What the board is a function of, as an address writes it: the year, or the register and the date. */
+  board: AnyTaiyiBoard;
+  /** The moment under a board of an hour, and the place it was read at. */
+  moment?: Moment;
+  place?: string | undefined;
+  /** What the board is a function of, as an address writes it: the year, or the register and the date, with the time under the hour's. */
   pinned: Record<string, string>;
   /** Whether the address named it, or the server's clock did. */
   named: boolean;
@@ -165,7 +169,10 @@ export interface ReadTaiyi {
  * date that was. A `year` there is refused by the engine rather than read as
  * its first of January.
  *
- * **A day is never `public`.** It holds nobody's place and nobody's hour, and
+ * Under `taiyi.ji=shiji` it is of an hour, and takes the instant and the place
+ * as every board of an hour does.
+ *
+ * **A day is never `public`, and an hour is not.** It holds nobody's place and nobody's hour, and
  * it is still what a birth date is: the key of a shared cache would be one.
  */
 export function readTaiyi(params: URLSearchParams): ReadTaiyi {
@@ -178,6 +185,18 @@ export function readTaiyi(params: URLSearchParams): ReadTaiyi {
       pinned: { 'taiyi.ji': 'riji', date },
       named: asked !== null,
       cacheControl: asked === null ? 'no-store' : 'private, max-age=86400',
+    };
+  }
+  if (options.ji === 'shiji' && !params.has('year')) {
+    const { moment, label } = readMoment(params);
+    const named = momentIsFixed(params);
+    return {
+      board: taiyiHourBoard(moment, options, ephemerisContext()),
+      moment,
+      place: label,
+      pinned: { 'taiyi.ji': 'shiji', ...laidAt(moment) },
+      named,
+      cacheControl: named ? 'private, max-age=86400' : 'no-store',
     };
   }
   refuseDate(params, options);

@@ -269,6 +269,24 @@ describe('compute_qimen_chart', () => {
     );
   });
 
+  it('lays the 太乙 board of an hour at a place, and refuses it a year', async () => {
+    const text = await call('compute_taiyi', {
+      ji: 'shiji',
+      date: '2026-10-13',
+      time: '04:00',
+      latitude: 41.89,
+      longitude: 12.51,
+      timezone: 'Europe/Rome',
+      lang: 'en',
+    });
+    expect(text).toContain('庚申 gēngshēn');
+    expect(text).toContain('戊寅 wùyín');
+    expect(text).toContain('陰遁 yīndùn');
+    expect(await failing('compute_taiyi', { ji: 'shiji', year: 2026, lang: 'en' })).toContain(
+      translate('en', 'core.error.REGISTER_WANTS_HOUR', { register: 'shiji' }),
+    );
+  });
+
   it('seats the general of the month by the lodge of the Sun when asked', async () => {
     const at = { ...BEIJING, date: '2026-12-24', time: '15:00', lang: 'en' };
     expect(await call('compute_liuren', at)).toContain('大吉 dàjí');

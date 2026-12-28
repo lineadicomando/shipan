@@ -13,7 +13,7 @@ plate and moves no rung.
   elapsed units from an epoch**: years (歲計 suìjì), months (月計 yuèjì),
   days (日計 rìjì) or hours (時計 shíjì). 《太乙金鏡式經》卷二 sorts them by
   who uses each: 「王者用嵗計，卿士惟月計，師尹惟日計」. The engine lays the
-  歲計 and the 日計.
+  歲計, the 日計 and the 時計.
 - **The question it answers.** It was asked about states and armies: which
   side, 主 zhǔ (host) or 客 kè (guest), the configuration favours, whether to
   move or hold, and what will befall a reign. In the 歲計 nobody is on the
@@ -176,7 +176,7 @@ Register sections are cited as §. Parameters are `TaiyiOptions` in
      conventions, one board.
    - 陽局 is the default for the 歲計. 陰局 after 夏至 is for the 時計: the
      統宗 says so on p. 30, and of the day as well on p. 386. `ji: riji` turns the
-   day too, as 《太乙遁局》 dates it. The divergence is recorded, with no parameter.
+   day too, as 《太乙遁局》 dates it, and `ji: shiji` the hour. The divergence is recorded, with no parameter.
 4. **The nine palaces are numbered one seat off the 洛書.** 乾1 離2 艮3 震4
    中5 兌6 坤7 坎8 巽9 (卷二 「九宮皆差一位」, three explanations: 郭璞, 樂產,
    王希明). The 淘金歌 has the same: 「一天二火三為鬼，四木六金坤在七，八水九巽」
@@ -434,11 +434,11 @@ same shape per 局 *(web)*:
   the 金鏡's count with the 統宗's additions. MCP `compute_taiyi`; REST
   `/api/taiyi`, `/api/taiyi/text`, `/api/taiyi/plate`, `/api/taiyi/prompt`;
   CLI `taiyi`. And the 日計 board of a date, `taiyiDayBoard({ date }, options,
-  context)`, under `ji: riji`: no gate, 三基, 五福 or 大遊, and no prompt. It also exposes `taiyiJu(ju, dun, options)` for the 立成 rows.
+  context)`, under `ji: riji`, and the 時計 of an instant, `taiyiHourBoard(moment, options,
+  context)`, under `ji: shiji`: no gate, 三基, 五福 or 大遊, and no prompt. It also exposes `taiyiJu(ju, dun, options)` for the 立成 rows.
 - **Refuses:**
-  - `ji: yueji / shiji`. These wait by the user's decision of 2026-10-11. The
-    金鏡's constants are sound in the Ming manuscript; a board of an instant is
-    an input type this art has not.
+  - `ji: yueji`. It waits by the user's decision of 2026-10-11. The
+    金鏡's constants are sound in the Ming manuscript.
   - `geChong: chong`, `yearBoundary: chunjie`.
   - The dynastic and per-palace readings, and the 主/客 assignment
     (`docs/refusals.md`: § "The received readings of 太乙", § "Who is 主 and
@@ -495,9 +495,8 @@ the shelf.
   統宗's damaged cells (lunar constants, 天時's seat, 釋提執's broken case).
   **Not on the shelf.**
 - **The 時計.** The 統宗, 《太乙遁局》 and the 金鏡 count the hours alike, a 甲子 or
-  甲午 day opening the round of 360. kintaiyi has open code for it and for the 日計 on four bases. It is
-  not a witness, but it is an independent implementation to diff against once
-  `ji: shiji` is built, as `lunar-javascript` is for the pillars.
+  甲午 day opening the round of 360. Built as `ji: shiji` and held to kintaiyi:
+  register § "時計, the board of an hour". Wanted: a dated board of an hour.
 - **《景祐太乙福應經》** (Song, court): a third lineage for the epoch and the
   conditions, and 楊惟德 is already a witness for 奇門. Not held.
 - **曲安京 1998, 《清華學報》 28.2**, the 甲寅太乙曆: it may answer what the 甲寅

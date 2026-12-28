@@ -83,6 +83,7 @@ import {
   readingPrompt,
   ziweiReadingPrompt,
   requirePromptRegister,
+  taiyiHourTranscript,
   taiyiReadingPrompt,
 } from './prompt.js';
 import { PURPOSES, purposeCriteria, type PurposeId } from './purposes.js';
@@ -101,6 +102,7 @@ import {
   DEFAULT_TAIYI_OPTIONS,
   taiyiBoard,
   taiyiDayBoard,
+  taiyiHourBoard,
   taiyiYearAt,
 } from './taiyi.js';
 import {
@@ -354,7 +356,8 @@ Usage
   shipan liuren    [options]     the 大六壬 board for a moment
   shipan qizheng   [options]     the 七政四餘 board for a moment
   shipan taiyi     [--year N]    the 太乙 board of a year — 歲計, or of the day
-                                 of --date with --ji riji — 日計
+                                 of --date with --ji riji — 日計, or of a
+                                 moment with --ji shiji — 時計
   shipan bazi      [options]     the four pillars, read out
   shipan ziwei     [options]     the 紫微斗數 board for a birth
   shipan terms     [options]     the twenty-four solar terms of a year
@@ -370,7 +373,7 @@ Options
   --year N               for \`terms\` and \`taiyi\`; default: the year of
                          --date. Under \`taiyi\` that year is the whole input:
                          the board is a function of a year and takes no place
-                         and no hour
+                         and no hour, save with --ji shiji
   --gender male|female   for \`bazi\`, where the luck cycles need it, for
                          \`ziwei\`, where the limits and the two rings do, and
                          for the 行年 of \`qimen --born\`. In all three it is
@@ -529,8 +532,8 @@ async function execute(command: Command, options: Options, locale: Locale): Prom
   }
 
   if (command === 'taiyi') {
-    // Beside `terms`, and for the same reason: this board is a function of a
-    // year and of nothing else. No place is resolved, no hour is read, and
+    // Beside `terms`, and for the same reason: the board of the default register
+    // is a function of a year and of nothing else. No place is resolved, no hour is read, and
     // nobody's date of birth can enter it — which is what makes the section
     // that shows it the one page here that can be cached in public.
     if (options.year !== undefined && !/^-?\d+$/.test(options.year)) {
@@ -543,6 +546,14 @@ async function execute(command: Command, options: Options, locale: Locale): Prom
     if (taiyiOptions.ji === 'riji' && options.year === undefined) {
       const day = taiyiDayBoard({ date: input.date }, taiyiOptions, context);
       return options.json ? JSON.stringify(day, null, 2) : formatTaiyi(day, t);
+    }
+    // The hour's is a function of a moment, and an hour is read at a place.
+    if (taiyiOptions.ji === 'shiji' && options.year === undefined) {
+      const moment = resolveMoment(input, resolvePlace(options, input), resolveOptions(options), context);
+      const board = taiyiHourBoard(moment, taiyiOptions, context);
+      return options.json
+        ? JSON.stringify({ moment, taiyi: board }, null, 2)
+        : taiyiHourTranscript(moment, board, t);
     }
     // Without `--year` the board is the one being stood in, which is a
     // question about where the year was cut — so 立春 answers it rather than

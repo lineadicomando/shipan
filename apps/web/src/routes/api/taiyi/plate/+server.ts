@@ -1,4 +1,4 @@
-import { divergenceLines, isTaiyiDay, taiyiLabels } from '@shipan/core';
+import { divergenceLines, isTaiyiDay, isTaiyiHour, taiyiLabels } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import { renderTaiyiSvg } from '@shipan/plate';
 import {
@@ -34,13 +34,13 @@ import type { RequestHandler } from './$types';
  * on every other drawing here.
  *
  * `public` like the board itself, where that is a year's: a 歲計 board holds
- * nobody's data. A day's is `private`, as the board is.
+ * nobody's data. A day's and an hour's are `private`, as the boards are.
  */
 export const GET: RequestHandler = ({ url, request, setHeaders }) => {
   try {
     const locale = readLocale(url.searchParams, request.headers.get('accept-language'));
     const t = createTranslator(locale);
-    const { board, cacheControl } = readTaiyi(url.searchParams);
+    const { board, moment, cacheControl } = readTaiyi(url.searchParams);
 
     const { size, scheme, bare, numerals } = readPlateOptions(url.searchParams);
 
@@ -60,15 +60,17 @@ export const GET: RequestHandler = ({ url, request, setHeaders }) => {
         ? undefined
         : isTaiyiDay(board)
           ? `${board.date} · ${board.day.hanzi} ${board.day.pinyin}`
-          : `${board.year} · ${board.sui.hanzi} ${board.sui.pinyin}`,
+          : isTaiyiHour(board)
+            ? `${moment?.input.date} ${moment?.input.time.slice(0, 5)} · ${board.day.hanzi} ${board.day.pinyin} · ${board.hour.hanzi} ${board.hour.pinyin}`
+            : `${board.year} · ${board.sui.hanzi} ${board.sui.pinyin}`,
       // No numerals, no key: a numeral with nothing to point at is noise.
       readings: numerals ? t('cli.heading.readings') : undefined,
       // Bare, the numerals stay in the board and the key to them is set by
       // the page beside it, read off the same numbering — see `lib/key.ts`.
       band: !bare,
       // Which readings named the conditions, and who lays them together. No
-      // layers: the board stands on a year.
-      schools: bare ? [] : divergenceLines('taiyi', board.options, null, t),
+      // layers but the hour's: the others stand on a year or a date.
+      schools: bare ? [] : divergenceLines('taiyi', board.options, moment?.options ?? null, t),
     });
 
     setHeaders({

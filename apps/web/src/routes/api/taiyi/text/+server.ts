@@ -1,4 +1,5 @@
-import { taiyiTranscript } from '@shipan/core';
+import { isTaiyiHour, taiyiHourTranscript, taiyiTranscript } from '@shipan/core';
+import type { TaiyiHourBoard } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
 import {
   localeVary,
@@ -28,17 +29,18 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = ({ url, request, setHeaders }) => {
   try {
     const locale = readLocale(url.searchParams, request.headers.get('accept-language'));
-    const { board, pinned, cacheControl } = readTaiyi(url.searchParams);
+    const { board, moment, pinned, cacheControl } = readTaiyi(url.searchParams);
 
     const t = createTranslator(locale);
     setHeaders({
       'cache-control': cacheControl,
       ...localeVary(url.searchParams),
     });
+    const source = pageAddress(url, locale, 'taiyi', pinned);
     return new Response(
-      taiyiTranscript(board, t, {
-        source: pageAddress(url, locale, 'taiyi', pinned),
-      }),
+      moment && isTaiyiHour(board)
+        ? taiyiHourTranscript(moment, board, t, { source })
+        : taiyiTranscript(board as Exclude<typeof board, TaiyiHourBoard>, t, { source }),
       { headers: { 'content-type': 'text/plain; charset=utf-8' } },
     );
   } catch (cause) {

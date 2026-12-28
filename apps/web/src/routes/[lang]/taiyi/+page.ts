@@ -1,9 +1,19 @@
+import { lookupPlace, momentQuery, readMoment, type Failure, type MomentInput } from '$lib/moment';
+import type { AnyTaiyiBoard, Moment, TaiyiLens } from '@shipan/core';
+import type { LaidBy } from '$lib/laid';
 import type { PageLoad } from './$types';
 
+interface Answer {
+  taiyi: AnyTaiyiBoard;
+  moment?: Moment;
+  laidBy: LaidBy | null;
+  lens: TaiyiLens;
+}
+
 /**
- * The one section on this site whose whole address is a number, or a date.
+ * The one section on this site whose whole address can be a number, or a date.
  *
- * No place, no hour, no birth: a 歲計 board is a function of the year and of
+ * No place, no hour, no birth: the 歲計 board is a function of the year and of
  * nothing else, so the load is a year and a fetch. An empty address is the
  * year being stood in, which is the right default here in a way it is nowhere
  * else — a board of now is the board everybody is standing in.
@@ -23,14 +33,36 @@ import type { PageLoad } from './$types';
  * An empty one is the reader's own today, said by the browser: the server
  * knows no clock but its own.
  *
+ * Under `taiyi.ji=shiji` it is of an hour, and the address is the one every
+ * board of an hour has: an instant, a place, and nothing for now.
+ *
  * No `lang` either: the board is identifiers, hanzi and numbers, and the
  * endpoint never reads one. Sending it split a shared week-long cache into a
  * copy per locale of an identical answer.
  */
-export const load: PageLoad = async ({ url, fetch }) => {
+export const load: PageLoad = async ({ url, fetch, parent }) => {
   // Any register but the year's goes to the endpoint as it stands, so that one
   // it does not lay comes back refused by name.
   const register = url.searchParams.get('taiyi.ji') ?? 'nianji';
+  if (register === 'shiji' && !url.searchParams.has('year')) {
+    const { locale } = await parent();
+    const { input, locationId } = readMoment(url, 'taiyi');
+    const { place, failure: unknownPlace } = await lookupPlace(fetch, locationId, locale);
+    const moment: MomentInput = { ...input, place };
+    const none = { asked: null, register, moment };
+    if (unknownPlace) return { ...none, result: undefined, failure: unknownPlace };
+
+    // A school of another register is refused by the endpoint and by name, so it
+    // goes to it as the address wrote it, where the form would have dropped it.
+    const schools = Object.fromEntries(
+      [...url.searchParams].filter(([name]) => name.startsWith('taiyi.')),
+    );
+    const response = await fetch(`/api/taiyi?${momentQuery(moment, schools)}`);
+    const body = await response.json();
+    return response.ok
+      ? { ...none, result: body as Answer, failure: undefined }
+      : { ...none, result: undefined, failure: body as Failure };
+  }
   const field = register === 'nianji' ? 'year' : 'date';
   const asked = url.searchParams.get(field);
   const params = new URLSearchParams();
@@ -49,8 +81,8 @@ export const load: PageLoad = async ({ url, fetch }) => {
   const body = await response.json();
 
   return response.ok
-    ? { asked, register, year: body.taiyi.year as number | undefined, result: body, failure: undefined }
-    : { asked, register, year: undefined, result: undefined, failure: body };
+    ? { asked, register, moment: undefined, result: body as Answer, failure: undefined }
+    : { asked, register, moment: undefined, result: undefined, failure: body as Failure };
 };
 
 /** The date on the reader's own clock, `YYYY-MM-DD`. */

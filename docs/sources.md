@@ -4897,6 +4897,48 @@ month alone. The engine lists it under all four pillars, as the 真詮 does when
 counts a root in any of them, 「只要四柱有根」, and whether it weighs there is the
 reading's.
 
+**The counts, read whole on 2026-12-28.** 又論節氣歌 gives the twelve in verse and
+in the order of the days, and closes a month on what is left, 「餘」 or 「皆」:
+
+| | 《淵海子平》, the song | 《三命通會》, the first table |
+|---|---|---|
+| 寅 | 戊 7, 丙 7, 甲 16 | 艮土 5, 丙 5, 甲 20 |
+| 卯 | 甲 10, 乙 20 | 甲 7, 乙 23 |
+| 辰 | 乙 9, 癸 3, 戊 the rest | 乙 7, 壬 5, 戊 18 |
+| 巳 | 戊 5, 庚 9, 丙 16 | 戊 7, 庚 5, 丙 18 |
+| 午 | 丙 10, 己 9, 丁 10 | 丙 7, 丁 23 |
+| 未 | 丁 9, 乙 3, 己 the rest | 丁 7, 甲 5, 己 18 |
+| 申 | 己 7, 戊 3, 壬 3, 庚 17 | 坤土 5, 壬 5, 庚 20 |
+| 酉 | 庚 10, 辛 20 | 庚 7, 辛 23 |
+| 戌 | 辛 9, 丁 3, 戊 18 | 辛 7, 丙 5, 戊 18 |
+| 亥 | 戊 7, 甲 5, 壬 the rest | 戊 5, 甲 5, 壬 20 |
+| 子 | 壬 10, 癸 20 | 壬 7, 癸 23 |
+| 丑 | 癸 9, 辛 3, 己 the rest | 癸 7, 庚 5, 己 18 |
+
+The song names 巳 and 午 out of order for the metre, and the 圖 seats them: the
+first stem at the right of the branch, the second under it, the last at the
+left. Its 午 comes to twenty-nine days, in the 圖 too, so there as well the last
+stem holds what is left. The 圖 has the song's days, with 分 beside them, but
+for two cells, 己 十六日 in 未 and 辛 五日 in 丑, which leave their months at 28
+and 32 where the song's come to thirty; what a 分 is worth is not said.
+
+**The days are counted from the 節 and not from the first of the month.** The
+headnote of p. 10: 「不問…一日，只以節氣為始」; the headnotes of pp. 6 and 11 work
+子, 壬 from the first to the tenth and 癸 from the eleventh to the thirtieth. A
+solar month runs from about twenty-nine and a half days to thirty-one and a
+half, and 「餘」 is the only rule either work gives for the difference.
+
+**Two counts beside these lay nothing.** The verses of p. 10, 論天地干支暗藏總訣,
+part from the song of the next leaf, 丙 there holding twenty-three days of 寅,
+and leave months unfinished. The 三命通會's second table lists the principal
+stem first and so states no order of days, and it does not close: 酉 has 32 and
+子 has 26, 358 in the year against the 360 it announces.
+
+**醉醒子's own count is a third**, quoted in the same chapter: from 立春 甲
+thirty-six days, from the sixth day after 驚蟄 乙 thirty-six, from the twelfth
+after 清明 戊 eighteen, and 「夏秋冬亦如此」. Which earth has 未 and 丑 it leaves
+unsaid.
+
 **In the four tombs the 餘氣 is the stem of the season that closes.** 《真詮》
 卷一 論十干得時不旺失時不弱: 「得二比肩，不如得一餘氣，如乙逢辰、丁逢未之類」; and of
 辰 in 卷二, 「本藏戊，而又為水庫，為乙餘」. 《三命通會》卷二 (p. 69) says of 辰
@@ -8961,6 +9003,16 @@ it prints no table of widths on the leaves looked at. **What is left of the
 refusal is the transcription and a doubt of name**: this is a catalogue of
 1844, and the 時憲曆 was cast from 1645 on earlier ones. Last checked 2026-12-24.
 
+**What that frame would move has been measured, and it is little.** Simulated on
+2026-12-28, the stars not being transcribed: the engine's own places of the
+twenty-eight in 1844, carried at 52″ a year, against `juxing` at the instant.
+亢宿一 comes out at 卯 2° 19′ in 1844, against the 2° 20′ of the print. The
+beginnings of the lodges stand 5′ to 8′ apart in 2026, 5′ to 7′ in 2000 and as
+much the other way in 1645, so a body falls in another lodge over 0.74% of the
+circle in 2026. The residue is the rate, 52″ where the sky moves a little over
+50″. A larger one lies outside this value: which star opens 觜 and which 參, on
+which the catalogues part. Kept refused on the user's word of 2026-12-28.
+
 **A primary has since answered the third objection and unsettled the first.**
 《授時曆故》, 黃宗羲, carries the complete 黃道宿次 for all twenty-eight lodges
 in its 卷二 — the eastern seven summed at 七十八度一十二分, the northern at
@@ -10694,8 +10746,8 @@ would let the three registers be computed **on 《統宗》's arithmetic**, whic
 is a different board from the one this engine lays, and it says nothing about
 what 卷一 of 《金鏡》 meant to print. Until a witness carrying *these*
 constants is read, nothing is laid on the 金鏡's. **`riji` is computed since
-2026-12-24 on the 《統宗》's dated day and 《太乙遁局》's**, and `yueji` and `shiji`
-stay refused by name.
+2026-12-24 on the 《統宗》's dated day and 《太乙遁局》's**, `shiji` since 2026-12-28
+on a count no damaged constant enters, and `yueji` stays refused by name.
 
 **That negative was closed against the shelf of 2026-08-30, a 太乙 volume
 arrived the next day, and the question has since been put to it.**
@@ -10721,8 +10773,7 @@ until then was recorded nowhere. Last checked 2026-08-31.
 numerals.** The Ming manuscript writes what the last column above only proposed,
 and the 時計 pair is 2682 with 1341: § "《太乙金鏡式經》 in a second copy: its
 constants whole, and three days dated by two works". What stands above is the
-reason as it stood. `ji: yueji` and `ji: shiji` wait on the user's word and no
-longer on a text.
+reason as it stood. `ji: yueji` waits on the user's word and no longer on a text.
 
 ### The nine palaces, which are not the nine palaces
 
@@ -11225,11 +11276,10 @@ old texts supports it, and the old method is followed. One character before
 with a title and a date, a counter apiece, and 求四計太乙所在宮次術 on the
 same leaf lays 太乙 from any of the four by the one rule — 「置所求入局積數，
 以太乙小周法二百四十去之，不盡以太乙行宮率三約之」. The day is built since
-2026-12-24 (§ "《太乙淘金歌》 and 《太乙遁局》"); the month and the hour stay refused
-on the user's word, and what these leaves leave to settle is:
+2026-12-24 (§ "《太乙淘金歌》 and 《太乙遁局》") and the hour since 2026-12-28 (§ "時計,
+the board of an hour"); the month stays refused on the user's word, and what
+these leaves leave to settle is:
 
-- a month's or an hour's board takes an instant, which is an input type this
-  board has not, and every surface with it;
 - 「所日減一」 reads as the days from the solstice less one, and was not held
   to a worked board. 卷六 and 卷九 of the 金鏡 lay 日計 and 時計 boards, and
   a case in either work is what would fix whether the count is inclusive;
@@ -11474,10 +11524,10 @@ hour's 紀, 元 and 局 are one — a 甲子 hour on a 甲子 or a 甲午 day op
 eight boards of the section above are laid by it, the 統宗's three in the
 紀 they print. One character of 積〔日〕時 is unsure and moves nothing.
 
-`ji: shiji` therefore waits on being built, with 陰局 from the 夏至 on. Whether
-the day of an hour turns at 子初 or at 子正 is the question the pillars carry as
-`dayBoundary`: this leaf names 子正, and 卷二十 gives the 子 hour of a night to the
-day after, 「今夜子時為明日」.
+`ji: shiji` is computed on this since 2026-12-28, with 陰局 after the 夏至: §
+"時計, the board of an hour". This leaf names 子正 where a day opens, and 卷二十
+gives the 子 hour of a night to the day after, 「今夜子時為明日」; the count of hours
+is one either way.
 
 **Asked of three more places for a dated 日計 board, and none has one.** Read
 on the plate the same day: 卷三十六 to 明時計以占諸事術, series pp. 387–392;
@@ -11890,10 +11940,49 @@ the three dates one.
 
 One thing is left between them. 「皆二至後求甲子日」 can be read as putting the turn
 of the table off to the first 甲子 day after the solstice, where the 《統宗》 has
-「夏至後用陰局」 and no wait; the leaf works no hour in the interval. The day opens
+「夏至後用陰局」 and no wait; the leaf works no hour in the interval, and nothing is
+computed on that reading (§ "時計, the board of an hour"). The day opens
 at the 子 hour in both, 「夜半子時」 here and 「今夜子時為明日」 in the 《統宗》卷二十.
 
 Last checked 2026-12-24.
+
+### 時計, the board of an hour
+
+`ji: shiji`, computed since 2026-12-28 (`taiyiHourBoard`) on the user's word, on
+the count the section above closes: 局 1 at the 子 hour of a 甲子 or a 甲午 day and
+one 局 a double hour, 360 to the round, five 元 of seventy-two and six 紀 of
+sixty in it.
+
+**The boundary of the day moves the pillar and not the 局.** The hour from 23:00
+is the first of the next day's twelve under `dayBoundary: zishi` and the
+thirteenth of its own under `midnight`, which is one place in the count. So the
+board prints the day the chart's option names and the 局 has no school in it.
+
+**The table turns with the day after a solstice**, at that day's 子 hour, as the
+board of a day turns. The 《統宗》 has 「夏至後用陰局」 and the 遁局 dates the turn of
+its days so. The solstice is dated on the chart's own civil day, because the
+hour is. That 「皆二至後求甲子日」 puts the turn off to the first 甲子 is a
+possible reading of one sentence with no worked hour behind it, and it is no
+value.
+
+**The hour the 金鏡 works is met**: 庚申日 寅時 under 陰遁, the sixth 紀, the 壬子 元,
+局 27. The ten days the 遁局 lists open the 元 it gives them.
+
+**Held to kintaiyi**, at its hours (`ji_style` 3), over every clock hour of
+sixty days of 1950 and of the whole of 1999 and 2026. Its 局 is this one in each
+under its 《統宗》 base and under the one that reads the 干支 of the day and the
+hour. Under its 金鏡 base and its 淘金歌 base it stands 48 and 36 away throughout,
+and with the first it does not reach the 27 the 金鏡 prints. Its pillars are
+these. The half of the year parts on the day of a solstice alone, where the
+program turns at the instant. A program is no witness and moves no rung.
+
+**What the board carries is what the day's carries**: no gate on duty, 三基, 五福
+or 大遊. The 合神 is read off the branch of the hour, as the 《統宗》卷四 gives it for
+the four 計 alike. No work read here dates a board of an hour, so none is laid
+from a date and a print together: `docs/open-recorded.md` says where that was
+asked.
+
+Last checked 2026-12-28.
 
 ### 《太乙金鏡式經》 in a second copy: its constants whole, and three days dated by two works
 
@@ -12003,7 +12092,8 @@ cast by the 統宗. Its readings reach this register through 盧央's
 | `ji: riji` | the 《統宗》, 《太乙遁局》, 《太乙金鏡式經》, 《太乙淘金歌》 | 局 1 on a 甲子 of 1510 in the notes of 卷二 and 卷三, and on one of 1561, 52 × 360 days on, with one 局 a day; six drawn pages held to the board; added 2026-12-24. The last two hold the phase by three dated days |
 | `dayTable: solstice` | 《太乙遁局》, the 《統宗》 | the first dates the turn, 「閏五月初一日庚寅，接用陰二十七局」; the second states it in 卷三十六, p. 386 |
 | `dayTable: yang` | 《太乙金鏡式經》, 《太乙淘金歌》, the 《統宗》 | the day of 504 and the two of 1019 and 1450, drawn 陽 in the other half of the year; 「惟時計陰遁」 in the second, 「惟時計夏至後用陰局」 in the third, 卷三 p. 30; added 2026-12-24 |
-| `ji: yueji`, `shiji` | both works, with different constants | the 金鏡 prints the procedures entire, its constants damaged in the 四庫 and sound in the Ming manuscript; the 統宗's are another system's, read on 2026-10-08: months from the 十一月 before the year, hours from the epoch |
+| `ji: shiji` | 《太乙金鏡式經》, the 《統宗》, 《太乙遁局》 | a 甲子 or a 甲午 day opening the round of 360 in all three: a worked hour in 卷一 of the first, the count from the epoch in 卷三 p. 29 of the second, the ten days listed on sheet 3 of the third; added 2026-12-28 |
+| `ji: yueji` | 《太乙金鏡式經》, the 《統宗》, with different constants | the 金鏡 prints the procedure entire, its constants damaged in the 四庫 and sound in the Ming manuscript; the 統宗's are another system's, read on 2026-10-08: months from the 十一月 before the year |
 
 **`yearBoundary` is not attributed, in any of its three values.** The text
 nowhere says where its counted year begins; 立春 is the default because the
@@ -12258,12 +12348,10 @@ lists are not computed: three prints, three lists. Last checked 2026-10-11.
 
 ### What is not here
 
-**月計 and 時計**, the 日計 being computed since 2026-12-24 on another work.
-Stated in 卷一 and computable from the same tables —
-卷六 and 卷九's worked boards are 日計 and 時計 boards — but each needs its own
-accumulated count and 卷一's 日計 arithmetic is damaged in this edition
-(推時計差法 has a 闕 in the middle of a constant). `ji` is the parameter that
-carries them. **What changes with them is the counter and almost nothing
+**月計**, the 日計 being computed since 2026-12-24 on another work and the 時計
+since 2026-12-28. Stated in 卷一 and computable from the same tables, on an
+accumulated count of its own. `ji` is the parameter that
+carries it. **What changes with them is the counter and almost nothing
 else**, which 盧央 states outright — 「只要將歲積算改成月積算或日積算」 — with
 the 時計 alone adding the 陰陽二局 that `taiyiJu` already computes and the 三元
 of a day read off its 干支. The technical name for the four is **四計**, and

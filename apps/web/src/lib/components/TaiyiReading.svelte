@@ -1,7 +1,7 @@
 <script lang="ts">
   import Named from './Named.svelte';
   import type { MessageKey, Translator } from '@shipan/i18n';
-  import type { TaiyiBoard, TaiyiDayBoard, TaiyiFief, TaiyiPalace } from '@shipan/core';
+  import type { AnyTaiyiBoard, TaiyiFief, TaiyiPalace } from '@shipan/core';
   import { glyph } from '$lib/glyph';
 
   /**
@@ -26,11 +26,13 @@
    * from `core`: a value import would drag the ephemerides and a native module
    * into the browser bundle.
    */
-  let { board, t }: { board: TaiyiBoard | TaiyiDayBoard; t: Translator } = $props();
+  let { board, t }: { board: AnyTaiyiBoard; t: Translator } = $props();
 
-  /** The board of a day, which has no circuits of years under it. */
+  /** The boards of a day and of an hour, which have no circuits of years under them. */
   const ofDay = $derived('date' in board ? board : undefined);
-  const ofYear = $derived('date' in board ? undefined : board);
+  const ofHour = $derived('hour' in board ? board : undefined);
+  const turned = $derived('dun' in board ? board : undefined);
+  const ofYear = $derived('dun' in board ? undefined : board);
 
   const sides = $derived([
     { key: 'host', eye: board.wenchang, side: board.host, eyeWord: 'label.taiyi.wenchang', count: 'label.taiyi.hostCount' },
@@ -64,11 +66,13 @@
 </script>
 
 <div class="reading">
-  {#if ofDay}
+  {#if turned}
     <p class="caption">
-      {ofDay.date} · <span class="glyph">{glyph(ofDay.day)}</span>
+      {#if ofDay}{ofDay.date} ·{:else}{t('cli.field.taiyiDay')}{/if}
+      <span class="glyph">{glyph(turned.day)}</span>
+      {#if ofHour}· {t('cli.field.taiyiHour')} <span class="glyph">{glyph(ofHour.hour)}</span>{/if}
       · {t('cli.field.taiyiDun')}
-      <Named text={t(ofDay.dun === 'yang' ? 'cli.value.taiyiYang' : 'cli.value.taiyiYin')} />
+      <Named text={t(turned.dun === 'yang' ? 'cli.value.taiyiYang' : 'cli.value.taiyiYin')} />
     </p>
   {/if}
   <p class="caption">
@@ -141,7 +145,7 @@
 
   <p class="caption">
     {t('label.taiyi.jishen')} <span class="glyph">{glyph(board.jishen)}</span>
-    · {t(ofDay ? 'label.taiyi.heshenDay' : 'label.taiyi.heshen')} <span class="glyph">{glyph(board.heshen)}</span>
+    · {t(ofHour ? 'label.taiyi.heshenHour' : ofDay ? 'label.taiyi.heshenDay' : 'label.taiyi.heshen')} <span class="glyph">{glyph(board.heshen)}</span>
   </p>
 
   {#if board.patterns.length > 0}

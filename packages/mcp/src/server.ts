@@ -72,7 +72,8 @@ export function createServer(context: ToolContext = {}): McpServer {
         'For the present moment omit date and time entirely — the server knows the current ' +
         'date and you do not. ' +
         'compute_taiyi is the exception to all of that: its input is a year and nothing else, ' +
-        'or a date and nothing else for its board of a day. No place, no hour, nobody. ' +
+        'or a date and nothing else for its board of a day. Its board of an hour takes an ' +
+        'instant and a place like the others. Nobody is on any of the three. ' +
         'To SHOW a board rather than read it there are draw_qimen_chart and draw_liuren, each ' +
         'called after its compute tool and never instead of it: a picture carries the glyphs ' +
         'but not the warnings. ' +

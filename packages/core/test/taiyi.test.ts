@@ -9,6 +9,7 @@ import {
   TAIYI_GODS,
   taiyiBoard,
   taiyiDayBoard,
+  taiyiHourBoard,
   taiyiJu,
   taiyiPatternName,
   taiyiYearAt,
@@ -1633,5 +1634,89 @@ describe('日計, the board of a day', () => {
       expect.objectContaining({ code: 'REGISTER_WANTS_YEAR' }),
     );
     expect(() => lay('2026-13-01')).toThrow(expect.objectContaining({ code: 'INVALID_DATE' }));
+  });
+});
+
+describe('時計, the board of an hour', () => {
+  const context = initEphemeris();
+  const ofHour = { ...options, ji: 'shiji' } as const;
+  const ROME = { latitude: 41.89, longitude: 12.51, timezone: 'Europe/Rome' };
+  const at = (date: string, time: string, chart = {}) =>
+    resolveMoment(
+      { date, time, timezone: ROME.timezone },
+      ROME,
+      { ...DEFAULT_OPTIONS, trueSolarTime: false, ...chart },
+      context,
+    );
+  const lay = (date: string, time: string, chart = {}) =>
+    taiyiHourBoard(at(date, time, chart), ofHour, context);
+  const day = (from: number, by: number) =>
+    new Date(from + by * 86_400_000).toISOString().slice(0, 10);
+
+  // 《太乙金鏡式經》卷一, sheet 24 of the Ming manuscript: 十月五日庚申時加寅, the
+  // sixth 紀, the 壬子 元, 陰遁 局 27. No year is given, so any 庚申 day of the 陰
+  // half stands for it.
+  it('lays the hour the 金鏡 works', () => {
+    const board = lay('2026-10-13', '04:00');
+    expect([board.day.hanzi, board.hour.hanzi]).toEqual(['庚申', '戊寅']);
+    expect(board).toMatchObject({ dun: 'yin', ju: 27, liuji: { number: 6 }, yuan: { head: { hanzi: '壬子' } } });
+  });
+
+  // 《太乙遁局》 sheet 3, 時記起例: the ten days whose 子 hour opens a 元.
+  it('opens the five 元 on the ten days the 遁局 lists', () => {
+    const heads: Record<string, string> = {
+      甲子: '甲子', 甲午: '甲子', 庚子: '丙子', 庚午: '丙子', 丙子: '戊子',
+      丙午: '戊子', 壬子: '庚子', 壬午: '庚子', 戊子: '壬子', 戊午: '壬子',
+    };
+    const opened: Record<string, string> = {};
+    for (let by = 0; by < 60; by += 1) {
+      const board = lay(day(Date.UTC(2026, 0, 1), by), '00:30');
+      if (board.ju === 1) opened[board.day.hanzi] = board.yuan.head.hanzi;
+    }
+    expect(opened).toEqual(heads);
+  });
+
+  it.each(['zishi', 'midnight'] as const)(
+    'runs one 局 a double hour without a break under dayBoundary: %s',
+    (dayBoundary) => {
+      let before = lay('2026-06-10', '00:30', { dayBoundary }).ju;
+      for (let by = 0; by < 40; by += 1) {
+        const date = day(Date.UTC(2026, 5, 10), by);
+        // From the hour after midnight's to the one that opens at 23:00, which
+        // is the same double hour as the next day's 00:30.
+        for (let hour = 2; hour <= 24; hour += 2) {
+          const { ju } = lay(date, hour === 24 ? '23:30' : `${String(hour).padStart(2, '0')}:00`, { dayBoundary });
+          expect(ju, `${date} ${hour}`).toBe((before % 72) + 1);
+          before = ju;
+        }
+        expect(lay(day(Date.UTC(2026, 5, 10), by + 1), '00:30', { dayBoundary }).ju).toBe(before);
+      }
+    },
+  );
+
+  it('moves the day pillar and nothing else with the boundary of the day', () => {
+    const { day: rat, options: _a, ...first } = lay('2026-03-05', '23:30', { dayBoundary: 'zishi' });
+    const { day: civil, options: _b, ...second } = lay('2026-03-05', '23:30', { dayBoundary: 'midnight' });
+    expect(rat.index).toBe((civil.index + 1) % 60);
+    expect(first).toEqual(second);
+  });
+
+  // The solstices of 2026 in Rome: 21 June and 21 December.
+  it('turns the table with the day after a solstice, at its first hour', () => {
+    expect(lay('2026-06-21', '22:30').dun).toBe('yang');
+    expect(lay('2026-06-21', '23:30').dun).toBe('yin');
+    expect(lay('2026-12-21', '22:30').dun).toBe('yin');
+    expect(lay('2026-12-21', '23:30').dun).toBe('yang');
+  });
+
+  it('carries no circuit of years, and each register refuses another', () => {
+    const board = lay('2026-12-28', '14:30');
+    for (const absent of ['year', 'date', 'sui', 'accumulated', 'gate', 'sanji', 'wufu', 'dayou'])
+      expect(board).not.toHaveProperty(absent);
+    expect(board.heshen.index).toBe((13 - board.hour.branch.index) % 12);
+    const wants = (code: string) => expect.objectContaining({ code });
+    expect(() => taiyiBoard({ year: 2026 }, ofHour)).toThrow(wants('REGISTER_WANTS_HOUR'));
+    expect(() => taiyiDayBoard({ date: '2026-12-28' }, ofHour, context)).toThrow(wants('REGISTER_WANTS_HOUR'));
+    expect(() => taiyiHourBoard(at('2026-12-28', '14:30'), options, context)).toThrow(wants('REGISTER_WANTS_YEAR'));
   });
 });

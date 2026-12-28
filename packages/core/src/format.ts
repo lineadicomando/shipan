@@ -29,9 +29,9 @@ import type { DayScanMatch, ScanMatch } from './scan.js';
 import type { ZiweiBoard, ZiweiPalace } from './ziwei/index.js';
 import {
   taiyiPalace,
-  type TaiyiBoard,
-  type TaiyiDayBoard,
+  type AnyTaiyiBoard,
   isTaiyiDay,
+  isTaiyiHour,
   type TaiyiGod,
   type TaiyiPattern,
   type TaiyiSide,
@@ -1191,25 +1191,32 @@ export function formatQizheng(board: QizhengBoard, t: Translator): string {
  * checked against the text that states it rather than against anything that
  * runs, which is weaker evidence and is said where the numbers are.
  */
-export function formatTaiyi(board: TaiyiBoard | TaiyiDayBoard, t: Translator): string {
+export function formatTaiyi(board: AnyTaiyiBoard, t: Translator): string {
   // The day's board says which day and which half of the year; the rest of the
   // rows are the same, and the circuits that count years are the year's alone.
   const ofDay = isTaiyiDay(board) ? board : undefined;
-  const ofYear = isTaiyiDay(board) ? undefined : board;
+  // The hour's names no instant: the moment is printed over it, by whoever holds
+  // it, as over every board of an hour.
+  const ofHour = isTaiyiHour(board) ? board : undefined;
+  const turned = ofDay ?? ofHour;
+  const ofYear = isTaiyiDay(board) || isTaiyiHour(board) ? undefined : board;
   const lines = [
     ofDay
       ? t('cli.heading.taiyiDay', { date: ofDay.date })
-      : t('cli.heading.taiyi', { year: String(ofYear?.year) }),
+      : ofHour
+        ? t('cli.heading.taiyiHour')
+        : t('cli.heading.taiyi', { year: String(ofYear?.year) }),
   ];
 
   lines.push(
     '',
     ...table([
       ...(ofYear ? [[t('cli.field.taiyiSui'), ganzhi(ofYear.sui, t)]] : []),
-      ...(ofDay
+      ...(turned
         ? [
-            [t('cli.field.taiyiDay'), ganzhi(ofDay.day, t)],
-            [t('cli.field.taiyiDun'), t(ofDay.dun === 'yang' ? 'cli.value.taiyiYang' : 'cli.value.taiyiYin')],
+            [t('cli.field.taiyiDay'), ganzhi(turned.day, t)],
+            ...(ofHour ? [[t('cli.field.taiyiHour'), ganzhi(ofHour.hour, t)]] : []),
+            [t('cli.field.taiyiDun'), t(turned.dun === 'yang' ? 'cli.value.taiyiYang' : 'cli.value.taiyiYin')],
           ]
         : []),
       [
@@ -1224,7 +1231,7 @@ export function formatTaiyi(board: TaiyiBoard | TaiyiDayBoard, t: Translator): s
         `${glyph(board.taiyi.palace)} ${board.taiyi.palace.number} · ${board.taiyi.year}/3`,
       ],
       [t('label.taiyi.jishen'), glyph(board.jishen)],
-      [t(ofDay ? 'label.taiyi.heshenDay' : 'label.taiyi.heshen'), glyph(board.heshen)],
+      [t(ofHour ? 'label.taiyi.heshenHour' : ofDay ? 'label.taiyi.heshenDay' : 'label.taiyi.heshen'), glyph(board.heshen)],
     ]),
   );
 
@@ -1339,12 +1346,13 @@ export function formatTaiyi(board: TaiyiBoard | TaiyiDayBoard, t: Translator): s
   lines.push(
     '',
     `  ${t('cli.value.taiyiPalaces')}`,
-    `  ${t(ofDay ? 'cli.value.taiyiDayEvidence' : 'cli.value.taiyiEvidence')}`,
+    `  ${t(ofHour ? 'cli.value.taiyiHourEvidence' : ofDay ? 'cli.value.taiyiDayEvidence' : 'cli.value.taiyiEvidence')}`,
   );
 
   // Which readings named the conditions above, and who lays them together.
-  // No layers: this board stands on a year and opened no calendar of hours.
-  const schools = formatDivergences('taiyi', board.options, null, t);
+  // No layers: this board stands on a year or a date and opened no calendar of
+  // hours. The hour's did, and they are said with the moment above it.
+  const schools = ofHour ? '' : formatDivergences('taiyi', board.options, null, t);
   if (schools) lines.push('', schools);
 
   return lines.join('\n');

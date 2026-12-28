@@ -43,9 +43,11 @@ export const en = {
   'core.error.FAMILY_WANTED':
     'What was asked is read on a {wanted} board, and system names a {system} one. Each family of 奇門 qímén is a board of its own: set system to {wanted}, or leave out what only that board carries.',
   'core.error.OPTION_NOT_READ_BY_REGISTER':
-    'A {register} board does not read the option {option}, which belongs to the other register of 太乙 tàiyǐ. It is refused rather than set aside, because a board that had dropped it would look as though it had honoured it.',
+    'A {register} board does not read the option {option}, which belongs to another register of 太乙 tàiyǐ. It is refused rather than set aside, because a board that had dropped it would look as though it had honoured it.',
   'core.error.REGISTER_WANTS_DATE':
     'A {register} board is laid on a day. Give it a date in place of the year.',
+  'core.error.REGISTER_WANTS_HOUR':
+    'A {register} board is laid on an hour. Give it a date, a time and a place in place of the year.',
   'core.error.REGISTER_WANTS_YEAR':
     'A {register} board is laid on a year. Give it a year in place of the date.',
   'core.error.SUN_LODGE_NEEDED':
@@ -975,6 +977,7 @@ export const en = {
   'label.taiyi.jishen': 'the reckoner',
   'label.taiyi.heshen': 'the year’s companion',
   'label.taiyi.heshenDay': 'the day’s companion',
+  'label.taiyi.heshenHour': 'the hour’s companion',
   'label.taiyi.hostCount': 'the host’s count',
   'label.taiyi.guestCount': 'the guest’s count',
   // 定計目 and 定算: the third eye and the third count, the 太乙數統宗大全's
@@ -1359,7 +1362,7 @@ export const en = {
   // the reason not to — this line is also the one that goes on paper.
   'h1.liuren': 'Da Liu Ren — the board of human affairs and events',
   // A year leaves this line and stays on the page: the description says the
-  // board is of a year, the form under it is one field and that field is a
+  // board is of a year, the form under it opens on one field and that field is a
   // year, and the board prints the year it was laid for. What the
   // heading says instead is what a year of this board is *about* — which is
   // the one thing eight sections of nav and one word of label cannot carry.
@@ -1508,9 +1511,9 @@ export const en = {
   'meta.intro.liuren.b':
     'Generate a Liu Ren board here to examine the hidden dynamics of an event, a relationship or a practical question.',
 
-  'meta.title.taiyi': 'Tai Yi Shen Shu — the board of a year or a day',
+  'meta.title.taiyi': 'Tai Yi Shen Shu — board of a year, day or hour',
   'meta.description.taiyi':
-    'The Tai Yi Shen Shu board of a year or of a day: sixteen gods in nine palaces, with the counts of host and guest. Nobody is on it.',
+    'The Tai Yi Shen Shu board of a year, a day or an hour: sixteen gods in nine palaces, with the counts of host and guest. Nobody is on it.',
   // **The seat the palaces are off by leaves this paragraph and does not
   // leave the page.** `CLAUDE.md` has every surface printing this board say
   // that its nine palaces are numbered one seat off the 洛書 — and the
@@ -1522,8 +1525,8 @@ export const en = {
   'meta.intro.taiyi.a':
     '太乙神數 tàiyǐ shénshù is the apex of imperial cosmological divination. Unlike systems focused on the individual, it is made to observe broad historical trends, environmental and societal shifts, and long-term collective dynamics.',
   // Nobody is on this board, and no sentence here says so. The form under
-  // this paragraph is one field and that field is a year: no person, no
-  // place, no hour, in front of a reader who can see it. Saying it in words
+  // this paragraph opens on one field and that field is a year, in front of a
+  // reader who can see it. Saying it in words
   // as well made a second clause out of a fact already on the screen. The
   // description keeps the plain statement, for whoever never arrives.
   'meta.intro.taiyi.b':
@@ -1772,11 +1775,13 @@ export const en = {
   'form.taiyi.ji': 'The board is laid on',
   'form.taiyi.ji.nianji': 'a year, as the 歲計 suìjì',
   'form.taiyi.ji.riji': 'a day, as the 日計 rìjì: one arrangement a day, in the order 《太乙遁局》 tàiyǐdùnjú counts them',
+  'form.taiyi.ji.shiji': 'an hour, as the 時計 shíjì: one arrangement every double hour, from a round that opens at the first hour of a 甲子 jiǎzǐ or 甲午 jiǎwǔ day',
   'form.taiyi.ji.note':
-    'The board of a year and the board of a day follow the same rules on two different counts. The board of a day holds 太乙 tàiyǐ, the two eyes, the counts and their generals. The gate on duty, the three bases, 五福 wǔfú and 大遊 dàyóu stay on the board of a year, because the sources date their circuits by the year.',
+    'The boards of a year, of a day and of an hour follow the same rules on three different counts. The boards of a day and of an hour hold 太乙 tàiyǐ, the two eyes, the counts and their generals. The board of an hour is read in the yin table from the day after 夏至 xiàzhì to 冬至 dōngzhì, and in the yang table for the rest of the year. The gate on duty, the three bases, 五福 wǔfú and 大遊 dàyóu stay on the board of a year, because the sources date their circuits by the year.',
   'form.taiyi.ji.bar': 'Board',
   'form.taiyi.ji.bar.nianji': 'of the year · 歲計 suìjì',
   'form.taiyi.ji.bar.riji': 'of the day · 日計 rìjì',
+  'form.taiyi.ji.bar.shiji': 'of the hour · 時計 shíjì',
   'form.taiyi.dayTable': 'The year of a board of the day',
   'form.taiyi.dayTable.solstice':
     'divides at the solstices, and the days after 夏至 xiàzhì are read in the yin table, as 《太乙遁局》 tàiyǐdùnjú dates them',
@@ -2404,7 +2409,7 @@ export const en = {
   'notes.takes.pillars': 'an instant and a place, read according to those two boundaries.',
   'notes.takes.qimen': 'an instant and a place.',
   'notes.takes.liuren': 'an instant and a place.',
-  'notes.takes.taiyi': 'a year, or a date for the board of a day: no place, no hour, nobody.',
+  'notes.takes.taiyi': 'a year, or a date for the board of a day, or an instant and a place for the board of an hour. Nobody is on it.',
   'notes.takes.qizheng': 'a birth — an instant and a place.',
   'notes.takes.ziwei':
     'a birth, counted on the lunar calendar, and a sex where it decides the direction a ring is walked in.',
@@ -2418,7 +2423,7 @@ export const en = {
   'notes.does.liuren':
     'Twelve branches turned by the general of the month, the four lessons read off that turn, and three transmissions drawn from the four by nine named rules.',
   'notes.does.taiyi':
-    'The board of a year or of a day: sixteen gods in nine palaces, and the counts of host and guest. Nobody is on it.',
+    'The board of a year, of a day or of an hour: sixteen gods in nine palaces, and the counts of host and guest. Nobody is on it.',
   'notes.does.qizheng':
     'The seven governors and the remainders, placed against the twenty-eight lodges 宿 xiù and the twelve palaces.',
   'notes.does.ziwei':
@@ -3407,7 +3412,9 @@ export const en = {
 
   'cli.heading.taiyi': 'The Tai Yi board of {year}',
   'cli.heading.taiyiDay': 'The Tai Yi board of the day {date}',
+  'cli.heading.taiyiHour': 'The Tai Yi board of the hour',
   'cli.field.taiyiDay': 'day',
+  'cli.field.taiyiHour': 'hour',
   'cli.field.taiyiDun': 'table read',
   'cli.value.taiyiYang': 'yang, 陽遁 yángdùn',
   'cli.value.taiyiYin': 'yin, 陰遁 yīndùn',
@@ -3426,6 +3433,8 @@ export const en = {
     'the palaces are numbered as 太乙 tàiyǐ numbers them, one seat from the Luoshu: 一宮 yīgōng is the north-west here and the north in a Qi Men chart',
   'cli.value.taiyiDayEvidence':
     'the count of days is checked against the days that 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn and 《太乙遁局》 tàiyǐdùnjú date, and the arrangements against six of the pages the second work draws',
+  'cli.value.taiyiHourEvidence':
+    'the count of hours is stated alike by 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng, 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn and 《太乙遁局》 tàiyǐdùnjú, and is checked against one hour the first of them works in full; none of the three dates an hour',
   'cli.value.taiyiEvidence':
     'checked against the tables and worked boards of 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng itself, and against eleven dated positions a dynastic annal records; the one open program that lays this board, kintaiyi, agrees on nearly every cell of those tables, but it copies most of them instead of computing them',
 

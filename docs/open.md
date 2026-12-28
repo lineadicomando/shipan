@@ -22,7 +22,6 @@ a work already held is not a witness.
 | `xiudu: shixian` | the user's word, «wait» (below). 《欽定儀象考成續編》 dates its stars to 1844 and has to be transcribed; whether a catalogue of 1844 may carry the name is asked with it |
 | `minggong: ascendant` | a holder. A second method and not a second reading |
 | `ji: yueji` | the user's word, «wait» (below); read as a procedure |
-| `ji: shiji` | the user's word, «wait» (below). Three works count the hours alike, a 甲子 or a 甲午 day opening the round. Asked first: whether the day opens at 子初 or 子正, and whether the 陰 table waits for the first 甲子 day after the solstice, as 《太乙遁局》 can be read |
 | `yearBoundary: chunjie` | a holder. The default has none either |
 | `geChong: chong` | the rule as a sentence. 盧央's board for 940 shows it of 始擊; the 《統宗》卷七 states 格 by the facing palace alone, and on its 589 board adds a 格 of the 太歲, p. 69 |
 | `leapMonth: current`, `leapMonth: split` | a manual stating either. A program computes one |
@@ -32,13 +31,15 @@ a work already held is not a witness.
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,
   being 7 of the 19 seats `liurenLens` presses.
-- **太乙's 月計 and 時計: wait** (2026-10-11). The 日計 was lifted on 2026-12-24.
+- **太乙's 月計: wait** (2026-10-11). The 日計 was lifted on 2026-12-24 and the 時計
+  on 2026-12-28.
 - **囚 and 格 on the dated boards of 卷七: rung 5** (2026-10-14).
 - **The test of a count by its digits: not built** (2026-10-15).
 - **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26).
 - **六壬's `zhouye` by the stars: wait** (2026-12-24). The 《大六壬心鏡》 states the
   limit, 「每以星沒為旦，星出為暮」, and not how far under the horizon the Sun is.
-- **`xiudu: shixian` on the catalogue of 1844: wait** (2026-12-24).
+- **`xiudu: shixian` on the catalogue of 1844: wait** (2026-12-24, and again
+  2026-12-28 with the difference measured: 5′ to 8′ today).
 - **奇門's day board with a plate of stems: wait for a text** (2026-12-24)
   saying which 符頭 opens a 局 when one stands before the term and one after.
   The four worked days are each the head of an 上元 and settle no rule.

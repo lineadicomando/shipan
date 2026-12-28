@@ -96,7 +96,7 @@ describe('the 太乙 page', () => {
   it('lays the year the address names, and asks for no place and no language', async () => {
     const { data, urls } = await open(taiyi, '/en?year=724');
 
-    expect(data.year).toBe(724);
+    expect(data.result).toMatchObject({ taiyi: { year: 724 } });
     // No `lang`: the board comes back as identifiers, hanzi and numbers, and
     // the endpoint never reads one — sending it split a week-long public cache
     // into a copy per locale of an identical answer.
@@ -111,7 +111,7 @@ describe('the 太乙 page', () => {
     // instant every January — one cutting the year at 立春 and the other at
     // midnight on the first, in two different zones.
     expect(urls).toEqual(['/api/taiyi']);
-    expect(data.year).toBe(2025);
+    expect(data.result).toMatchObject({ taiyi: { year: 2025 } });
   });
 
   it('shows the refusal for a year the endpoint bounds, rather than another board', async () => {
@@ -121,7 +121,6 @@ describe('the 太乙 page', () => {
     const { data, urls } = await open(taiyi, '/en?year=16444');
 
     expect(urls).toEqual(['/api/taiyi?year=16444']);
-    expect(data.year).toBeUndefined();
     expect(data.result).toBeUndefined();
     expect((data.failure as { code: string }).code).toBe('INVALID_NUMBER');
     // What was asked stays, so the field can be corrected rather than retyped.
@@ -131,6 +130,27 @@ describe('the 太乙 page', () => {
   it('carries the schools the address names to the endpoint', async () => {
     const { urls } = await open(taiyi, '/en?year=724&taiyi.geHost=zhuke');
     expect(urls).toEqual(['/api/taiyi?taiyi.geHost=zhuke&year=724']);
+  });
+
+  it('asks for an instant and a place under the register of the hour, and for no other', async () => {
+    const { urls } = await open(
+      taiyi,
+      '/en?taiyi.ji=shiji&date=2026-10-13&time=04:00&locationId=1816670&dayBoundary=midnight',
+      { '1816670': BEIJING },
+    );
+    const asked = new URL(urls.find((url) => url.startsWith('/api/taiyi'))!, 'http://localhost');
+    expect(Object.fromEntries(asked.searchParams)).toMatchObject({
+      'taiyi.ji': 'shiji',
+      date: '2026-10-13',
+      time: '04:00',
+      locationId: '1816670',
+      dayBoundary: 'midnight',
+    });
+  });
+
+  it('hands the endpoint a school the register of the hour does not read, to be refused', async () => {
+    const { urls } = await open(taiyi, '/en?taiyi.ji=shiji&date=2026-10-13&time=04:00&taiyi.dayTable=yang');
+    expect(urls.some((url) => url.includes('taiyi.dayTable=yang'))).toBe(true);
   });
 });
 

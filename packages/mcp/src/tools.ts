@@ -50,6 +50,7 @@ import {
   taiyiBoard,
   taiyiDateAt,
   taiyiDayBoard,
+  taiyiHourBoard,
   type LiurenOptions,
   type QizhengOptions,
   type ZiweiOptions,
@@ -679,7 +680,7 @@ export function registerComputeTaiyi(server: McpServer, context: ToolContext): v
   server.registerTool(
     'compute_taiyi',
     {
-      title: 'Lay the 太乙 board of a year or of a day',
+      title: 'Lay the 太乙 board of a year, of a day or of an hour',
       description:
         'Lays the 太乙神數 board of a year in the 歲計, the register of the year, from ' +
         '《太乙金鏡式經》 (王希明, 唐, c. 730). It places 太乙 itself, which walks eight ' +
@@ -691,9 +692,10 @@ export function registerComputeTaiyi(server: McpServer, context: ToolContext): v
         '格 對 — each with the fortune that chapter gives it, and 杜, the word the 《太乙數統宗大全》 ' +
         'writes where both generals of one party stand in the centre, which comes with no ' +
         'fortune because that work gives it none. ' +
-        'The input is a year and nothing else, or under ji riji a date and nothing else: no ' +
-        'place, no hour, nobody’s birth. This board is 太乙主天 and its subject is the year or ' +
-        'the day the world is standing in, never a person. ' +
+        'The input is a year and nothing else, or under ji riji a date and nothing else, or under ' +
+        'ji shiji a date, a time and a place, as every board of an hour takes them; never ' +
+        'somebody’s birth. This board is 太乙主天 and its subject is the year, the day or the hour ' +
+        'the world is standing in, never a person. ' +
         'Three things to state when reporting it. **The nine palaces are not numbered as a Qi ' +
         'Men chart numbers them**: 卷二 says 九宮皆差一位, so 一宮 is the north-west here ' +
         'and the north there, and every number is one seat off the 洛書. **It never says who ' +
@@ -712,10 +714,10 @@ export function registerComputeTaiyi(server: McpServer, context: ToolContext): v
         'army breaks — and are not here. It names positions and numbers and stops.',
       inputSchema: {
         ji: z
-          .enum(['nianji', 'riji'])
+          .enum(['nianji', 'riji', 'shiji'])
           .optional()
           .describe(
-            'Which register the board is laid in. Default nianji, 歲計, the board of a year: pass year. riji, 日計, is the board of a day: pass date and no year. It counts one arrangement a day from the days the Taiyi Tongzong and the Taiyi Dunju date, reads it in the table day_table chooses, and carries 太乙, the two eyes, the three counts and their generals and the conditions. The gate, the 三基, the 五福 and the 大遊 are the year\'s alone, so do not supply them for a day.',
+            'Which register the board is laid in. Default nianji, 歲計, the board of a year: pass year. riji, 日計, is the board of a day: pass date and no year. It counts one arrangement a day from the days the Taiyi Tongzong and the Taiyi Dunju date, reads it in the table day_table chooses, and carries 太乙, the two eyes, the three counts and their generals and the conditions. The gate, the 三基, the 五福 and the 大遊 are the year\'s alone, so do not supply them for a day or an hour. shiji, 時計, is the board of a double hour: pass a place, with date and time or neither for the present, and no year. It counts one arrangement a double hour from the first hour of a jiazi or a jiawu day, holds what the day\'s board holds, and is read in the yin table from the day after the summer solstice to the winter one.',
           ),
         day_table: z
           .enum(['solstice', 'yang'])
@@ -727,8 +729,13 @@ export function registerComputeTaiyi(server: McpServer, context: ToolContext): v
           .string()
           .optional()
           .describe(
-            'Under ji riji only: the day, YYYY-MM-DD. Omit it for today, which is taken on the 120°E meridian the calendar is reckoned on; the answer says which date was laid.',
+            'Under ji riji and ji shiji: the day, YYYY-MM-DD. Omit it for the present. Under riji today is taken on the 120°E meridian the calendar is reckoned on, and the answer says which date was laid; under shiji it is the date on the clock at the place.',
           ),
+        // The instant and the place, for the board of an hour alone.
+        time: timeSchema,
+        ...placeSchema,
+        true_solar_time: optionSchema.true_solar_time,
+        day_boundary: optionSchema.day_boundary,
         year: z
           .number()
           .int()
@@ -788,6 +795,24 @@ export function registerComputeTaiyi(server: McpServer, context: ToolContext): v
         );
         if (options.ji === 'nianji' && args.date !== undefined) {
           throw new ChartError('REGISTER_WANTS_YEAR', { register: options.ji });
+        }
+        if (options.ji === 'shiji' && args.year === undefined) {
+          const { moment, label } = resolveInput(args, context);
+          const board = taiyiHourBoard(moment, options, ephemerisOf(context));
+          const warnings = formatWarnings(moment, t);
+          return ok(
+            [
+              `${t('cli.field.place')}: ${label}`,
+              '',
+              formatMoment(moment, t, {
+                almanac: false,
+                divergences: { board: 'taiyi', options: board.options },
+              }),
+              '',
+              formatTaiyi(board, t),
+              ...(warnings ? ['', warnings] : []),
+            ].join('\n'),
+          );
         }
         if (options.ji === 'riji' && args.year === undefined) {
           const date = args.date ?? taiyiDateAt(julianDayFromMillis(Date.now()));

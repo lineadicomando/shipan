@@ -23,18 +23,24 @@ import type { RequestHandler } from './$types';
  *
  * `?taiyi.ji=riji&date=2026-12-24` lays the board of a day, 日計, which is a
  * type of its own and is `private`: see `readTaiyi`.
+ *
+ * `?taiyi.ji=shiji&date=2026-12-24&time=14:30&locationId=3169070` lays the
+ * board of an hour, 時計, with the `moment` it stands on beside it.
  */
 export const GET: RequestHandler = ({ url, setHeaders }) => {
   try {
     // Bounded, and defaulted at 立春 rather than at New Year: see
     // `readTaiyi`, which is where every surface here asks what year is
     // being lived so that they all answer the same.
-    const { board: taiyi, cacheControl } = readTaiyi(url.searchParams);
+    const { board: taiyi, moment, place, cacheControl } = readTaiyi(url.searchParams);
 
     setHeaders({ 'cache-control': cacheControl });
     // `lens` is every relation a reader may ask the board to show, in no
     // language and about nobody, so it is as public as the board.
-    return json({ taiyi, laidBy: laidBy('taiyi', taiyi.options), lens: taiyiLens(taiyi) });
+    return json({
+      ...(moment ? { moment, place: place ?? null } : {}),
+      taiyi, laidBy: laidBy('taiyi', taiyi.options), lens: taiyiLens(taiyi),
+    });
   } catch (cause) {
     if (isHttpError(cause)) throw cause;
     toHttpError(cause);

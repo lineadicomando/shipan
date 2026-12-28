@@ -2,10 +2,11 @@ import { GATES, type Gate } from './dunjia/plates.js';
 import { PALACES, type Direction, type Palace, type PalaceId } from './dunjia/palaces.js';
 import { VALENCE, type Valence } from './dunjia/patterns.js';
 import type { EphemerisContext } from './ephemeris.js';
-import { BRANCHES, ganzhiOf, yearGanzhi, type Branch, type Ganzhi } from './ganzhi.js';
+import { BRANCHES, dayGanzhi, ganzhiOf, hourGanzhi, yearGanzhi, type Branch, type Ganzhi } from './ganzhi.js';
 import { ChartError } from './errors.js';
 import { TAIYI_PARAMETERS, requireImplemented } from './parameters.js';
-import { lastCrossingBefore } from './pillars.js';
+import { localDayNumber } from './lunar.js';
+import { lastCrossingBefore, type Moment } from './pillars.js';
 import { fromJulianDay, resolveTime, toJulianDay } from './time.js';
 import type { Element } from './types.js';
 
@@ -69,7 +70,10 @@ export interface TaiyiOptions {
    * four works date alike, one 局 a day without a break, and on 卷一's constants
    * for none of it.
    *
-   * 月計 and 時計 are declared and refused on the user's word of 2026-10-11.
+   * `shiji` is the register of the hour: `TaiyiHourBoard`, laid by
+   * `taiyiHourBoard` on a moment, and so on a place.
+   *
+   * 月計 is declared and refused on the user's word of 2026-10-11.
    * 卷一 prints the procedures of all three lower registers, its constants
    * damaged in the 四庫 copy and whole in a Ming manuscript; 《統宗》 states them
    * on its own calendar. See `docs/sources.md` § "《太乙金鏡式經》 in a second
@@ -657,9 +661,29 @@ export interface TaiyiDayBoard
   dun: 'yang' | 'yin';
 }
 
-/** Whether a board is the day's rather than the year's. */
-export function isTaiyiDay(board: TaiyiBoard | TaiyiDayBoard): board is TaiyiDayBoard {
+/**
+ * The board of an hour, 時計: what the day's holds, laid on a double hour.
+ *
+ * `taiyi.year`, `liuji.year` and the rest of the names shared with the year's
+ * board count double hours here. The instant and the place are the moment's,
+ * which travels beside the board as it does beside every board of an hour.
+ */
+export interface TaiyiHourBoard extends Omit<TaiyiDayBoard, 'date'> {
+  /** The pair of the hour, which is what the count is read against. */
+  hour: Ganzhi;
+}
+
+/** A board of any register this engine lays. */
+export type AnyTaiyiBoard = TaiyiBoard | TaiyiDayBoard | TaiyiHourBoard;
+
+/** Whether a board is the day's. */
+export function isTaiyiDay(board: AnyTaiyiBoard): board is TaiyiDayBoard {
   return 'date' in board;
+}
+
+/** Whether a board is the hour's. */
+export function isTaiyiHour(board: AnyTaiyiBoard): board is TaiyiHourBoard {
+  return 'hour' in board;
 }
 
 /**
@@ -724,9 +748,7 @@ export function taiyiBoard(request: { year: number }, options: TaiyiOptions): Ta
   );
   // The day's board is a function of a date, and a year is not one: laid all
   // the same, this would be the year's board under the day's name.
-  if (options.ji !== 'nianji') {
-    throw new ChartError('REGISTER_WANTS_DATE', { register: options.ji });
-  }
+  requireRegister(options, 'nianji');
 
   const { year } = request;
   const elapsed = year - ANCHOR_YEAR;
@@ -817,7 +839,7 @@ export function taiyiDayBoard(
   context: EphemerisContext,
 ): TaiyiDayBoard {
   requireImplemented(TAIYI_PARAMETERS, options, 'ji', 'dayTable', 'geHost', 'geChong', 'wenchangTaiyi');
-  if (options.ji !== 'riji') throw new ChartError('REGISTER_WANTS_YEAR', { register: options.ji });
+  requireRegister(options, 'riji');
 
   // The noon of the date, by its calendar fields and not by an instant: the
   // zone is UTC only so that no clock change can touch it.
@@ -843,6 +865,79 @@ export function taiyiDayBoard(
     ...cycle,
     ...taiyiJu(cycle.ju, dun, options),
     heshen: heshenOf(day),
+    options,
+  };
+}
+
+/** What the board of each register is laid on, said where it was given another. */
+const REGISTER_WANTS = {
+  nianji: 'REGISTER_WANTS_YEAR',
+  riji: 'REGISTER_WANTS_DATE',
+  shiji: 'REGISTER_WANTS_HOUR',
+} as const;
+
+function requireRegister(options: TaiyiOptions, laid: keyof typeof REGISTER_WANTS): void {
+  if (options.ji === laid) return;
+  throw new ChartError(REGISTER_WANTS[options.ji as keyof typeof REGISTER_WANTS], {
+    register: options.ji,
+  });
+}
+
+/**
+ * Lays the 時計 board for a moment.
+ *
+ * One 局 a double hour, in order and without a break, the 子 hour of a 甲子 or a
+ * 甲午 day opening the round of 360: 「甲子甲午日子時起甲子元」, 《太乙遁局》, and
+ * the count from the epoch in the 《統宗》卷三 falls on the same hours, thirty
+ * days being 360 of them. So the 局 is read off two pairs, the day's and the
+ * hour's, and no epoch enters.
+ *
+ * **`dayBoundary` does not move the 局.** The hour from 23:00 opens the next day
+ * in the hour pillar of either school, and counted on from the day it closes it
+ * is the same hour of the round. What the option moves is the day pillar the
+ * board names, as on every board of an hour.
+ *
+ * The 陰 table is read from the day after the summer solstice, 「惟時計夏至後用陰
+ * 局」, and the 陽 from the day after the winter one, the turn the board of a day
+ * makes. The leaf of the 《太乙遁局》 can be read as waiting for the first 甲子 day
+ * after the solstice; it works no hour that would say so. The days are the
+ * chart's own, on its zone, since it is a clock there the hour was read on.
+ */
+export function taiyiHourBoard(
+  moment: Moment,
+  options: TaiyiOptions,
+  context: EphemerisContext,
+): TaiyiHourBoard {
+  requireImplemented(TAIYI_PARAMETERS, options, 'ji', 'geHost', 'geChong', 'wenchangTaiyi');
+  requireRegister(options, 'shiji');
+
+  const { day, hour } = moment.pillars;
+  // Under `dayBoundary: midnight` the hour from 23:00 carries the next day's
+  // stem beside this day's pillar, and it is the next day it opens.
+  const opensNext = hourGanzhi(day.stem.index, hour.branch.index).index === hour.index ? 0 : 1;
+  const opened = (day.index + opensNext) % 60;
+  const cycle = cycleOf((opened % 30) * 12 + hour.branch.index + 1);
+
+  // The number of that day. The correction to solar time and the late 子 hour
+  // move it from the clock's by two at the most.
+  const { timezone } = moment.input;
+  const civil = localDayNumber(moment.julianDayUT, timezone);
+  const number = [0, 1, -1, 2].map((by) => civil + by).find((one) => dayGanzhi(one).index === opened) as number;
+
+  /** The last crossing to fall on a day before that one. */
+  const crossed = (target: number): number => {
+    const last = lastCrossingBefore(target, moment.julianDayUT + 1, context);
+    return localDayNumber(last, timezone) < number ? last : lastCrossingBefore(target, last - 1, context);
+  };
+  const dun = crossed(90) > crossed(270) ? 'yin' : 'yang';
+
+  return {
+    day,
+    hour,
+    dun,
+    ...cycle,
+    ...taiyiJu(cycle.ju, dun, options),
+    heshen: heshenOf(hour),
     options,
   };
 }

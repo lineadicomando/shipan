@@ -8,7 +8,8 @@ What a session needs to resume, and nothing more. The open questions are
 
 ## Resuming cold
 
-**Nothing is in progress**, and no reading is owed a write-up. The user chooses
+**In progress: 人元司令 on the 八字 board** (the user's word, 2026-12-28): the
+readings first, then its values and default put to the user, then the build. The user chooses
 the direction from § "What to do next". Read a section of a file, not the file.
 
 - **A build**: the `new-feature` skill. For the lens, `docs/architecture.md` §
@@ -33,11 +34,10 @@ the direction from § "What to do next". Read a section of a file, not the file.
   the `shushu` skill, the open-question files and this one for sentences the
   session outlived.
 
-## Where it stands, 2026-12-26
+## Where it stands, 2026-12-28
 
-**0.80.7** (phase 155, and after it the marks of the header redrawn, the
-printed sheets revised and a birth kept a birth from one section to the next)
-is what https://shipan.it reads, tagged `v0.80.7`.
+**0.80.7** is what https://shipan.it reads, tagged `v0.80.7`. **0.81.0** (phase
+156, 太乙's board of an hour) is built and neither tagged nor deployed.
 
 ## What to do next, in the user's order
 
@@ -57,7 +57,7 @@ What each waits on: `docs/open.md` § "What each refused value waits on".
 | 奇門 | `monthYuan: yuejian`, `strengths: star` |
 | 六壬 | `yuejiang: jieqi`, `zhouye: solar` |
 | 七政四餘 | `xiudu: shixian`, `minggong: ascendant` |
-| 太乙 | `geChong: chong`, `ji: yueji`, `ji: shiji`, `yearBoundary: chunjie` |
+| 太乙 | `geChong: chong`, `ji: yueji`, `yearBoundary: chunjie` |
 | 紫微斗數 | `leapMonth: current`, `leapMonth: split` |
 
 ## 2. What stays out

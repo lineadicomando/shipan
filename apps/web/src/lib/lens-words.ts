@@ -20,7 +20,7 @@ import type {
   QimenChart,
   QizhengBoard,
   TaiyiBoard,
-  TaiyiDayBoard,
+  AnyTaiyiBoard,
   ZiweiBoard,
 } from '@shipan/core';
 import type { MessageKey, Translator } from '@shipan/i18n';
@@ -402,7 +402,7 @@ const ROLE_NAMES: Record<string, Named> = {
  * direction and trigram and never by its number, which is 太乙's own and one
  * seat off the 洛書's; the page says so beside the board.
  */
-export function taiyiWords(board: TaiyiBoard | TaiyiDayBoard | undefined, t: Translator): LensWords {
+export function taiyiWords(board: AnyTaiyiBoard | undefined, t: Translator): LensWords {
   const palaceName = (seat: string): string => {
     const palace = PALACES.find((one) => one.id === seat);
     return palace ? said(t, `label.palace.${seat}`, { ...palace, symbol: TRIGRAMS[seat] }) : t(`label.palace.${seat}` as MessageKey);

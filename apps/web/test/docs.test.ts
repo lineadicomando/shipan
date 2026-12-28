@@ -23,6 +23,7 @@ import {
   resolveMoment,
   taiyiBoard,
   taiyiDayBoard,
+  taiyiHourBoard,
   type Witness,
 } from '@shipan/core';
 import { LOCALES } from '@shipan/i18n';
@@ -705,6 +706,11 @@ describe('the register weighs what a board hands out', () => {
     'the 陽 table for a day all year',
   ] };
 
+  const hours = ['the board of an hour: one 局 a double hour, a 甲子 or a 甲午 day opening the round of 360'];
+  WEIGHED.taiyiHour = { ...placed, ju: hours, liuji: hours, yuan: hours, dun: [
+    'the 陰 table for an hour, from the day after the summer solstice to the winter one',
+  ] };
+
   /** Not a quantity, and why. A blank does not pass for a reason. */
   const NOT_WEIGHED: Record<string, string> = {
     moment: 'the instant, whose own readings are weighed under the pillars',
@@ -733,6 +739,7 @@ describe('the register weighs what a board hands out', () => {
       nianjia: computeYearChart(moment, { ...moment.options, system: 'nianjia' }),
       almanac: almanacAt(moment.julianDayUT, moment.options, ephemeris),
       taiyiDay: taiyiDayBoard({ date: '2026-12-24' }, { ...DEFAULT_TAIYI_OPTIONS, ji: 'riji' }, ephemeris),
+      taiyiHour: taiyiHourBoard(moment, { ...DEFAULT_TAIYI_OPTIONS, ji: 'shiji' }, ephemeris),
       bazi: computeBazi(moment, {}, ephemeris),
       ziwei: computeZiwei(moment, DEFAULT_ZIWEI_OPTIONS),
       taiyi: taiyiBoard({ year: 2026 }, DEFAULT_TAIYI_OPTIONS),

@@ -338,14 +338,19 @@ neither disputed.
   supply it, and do not substitute the trigram's 易經 meaning, 奇門's 鬼門, or
   general five-phase reasoning for it: those are other systems and saying what
   a palace means here from them is the likeliest way to be fluent and wrong.
-- **The board of a day is a board of its own, and 月計 and 時計 are not
+- **The boards of a day and of an hour are boards of their own, and 月計 is not
   computed.** `ji: riji` lays the 日計 of a date, one 局 a day, from a day two
   works date; it turns to the 陰 table on the day after the summer solstice and
   back on the day after the winter one, unless `taiyi.dayTable` is `yang`, which
   reads the 陽 table all year. It takes a `date` and no hour or place,
   and carries no gate on duty, 三基, 五福 or 大遊: do not supply them from the
-  year's, and do not improvise a month or an hour from either. It has no prompt.
-  Report it as the figure of that date, and never as a forecast for the day.
+  year's, and do not improvise a month from either. `ji: shiji` lays the 時計 of an
+  instant at a place, one 局 a double hour, and takes `date`, `time` and a place as
+  the other hour boards do, or nothing for now. It turns to the 陰 table and back
+  on the same days and carries as little of the long circuits; `day_boundary`
+  moves the day it prints and not its 局. Neither has a prompt. Report each as
+  the figure of its date or its hour, never as a forecast, and never as somebody's
+  birth.
 - **The hexagram of a palace is a name and not a reading, and the difference is
   where you are likeliest to go wrong.** The board hands you one for each of the
   eight palaces that have a gate: the gate's trigram above, the palace's below,
@@ -624,7 +629,7 @@ prompt — it was in one once, and what a model did with it was recite it.
 | `compute_liuren` | the 大六壬 board — the other 式, laid on the same instant and answering the same shape of question. Lay it for the moment of the asking, never for a birth. `yuejiang: true` seats the general by the lodge the Sun stands in rather than at the 中氣, and for much of each month today that is the palace before the default's |
 | `compute_ziwei` | the 紫微斗數 board — the twelve seats counted from a birth, with 紫微 and the thirteen that hang off it, the auxiliaries, the 四化, the brightness grades, the two masters and the limits. **Nothing on it is in the sky**: do not read planets, aspects or transits into it |
 | `compute_qizheng` | the 七政四餘 board — the seven governors and the four remainders, each said twice over: the 宿 with its 入宿度 and the 宮 with its 宮度, except 紫氣, which is placed by rule and carries a palace only; under the 中氣 cut, the 命度 and the 大限 from 相貌 to 夫妻. A 命 art, so it is laid for a birth as readily as for a question, and it borrows nothing from the other two boards |
-| `compute_taiyi` | the 太乙 board of a year — 歲計 — or, with `ji: riji`, of a day. Takes a `year` for the first and a `date` for the second, and nothing else: no place, no hour, nobody's birth. Never says who is 主 and who is 客, and its palace numbers are not a Qi Men chart's |
+| `compute_taiyi` | the 太乙 board of a year — 歲計 — or, with `ji: riji`, of a day, or, with `ji: shiji`, of an hour. Takes a `year` for the first and a `date` for the second, and nothing else; the third takes an instant and a place. Never a birth. Never says who is 主 and who is 客, and its palace numbers are not a Qi Men chart's |
 | `draw_qimen_chart` | the picture, framed by the eight directions, with the configurations and their fortunes listed under the grid; for a board of the day, its gates and stars and the bearing of 喜神. After the calculation, never instead of it |
 | `draw_liuren` | the Liu Ren board as a picture: a ring of twelve, the lessons written right to left, the transmissions read downwards. After the calculation, never instead of it |
 | `solar_terms` | the twenty-four terms of a year, with exact instants |
@@ -658,6 +663,7 @@ GET /api/liuren/prompt?date=2024-06-15&time=14:00&locationId=1816670&asked=true
 GET /api/taiyi?year=2026
 GET /api/taiyi/text?year=2026&lang=en
 GET /api/taiyi?taiyi.ji=riji&date=2026-12-24
+GET /api/taiyi?taiyi.ji=shiji&date=2026-12-24&time=14:30&locationId=3169070
 GET /api/taiyi/plate?year=2026
 GET /api/taiyi/prompt?year=2026&lang=en&about=true
 GET /api/qizheng?date=1968-03-12&time=14:30&locationId=3169070

@@ -1,16 +1,19 @@
 <script lang="ts">
-  import { goto } from '$app/navigation';
+  import { goto, invalidateAll } from '$app/navigation';
   import { page } from '$app/state';
   import { appearance } from '$lib/appearance.svelte';
   import { HeldLens } from '$lib/held-lens.svelte';
   import { taiyiWords } from '$lib/lens-words';
-  import type { TaiyiBoard, TaiyiDayBoard, TaiyiLens } from '@shipan/core';
+  import type { AnyTaiyiBoard, TaiyiLens } from '@shipan/core';
   import LensReading from '$lib/components/LensReading.svelte';
   import LensSide from '$lib/components/LensSide.svelte';
-  import { sayFailure } from '$lib/moment';
+  import { momentQuery, sayFailure, sayPlace, type MomentInput } from '$lib/moment';
   import { DIVERGENCES, shown, wire } from '$lib/parameters';
-  import { step, type Unit } from '$lib/step';
+  import { step, type Unit, type Wall } from '$lib/step';
   import InlineBoard from '$lib/components/InlineBoard.svelte';
+  import FormPanel from '$lib/components/FormPanel.svelte';
+  import MomentForm from '$lib/components/MomentForm.svelte';
+  import SubmitButton from '$lib/components/SubmitButton.svelte';
   import LayerLegend from '$lib/components/LayerLegend.svelte';
   import NameKey from '$lib/components/NameKey.svelte';
   import { taiyiKeyOf } from '$lib/key';
@@ -22,8 +25,9 @@
   import TaiyiReading from '$lib/components/TaiyiReading.svelte';
 
   /**
-   * The 太乙 board of a year, or of a day, which is the only page here with no
-   * form to speak of.
+   * The 太乙 board of a year, of a day or of an hour. The first two are the only
+   * boards here with no form to speak of; the hour's is laid on an instant and
+   * a place, and has the panel every board of an hour has.
    *
    * Every other section asks for an instant and most of them for a place. This
    * board is 太乙主天 and its subject is the year the world is standing in, so
@@ -58,15 +62,31 @@
   let aspect = $state(1);
   const t = $derived(data.t);
 
-  const board = $derived<TaiyiBoard | TaiyiDayBoard | undefined>(data.result?.taiyi);
+  const board = $derived<AnyTaiyiBoard | undefined>(data.result?.taiyi);
   /** The board of a day, 日計, where that is the register the address names. */
   const ofDay = $derived(board && 'date' in board ? board : undefined);
-  const ofYear = $derived(board && !('date' in board) ? board : undefined);
+  const ofYear = $derived(board && 'year' in board ? board : undefined);
+  /** The moment under the board of an hour, 時計. */
+  const laidOn = $derived(data.result?.moment);
+  const cast = $derived<Wall | undefined>(
+    laidOn && { date: laidOn.input.date, time: laidOn.input.time },
+  );
   /** What the select shows: the register asked for, whether or not it was laid. */
-  const register = $derived(data.register === 'riji' ? 'riji' : 'nianji');
+  const register = $derived(
+    data.register === 'riji' || data.register === 'shiji' ? data.register : 'nianji',
+  );
   const failure = $derived(data.failure ? sayFailure(t, data.failure) : '');
 
   let busy = $state(false);
+
+  /** The fields of the hour's panel, refilled from the address as elsewhere. */
+  // svelte-ignore state_referenced_locally
+  let asked = $state<MomentInput | undefined>(data.moment && { ...data.moment });
+  $effect(() => {
+    asked = data.moment && { ...data.moment };
+  });
+  let panel: FormPanel | undefined = $state();
+  const where = $derived(data.moment ? sayPlace(data.moment) : '');
 
   /** The schools the address names, which every address built here goes on naming. */
   const schools = $derived(
@@ -90,7 +110,9 @@
    * and could get a different answer across the boundary.
    */
   const address = $derived(
-    new URLSearchParams([
+    data.moment && cast
+      ? momentQuery({ ...data.moment, ...cast }, { lang: t.locale })
+      : new URLSearchParams([
       ...(ofDay
         ? [['taiyi.ji', 'riji'], ['date', ofDay.date]]
         : [['year', String(ofYear?.year)]]),
@@ -140,16 +162,35 @@
    * a back button nobody can use.
    */
   async function show(to: Record<string, string>): Promise<void> {
+    await open(
+      new URLSearchParams([
+        ...Object.entries(to),
+        ...readUnder(to['taiyi.ji'] ?? 'nianji'),
+      ]).toString(),
+    );
+  }
+
+  /** The board of an hour, whose schools are in the moment with the rest. */
+  async function lay(next: MomentInput): Promise<void> {
+    await open(momentQuery(next));
+  }
+
+  async function submit(event: SubmitEvent): Promise<void> {
+    event.preventDefault();
+    if (asked) await lay(asked);
+    if (!data.failure) await panel?.close();
+  }
+
+  async function open(query: string): Promise<void> {
     busy = true;
     try {
       // The lens goes with it: it is in the fragment, and a step of the year
       // is a new board looked at the same way.
       const fragment = held.fragment;
-      const query = new URLSearchParams([
-        ...Object.entries(to),
-        ...readUnder(to['taiyi.ji'] ?? 'nianji'),
-      ]).toString();
-      await goto(`${page.url.pathname}${query ? `?${query}` : ''}${fragment ? `#${fragment}` : ''}`, {
+      const target = `${page.url.pathname}${query ? `?${query}` : ''}`;
+      // The present asked again is no navigation, and is a new board.
+      if (target === `${page.url.pathname}${page.url.search}`) await invalidateAll();
+      else await goto(`${target}${fragment ? `#${fragment}` : ''}`, {
         replaceState: true,
         noScroll: true,
         keepFocus: true,
@@ -177,10 +218,14 @@
 
   /** From one register to the other, each opening on the present of its own. */
   function relay(to: string): void {
-    void show(to === 'riji' ? onDay() : {});
+    void show(to === 'riji' ? onDay() : to === 'shiji' ? { 'taiyi.ji': 'shiji' } : {});
   }
 
   function moved(unit: Unit, by: number): void {
+    if (data.moment) {
+      if (cast) void lay({ ...data.moment, ...step(cast, unit, by) });
+      return;
+    }
     if (ofDay) {
       void show(onDay(step({ date: ofDay.date, time: '12:00' }, unit, by).date));
       return;
@@ -195,6 +240,10 @@
 
   /** The year being lived, or today: the address says it by naming neither. */
   function now(): void {
+    if (data.moment) {
+      void lay({ ...data.moment, date: '', time: '' });
+      return;
+    }
     void show(register === 'riji' ? onDay() : {});
   }
 </script>
@@ -218,6 +267,69 @@
   that dealt its three controls out differently because it had fewer of them
   would make somebody look for the printer twice.
 -->
+{#snippet which()}
+  <!-- Which board, beside what it is laid on, as 奇門's bar has it. -->
+  <label class="register">
+    <span>{t('form.taiyi.ji.bar')}</span>
+    <select value={register} disabled={busy} onchange={(event) => relay(event.currentTarget.value)}>
+      <option value="nianji">{t('form.taiyi.ji.bar.nianji')}</option>
+      <option value="riji">{t('form.taiyi.ji.bar.riji')}</option>
+      <option value="shiji">{t('form.taiyi.ji.bar.shiji')}</option>
+    </select>
+  </label>
+{/snippet}
+
+{#if data.moment && asked}
+  <FormPanel {t} bind:this={panel} closable={board !== undefined} onsubmit={submit}>
+    {#snippet fields()}
+      <MomentForm
+        {t}
+        bind:date={asked!.date}
+        bind:time={asked!.time}
+        bind:place={asked!.place}
+        bind:latitude={asked!.latitude}
+        bind:longitude={asked!.longitude}
+        bind:timezone={asked!.timezone}
+        bind:trueSolarTime={asked!.trueSolarTime}
+        bind:chosen={asked!.chosen}
+        board="taiyi"
+      />
+      <SubmitButton {t} label="cli.heading.taiyiHour" {busy} />
+    {/snippet}
+    {#snippet summary()}
+      <input
+        type="date"
+        class="day"
+        value={cast?.date ?? ''}
+        aria-label={t('form.jumpDate')}
+        disabled={busy}
+        onchange={(event) =>
+          event.currentTarget.value &&
+          data.moment &&
+          void lay({ ...data.moment, date: event.currentTarget.value, time: cast?.time ?? data.moment.time })}
+      />
+      {#if where}<span>· {where}</span>{/if}
+    {/snippet}
+    {#snippet controls()}
+      <MomentSteps
+        {t}
+        disabled={busy}
+        values={cast && {
+          year: cast.date.slice(0, 4),
+          month: cast.date.slice(5, 7),
+          day: cast.date.slice(8, 10),
+          shichen: cast.time.slice(0, 5),
+        }}
+        onstep={moved}
+        onnow={now}
+      />
+      {@render which()}
+      {#if board}
+        <Takeaway {t} copyLabel="form.copyTaiyi" copyUrl="/api/taiyi/text?{address}" {address} />
+      {/if}
+    {/snippet}
+  </FormPanel>
+{:else}
 <div class="bar">
   <div class="row">
     <span class="field">
@@ -243,14 +355,7 @@
           onchange={(event) => jump(event.currentTarget.value)}
         />
       {/if}
-      <!-- Which board, beside what it is laid on, as 奇門's bar has it. -->
-      <label class="register">
-        <span>{t('form.taiyi.ji.bar')}</span>
-        <select value={register} disabled={busy} onchange={(event) => relay(event.currentTarget.value)}>
-          <option value="nianji">{t('form.taiyi.ji.bar.nianji')}</option>
-          <option value="riji">{t('form.taiyi.ji.bar.riji')}</option>
-        </select>
-      </label>
+      {@render which()}
     </span>
     {#if register === 'riji'}
       <MomentSteps
@@ -279,6 +384,7 @@
     <Takeaway {t} copyLabel="form.copyTaiyi" copyUrl="/api/taiyi/text?{address}" {address} />
   {/if}
 </div>
+{/if}
 
 {#if failure}<p class="failure" role="alert">{failure}</p>{/if}
 
@@ -303,6 +409,9 @@
         <p class="laid">
           {#if 'date' in board}
             {board.date} · <span class="glyph">{board.day.hanzi} {board.day.pinyin}</span>
+          {:else if 'hour' in board}
+            {cast?.date} {cast?.time.slice(0, 5)}{where ? ` · ${where}` : ''} ·
+            <span class="glyph">{board.day.hanzi} {board.day.pinyin} · {board.hour.hanzi} {board.hour.pinyin}</span>
           {:else}
             {board.year} · <span class="glyph">{board.sui.hanzi} {board.sui.pinyin}</span>
           {/if}
@@ -322,9 +431,10 @@
 
     <div>
       <TaiyiReading {board} {t} />
-      <!-- Which register this is, and whose names the conditions bear. No
-           layers: neither a year nor a date is read into pillars here. -->
-      <Schools {t} board="taiyi" options={board.options} laidBy={data.result?.laidBy} />
+      <!-- Which register this is, and whose names the conditions bear. The
+           layers under an hour alone: neither a year nor a date is read into
+           pillars here. -->
+      <Schools {t} board="taiyi" options={board.options} layers={laidOn?.options} laidBy={data.result?.laidBy} />
     </div>
   </div>
 {/if}

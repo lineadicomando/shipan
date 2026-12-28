@@ -117,6 +117,33 @@ describe('GET /api/taiyi', () => {
     expect(ofToday['cache-control']).toBe('no-store');
   });
 
+  it('lays the board of an hour on an instant and a place, and keeps it private', async () => {
+    const hour = 'taiyi.ji=shiji&date=2026-10-13&time=04:00&timezone=Europe/Rome&trueSolarTime=false';
+    const { status, body, headers } = await call(taiyi, hour);
+    expect(status).toBe(200);
+    expect(body).toMatchObject({
+      moment: { input: { date: '2026-10-13', time: '04:00' } },
+      taiyi: { day: { hanzi: '庚申' }, hour: { hanzi: '戊寅' }, dun: 'yin', ju: 27 },
+    });
+    expect(headers['cache-control']).toBe('private, max-age=86400');
+    for (const surface of [taiyiText, taiyiPlate]) {
+      const answer = await call(surface, `${hour}&lang=en`);
+      expect(answer.headers['cache-control']).toBe('private, max-age=86400');
+      expect(answer.text).toContain('2026-10-13');
+      expect(answer.text).toContain('戊寅');
+    }
+    expect((await call(taiyi, 'taiyi.ji=shiji')).headers['cache-control']).toBe('no-store');
+    expect(await call(taiyi, 'taiyi.ji=shiji&year=2026')).toMatchObject({
+      status: 400,
+      body: { code: 'REGISTER_WANTS_HOUR' },
+    });
+    expect(await call(taiyi, `${hour}&taiyi.dayTable=yang`)).toMatchObject({
+      status: 400,
+      body: { code: 'OPTION_NOT_READ_BY_REGISTER' },
+    });
+    expect((await call(taiyiPrompt, hour)).status).toBe(501);
+  });
+
   it('refuses a year for the board of a day, and a prompt for it', async () => {
     expect(await call(taiyi, 'taiyi.ji=riji&year=2026')).toMatchObject({
       status: 400,

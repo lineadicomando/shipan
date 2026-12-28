@@ -22,7 +22,7 @@ import type { Nianming } from './nianming.js';
 import type { Moment } from './pillars.js';
 import type { QizhengBoard } from './qizheng.js';
 import { ChartError } from './errors.js';
-import type { TaiyiBoard, TaiyiDayBoard, TaiyiOptions } from './taiyi.js';
+import type { TaiyiBoard, TaiyiDayBoard, TaiyiHourBoard, TaiyiOptions } from './taiyi.js';
 import type { ZiweiBoard } from './ziwei/index.js';
 
 /**
@@ -507,12 +507,32 @@ export function taiyiTranscript(
   ].join('\n');
 }
 
+/** The 太乙 board of an hour, under the moment it is laid on. */
+export function taiyiHourTranscript(
+  moment: Moment,
+  board: TaiyiHourBoard,
+  t: Translator,
+  extra: { source?: string } = {},
+): string {
+  const warnings = formatWarnings(moment, t);
+  return [
+    formatMoment(moment, t, {
+      almanac: false,
+      divergences: { board: 'taiyi', options: board.options },
+    }),
+    '',
+    formatTaiyi(board, t),
+    ...(warnings ? ['', warnings] : []),
+    ...(extra.source ? ['', `  ${t('prompt.source', { url: extra.source })}`] : []),
+  ].join('\n');
+}
+
 /**
  * Refuses a prompt for a register it is not written for.
  *
  * `taiyiReadingPrompt` tells a model that the subject is a year and reads the
- * circuits only a year's board has. The board of a day is laid, printed, drawn
- * and copied, and a prompt for it is not written: `docs/refusals.md` § "A board
+ * circuits only a year's board has. The boards of a day and of an hour are laid,
+ * printed, drawn and copied, and a prompt for them is not written: `docs/refusals.md` § "A board
  * of the day, anywhere but on its own page".
  */
 export function requirePromptRegister(options: Pick<TaiyiOptions, 'ji'>): void {

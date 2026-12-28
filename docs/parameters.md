@@ -421,7 +421,7 @@ almanac takes none of these at all. Both are below.
 | 七政四餘 | `gong` | where the twelve 宮 are cut: `zhongqi` (太陽過宮 at the 中氣 zhōngqì, thirty degrees each), `ci` (the 次 cì, each opened at the lodge and degree of the 授時 宿度過宮 table that 《星學大成》 and 《張果星宗》 print, counted in whichever frame `xiudu` lays) | `zhongqi` |
 | 七政四餘 | `qixian` | how the age the 大限 dàxiàn open at is found, `du` and `ri` counting three to a year with ten added: `du` (度 dù — degrees from the 命度 mìngdù to the edge of the 相貌宮, a whole year, as 《張果星宗》 and 《御定五星精義》 state it), `ri` (日 rì — days from the 中氣 before the birth, a fraction of a year, as 《星度指南》 works it), `ming` (命宮 mìnggōng — no count: the 命宮 holds its fifteen years whole and 相貌 is entered at sixteen by everybody, under either `gong`, as 《星學大成》卷七 states it). Under `gong: ci`, `du` counts thirtieths of the 命宮, as 《張果星宗》 卷569's 量天尺 does, and `ri` is not counted | `du` |
 | 太乙 | `epoch` | which 上元積年 the count runs from: `jinjing` (《太乙金鏡式經》 tàiyǐjīnjìngshìjīng), which 《太乙淘金歌》 tàiyǐtáojīngē and the 《統宗》 are congruent with | `jinjing` |
-| 太乙 | `ji` | which register the board is laid in: `nianji` (歲計 suìjì, which is what both witnesses call it), `riji` (日計 rìjì — the board of a date, one 局 a day), `yueji` (月計 yuèjì, refused), `shiji` (時計 shíjì, refused) | `nianji` |
+| 太乙 | `ji` | which register the board is laid in: `nianji` (歲計 suìjì, which is what both witnesses call it), `riji` (日計 rìjì — the board of a date, one 局 a day), `shiji` (時計 shíjì — the board of an instant at a place, one 局 a double hour), `yueji` (月計 yuèjì, refused) | `nianji` |
 | 太乙 | `dayTable` | under `ji: riji`, which table a day is read in: `solstice` (二至 èrzhì — the 陰 from the day after 夏至, the 陽 from the day after 冬至, as 《太乙遁局》 tàiyǐdùnjú dates it), `yang` (陽局 yángjú — the 陽 all year, as 《太乙金鏡式經》 and 《太乙淘金歌》 draw the days they date). The 局 is the same under both | `solstice` |
 | 太乙 | `geHost` | whose bodies the condition 格 is marked for: `ke` (客 kè — the guest's eye and generals alone, as 《太乙金鏡式經》 has it), `zhuke` (主客 zhǔkè — the host's generals as well, as the 《統宗》 has it) | `ke` |
 | 太乙 | `geChong` | what makes a 格: `gong` (對宮 duìgōng — the palace facing 太乙), `chong` (沖 chōng — a clash of branches as well) | `gong` |
@@ -473,9 +473,11 @@ to be an *anchor* the text states in datable form and checks four ways, not
 the magnitude the three chapters disagree about. See the 太乙 section of
 `docs/sources.md`.
 
-**`ji` decides what a 太乙 board is laid on**, a year or a date, and each asks
-for its own: a year under `riji` or a date under `nianji` is refused rather than
-converted. `yearBoundary` and `dayouEye` are read under `nianji` alone, because
+**`ji` decides what a 太乙 board is laid on**, a year, a date, or an instant at a
+place, and each asks for its own: a year under `riji` or a date under `nianji` is
+refused rather than converted. Under `shiji` the calendar's own options are in
+force, true solar time and `dayBoundary` among them; the second moves the day
+printed and never the 局. `yearBoundary` and `dayouEye` are read under `nianji` alone, because
 a day is not cut out of a year and its board carries no 大遊. `dayTable` is
 read under `riji` alone.
 

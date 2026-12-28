@@ -51,9 +51,11 @@ export const it: Record<MessageKey, string> = {
   'core.error.FAMILY_WANTED':
     'Ciò che è stato chiesto si legge su una tavola {wanted}, mentre system indica una tavola {system}. Ogni famiglia di 奇門 qímén è una tavola a sé: imposta system su {wanted}, oppure togli ciò che appartiene soltanto a quella tavola.',
   'core.error.OPTION_NOT_READ_BY_REGISTER':
-    'Una tavola {register} non legge l’opzione {option}, che appartiene all’altro registro di 太乙 tàiyǐ. Per questo viene rifiutata anziché messa da parte: una tavola che l’avesse lasciata cadere sembrerebbe averla rispettata.',
+    'Una tavola {register} non legge l’opzione {option}, che appartiene a un altro registro di 太乙 tàiyǐ. Per questo viene rifiutata anziché messa da parte: una tavola che l’avesse lasciata cadere sembrerebbe averla rispettata.',
   'core.error.REGISTER_WANTS_DATE':
     'Una tavola {register} si posa su un giorno. Indica una data al posto dell’anno.',
+  'core.error.REGISTER_WANTS_HOUR':
+    'Una tavola {register} si posa su un’ora. Indica una data, un’ora e un luogo al posto dell’anno.',
   'core.error.REGISTER_WANTS_YEAR':
     'Una tavola {register} si posa su un anno. Indica un anno al posto della data.',
   'core.error.SUN_LODGE_NEEDED':
@@ -948,6 +950,7 @@ export const it: Record<MessageKey, string> = {
   'label.taiyi.jishen': 'il computista',
   'label.taiyi.heshen': 'il compagno dell’anno',
   'label.taiyi.heshenDay': 'il compagno del giorno',
+  'label.taiyi.heshenHour': 'il compagno dell’ora',
   'label.taiyi.hostCount': 'il conto di chi riceve',
   'label.taiyi.dingEye': 'l’occhio fisso',
   'label.taiyi.dingCount': 'il conto fisso',
@@ -1257,7 +1260,7 @@ export const it: Record<MessageKey, string> = {
   // la usa, la pagina la stampa sopra il disegno.
   'h1.liuren': 'Da Liu Ren: il quadro delle relazioni e degli eventi umani',
   // L'anno esce da questa riga e resta sulla pagina: lo dice la description,
-  // il modulo qui sotto è un campo solo ed è l'anno, e la tavola stampa
+  // il modulo qui sotto si apre su un campo solo ed è l'anno, e la tavola stampa
   // l'anno per cui è stata stesa. Qui si dice invece di che cosa parla un
   // anno di questa tavola.
   // L'argomento per esteso sta in `en.ts`.
@@ -1412,9 +1415,9 @@ export const it: Record<MessageKey, string> = {
   'meta.intro.liuren.b':
     'Genera qui il quadro per analizzare le dinamiche nascoste di un evento, una relazione o una questione pratica.',
 
-  'meta.title.taiyi': 'Tai Yi Shen Shu: tavola dell’anno o del giorno',
+  'meta.title.taiyi': 'Tai Yi Shen Shu: tavola di anno, giorno o ora',
   'meta.description.taiyi':
-    'La tavola Tai Yi Shen Shu di un anno o di un giorno: sedici divinità in nove palazzi, con i conti di ospite e ospitante. Non c’è nessuno sopra.',
+    'La tavola Tai Yi Shen Shu di un anno, un giorno o un’ora: sedici divinità in nove palazzi, con i conti di ospite e ospitante. Non c’è nessuno sopra.',
   // Il seggio di cui i palazzi sono sfalsati esce da qui e non esce dalla
   // pagina: lo stampa `TaiyiReading` sotto la tavola, con
   // `cli.value.taiyiPalaces`, dove il lettore sta contando. L'argomento sta in
@@ -1422,8 +1425,8 @@ export const it: Record<MessageKey, string> = {
   'meta.intro.taiyi.a':
     'Il 太乙神數 tàiyǐ shénshù è il vertice della divinazione cosmologica imperiale. A differenza dei sistemi centrati sull’individuo, è concepito per osservare le grandi tendenze storiche, i mutamenti ambientali e sociali e le dinamiche collettive di lungo periodo.',
   // Su questa tavola non c'è nessuno, e non lo dice nessuna frase di qui. Il
-  // modulo sotto questo paragrafo è un campo solo ed è l'anno: né persona, né
-  // luogo, né ora, davanti a un lettore che lo vede. Dirlo anche a parole
+  // modulo sotto questo paragrafo si apre su un campo solo ed è l'anno, davanti
+  // a un lettore che lo vede. Dirlo anche a parole
   // aggiungeva una proposizione a un fatto già sullo schermo. La description
   // tiene la frase piana, per chi non arriva mai.
   'meta.intro.taiyi.b':
@@ -1643,11 +1646,13 @@ export const it: Record<MessageKey, string> = {
   'form.taiyi.ji': 'La tavola si posa su',
   'form.taiyi.ji.nianji': 'un anno, come 歲計 suìjì',
   'form.taiyi.ji.riji': 'un giorno, come 日計 rìjì: una disposizione al giorno, nell’ordine in cui le conta il 《太乙遁局》 tàiyǐdùnjú',
+  'form.taiyi.ji.shiji': 'un’ora, come 時計 shíjì: una disposizione ogni ora doppia, in un giro che si apre alla prima ora di un giorno 甲子 jiǎzǐ o 甲午 jiǎwǔ',
   'form.taiyi.ji.note':
-    'La tavola di un anno e la tavola di un giorno seguono le stesse regole su due conti diversi. La tavola di un giorno contiene 太乙 tàiyǐ, i due occhi, i conti e i loro generali. La porta di turno, le tre basi, 五福 wǔfú e 大遊 dàyóu restano sulla tavola di un anno, perché le fonti datano i loro giri con l’anno.',
+    'Le tavole di un anno, di un giorno e di un’ora seguono le stesse regole su tre conti diversi. Le tavole di un giorno e di un’ora contengono 太乙 tàiyǐ, i due occhi, i conti e i loro generali. La tavola di un’ora si legge nella tavola yin dal giorno dopo 夏至 xiàzhì fino a 冬至 dōngzhì, e nella tavola yang nel resto dell’anno. La porta di turno, le tre basi, 五福 wǔfú e 大遊 dàyóu restano sulla tavola di un anno, perché le fonti datano i loro giri con l’anno.',
   'form.taiyi.ji.bar': 'Tavola',
   'form.taiyi.ji.bar.nianji': 'dell’anno · 歲計 suìjì',
   'form.taiyi.ji.bar.riji': 'del giorno · 日計 rìjì',
+  'form.taiyi.ji.bar.shiji': 'dell’ora · 時計 shíjì',
   'form.taiyi.dayTable': 'L’anno di una tavola del giorno',
   'form.taiyi.dayTable.solstice':
     'si divide ai solstizi, e i giorni dopo 夏至 xiàzhì si leggono nella tavola yin, come li data il 《太乙遁局》 tàiyǐdùnjú',
@@ -2133,7 +2138,7 @@ export const it: Record<MessageKey, string> = {
   'notes.takes.pillars': 'un istante e un luogo, letti secondo quei due confini.',
   'notes.takes.qimen': 'un istante e un luogo.',
   'notes.takes.liuren': 'un istante e un luogo.',
-  'notes.takes.taiyi': 'un anno, oppure una data per la tavola di un giorno: nessun luogo, nessuna ora, nessuno.',
+  'notes.takes.taiyi': 'un anno, oppure una data per la tavola di un giorno, oppure un istante e un luogo per la tavola di un’ora. Non c’è nessuno sopra.',
   'notes.takes.qizheng': 'una nascita: un istante e un luogo.',
   'notes.takes.ziwei':
     'una nascita, contata sul calendario lunare, e un sesso dove decide la direzione in cui si percorre un anello.',
@@ -2147,7 +2152,7 @@ export const it: Record<MessageKey, string> = {
   'notes.does.liuren':
     'Dodici rami girati dal generale del mese, le quattro lezioni che se ne leggono, e tre trasmissioni tratte dalle quattro secondo nove regole con un nome.',
   'notes.does.taiyi':
-    'La tavola di un anno o di un giorno: sedici divinità in nove palazzi, e i conti dell’ospite e dell’ospitante. Non c’è nessuno sopra.',
+    'La tavola di un anno, di un giorno o di un’ora: sedici divinità in nove palazzi, e i conti dell’ospite e dell’ospitante. Non c’è nessuno sopra.',
   'notes.does.qizheng':
     'I sette governatori e i complementi, collocati sulle ventotto dimore 宿 xiù e sui dodici palazzi.',
   'notes.does.ziwei':
@@ -3002,7 +3007,9 @@ export const it: Record<MessageKey, string> = {
 
   'cli.heading.taiyi': 'La tavola di Tai Yi del {year}',
   'cli.heading.taiyiDay': 'La tavola di Tai Yi del giorno {date}',
+  'cli.heading.taiyiHour': 'La tavola di Tai Yi dell’ora',
   'cli.field.taiyiDay': 'giorno',
+  'cli.field.taiyiHour': 'ora',
   'cli.field.taiyiDun': 'tavola letta',
   'cli.value.taiyiYang': 'yang, 陽遁 yángdùn',
   'cli.value.taiyiYin': 'yin, 陰遁 yīndùn',
@@ -3022,6 +3029,8 @@ export const it: Record<MessageKey, string> = {
     'i palazzi sono numerati come li numera 太乙 tàiyǐ, a un seggio dal 洛書 luòshū: qui 一宮 yīgōng è il nord-ovest, in una carta di Qi Men il nord',
   'cli.value.taiyiDayEvidence':
     'il conto dei giorni è verificato sui giorni che il 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn e il 《太乙遁局》 tàiyǐdùnjú datano, e le disposizioni su sei delle pagine che la seconda opera disegna',
+  'cli.value.taiyiHourEvidence':
+    'il conto delle ore è enunciato allo stesso modo dal 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng, dal 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn e dal 《太乙遁局》 tàiyǐdùnjú, ed è verificato su un’ora che il primo svolge per intero; nessuno dei tre data un’ora',
   'cli.value.taiyiEvidence':
     'verificata sulle tavole e sulle carte svolte del 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng stesso e su undici posizioni datate che una storia dinastica registra; l’unico programma aperto che stende questa tavola, kintaiyi, concorda su quasi tutte le celle di quelle tavole, ma in gran parte le ricopia invece di calcolarle',
 

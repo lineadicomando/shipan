@@ -7,7 +7,7 @@ import { initEphemeris, resetEphemerisCache, type EphemerisContext } from '../sr
 import { liurenBoard, liurenRequest, DEFAULT_LIUREN_OPTIONS } from '../src/liuren.js';
 import { resolveMoment, type Moment } from '../src/pillars.js';
 import { qizhengBoard, DEFAULT_QIZHENG_OPTIONS } from '../src/qizheng.js';
-import { taiyiBoard, taiyiDayBoard, DEFAULT_TAIYI_OPTIONS } from '../src/taiyi.js';
+import { taiyiBoard, taiyiDayBoard, taiyiHourBoard, DEFAULT_TAIYI_OPTIONS } from '../src/taiyi.js';
 import { DEFAULT_OPTIONS, type Place } from '../src/types.js';
 import { computeZiwei, DEFAULT_ZIWEI_OPTIONS } from '../src/ziwei/index.js';
 
@@ -124,6 +124,11 @@ const FASCICLE: Record<string, () => Record<string, unknown>> = {
     '1561-06-23, 日計': taiyiDayBoard(
       { date: '1561-06-23' },
       { ...DEFAULT_TAIYI_OPTIONS, ji: 'riji' },
+      context,
+    ),
+    'the canonical moment, 時計': taiyiHourBoard(
+      moment(CANONICAL.date, CANONICAL.time),
+      { ...DEFAULT_TAIYI_OPTIONS, ji: 'shiji' },
       context,
     ),
   }),

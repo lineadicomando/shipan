@@ -41,6 +41,7 @@ import {
   requireImplemented,
   taiyiBoard,
   taiyiDayBoard,
+  taiyiHourBoard,
   yearsLived,
   type ChartOptions,
 } from '../src/index.js';
@@ -274,7 +275,9 @@ describe('a value nobody declared', () => {
     taiyi: (options) =>
       'ji' in options && options.ji === 'riji'
         ? taiyiDayBoard({ date: '2026-01-05' }, { ...DEFAULT_TAIYI_OPTIONS, ...options }, context)
-        : taiyiBoard({ year: 2026 }, { ...DEFAULT_TAIYI_OPTIONS, ...options }),
+        : 'ji' in options && options.ji === 'shiji'
+          ? taiyiHourBoard(at({}), { ...DEFAULT_TAIYI_OPTIONS, ...options }, context)
+          : taiyiBoard({ year: 2026 }, { ...DEFAULT_TAIYI_OPTIONS, ...options }),
     liuren: (options) => {
       const moment = at({});
       return liurenBoard(
@@ -506,5 +509,7 @@ describe('an option of the other register of 太乙', () => {
       expect(code({ [id]: 'any' }), id).toBeUndefined();
     }
     expect(code({ ji: 'riji', geHost: 'zhuke' })).toBeUndefined();
+    expect(code({ ji: 'shiji', geHost: 'zhuke' })).toBeUndefined();
+    expect(code({ ji: 'shiji', dayTable: 'yang' })).toBe('OPTION_NOT_READ_BY_REGISTER');
   });
 });

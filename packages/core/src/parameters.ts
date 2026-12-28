@@ -1593,9 +1593,9 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
     ],
     default: 'jinjing',
   },
-  // Four registers, 四計, and two computed: the year's, and since 2026-12-24 the
-  // day's, which is a board of its own on a date (`TaiyiDayBoard`). 月計 and
-  // 時計 wait on the user's word. See `docs/open.md`.
+  // Four registers, 四計, and three computed: the year's, the day's on a date
+  // (`TaiyiDayBoard`) and the hour's on a moment (`TaiyiHourBoard`), each a board
+  // of its own. 月計 waits on the user's word. See `docs/open.md`.
   ji: {
     board: 'taiyi',
     label: 'form.taiyi.ji',
@@ -1627,8 +1627,10 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
       {
         id: 'shiji',
         name: { hanzi: '時計', pinyin: 'shíjì' },
-        implemented: false,
-        heldBy: ['jinjing', 'taiyitongzong'],
+        says: 'form.taiyi.ji.shiji',
+        note: 'form.taiyi.ji.note',
+        implemented: true,
+        heldBy: ['jinjing', 'taiyitongzong', 'dunju'],
       },
     ],
     default: 'nianji',

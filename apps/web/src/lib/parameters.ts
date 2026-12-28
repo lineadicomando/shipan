@@ -736,11 +736,11 @@ export const DIVERGENCES: readonly Divergence[] = [
     id: 'ji',
     board: 'taiyi',
     values: ['nianji', 'yueji', 'riji', 'shiji'],
-    implemented: ['nianji', 'riji'],
+    implemented: ['nianji', 'riji', 'shiji'],
     fallback: 'nianji',
     label: 'form.taiyi.ji',
-    says: { nianji: 'form.taiyi.ji.nianji', riji: 'form.taiyi.ji.riji' },
-    notes: { nianji: 'form.taiyi.ji.note', riji: 'form.taiyi.ji.note' },
+    says: { nianji: 'form.taiyi.ji.nianji', riji: 'form.taiyi.ji.riji', shiji: 'form.taiyi.ji.shiji' },
+    notes: { nianji: 'form.taiyi.ji.note', riji: 'form.taiyi.ji.note', shiji: 'form.taiyi.ji.note' },
   },
   {
     id: 'dayTable',
@@ -976,8 +976,8 @@ export function offered(board?: string, families: Families = false): readonly Di
  * which in a control of their own: the choice of the family is never in this
  * list, and the divergences of both are.
  *
- * 太乙's `ji` is the same case: the board of a day stands on its own section,
- * and what the consultation hands over is the board of a year.
+ * 太乙's `ji` is the same case: the boards of a day and of an hour stand on
+ * their own section, and what the consultation hands over is the board of a year.
  */
 function offeredTo(row: Divergence, families: readonly Family[]): boolean {
   if (choosesFamily(row)) return false;
@@ -1017,6 +1017,10 @@ export function readChosen(
     const system = params.get('qimen.system') as Family | null;
     chosen['qimen.system'] = system && families.includes(system) ? system : 'shijia';
   }
+  // The register is the bar's to choose, and the options shown under it are read
+  // off it. The consultation lays the year's alone and its address names none.
+  const register = params.get('taiyi.ji');
+  if (board === 'taiyi' && register) chosen['taiyi.ji'] = register;
   return chosen;
 }
 
