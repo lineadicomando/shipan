@@ -391,9 +391,40 @@
       "jin": 2,
       "shui": 0
     },
+    "siling": {
+      "governor": {
+        "id": "jia",
+        "hanzi": "甲",
+        "pinyin": "jiǎ",
+        "element": "mu",
+        "stem": {
+          "index": 0,
+          "id": "jia",
+          "hanzi": "甲",
+          "pinyin": "jiǎ",
+          "element": "mu",
+          "yang": true
+        }
+      },
+      "from": 1,
+      "to": 10,
+      "day": 8,
+      "jie": {
+        "term": {
+          "id": "jingzhe",
+          "hanzi": "驚蟄",
+          "pinyin": "jīngzhé",
+          "longitude": 345,
+          "kind": "jie",
+          "monthBranch": 3
+        },
+        "julianDayUT": 2439921.012334502
+      }
+    },
     "options": {
       "luckGranularity": "shichen",
-      "yinStages": "yinni"
+      "yinStages": "yinni",
+      "siling": "yuanhai"
     }
   },
   "2026-01-20, before 立春": {
@@ -806,9 +837,40 @@
       "jin": 0,
       "shui": 0
     },
+    "siling": {
+      "governor": {
+        "id": "ji",
+        "hanzi": "己",
+        "pinyin": "jǐ",
+        "element": "tu",
+        "stem": {
+          "index": 5,
+          "id": "ji",
+          "hanzi": "己",
+          "pinyin": "jǐ",
+          "element": "tu",
+          "yang": false
+        }
+      },
+      "from": 13,
+      "to": null,
+      "day": 16,
+      "jie": {
+        "term": {
+          "id": "xiaohan",
+          "hanzi": "小寒",
+          "pinyin": "xiǎohán",
+          "longitude": 285,
+          "kind": "jie",
+          "monthBranch": 1
+        },
+        "julianDayUT": 2461045.8494130303
+      }
+    },
     "options": {
       "luckGranularity": "shichen",
-      "yinStages": "yinni"
+      "yinStages": "yinni",
+      "siling": "yuanhai"
     }
   }
 }

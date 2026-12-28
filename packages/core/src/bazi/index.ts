@@ -13,6 +13,7 @@ import {
 import { luckCycles, type Gender, type LuckCycles, type LuckGranularity } from './luck.js';
 import { nayin, type Nayin } from './nayin.js';
 import { tenGod, type TenGod } from './relations.js';
+import { siling, type Siling, type SilingTable } from './siling.js';
 
 export type PillarPosition = 'year' | 'month' | 'day' | 'hour';
 
@@ -43,6 +44,8 @@ export interface Bazi {
   emptyBranches: [Branch, Branch];
   /** The five elements counted over the eight characters, zeroes included. */
   distribution: ElementCount;
+  /** What governs the month on the day of this instant (人元司令). */
+  siling: Siling;
   /** Absent unless a gender was given: the direction depends on it. */
   luck?: LuckCycles;
   /**
@@ -55,7 +58,7 @@ export interface Bazi {
    * chart is for. The pillars' three are on the moment beside it, where every
    * board reads them.
    */
-  options: { luckGranularity: LuckGranularity; yinStages: YinStages };
+  options: { luckGranularity: LuckGranularity; yinStages: YinStages; siling: SilingTable };
 }
 
 export interface BaziOptions {
@@ -77,6 +80,8 @@ export interface BaziOptions {
    * Default `yinni`, backward from a birth of its own.
    */
   yinStages?: YinStages;
+  /** Whose division of the month's days is read for `siling`. Default `yuanhai`. */
+  siling?: SilingTable;
 }
 
 /**
@@ -97,7 +102,14 @@ export function computeBazi(
 ): Bazi {
   const luckGranularity = options.luckGranularity ?? 'shichen';
   const yinStages = options.yinStages ?? 'yinni';
-  requireImplemented(BAZI_PARAMETERS, { luckGranularity, yinStages }, 'luckGranularity', 'yinStages');
+  const table = options.siling ?? 'yuanhai';
+  requireImplemented(
+    BAZI_PARAMETERS,
+    { luckGranularity, yinStages, siling: table },
+    'luckGranularity',
+    'yinStages',
+    'siling',
+  );
 
   const dayMaster = moment.pillars.day.stem;
   const { empty } = decade(moment.pillars.day);
@@ -128,7 +140,8 @@ export function computeBazi(
     pillars,
     emptyBranches: empty,
     distribution: elementCount(order.map(([, ganzhi]) => ganzhi)),
-    options: { luckGranularity, yinStages },
+    siling: siling(moment, table),
+    options: { luckGranularity, yinStages, siling: table },
   };
   if (options.gender) {
     bazi.luck = luckCycles(
@@ -153,6 +166,7 @@ export {
   type LuckCycles,
   type LuckGranularity,
 } from './luck.js';
+export { silingOn, type Governor, type Siling, type SilingTable } from './siling.js';
 export { nayin, type Nayin } from './nayin.js';
 export {
   CONTROLLED_BY,

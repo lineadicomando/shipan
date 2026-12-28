@@ -46,6 +46,8 @@ import { namesApart } from '../src/lib/names';
  * by one.
  */
 const READINGS: Readonly<Record<string, string>> = {
+  節: 'jié',
+  人元司令: 'rényuán sīlìng',
   式盤: 'shìpán',
   式: 'shì',
   三式: 'sānshì',

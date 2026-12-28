@@ -303,6 +303,12 @@ export function registerComputeBazi(server: McpServer, context: ToolContext): vo
           .describe(
             'How the twelve stages are counted when the day master is a yin stem. Default yinni: backward from a birth of its own, held by the Sanming Tonghui and by Shen Xiaozhan. tongsheng: forward, on the stages of the yang stem of its element, as Ren Tieqiao reads them in his commentary on the Ditiansui. A yang day master is counted alike under both.',
           ),
+        siling: z
+          .enum(['yuanhai', 'sanming'])
+          .optional()
+          .describe(
+            'Whose division of the month among the stems that govern its days (renyuan siling) is read. Default yuanhai, the song of the Yuanhai Ziping; sanming, the first table of the Sanming Tonghui, whose days and some of whose stems differ. Days are dates counted from the jie that opened the month, its own date being the first, and the last governor holds whatever is left. It names who governs the day and never the yongshen.',
+          ),
         ...optionSchema,
         lang: langSchema,
       },
@@ -316,6 +322,7 @@ export function registerComputeBazi(server: McpServer, context: ToolContext): vo
         if (args.cycles !== undefined) options.cycles = args.cycles;
         if (args.luck_granularity) options.luckGranularity = args.luck_granularity;
         if (args.yin_stages) options.yinStages = args.yin_stages;
+        if (args.siling) options.siling = args.siling;
 
         const bazi = computeBazi(moment, options, ephemerisOf(context));
 

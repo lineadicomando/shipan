@@ -420,6 +420,9 @@ export {
   type TwelveStage,
   type TwelveStageId,
   type YinStages,
+  type Governor,
+  type Siling,
+  type SilingTable,
 } from './bazi/index.js';
 
 export {

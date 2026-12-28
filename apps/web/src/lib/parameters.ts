@@ -886,6 +886,22 @@ export const DIVERGENCES: readonly Divergence[] = [
     },
   },
   {
+    id: 'siling',
+    board: 'bazi',
+    values: ['yuanhai', 'sanming'],
+    implemented: ['yuanhai', 'sanming'],
+    fallback: 'yuanhai',
+    label: 'form.bazi.siling',
+    says: {
+      yuanhai: 'form.bazi.siling.yuanhai',
+      sanming: 'form.bazi.siling.sanming',
+    },
+    notes: {
+      yuanhai: 'form.bazi.siling.note',
+      sanming: 'form.bazi.siling.note',
+    },
+  },
+  {
     id: 'count',
     board: 'nianming',
     values: ['sui', 'turns'],

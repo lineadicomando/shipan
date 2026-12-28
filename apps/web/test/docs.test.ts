@@ -570,6 +570,10 @@ describe('the register weighs what a board hands out', () => {
       pillars: ['the four pillars'],
       emptyBranches: ['納音, ten gods, the twelve stages of a yang stem, void branches, the direction of the luck cycles'],
       distribution: ['the count of the five elements'],
+      siling: [
+        'the stem that governs a day of the month, by the song',
+        'the stem that governs a day of the month, by the first table',
+      ],
     },
     ziwei: {
       lunar: ['the lunar date'],

@@ -1513,6 +1513,19 @@ function palaceOf(chart: QimenChart, number: number, t: Translator): string {
 }
 
 /** The Four Pillars, read out: concealed stems, gods, images and stages. */
+const governorKey = ({ siling: { governor } }: Bazi): MessageKey =>
+  (governor.stem ? `label.stem.${governor.id}` : `label.siling.${governor.id}`) as MessageKey;
+
+/** Which day of the month it is, and which days whoever governs it has. */
+function saySiling({ siling: { day, from, to, jie } }: Bazi, t: Translator): string {
+  const said = {
+    day,
+    from,
+    term: named(jie.term, `label.term.${jie.term.id}` as MessageKey, t),
+  };
+  return to === null ? t('cli.value.silingLast', said) : t('cli.value.siling', { ...said, to });
+}
+
 export function formatBazi(bazi: Bazi, t: Translator): string {
   const lines = [
     `${t('cli.heading.reading')}`,
@@ -1537,6 +1550,7 @@ export function formatBazi(bazi: Bazi, t: Translator): string {
             (element) => `${t(`label.element.${element}` as MessageKey)} ${bazi.distribution[element]}`,
           ).join(' · '),
         ],
+        [t('cli.field.siling'), `${named(bazi.siling.governor, governorKey(bazi), t)} · ${saySiling(bazi, t)}`],
       ],
       4,
     ),

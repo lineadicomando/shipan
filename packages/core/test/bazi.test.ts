@@ -4,6 +4,7 @@ import { MAX_ANNUAL_YEARS, annualPillars } from '../src/bazi/luck.js';
 import { nayin } from '../src/bazi/nayin.js';
 import { tenGod } from '../src/bazi/relations.js';
 import { hiddenStems, twelveStage } from '../src/bazi/hidden-stems.js';
+import { silingOn, type SilingTable } from '../src/bazi/siling.js';
 import { ChartError } from '../src/errors.js';
 import { initEphemeris, type EphemerisContext } from '../src/ephemeris.js';
 import { BRANCHES, STEMS, ganzhiOf } from '../src/ganzhi.js';
@@ -390,5 +391,51 @@ describe('the engine does not interpret', () => {
     for (const word of ['lucky', 'unlucky', 'favourable', 'auspicious', 'good', 'bad']) {
       expect(serialised.toLowerCase()).not.toContain(word);
     }
+  });
+});
+
+describe('人元司令, who governs the day', () => {
+  /** A month as its days fall, e.g. `戊7 丙7 甲16`, over a month of thirty. */
+  const month = (branch: string, table: SilingTable): string => {
+    const index = BRANCHES.findIndex(({ hanzi }) => hanzi === branch);
+    const days = Array.from({ length: 30 }, (_, i) => silingOn(index, i + 1, table).governor.hanzi);
+    return [...new Set(days)].map((g) => `${g}${days.filter((d) => d === g).length}`).join(' ');
+  };
+
+  // 徐樂吾's 十二月令人元司令分野表, a modern print of the count the song gives.
+  // He runs 戊 and 己 together in 申, ten days; the song has 己七戊三.
+  it.each([
+    ['寅', '戊7 丙7 甲16'], ['卯', '甲10 乙20'], ['辰', '乙9 癸3 戊18'],
+    ['巳', '戊5 庚9 丙16'], ['午', '丙10 己9 丁11'], ['未', '丁9 乙3 己18'],
+    ['申', '己7 戊3 壬3 庚17'], ['酉', '庚10 辛20'], ['戌', '辛9 丁3 戊18'],
+    ['亥', '戊7 甲5 壬18'], ['子', '壬10 癸20'], ['丑', '癸9 辛3 己18'],
+  ])('divides %s as the 淵海 does', (branch, days) => {
+    expect(month(branch, 'yuanhai')).toBe(days);
+  });
+
+  // 《三命通會》卷二 論人元司事, printed p. 76, the last count of each included.
+  it.each([
+    ['寅', '艮土5 丙5 甲20'], ['卯', '甲7 乙23'], ['辰', '乙7 壬5 戊18'],
+    ['巳', '戊7 庚5 丙18'], ['午', '丙7 丁23'], ['未', '丁7 甲5 己18'],
+    ['申', '坤土5 壬5 庚20'], ['酉', '庚7 辛23'], ['戌', '辛7 丙5 戊18'],
+    ['亥', '戊5 甲5 壬20'], ['子', '壬7 癸23'], ['丑', '癸7 庚5 己18'],
+  ])('divides %s as the first table of the 三命通會 does', (branch, days) => {
+    expect(month(branch, 'sanming')).toBe(days);
+  });
+
+  it('counts dates from the 節, its own the first, and turns with the month', () => {
+    // 立春 of 2026 in Beijing: 4 February, 04:02.
+    const at = (date: string, time: string) => chart(date, time).siling;
+    expect(at('2026-02-04', '03:00')).toMatchObject({ day: 31, to: null, governor: { hanzi: '己' } });
+    expect(at('2026-02-04', '05:00')).toMatchObject({ day: 1, from: 1, to: 7, governor: { hanzi: '戊' } });
+    expect(at('2026-02-10', '23:59')).toMatchObject({ day: 7, governor: { hanzi: '戊' } });
+    expect(at('2026-02-11', '00:01')).toMatchObject({ day: 8, from: 8, to: 14, governor: { hanzi: '丙' } });
+    expect(at('2026-02-18', '12:00')).toMatchObject({ day: 15, from: 15, to: null, governor: { hanzi: '甲' } });
+  });
+
+  it('names no stem where the text names a trigram', () => {
+    const { siling, options } = chart('2026-02-05', '12:00', { siling: 'sanming' });
+    expect(siling.governor).toMatchObject({ id: 'gentu', element: 'tu', stem: null });
+    expect(options.siling).toBe('sanming');
   });
 });

@@ -221,7 +221,8 @@ Each step names the witness for each reading and the engine parameter, or says
    - **人元司令 is another table**: the days of a month each stem governs, with
      戊 in 亥, 丙 in 午, 甲 in 卯, 壬 in 子. The 淵海 prints it apart, as
      月律分野之圖; 《三命通會》 卷二 論人元司事 has two more, and 醉醒子 against them
-     all. The one in the 真詮評註 is 徐樂吾's appendix, not 沈孝瞻's. Not computed.
+     all. The one in the 真詮評註 is 徐樂吾's appendix, not 沈孝瞻's. Computed as `siling`, by the song or by the 三命通會's first
+     table; it is no 用神.
    - **The ranks.** In 辰, 戌, 丑, 未 the 餘氣 is the stem of the season that
      closes (乙 in 辰), by 《子平真詮》 卷一 and the 三命通會 (★ plates), and it
      outweighs the stem the tomb stores. A common modern labelling calls it
@@ -555,8 +556,6 @@ These are teachings and never transcript facts (`prompt.bazi.gods`).
   - It is a divergence `nianming` does not model.
   - Settle on the original it quotes (unnamed). Locate it in 《三命通會》 ★
     or the 淵海 ★ first.
-- **人元司令 as a computation**: which stem governs the day of a birth, under
-  whose table. Recorded in `docs/open-recorded.md`; it wants the user's word.
 - **土 born at 寅 against 申** in the twelve stages: no holder read for a value.
 - **`dayBoundary: zishi` and `yearBoundary: lichun` are still unattributed.**
   - The corpus's 推年法 (中国古代算命术 p. 59, `CAL-03`, `W02243`) states 立春

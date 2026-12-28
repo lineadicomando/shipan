@@ -87,6 +87,8 @@ export const en = {
   'mcp.error.INCOMPLETE_COORDINATES':
     'Coordinates are incomplete. Pass latitude, longitude and timezone together, or pass location_id from search_location instead.',
 
+  'label.siling.gentu': 'Earth of the north-east',
+  'label.siling.kuntu': 'Earth of the south-west',
   'label.stem.jia': 'Yang Wood',
   'label.stem.yi': 'Yin Wood',
   'label.stem.bing': 'Yang Fire',
@@ -1758,6 +1760,11 @@ export const en = {
     'forward, like the yang stem of the same element, 陰陽同生同死 yīnyángtóngshēngtóngsǐ',
   'form.bazi.yinStages.note':
     'The twelve stages follow the day master from birth to decline and back to birth, one stage to each branch. A yang day master is always counted forward, so its chart is the same under both choices. The choices differ when the day master is yin: 乙 yǐ, yin wood, is at birth in 午 wǔ under the first choice and in 亥 hài under the second.',
+  'form.bazi.siling': 'The days of a month are divided among the stems that govern it by',
+  'form.bazi.siling.yuanhai': 'the song of 《淵海子平》 yuānhǎizǐpíng',
+  'form.bazi.siling.sanming': 'the first table of 《三命通會》 sānmìngtōnghuì',
+  'form.bazi.siling.note':
+    'A month runs from one 節 jié to the next, and each of its days is governed by one stem, 人元司令 rényuán sīlìng. The two books give the stems different numbers of days, and in some months name different stems. The day of the 節 counts as the first, and the last stem holds every day that is left. The 《三命通會》 sānmìngtōnghuì gives the last stem a fixed number of days, and in a month longer than thirty days it keeps the days beyond them here as well.',
   'form.ziwei.sihua': 'The four transformations follow',
   'form.ziwei.sihua.quanshu': '《紫微斗數全書》 zǐwēidǒushùquánshū, which gives 壬 rén its 科 kē to 天府 tiānfǔ',
   'form.ziwei.sihua.zuofu': 'the reading some modern schools teach, which moves that 科 kē to 左輔 zuǒfǔ',
@@ -2514,6 +2521,7 @@ export const en = {
   'notes.parameter.centreStem': 'Where the stem of the central palace stands when the stems above the palaces turn.',
   'notes.parameter.luckGranularity': 'How finely the distance to the term is counted.',
   'notes.parameter.yinStages': 'How the twelve stages are counted for a yin day master.',
+  'notes.parameter.siling': 'Whose division of the month names the stem that governs a day.',
   'notes.parameter.count': 'How the years lived are counted.',
 
   'notes.answers.refusals':
@@ -3067,6 +3075,12 @@ export const en = {
     'The stages here are counted forward for a yang stem and backward for a yin one, which is the rule of 三命通會 Sānmìng tōnghuì and of 沈孝瞻 Shěn Xiàozhān. 任鐵樵 Rén Tiěqiáo rejects it and gives a yin stem the stages of the yang stem of its element. Where a theme leans on the stage of a yin day master, say which rule it was counted by.',
   'prompt.bazi.stages.tongsheng':
     'The stages here are counted forward for every stem, and a yin stem takes the stages of the yang stem of its element, which is the rule of 任鐵樵 Rén Tiěqiáo. 三命通會 Sānmìng tōnghuì and 沈孝瞻 Shěn Xiàozhān count a yin stem backward from a birth of its own. Where a theme leans on the stage of a yin day master, say which rule it was counted by.',
+  'prompt.bazi.siling':
+    'The line on what governs the month, 人元司令 rényuán sīlìng, says which stem has the day of the birth among the days counted from the 節 jié. It is a place in a calendar. It is not the 用神 yòngshén, it does not say that the stem is strong, and it need not be among the concealed stems listed for the month. If you use it, name the book that divides the days.',
+  'prompt.bazi.siling.yuanhai':
+    'Here the days are divided by the song of 淵海子平 Yuānhǎi Zǐpíng.',
+  'prompt.bazi.siling.sanming':
+    'Here the days are divided by the first table of 三命通會 Sānmìng tōnghuì. The same chapter quotes 醉醒子 Zuìxǐngzǐ against every count of this kind and sides with him.',
   'prompt.bazi.luck':
     'The decade cycles 大運 dàyùn are the sequence of pillars the life walks into and the age each begins at, computed from the month pillar and the direction the count runs. They are a timeline **of pillars** and not a timeline of events: read them as direction — which element a decade brings and how it stands to what the pillars already carry, a movement to work with and never a timetable. Do not date events to them — not an illness, not a marriage, not a windfall, not a loss — and promise no decade to anybody as the good one or the bad one.',
   // The count is printed, so the one thing left to forbid is redoing it — and
@@ -3486,6 +3500,7 @@ export const en = {
   'cli.field.dayMaster': 'day master',
   'cli.field.empty': 'void branches',
   'cli.field.distribution': 'five elements',
+  'cli.field.siling': 'month governed by',
   'cli.field.place': 'place',
   'cli.field.pair': 'pair',
   'cli.field.earthSeat': 'on the earth plate',
@@ -3539,6 +3554,8 @@ export const en = {
   'cli.value.minutes': '{value} min',
   'cli.value.clockHour': 'the hour is the clock’s, uncorrected',
   // How long after the birth the luck cycles open, each unit abbreviated.
+  'cli.value.siling': 'day {day} from the term {term}, governs days {from} to {to}',
+  'cli.value.silingLast': 'day {day} from the term {term}, governs from day {from} to the end of the month',
   'cli.value.luckStart': '{years}y {months}m {days}d',
   'cli.value.nothingAnswered':
     'The interval was walked in full, and the arrangement asked for does not stand in it. This says it did not occur, and nothing else.',

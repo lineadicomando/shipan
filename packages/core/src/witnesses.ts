@@ -342,6 +342,11 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '三命通會', pinyin: 'sānmìngtōnghuì' },
   },
+  /** The print of 崇禎七年, 1634, whose 卷一 divides the days of a month in a song and in a table. */
+  yuanhai: {
+    kind: 'transmitted',
+    name: { hanzi: '淵海子平', pinyin: 'yuānhǎizǐpíng' },
+  },
   /** 沈孝瞻's 《子平真詮》, whose 論陰陽生死 runs the yin stems backward. */
   zhenquan: {
     kind: 'transmitted',

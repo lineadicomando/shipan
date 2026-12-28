@@ -93,6 +93,8 @@ export const it: Record<MessageKey, string> = {
   'mcp.error.INCOMPLETE_COORDINATES':
     'Le coordinate sono incomplete. Passa latitude, longitude e timezone insieme, oppure passa il location_id ottenuto da search_location.',
 
+  'label.siling.gentu': 'Terra di nord-est',
+  'label.siling.kuntu': 'Terra di sud-ovest',
   'label.stem.jia': 'Legno yang',
   'label.stem.yi': 'Legno yin',
   'label.stem.bing': 'Fuoco yang',
@@ -1629,6 +1631,11 @@ export const it: Record<MessageKey, string> = {
     'in avanti, come per il tronco yang dello stesso elemento, 陰陽同生同死 yīnyángtóngshēngtóngsǐ',
   'form.bazi.yinStages.note':
     'I dodici stadi seguono il signore del giorno dalla nascita al declino e di nuovo alla nascita, uno stadio per ogni ramo. Un signore del giorno yang si conta sempre in avanti, quindi la sua carta è la stessa con entrambe le scelte. Le scelte differiscono quando il signore del giorno è yin: 乙 yǐ, legno yin, è alla nascita in 午 wǔ con la prima scelta e in 亥 hài con la seconda.',
+  'form.bazi.siling': 'I giorni di un mese si dividono fra i tronchi che lo governano secondo',
+  'form.bazi.siling.yuanhai': 'il canto del 《淵海子平》 yuānhǎizǐpíng',
+  'form.bazi.siling.sanming': 'la prima tavola del 《三命通會》 sānmìngtōnghuì',
+  'form.bazi.siling.note':
+    'Un mese va da un 節 jié al successivo, e ogni suo giorno è governato da un tronco, 人元司令 rényuán sīlìng. I due libri danno ai tronchi un numero di giorni diverso, e in alcuni mesi nominano tronchi diversi. Il giorno del 節 conta come primo, e l’ultimo tronco tiene tutti i giorni che restano. Nel 《三命通會》 sānmìngtōnghuì l’ultimo tronco ha un numero fisso di giorni, e in un mese più lungo di trenta giorni qui gli restano anche quelli in più.',
   'form.ziwei.sihua': 'Le quattro trasformazioni seguono',
   'form.ziwei.sihua.quanshu': 'il 《紫微斗數全書》 zǐwēidǒushùquánshū, che dà a 壬 rén il suo 科 kē a 天府 tiānfǔ',
   'form.ziwei.sihua.zuofu': 'la lettura che insegnano alcune scuole moderne, che sposta quel 科 kē a 左輔 zuǒfǔ',
@@ -2257,6 +2264,7 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.centreStem': 'Dove sta il tronco del palazzo centrale quando i tronchi sopra i palazzi girano.',
   'notes.parameter.luckGranularity': 'Con quale finezza si conta la distanza dal termine.',
   'notes.parameter.yinStages': 'Come si contano i dodici stadi per un signore del giorno yin.',
+  'notes.parameter.siling': 'Di chi è la divisione del mese che nomina il tronco che governa un giorno.',
   'notes.parameter.count': 'Come si contano gli anni vissuti.',
 
   'notes.answers.refusals':
@@ -2737,6 +2745,12 @@ export const it: Record<MessageKey, string> = {
     'Qui gli stadi si contano in avanti per un tronco yang e all’indietro per un tronco yin, secondo la regola del 三命通會 Sānmìng tōnghuì e di 沈孝瞻 Shěn Xiàozhān. 任鐵樵 Rén Tiěqiáo la respinge e dà a un tronco yin gli stadi del tronco yang del suo elemento. Quando un tema si appoggia sullo stadio di un signore del giorno yin, di’ secondo quale regola è stato contato.',
   'prompt.bazi.stages.tongsheng':
     'Qui gli stadi si contano in avanti per ogni tronco, e un tronco yin prende gli stadi del tronco yang del suo elemento, secondo la regola di 任鐵樵 Rén Tiěqiáo. Il 三命通會 Sānmìng tōnghuì e 沈孝瞻 Shěn Xiàozhān contano un tronco yin all’indietro, a partire da una nascita sua propria. Quando un tema si appoggia sullo stadio di un signore del giorno yin, di’ secondo quale regola è stato contato.',
+  'prompt.bazi.siling':
+    'La riga su ciò che governa il mese, 人元司令 rényuán sīlìng, dice quale tronco ha il giorno della nascita fra i giorni contati dal 節 jié. È un posto in un calendario. Non è il 用神 yòngshén, non dice che quel tronco sia forte, e può non essere fra i tronchi celati elencati per il mese. Se la usi, nomina il libro che divide i giorni.',
+  'prompt.bazi.siling.yuanhai':
+    'Qui i giorni sono divisi secondo il canto del 淵海子平 Yuānhǎi Zǐpíng.',
+  'prompt.bazi.siling.sanming':
+    'Qui i giorni sono divisi secondo la prima tavola del 三命通會 Sānmìng tōnghuì. Lo stesso capitolo cita 醉醒子 Zuìxǐngzǐ contro ogni conto di questo genere e gli dà ragione.',
   'prompt.bazi.luck':
     'I cicli decennali 大運 dàyùn sono la sequenza di pilastri in cui la vita entra e l’età a cui ciascuno comincia, calcolati dal pilastro del mese e dalla direzione in cui corre il conteggio. Sono una linea del tempo **di pilastri** e non una linea del tempo di eventi: leggili come direzione, cioè per quale elemento un decennio porta e per come sta rispetto a ciò che i pilastri già portano, come un movimento con cui lavorare e mai come un calendario. Non datarvi eventi (non una malattia, non un matrimonio, non una fortuna, non una perdita) e non promettere a nessuno un decennio come quello buono o quello cattivo.',
   'prompt.bazi.distribution':
@@ -3080,6 +3094,7 @@ export const it: Record<MessageKey, string> = {
   'cli.field.dayMaster': 'signore del giorno',
   'cli.field.empty': 'rami vuoti',
   'cli.field.distribution': 'cinque elementi',
+  'cli.field.siling': 'governa il mese',
   'cli.field.place': 'luogo',
   'cli.field.pair': 'coppia',
   'cli.field.earthSeat': 'sulla tavola di terra',
@@ -3129,6 +3144,8 @@ export const it: Record<MessageKey, string> = {
   'cli.value.minutes': '{value} min',
   'cli.value.clockHour': 'l’ora è quella dell’orologio, senza correzione',
   // Quanto dopo la nascita si aprono i cicli decennali: anni, mesi, giorni.
+  'cli.value.siling': 'giorno {day} dal termine {term}, governa dal giorno {from} al giorno {to}',
+  'cli.value.silingLast': 'giorno {day} dal termine {term}, governa dal giorno {from} alla fine del mese',
   'cli.value.luckStart': '{years}a {months}m {days}g',
   'cli.value.nothingAnswered':
     'L’intervallo è stato percorso per intero, e la disposizione richiesta non vi compare. Questo dice che non si è presentata, e nient’altro.',

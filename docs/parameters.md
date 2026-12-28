@@ -390,7 +390,7 @@ the cost is not one column wide. →
 These three are declared in `ChartOptions` beside dunjia's own, because that
 is the type a chart carries, and they are not dunjia's. They say how an
 *instant* is read into pillars, and every board built on those pillars
-inherits the answer: 八字 stands on these and adds two of its own,
+inherits the answer: 八字 stands on these and adds three of its own,
 奇門 and 六壬 are cast at an hour these decide the stem of, and a board that
 read the day differently from the pillars printed beside it would be two
 calendars in one output.
@@ -436,9 +436,10 @@ almanac takes none of these at all. Both are below.
 | 紫微斗數 | `yearBoundary` | which reckoning gives the year its stem and branch: `lichun` (立春 lìchūn), `chunjie` (正月初一 zhēngyuèchūyī) | `chunjie` |
 | 八字 | `luckGranularity` | how finely the distance to the 節 is measured when the 大運 are placed: `shichen` (時辰 shíchén, whole days and whole double hours), `minute` | `shichen` |
 | 八字 | `yinStages` | how the twelve stages are counted when the day master is a yin stem: `yinni` (陽順陰逆 yángshùnyīnnì, backward from a birth of its own), `tongsheng` (陰陽同生同死 yīnyángtóngshēngtóngsǐ, the stages of the yang stem of its element, as 任鐵樵 reads them). A yang day master is the same under both | `yinni` |
+| 八字 | `siling` | whose division of the month names what governs the day of the birth (人元司令 rényuán sīlìng): `yuanhai` (《淵海子平》 yuānhǎizǐpíng, the song of its 卷一), `sanming` (《三命通會》 sānmìngtōnghuì, the first table of its 卷二). The date of the 節 is the first day, and the last governor holds what is left | `yuanhai` |
 | 年命 | `count` | how the years lived are counted: `sui` (虛歲 xūsuì), `turns` (the turns of the year pillar alone) | `sui` |
 
-**八字's two rows are the board's own, and the pillars' three are not.** The
+**八字's three rows are the board's own, and the pillars' three are not.** The
 pillars' `trueSolarTime`, `yearBoundary` and `dayBoundary` say how an instant
 is read into the four. `luckGranularity` says how the distance to the 節 is
 counted when the decades are placed — three days of the calendar to a year
@@ -446,7 +447,8 @@ lived, and the two readings part on where to stop, by up to ten days on when
 the first cycle opens. `yinStages` says how a yin day master is counted
 through the twelve stages, and its second value parts from the first on every
 branch of every such chart: `docs/sources.md` § "The twelve stages of a yin
-stem, and who denies them".
+stem, and who denies them". `siling` moves one line and no pillar: the two books
+give the stems of a month different days, and in some months different stems.
 
 **The 曆注 are not a board**, and take nothing from the layer above: the
 almanac is a page of a published book, a pure function of the civil date

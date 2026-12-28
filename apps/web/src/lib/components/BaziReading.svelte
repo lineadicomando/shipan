@@ -39,6 +39,17 @@
     elements
       .map((element) => `${t(`label.element.${element}` as MessageKey)} ${distribution[element]}`)
       .join(' · ');
+
+  const governor = $derived(
+    (bazi.siling.governor.stem
+      ? `label.stem.${bazi.siling.governor.id}`
+      : `label.siling.${bazi.siling.governor.id}`) as MessageKey,
+  );
+  const governs = $derived.by(() => {
+    const { day, from, to, jie } = bazi.siling;
+    const said = { day, from, term: `${t(`label.term.${jie.term.id}` as MessageKey)} ${glyph(jie.term)}` };
+    return to === null ? t('cli.value.silingLast', said) : t('cli.value.siling', { ...said, to });
+  });
 </script>
 
 {#snippet theMaster()}
@@ -121,6 +132,17 @@
               <span class="glyph">{glyph(pillar.nayin)}</span>
             </td>
           </tr>
+          <!-- 人元司令, under the one pillar it is read off. -->
+          {#if pillar.position === 'month'}
+            <tr class="siling">
+              <th scope="row">{t('cli.field.siling')}</th>
+              <td colspan="4">
+                <span>{t(governor)}</span>
+                <span class="glyph">{glyph(bazi.siling.governor)}</span>
+                <span class="days">{governs}</span>
+              </td>
+            </tr>
+          {/if}
         {/each}
       </tbody>
     </table>
@@ -210,6 +232,9 @@
      where the rest of the dressing is too. */
   th, td { white-space: nowrap; }
   .glyph { display: block; color: var(--faint); font-size: 0.8em; }
+  .siling .glyph { display: inline; margin-inline: 0.35rem 0.8rem; }
+  .siling .days { white-space: normal; color: var(--faint); }
+  .siling th { font-weight: 400; }
   .master { margin: 0 0 1rem; }
   .phases { list-style: none; padding: 0; }
   .phases li { display: grid; grid-template-columns: 5rem auto; justify-content: start; font-variant-numeric: tabular-nums; }

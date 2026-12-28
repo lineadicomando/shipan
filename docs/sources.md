@@ -279,7 +279,8 @@ and turning the day at midnight.
 
 **Asked of 《淵海子平》 and not answered there.** Its 卷一 起例, leaves 10 and
 11 (故宮 422 p. 7), were read on the plate for `texts/rules/CAL-04` and
-`CAL-05`. 論年上起月例 counts the months from 寅 under the year's stem and
+`CAL-05`. A headnote three leaves on does cut the day, at midnight: § "The stems a branch
+hides, and the days a stem governs". 論年上起月例 counts the months from 寅 under the year's stem and
 names no term, and 論日上起時例, 「其法以甲己日從子上起甲子」, is the hour's
 stem again. The rest of the work was not asked.
 
@@ -4891,8 +4892,7 @@ the tombs, 壬 in 辰, 甲 in 未, 丙 in 戌 and 庚 in 丑. Its second, brough
 「再考玉井」, stores the yin one and adds 癸 to 卯, 乙 to 午, 丁 to 酉 and 辛 to
 子. Then 醉醒子 is quoted against every count of the kind, the 淵源 and the 淵海
 by name, 「豈可以幾日為限哉」, giving each phase seventy-two days; and the chapter
-sides with him, 「其說足以破淵源之誤」. The engine computes none of these counts.
-It closes 「又支中所藏止以月論，年日時不論」: what a branch hides is judged in the
+sides with him, 「其說足以破淵源之誤」. It closes 「又支中所藏止以月論，年日時不論」: what a branch hides is judged in the
 month alone. The engine lists it under all four pillars, as the 真詮 does when it
 counts a root in any of them, 「只要四柱有根」, and whether it weighs there is the
 reading's.
@@ -4927,6 +4927,32 @@ headnote of p. 10: 「不問…一日，只以節氣為始」; the headnotes of 
 子, 壬 from the first to the tenth and 癸 from the eleventh to the thirtieth. A
 solar month runs from about twenty-nine and a half days to thirty-one and a
 half, and 「餘」 is the only rule either work gives for the difference.
+
+**`bazi.siling` is computed since 2026-12-28**, on the user's word: `yuanhai`, the
+song and the default, and `sanming`, the first table (`packages/core/src/bazi/siling.ts`).
+Days are dates of the chart's own calendar and the date of the 節 is the first,
+as the headnotes count, 「初一至初十」. In both the last governor holds what is
+left; under `sanming`, whose text numbers it, that is this engine's extension.
+寅 and 申 open there on 艮土 and 坤土, earth named by a trigram, and the board says
+that and gives no stem. Each is rung 5, one work apiece. 徐樂吾's appendix, whose
+source he could not date, has the song's days in every month, 午 closing on
+丁 十一日, which is what the 「餘」 gives; he is a reader of the line and no second
+witness. The board names who governs and stops: the 三命通會 calls it 月令用神, and
+no 用神 is named here.
+
+**Two more things stand on the leaves beside them.** The 陰陽順逆生旺死絕之圖 (p. 6)
+seats 乙 at 生 in 午, 丁 and 己 in 酉, 辛 in 子 and 癸 in 卯, so the work holds
+`yinStages: yinni`. Its 論起大運法 (p. 10) counts three days to a year and rounds to
+whole years, 「若多一日減一日，少一日增一日」, with four births worked: neither value
+of `luckGranularity`, and the 約法 the 三命通會 writes against. So no one text read
+lays the board's three defaults together. **A headnote over it cuts the day**:
+「如正月初一日子時生，上四刻仍作去年十二月夜子時，…下四刻方作正月初一日子時」, the
+first half of the 子 hour left to the day that ends, which is `dayBoundary: midnight`;
+and the headnote before it turns the year at the hour of 立春. Both are a
+commentator's, over the text. **On the first the print is declared a holder of
+`dayBoundary: midnight`**, on the user's word of 2026-12-28: it says to which day
+the half hour belongs and not which stem the hour takes, so the row keeps its
+rung. The second declares nothing.
 
 **Two counts beside these lay nothing.** The verses of p. 10, 論天地干支暗藏總訣,
 part from the song of the next leaf, 丙 there holding twenty-three days of 寅,

@@ -8,8 +8,7 @@ What a session needs to resume, and nothing more. The open questions are
 
 ## Resuming cold
 
-**In progress: 人元司令 on the 八字 board** (the user's word, 2026-12-28): the
-readings first, then its values and default put to the user, then the build. The user chooses
+**Nothing is in progress**, and no reading is owed a write-up. The user chooses
 the direction from § "What to do next". Read a section of a file, not the file.
 
 - **A build**: the `new-feature` skill. For the lens, `docs/architecture.md` §
@@ -37,7 +36,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 ## Where it stands, 2026-12-28
 
 **0.80.7** is what https://shipan.it reads, tagged `v0.80.7`. **0.81.0** (phase
-156, 太乙's board of an hour) is built and neither tagged nor deployed.
+156, 太乙's board of an hour) and **0.82.0** (phase 157, 人元司令 on the 八字 board)
+are built and neither tagged nor deployed.
 
 ## What to do next, in the user's order
 

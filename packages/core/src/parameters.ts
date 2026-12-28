@@ -51,7 +51,7 @@ import type { ZiweiOptions } from './ziwei/index.js';
 /** Which layer of the engine a divergence belongs to. */
 export type ParameterBoard =
   | 'qimen'
-  /** 八字, which shares the pillars' three and decides two things for itself. */
+  /** 八字, which shares the pillars' three and decides three things for itself. */
   | 'bazi'
   | 'liuren'
   | 'qizheng'
@@ -773,11 +773,12 @@ export const CHART_PARAMETERS: ParameterSet<ChartOptions> = {
       // 「以半夜正子為前後兩日的交換點」, 《命理新論》 第九章: the day turns at
       // midnight and the hour before it is the 夜子 of the day that is ending.
       // 沈義方 in 《星平大成》, 例 leaf 五: 「夜子者，今日之夜，非今日之蚤也」.
+      // A headnote of 《淵海子平》卷一, over 論起大運法: 「上四刻仍作去年十二月夜子時」.
       {
         id: 'midnight',
         says: 'form.pillars.dayBoundary.midnight',
         implemented: true,
-        heldBy: ['xinlun', 'xingpingdacheng'],
+        heldBy: ['xinlun', 'xingpingdacheng', 'yuanhai'],
       },
     ],
     default: 'zishi',
@@ -1853,13 +1854,13 @@ export const ZIWEI_PARAMETERS: ParameterSet<Omit<ZiweiOptions, 'gender'>> = {
 /**
  * 八字's, in two rows.
  *
- * **The board with three divergences it shares and two of its own.** The
+ * **The board with three divergences it shares and three of its own.** The
  * pillars' `trueSolarTime`, `yearBoundary` and `dayBoundary` are declared with
  * `ChartOptions`, where they belong: they say how an instant is read into the
  * four, and every board built on them inherits the answer. What is here is what
  * 八字 decides for itself: how the distance to the term is measured when the
- * run of decades is placed, and how the twelve stages are counted for a yin
- * day master.
+ * run of decades is placed, how the twelve stages are counted for a yin day
+ * master, and whose days divide a month among the stems that govern it.
  *
  * The first existed on `BaziOptions` before it existed here, with a declared default
  * and both readings computed, so no chart was ever cast without a caller being
@@ -1868,7 +1869,7 @@ export const ZIWEI_PARAMETERS: ParameterSet<Omit<ZiweiOptions, 'gender'>> = {
  * option can sit on an input type and still be absent from `PARAMETERS`, and
  * then the chart can say what produced it and nothing a surface builds can.
  */
-export const BAZI_PARAMETERS: ParameterSet<Pick<BaziOptions, 'luckGranularity' | 'yinStages'>> = {
+export const BAZI_PARAMETERS: ParameterSet<Pick<BaziOptions, 'luckGranularity' | 'yinStages' | 'siling'>> = {
   luckGranularity: {
     board: 'bazi',
     label: 'form.bazi.luckGranularity',
@@ -1902,8 +1903,8 @@ export const BAZI_PARAMETERS: ParameterSet<Pick<BaziOptions, 'luckGranularity' |
         note: 'form.bazi.yinStages.note',
         implemented: true,
         // 《三命通會》卷二 論天干陰陽生死, stem by stem; 沈孝瞻's 論陰陽生死:
-        // 「陽之所生，即陰之所死」.
-        heldBy: ['santong', 'zhenquan'],
+        // 「陽之所生，即陰之所死」; 《淵海子平》's 陰陽順逆生旺死絕之圖.
+        heldBy: ['santong', 'zhenquan', 'yuanhai'],
       },
       {
         id: 'tongsheng',
@@ -1916,6 +1917,31 @@ export const BAZI_PARAMETERS: ParameterSet<Pick<BaziOptions, 'luckGranularity' |
       },
     ],
     default: 'yinni',
+  },
+  siling: {
+    board: 'bazi',
+    label: 'form.bazi.siling',
+    values: [
+      {
+        id: 'yuanhai',
+        name: { hanzi: '淵海子平', pinyin: 'yuānhǎizǐpíng' },
+        says: 'form.bazi.siling.yuanhai',
+        note: 'form.bazi.siling.note',
+        implemented: true,
+        // 又論節氣歌, month by month: 「寅宮戊丙各七朝，十六甲木方堪器」.
+        heldBy: ['yuanhai'],
+      },
+      {
+        id: 'sanming',
+        name: { hanzi: '三命通會', pinyin: 'sānmìngtōnghuì' },
+        says: 'form.bazi.siling.sanming',
+        note: 'form.bazi.siling.note',
+        implemented: true,
+        // 卷二 論人元司事: 「寅中有艮土用事五日，丙火長生五日，甲木二十日」.
+        heldBy: ['santong'],
+      },
+    ],
+    default: 'yuanhai',
   },
 };
 
