@@ -1661,7 +1661,7 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
         says: 'form.taiyi.ji.nianji',
         note: 'form.taiyi.ji.note',
         implemented: true,
-        heldBy: ['jinjing', 'taiyitongzong'],
+        heldBy: ['jinjing', 'taiyitongzong', 'taojin'],
       },
       {
         id: 'yueji',
@@ -1685,7 +1685,7 @@ export const TAIYI_PARAMETERS: ParameterSet<TaiyiOptions> = {
         says: 'form.taiyi.ji.shiji',
         note: 'form.taiyi.ji.note',
         implemented: true,
-        heldBy: ['jinjing', 'taiyitongzong', 'dunju'],
+        heldBy: ['jinjing', 'taiyitongzong', 'dunju', 'taojin'],
       },
     ],
     default: 'nianji',

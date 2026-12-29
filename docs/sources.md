@@ -12120,8 +12120,8 @@ date is the whole input and has one board everywhere.
 **Six of the work's own pages were held to it and agree in every field**: 陽 局 1,
 2 and 26, 陰 局 26, 27 and 72, sheets 4, the next 局's, 85, 303, 307 and 440, on
 太乙, 計神, 文昌, the 主算 with its generals, 始擊 and the 客算 with its. A 局
-takes three sheets, 陽 from sheet 4 and 陰 to sheet 440. The other 138 were not
-opened.
+takes three sheets, 陽 from sheet 4 and 陰 to sheet 440. The other 138 were read on
+2026-12-29: § "The 144 pages of the 遁局, and the years of the 歌".
 
 **What the board of a day leaves out is what those pages do not draw**: the gate
 on duty, the 三基, 五福 and 大遊. The gate's round of 240 does not divide the 360
@@ -12157,6 +12157,77 @@ at the 子 hour in both, 「夜半子時」 here and 「今夜子時為明日」
 
 Last checked 2026-12-24.
 
+### The 144 pages of the 遁局, and the years of the 歌
+
+**All 144 pages of 《太乙遁局》 are held to the board.** Each 局 opens on a list of
+太乙, 計神, 文昌, the 主算 with its two generals, 始擊 and the 客算 with its two, and
+then says them again in prose. The lists were transcribed on 2026-12-29 before
+the engine was asked, but for the six 局 read on 2026-12-24:
+`packages/core/test/dunju-144.txt`. **Of 1440 cells 1429 agree.** The other eleven,
+in nine 局, were read again enlarged:
+
+| 局 | cell | the list | computed | the prose of the same page |
+|---|---|---|---|---|
+| 陽 7 | 文昌 | 武德 | 地主 | 「文昌子在內地」 |
+| 陽 7 | 始擊 | 大炅 | 太神 | 「始擊在巳」 |
+| 陽 20 | 始擊 | 大炅 | 太陽 | 「始擊在辰」 |
+| 陽 20 | 客算 | 三十六 | 26 | 「客算二十六」 |
+| 陽 53 | 始擊 | 陽德 | 大義 | 「始擊在亥」 |
+| 陽 58 | 文昌 | 陰主 | 陰德 | 「文昌一宮」 |
+| 陽 67 | 始擊 | 陽主, no such god | 陰主 | 「始擊在戌」 |
+| 陽 68 | 主參將 | 三, read with doubt | 1 | 「主參將一宮」 |
+| 陰 39 | 主算 | 二十七 | 37 | 「主算二十七長和」 |
+| 陰 40 | 主算 | 三十二 | 33 | 「主算三十三重陽」 |
+| 陰 54 | 客算 | 單一 | 8 | 「客算八單陰」 |
+
+Ten are slips of the list that its own page corrects. The eleventh is written
+twice, and 陽 12 of the same manuscript, 太陽 with 太乙 in 四宮, has 三十七, as the
+金鏡 and the 《統宗》 have in both places.
+
+**None of the fourteen errata of the 金鏡's 立成 is in it**, where the 立成 of the
+《統宗》 shares some. In each of the fourteen cells the manuscript has the value the
+procedure gives, 陰 46's 客算 一 among them, which had no parallel row. So it is a
+table that does not descend from the printed one, and it bears the errata out. It
+teaches the same rule, so it is a further witness to a text's figures and no
+independent implementation: no rung moves. The five 干支 each page gives its 局 in
+the round of 360 were not collated.
+
+**《太乙淘金歌》 dates twenty-five years**, sheets 9 to 34, and the engine lays
+twenty-two of them as the leaf draws them, in the 局 where it gives one and in
+every field it prints: 597, 625, 453 and 114 BCE, and 4, 83, 187, 196, 245, 287,
+385, 396, 404, 547, 549, 613, 617, 619, 635, 734, 964 and 980 CE. For 114 BCE it
+writes the unit of the count, 五 for 25, and calls it 杜塞. The 干支 is a slip
+against the reign year in two: 385 is written 己酉 for 乙酉, and 625 BCE 甲申 for
+丙申, the one its 局 69 of a 丙子元 would have. 619, 己卯, is written 武德元年.
+
+Three do not come out of one count:
+
+- **夫差's 丁未**, 494 BCE: 太乙 八宮 with 陽德, which is 局 44, the 丁未 of the
+  甲子元. The year stands in another 元, on 局 56.
+- **元光三年**, 局 44 with 太乙 三宮 and 太蔟 for 天目, which are not one board. 三宮
+  with 太蔟 is 局 56, and that is 134 BCE, 元光元年, another 丁未.
+- **秦昭王四十九年乙未**, 局 56 of the fourth 元. The board and the 乙未 agree with
+  each other; the year named is 258 BCE, 癸卯, and the 乙未 of that reign, 266 BCE,
+  is on 局 68.
+
+The first two put a 丁未 by its number in the 甲子元, and no other phase lays the
+twenty-two. **So the epoch of this copy is held by its cases as by its leaf.** The
+歌 lists as well the years 太乙 faces the 太歲 across the board: fifteen 酉 years
+with 四宮, fifteen 午 with 八宮, and thirty 戌 and 亥 with 九宮, which is how many
+the engine finds in 360. For 未 and 申 with 三宮 it says fifteen and the engine
+finds thirty; the leaf's list for the 甲子元 leaves out 乙未, the case it has just
+worked for 635.
+
+**It works three hours**, by their 干支 and with no date, and each is met: a 丁卯
+day's 癸卯 hour under 陰遁, 局 40 (sheet 24); a 戊子 day's 子 hour under 陽遁, 局 1 of
+the 壬子元 (sheet 29); a 庚子 day's 寅 hour under 陰遁, 局 3 of the 丙子元 (sheets
+29–30). For the second it writes 客算 十 where the board of 局 1 has 十三, as its own
+sheet 5 works it. It opens the round on 甲子 and 甲午 days, sheet 28: 「但逢甲子甲午日便
+為上元」. **So the 歌 holds `ji: shiji` and `ji: nianji`.** The first of the three
+hours also gives 主算 三十三 for 陰 40, where the list of the 遁局 slips.
+
+Last checked 2026-12-29.
+
 ### 時計, the board of an hour
 
 `ji: shiji`, computed since 2026-12-28 (`taiyiHourBoard`) on the user's word, on
@@ -12177,7 +12248,8 @@ possible reading of one sentence with no worked hour behind it, and it is no
 value.
 
 **The hour the 金鏡 works is met**: 庚申日 寅時 under 陰遁, the sixth 紀, the 壬子 元,
-局 27. The ten days the 遁局 lists open the 元 it gives them.
+局 27. The ten days the 遁局 lists open the 元 it gives them, and three hours the
+《太乙淘金歌》 works are met (§ "The 144 pages of the 遁局, and the years of the 歌").
 
 **Held to kintaiyi**, at its hours (`ji_style` 3), over every clock hour of
 sixty days of 1950 and of the whole of 1999 and 2026. Its 局 is this one in each
@@ -12193,7 +12265,7 @@ the four 計 alike. No work read here dates a board of an hour, so none is laid
 from a date and a print together: `docs/open-recorded.md` says where that was
 asked.
 
-Last checked 2026-12-28.
+Last checked 2026-12-29.
 
 ### 《太乙金鏡式經》 in a second copy: its constants whole, and three days dated by two works
 
@@ -12297,13 +12369,13 @@ cast by the 統宗. Its readings reach this register through 盧央's
 | Value | Held by | What the attribution rests on |
 |---|---|---|
 | `epoch: jinjing` | 《太乙金鏡式經》, the 《統宗》, 《太乙淘金歌》 | the anchor checked four ways in the first; the second's count differs by a multiple of both cycles and lays the same board; the third, read 2026-12-24 in one manuscript, opens an 上元 at 1324, which is the same 局 1. 盧央 names a 上元積年 of the 歌's that gives 九宮 for the 四宮 of 《南齊書》卷一, and it is not this copy's |
-| `ji: nianji` | both works | 歲計 in each |
+| `ji: nianji` | 《太乙金鏡式經》, the 《統宗》, 《太乙淘金歌》 | 歲計 in each; the third works dated years by it, twenty-two of them laid as it draws them, added 2026-12-29 |
 | `dayouEye: jinjing` | 《太乙金鏡式經》 | 卷五 推大遊天目所在法: the 大遊's 積年 by the 天目元法 of seventy-two, then by eighteen, walked from 天道 |
 | `dayouEye: tongzong` | the 《統宗》 | 卷十一 明大遊天目所主術, p. 110: the 積年 with a 盈差 of 216, by 188, then by eighteen, from the same seat; its printed count for 1520 holds the constants |
-| `ji: riji` | the 《統宗》, 《太乙遁局》, 《太乙金鏡式經》, 《太乙淘金歌》 | 局 1 on a 甲子 of 1510 in the notes of 卷二 and 卷三, and on one of 1561, 52 × 360 days on, with one 局 a day; six drawn pages held to the board; added 2026-12-24. The last two hold the phase by three dated days |
+| `ji: riji` | the 《統宗》, 《太乙遁局》, 《太乙金鏡式經》, 《太乙淘金歌》 | 局 1 on a 甲子 of 1510 in the notes of 卷二 and 卷三, and on one of 1561, 52 × 360 days on, with one 局 a day; the 144 drawn pages held to the board; added 2026-12-24. The last two hold the phase by three dated days |
 | `dayTable: solstice` | 《太乙遁局》, the 《統宗》 | the first dates the turn, 「閏五月初一日庚寅，接用陰二十七局」; the second states it in 卷三十六, p. 386 |
 | `dayTable: yang` | 《太乙金鏡式經》, 《太乙淘金歌》, the 《統宗》 | the day of 504 and the two of 1019 and 1450, drawn 陽 in the other half of the year; 「惟時計陰遁」 in the second, 「惟時計夏至後用陰局」 in the third, 卷三 p. 30; added 2026-12-24 |
-| `ji: shiji` | 《太乙金鏡式經》, the 《統宗》, 《太乙遁局》 | a 甲子 or a 甲午 day opening the round of 360 in all three: a worked hour in 卷一 of the first, the count from the epoch in 卷三 p. 29 of the second, the ten days listed on sheet 3 of the third; added 2026-12-28 |
+| `ji: shiji` | 《太乙金鏡式經》, the 《統宗》, 《太乙遁局》, 《太乙淘金歌》 | a 甲子 or a 甲午 day opening the round of 360 in all four: a worked hour in 卷一 of the first, the count from the epoch in 卷三 p. 29 of the second, the ten days listed on sheet 3 of the third; three hours worked on sheets 24, 29 and 30 of the fourth, added 2026-12-29 |
 | `ji: yueji` | 《太乙金鏡式經》, the 《統宗》, with different constants | the 金鏡 prints the procedure entire, its constants damaged in the 四庫 and sound in the Ming manuscript; the 統宗's are another system's, read on 2026-10-08: months from the 十一月 before the year |
 
 **`yearBoundary` is not attributed, in any of its three values.** The text

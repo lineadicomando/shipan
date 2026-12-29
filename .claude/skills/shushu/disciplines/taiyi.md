@@ -101,7 +101,8 @@ plate and moves no rung.
   (guoxuedashi holding record). It was appended to a 寶鑑 manuscript by 錢曾's
   time, and the 上海大成書局 《太乙神數》 (1922) reprints it. The
   copy held is lettered 敦本堂; its first leaves, read 2026-12-24, hold
-  `epoch: jinjing`. A web transcription is summarised in § 4 and § 8.
+  `epoch: jinjing`, and its dated years and worked hours, read 2026-12-29, are
+  laid as it draws them but for three. A web transcription is summarised in § 4 and § 8.
 - **《武經總要》後集 卷十九–二十**, 太乙定主客勝負陽局立成 / 陰局立成, 1044, on
   Wikisource. **Not on the shelf, and not in `docs/open.md`.** It is a third 立成
   of all 144 局, three centuries older than the 統宗 and outside the 大典
@@ -494,7 +495,7 @@ the shelf.
   manuscript). It answers "one recension?" and gives a second copy of the
   統宗's damaged cells (lunar constants, 天時's seat, 釋提執's broken case).
   **Not on the shelf.**
-- **The 時計.** The 統宗, 《太乙遁局》 and the 金鏡 count the hours alike, a 甲子 or
+- **The 時計.** The 統宗, 《太乙遁局》, the 金鏡 and the 淘金歌 count the hours alike, a 甲子 or
   甲午 day opening the round of 360. Built as `ji: shiji` and held to kintaiyi:
   register § "時計, the board of an hour". Wanted: a dated board of an hour.
 - **《景祐太乙福應經》** (Song, court): a third lineage for the epoch and the

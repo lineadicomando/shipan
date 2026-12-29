@@ -590,7 +590,8 @@ Not uniformly, and the difference matters when you are asked to justify one.
   lists against the 紀 each enters. That is the tradition auditing itself, not
   an independent implementation. It is broad — 850 of 864 printed cells
   reproduce exactly, and the fourteen that do not are mostly settled by the
-  text against itself — but say what it is if you are asked. **Four things on
+  text against itself, and a Ming manuscript that lays all 144 has the computed
+  value in each of the fourteen — but say what it is if you are asked. **Four things on
   it are also checked from outside the tradition's manuals**: the palace 太乙
   stands in, against the eleven dated positions 《南齊書》卷一 records; the
   五福, against the three temples the Song court built for it in 984, 1029 and

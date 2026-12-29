@@ -195,6 +195,7 @@ phase.
 | 160 | [the 六壬 held to its texts](160-the-liuren-held-to-its-texts.md) | done — 0.84.0: the 720 boards against two printed tables, the 返吟 of 戊辰 and 戊戌 corrected, and `shehai: palace` counting nothing |
 | 161 | [two ways to end a turned board](161-two-ways-to-end-a-turned-board.md) | done — 0.85.0: `liuren.fanyin` and `liuren.fuyin`, two schools for the transmissions of a 返吟 and of the 乙 days' 伏吟 |
 | 162 | [a third table of the 720](162-a-third-table-of-the-720.md) | done — 0.85.1: the 720 boards of the 《御定六壬直指析義》 transcribed and laid, and two rules of the 《大六壬心鏡》 behind the defaults |
+| 163 | [the pages of the 遁局](163-the-pages-of-the-dunju.md) | done — 0.85.2: the 144 boards of 《太乙遁局》 transcribed and laid, and the years and hours 《太乙淘金歌》 works |
 
 ## The rest of the record
 

@@ -3051,9 +3051,9 @@ export const it: Record<MessageKey, string> = {
   'cli.value.taiyiPalaces':
     'i palazzi sono numerati come li numera 太乙 tàiyǐ, a un seggio dal 洛書 luòshū: qui 一宮 yīgōng è il nord-ovest, in una carta di Qi Men il nord',
   'cli.value.taiyiDayEvidence':
-    'il conto dei giorni è verificato sui giorni che il 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn e il 《太乙遁局》 tàiyǐdùnjú datano, e le disposizioni su sei delle pagine che la seconda opera disegna',
+    'il conto dei giorni è verificato sui giorni che il 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn e il 《太乙遁局》 tàiyǐdùnjú datano, e le disposizioni sono verificate sulle 144 pagine che la seconda opera disegna',
   'cli.value.taiyiHourEvidence':
-    'il conto delle ore è enunciato allo stesso modo dal 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng, dal 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn e dal 《太乙遁局》 tàiyǐdùnjú, ed è verificato su un’ora che il primo svolge per intero; nessuno dei tre data un’ora',
+    'il conto delle ore è enunciato allo stesso modo dal 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng, dal 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn, dal 《太乙遁局》 tàiyǐdùnjú e dal 《太乙淘金歌》 tàiyǐtáojīngē, ed è verificato su un’ora che dispone la prima opera e su tre che dispone la quarta; tutte e quattro le ore sono indicate con tronco e ramo, e nessuna ha una data',
   'cli.value.taiyiEvidence':
     'verificata sulle tavole e sulle carte svolte del 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng stesso e su undici posizioni datate che una storia dinastica registra; l’unico programma aperto che stende questa tavola, kintaiyi, concorda su quasi tutte le celle di quelle tavole, ma in gran parte le ricopia invece di calcolarle',
 

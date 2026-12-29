@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { initEphemeris } from '../src/ephemeris.js';
 import { yearGanzhi } from '../src/ganzhi.js';
@@ -1532,6 +1533,129 @@ describe('the 定算 of the 《統宗》', () => {
   });
 });
 
+/**
+ * A table of the 144 that shares none of the 金鏡's errata, and the years a third
+ * work dates. `docs/sources.md` § "The 144 pages of the 遁局, and the years of the 歌".
+ */
+describe('the 144 pages of 《太乙遁局》', () => {
+  const COLUMNS = [
+    '太乙', '計神', '文昌', '主算', '主大將', '主參將', '始擊', '客算', '客大將', '客參將',
+  ];
+  /** The manuscript's writing of three of the sixteen. */
+  const WRITTEN: Record<string, string> = { 太簇: '太蔟', 大神: '太神', 大炅: '太炅' };
+  const plate = readFileSync(new URL('./dunju-144.txt', import.meta.url), 'utf8');
+  const parted: Record<string, [string, string]> = {};
+  let read = 0;
+  let dun: 'yang' | 'yin' = 'yang';
+  for (const line of plate.split('\n').filter((l) => l && !l.startsWith('#'))) {
+    if (line === '陽' || line === '陰') {
+      dun = line === '陽' ? 'yang' : 'yin';
+      continue;
+    }
+    const [ju, ...cells] = line.split(' ') as [string, ...string[]];
+    const one = taiyiJu(Number(ju), dun, options);
+    // The 計神 is listed by its god, and the engine names its branch.
+    const jishen = TAIYI_GODS.find(
+      ({ seat }) => seat.kind === 'branch' && seat.branch.hanzi === one.jishen.hanzi,
+    );
+    const laid = [
+      one.taiyi.palace.number,
+      jishen?.hanzi,
+      one.wenchang.hanzi,
+      one.host.count,
+      one.host.general.number,
+      one.host.assistant.number,
+      one.shiji.hanzi,
+      one.guest.count,
+      one.guest.general.number,
+      one.guest.assistant.number,
+    ].map(String);
+    cells.forEach((cell, i) => {
+      read += 1;
+      const bare = cell.replace('?', '');
+      const printed = WRITTEN[bare] ?? bare;
+      if (printed !== laid[i]) parted[`${dun} ${ju} ${COLUMNS[i]}`] = [printed, laid[i] as string];
+    });
+  }
+
+  it('agree with the board in every cell but eleven', () => {
+    expect(read).toBe(1440);
+    expect(parted).toEqual({
+      // Ten the prose of the same page writes as the engine computes them.
+      'yang 7 文昌': ['武德', '地主'],
+      'yang 7 始擊': ['太炅', '太神'],
+      'yang 20 始擊': ['太炅', '太陽'],
+      'yang 20 客算': ['36', '26'],
+      'yang 53 始擊': ['陽德', '大義'],
+      'yang 58 文昌': ['陰主', '陰德'],
+      'yang 67 始擊': ['陽主', '陰主'],
+      'yang 68 主參將': ['3', '1'],
+      'yin 40 主算': ['32', '33'],
+      'yin 54 客算': ['1', '8'],
+      // One the prose repeats; 陽 12, the same eye and palace, has 37.
+      'yin 39 主算': ['27', '37'],
+    });
+  });
+
+  it('share none of the errata of the 金鏡', () => {
+    for (const { dun: half, ju, column } of ERRATA) {
+      const name = { hostCount: '主算', guestCount: '客算', shiji: '始擊' }[column as string];
+      expect(name).toBeDefined();
+      expect(parted).not.toHaveProperty([`${half} ${ju} ${name}`]);
+    }
+  });
+});
+
+describe('the years 《太乙淘金歌》 dates', () => {
+  // Sheets 9 to 34. Year, 局, 太乙, 文昌, 主算, 始擊, 客算; null where the leaf is silent.
+  it.each([
+    [-596, 25, 1, '地主', null, '大義', null],
+    [-624, 69, 8, '大威', null, null, null],
+    [-452, 25, 1, null, null, '大義', null],
+    [4, 49, 1, null, null, null, null],
+    [83, null, 3, '太蔟', null, null, null],
+    [187, 16, 7, '天道', 1, null, null],
+    [196, 25, 1, '地主', 39, null, null],
+    [245, null, 1, '太蔟', 6, null, null],
+    [287, 44, 8, '陽德', 33, null, null],
+    [385, 70, 9, null, null, null, null],
+    [396, null, 3, '和德', null, null, null],
+    [404, 17, 7, '大武', 7, null, null],
+    [547, null, 7, '天道', null, null, null],
+    [549, null, 7, '大武', null, null, null],
+    [613, null, 4, null, null, null, null],
+    [617, 14, 6, '太神', 10, null, null],
+    [619, 16, 7, '天道', 1, null, null],
+    [635, 32, 3, '太神', 25, '地主', 8],
+    [734, 59, 4, '陰德', 12, null, null],
+    [964, null, 1, '武德', null, null, null],
+    [980, 17, 7, '大武', 7, '大義', 27],
+    // 元鼎三年: the leaf writes the unit of the count, 五, and calls it 杜塞.
+    [-113, 4, 2, '陰德', 25, '陽德', 17],
+  ] as const)('are laid as it draws them: %i', (year, ...drawn) => {
+    const board = taiyiBoard({ year }, options);
+    const laid = [
+      board.ju,
+      board.taiyi.palace.number,
+      board.wenchang.hanzi,
+      board.host.count,
+      board.shiji.hanzi,
+      board.guest.count,
+    ];
+    expect(laid.map((field, i) => (drawn[i] === null ? null : field))).toEqual(drawn);
+  });
+
+  // Three whose own year and board part. The second is the board of 134 BCE.
+  it.each([
+    [-493, 8, 3],
+    [-131, 3, 4],
+    [-257, 3, 2],
+  ])('and three it does not date by one count: %i', (year, drawn, laid) => {
+    const { palace } = taiyiBoard({ year }, options).taiyi;
+    expect([palace.number === drawn, palace.number]).toEqual([false, laid]);
+  });
+});
+
 describe('日計, the board of a day', () => {
   const context = initEphemeris();
   const ofDay = { ...options, ji: 'riji' } as const;
@@ -1548,31 +1672,6 @@ describe('日計, the board of a day', () => {
   ])('lays %s where its source dates it', (date, day, dun, ju) => {
     const board = lay(date);
     expect([board.day.hanzi, board.dun, board.ju]).toEqual([day, dun, ju]);
-  });
-
-  // The pages of 《太乙遁局》, sheets 4, 85, 303, 307 and 440, field by field:
-  // 太乙, 計神 by its branch, 文昌, 主算 and its generals, 始擊, 客算 and its.
-  it.each([
-    ['yang', 1, [1, '寅', '武德', 7, 7, 1, '大武', 13, 3, 9]],
-    ['yang', 2, [1, '丑', '太蔟', 6, 6, 8, '陰主', 1, 1, 3]],
-    ['yang', 26, [1, '丑', '陽德', 32, 2, 6, '和德', 31, 1, 3]],
-    ['yin', 26, [9, '未', '天道', 30, 3, 9, '和德', 7, 7, 1]],
-    ['yin', 27, [9, '午', '大武', 29, 9, 7, '高叢', 4, 4, 2]],
-    ['yin', 72, [1, '酉', '和德', 31, 1, 3, '大威', 15, 5, 5]],
-  ] as const)('agrees with the page drawn for %s %i', (dun, ju, page) => {
-    const one = taiyiJu(ju, dun, options);
-    expect([
-      one.taiyi.palace.number,
-      one.jishen.hanzi,
-      one.wenchang.hanzi,
-      one.host.count,
-      one.host.general.number,
-      one.host.assistant.number,
-      one.shiji.hanzi,
-      one.guest.count,
-      one.guest.general.number,
-      one.guest.assistant.number,
-    ]).toEqual(page);
   });
 
   // Three days two other works date and draw on the 陽 table: 《太乙金鏡式經》卷一,
@@ -1674,6 +1773,28 @@ describe('時計, the board of an hour', () => {
       if (board.ju === 1) opened[board.day.hanzi] = board.yuan.head.hanzi;
     }
     expect(opened).toEqual(heads);
+  });
+
+  // 《太乙淘金歌》, sheets 24, 29 and 30: three hours by their 干支, drawn in full.
+  it.each([
+    ['yin', '丁卯', '06:00', ['甲子', 40, 3, '巳', '太炅', 33, '陽德']],
+    ['yang', '戊子', '00:30', ['壬子', 1, 1, '寅', '武德', 7, '大武']],
+    ['yin', '庚子', '04:00', ['丙子', 3, 9, '午', '太陽', 1, '大義']],
+  ] as const)('lays the hour the 歌 works, %s %s %s', (dun, pair, time, drawn) => {
+    const from = dun === 'yin' ? Date.UTC(2026, 6, 1) : Date.UTC(2026, 0, 1);
+    const board = Array.from({ length: 60 }, (_, by) => lay(day(from, by), time)).find(
+      (one) => one.day.hanzi === pair,
+    );
+    expect(board?.dun).toBe(dun);
+    expect([
+      board?.yuan.head.hanzi,
+      board?.ju,
+      board?.taiyi.palace.number,
+      board?.jishen.hanzi,
+      board?.wenchang.hanzi,
+      board?.host.count,
+      board?.shiji.hanzi,
+    ]).toEqual(drawn);
   });
 
   it.each(['zishi', 'midnight'] as const)(

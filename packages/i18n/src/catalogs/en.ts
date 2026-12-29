@@ -3452,9 +3452,9 @@ export const en = {
   'cli.value.taiyiPalaces':
     'the palaces are numbered as 太乙 tàiyǐ numbers them, one seat from the Luoshu: 一宮 yīgōng is the north-west here and the north in a Qi Men chart',
   'cli.value.taiyiDayEvidence':
-    'the count of days is checked against the days that 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn and 《太乙遁局》 tàiyǐdùnjú date, and the arrangements against six of the pages the second work draws',
+    'the count of days is checked against the days that 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn and 《太乙遁局》 tàiyǐdùnjú date, and the arrangements against the 144 pages the second work draws',
   'cli.value.taiyiHourEvidence':
-    'the count of hours is stated alike by 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng, 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn and 《太乙遁局》 tàiyǐdùnjú, and is checked against one hour the first of them works in full; none of the three dates an hour',
+    'the count of hours is stated alike by 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng, 《太乙統宗寶鑑》 tàiyǐtǒngzōngbǎojiàn, 《太乙遁局》 tàiyǐdùnjú and 《太乙淘金歌》 tàiyǐtáojīngē, and is checked against one hour that the first work lays and three that the fourth lays; all four hours are named by their stems and branches, and none has a date',
   'cli.value.taiyiEvidence':
     'checked against the tables and worked boards of 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng itself, and against eleven dated positions a dynastic annal records; the one open program that lays this board, kintaiyi, agrees on nearly every cell of those tables, but it copies most of them instead of computing them',
 
