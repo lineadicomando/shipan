@@ -35,11 +35,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-29
 
-**0.91.1** is what https://shipan.it reads, tagged `v0.91.1`: phase 174, a star of 紫微斗數 or a
-body of 七政四餘 pressed once to start the lens.
-
-**0.92.0 is on `main`, neither tagged nor deployed**: phase 175, the 曆注 held to their
-printed texts, and the god of 未 renamed 寶光.
+**0.92.0** is what https://shipan.it reads, tagged `v0.92.0`: phase 175, the 曆注 held to
+their printed texts, and the god of 未 renamed 寶光.
 
 ## What to do next, in the user's order
 
