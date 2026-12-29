@@ -210,8 +210,9 @@ in force.
 word for word; 三台 / 八座 off 左輔 / 右弼 by day; 天哭 / 天虛 from 午 by year;
 龍池 / 鳳閣 by year; 台輔 / 封誥 by hour; 紅鸞 / 天喜 by year; 解神 off the birth
 year (= modern 年解); 截路空亡 by year stem; 旬中空亡 by the year's decade; the
-博士 ring from 祿存; the 長生 ring by bureau (男順女逆 in the 《全書》; by the
-polarity of the year too in the 捷覽 and in the 南陽堂's own 114 charts); 命主 by 命宮 branch, 身主 by year
+博士 ring from 祿存; the 長生 ring by bureau (`changsheng: gender`, 男順女逆,
+the 《全書》's sentence; `polarity`, by the year too, the 捷覽's, the 南陽堂's own 114
+charts' and iztro's); 命主 by 命宮 branch, 身主 by year
 branch. Divergences found, none modelled:
 - **天傷 / 天使** swap for 陰男陽女 in 中州派 (初級講義, web; iztro
   `algorithm: 'zhongzhou'`).
@@ -396,15 +397,16 @@ Refused or not done, and where it is argued:
 - **`leapMonth: split`**. 王亭之 and a 中州派 講義 hold it (web). Settles: the
   same 講義 — the one text that could lift a refused value in `TODO.md` § 1. Not
   on the shelf.
-- **`leapMonth: current`**. No text found holding it. iztro's `fixLeap: false`
+- **`leapMonth: current`**. No text found stating it; one chart, 丙申年閏十二月, is
+  drawn on it in the 捷覽 and in the 南陽堂. iztro's `fixLeap: false`
   is a program.
 - **A third holder of `daxian: ming`** and a second of `huoling: hour`: the
   中州派 講義, `大限由命宮起` (web). Would add 中州派 to `heldBy`. Not on the
   shelf.
 - **Is 《全集》 卷三–六 on the shelf?** Read the 全集's own 目錄 in
   `ziwei/shiba-feixing-…-juexue05.pdf` (pp. 240–305). If the fourteen-star
-  juan are there with 「壬梁紫輔武」, `sihua: zuofu` gains a **transmitted**
-  witness (a Qing block) where it now has two modern schools; if not, buy the
+  juan are there with 「壬梁紫輔武」, `sihua: zuofu` gains a second
+  **transmitted** witness beside the 捷覽 of 1581; if not, buy the
   集文書局 (1999) or 大元書局 (2012, 630 pp.) reprint. On the shelf, unread for
   this question.
 - **The other schools' 四化 cells** that ★ 第五冊 sheet 14 lists (戊 太陽化科, 庚
@@ -428,7 +430,7 @@ Refused or not done, and where it is argued:
   《十八飛星策天紫微斗數全集》 as 道藏 text in 卷一–二 plus fourteen-star material
   in 卷三–六. If so, Han's 「『全書』和『全集』」 pairing, read in the register as
   confirming the two classics, refers to that second half, and `sihua: zuofu`
-  may stand on a block rather than on two modern schools.
+  may stand on that block beside the 捷覽.
 - **Which recension reads 陰同 at 庚.** zh.wikipedia and the pixnet table give
   《全書》 同陰 and 《全集》 陰同; the register has the Wikisource 《全書》 reading
   陰同 and the 周宣屹 edition 同陰. The web's «全書» may be the 坊本 lineage the

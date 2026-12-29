@@ -28,11 +28,6 @@ a work already held is not a witness.
 
 ## Held on the user's word
 
-**Put to the user on 2026-12-29, with `docs/sources.md` § "The 114 charts of 卷之六, and
-what the 捷覽 states for the same seats"**: a value of 紫微斗數 for the ring of 長生 turned
-by the polarity of the year; the 捷覽 as a holder of `sihua: zuofu` and, a seat apart,
-of `huoling: hour`.
-
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,
   being 7 of the 19 seats `liurenLens` presses.

@@ -1766,11 +1766,11 @@ export const en = {
     'A month runs from one 節 jié to the next, and each of its days is governed by one stem, 人元司令 rényuán sīlìng. The two books give the stems different numbers of days, and in some months name different stems. The day of the 節 counts as the first, and the last stem holds every day that is left. The 《三命通會》 sānmìngtōnghuì gives the last stem a fixed number of days, and in a month longer than thirty days it keeps the days beyond them here as well.',
   'form.ziwei.sihua': 'The four transformations follow',
   'form.ziwei.sihua.quanshu': '《紫微斗數全書》 zǐwēidǒushùquánshū, which gives 壬 rén its 科 kē to 天府 tiānfǔ',
-  'form.ziwei.sihua.zuofu': 'the reading some modern schools teach, which moves that 科 kē to 左輔 zuǒfǔ',
+  'form.ziwei.sihua.zuofu': 'the reading of 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn and of some modern schools, which moves that 科 kē to 左輔 zuǒfǔ',
   'form.ziwei.sihua.tianxiang':
     'the reading of the 占驗派 zhānyànpài, which moves the 忌 jì of 庚 gēng from 天同 tiāntóng to 天相 tiānxiàng',
   'form.ziwei.sihua.note':
-    'Each of the other two readings is the book’s table with one cell moved. A 中州派 zhōngzhōupài manual prints 壬 rén’s 科 kē on 左輔 zuǒfǔ, a manual of 李子陽 Lǐ Zǐyáng prints it there too, and a 北派 běipài manual draws it so twice in worked examples. The 占驗派 zhānyànpài reads 庚 gēng’s 忌 jì on 天相 tiānxiàng in a worked verdict. Both stand against a reading that the two editions of the 《全書》 quánshū carry, and the cell a reading moves is marked on the board under every one of the three.',
+    'Each of the other two readings is the book’s table with one cell moved. The 《捷覽》 jiélǎn, a print of 1581, gives 壬 rén’s 科 kē to 左輔 zuǒfǔ. A 中州派 zhōngzhōupài manual prints it there too, as do a manual of 李子陽 Lǐ Zǐyáng and, twice in worked examples, a 北派 běipài manual. The 占驗派 zhānyànpài reads 庚 gēng’s 忌 jì on 天相 tiānxiàng in a worked verdict. Both stand against a reading that the two editions of the 《全書》 quánshū carry, and the cell a reading moves is marked on the board under every one of the three.',
   'form.taiyi.geHost': 'The condition 格 gé, a body in the palace facing 太乙 tàiyǐ, is marked',
   'form.taiyi.geHost.ke':
     'for the guest’s eye, great general and adjutant alone, as 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng has it',
@@ -1829,6 +1829,13 @@ export const en = {
     'in the 命宮 mìnggōng itself, as 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn has it',
   'form.ziwei.daxian.note':
     'Both readings open the first decade at the same age, the number of the bureau 五行局 wǔxíngjú, and walk the same way. They part over the palace that decade stands in, so every decade of a life falls one palace apart between the two. The first reading is the 《全書》 quánshū’s, in three copies. The second is worked both ways in a print of 1581 and stated again in a manual of 1986.',
+  'form.ziwei.changsheng': 'The ring of 長生 chángshēng is walked',
+  'form.ziwei.changsheng.gender':
+    'forward for a man and back for a woman, as 《紫微斗數全書》 zǐwēidǒushùquánshū states it',
+  'form.ziwei.changsheng.polarity':
+    'forward for a man of a yang year or a woman of a yin year, and back for the others, as 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn states it',
+  'form.ziwei.changsheng.note':
+    'Both readings start the ring from the same palace, which the bureau 五行局 wǔxíngjú gives. They walk it the same way for a birth in a yang year and opposite ways for a birth in a yin year. The first reading is the sentence of the 《全書》 quánshū, in three copies. The second is worked both ways in a print of 1581, and most of the charts drawn in a Ming print of the 《全書》 quánshū follow it too.',
   'form.ziwei.palacePhase': 'The phase of each palace is',
   'form.ziwei.palacePhase.branch': 'the phase of its earthly branch',
   'form.ziwei.palacePhase.jielan':
@@ -2506,6 +2513,7 @@ export const en = {
   'notes.parameter.sihua': 'Which table of the four transformations.',
   'notes.parameter.huoling': 'How 火星 huǒxīng and 鈴星 língxīng are placed.',
   'notes.parameter.daxian': 'Where the first decade of the great limits opens.',
+  'notes.parameter.changsheng': 'Which way the ring of 長生 chángshēng is walked.',
   'notes.parameter.palacePhase': 'Which phase of the five each palace has.',
   'notes.parameter.spirits': 'What names the fifth and sixth spirits.',
   'notes.parameter.spiritSeat': 'Where the ring of the spirits starts.',
@@ -3002,7 +3010,7 @@ export const en = {
     'The 四化 (化祿, 化權, 化科, 化忌) are worked by the stem of the birth year on four of the stars already seated. This board uses the table 《全書》 prints, which parts from later ones at 戊, 庚 and 壬; if you know another table, this is not it, and the divergence is the book’s rather than an error. 化忌 is not a curse and 化祿 is not a reward.',
   // The one-board rule, sharpened for the board it overlaps most.
   'prompt.ziwei.sihua.zuofu':
-    'The 四化 (化祿, 化權, 化科, 化忌) are worked by the stem of the birth year on four of the stars already seated. This board uses the table 《全書》 prints with one cell moved, as some modern schools teach it: 壬’s 化科 falls on 左輔 and not on 天府. If you know another table, this is not it, and the divergence is a school’s rather than an error. 化忌 is not a curse and 化祿 is not a reward.',
+    'The 四化 (化祿, 化權, 化科, 化忌) are worked by the stem of the birth year on four of the stars already seated. This board uses the table 《全書》 prints with one cell moved, as 《紫微斗數捷覽》 of 1581 and some modern schools have it: 壬’s 化科 falls on 左輔 and not on 天府. If you know another table, this is not it, and the divergence is a school’s rather than an error. 化忌 is not a curse and 化祿 is not a reward.',
   'prompt.ziwei.sihua.tianxiang':
     'The 四化 (化祿, 化權, 化科, 化忌) are worked by the stem of the birth year on four of the stars already seated. This board uses the table 《全書》 prints with one cell moved, as the 占驗派 reads it: 庚’s 化忌 falls on 天相 and not on 天同. If you know another table, this is not it, and the divergence is a school’s rather than an error. 化忌 is not a curse and 化祿 is not a reward.',
   'prompt.ziwei.substrate':

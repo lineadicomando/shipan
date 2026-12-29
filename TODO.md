@@ -35,14 +35,13 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-29
 
-**0.85.2** is what https://shipan.it reads, tagged `v0.85.2`: phase 163, the 144
-pages of the 《太乙遁局》 and the years of the 《太乙淘金歌》. It carries 0.85.1 (phase 162,
-the 720 boards of the 析義), which has no tag of its own.
+**0.85.3** is what https://shipan.it reads, tagged `v0.85.3`: phase 164, the 114
+charts of the 南陽堂 《紫微斗數全書》. **0.86.0** is committed and waits on the word:
+phase 165, the ring of 長生 by the polarity of the year.
 
 ## What to do next, in the user's order
 
-**The next direction is not chosen.** Ask. Three things about 紫微斗數 wait on an
-answer: `docs/open.md` § "Held on the user's word". What is left of the lens's leads
+**The next direction is not chosen.** Ask. What is left of the lens's leads
 (`docs/open-errands.md` § "The lens elsewhere") waits on a text. The review by
 levels was made on 2026-12-25. A second pass the same day read the rung of every
 row and closed all five levels.

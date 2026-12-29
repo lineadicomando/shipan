@@ -121,6 +121,8 @@ const READINGS: Readonly<Record<string, string>> = {
   // The run of decades and what it is counted from, said where a value of
   // `daxian` is offered. A board prints the decades; no seat is named either.
   大限: 'dàxiàn',
+  // The ring `changsheng` walks, named by the stage it opens with.
+  長生: 'chángshēng',
   // The condition a value of `geHost` is about, said where the choice is
   // offered. The engine names it as a pattern and seats nothing by it.
   格: 'gé',

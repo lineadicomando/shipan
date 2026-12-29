@@ -1769,8 +1769,8 @@ export const ZIWEI_PARAMETERS: ParameterSet<Omit<ZiweiOptions, 'gender'>> = {
   sihua: {
     board: 'ziwei',
     // The first value named under the standard rather than under the old
-    // reading of it: what the shelf carries is one cell, held by modern
-    // schools against a reading both editions and the Ming recension print.
+    // reading of it: what the shelf carries is one cell, held by a print of
+    // 1581 and by modern schools against a reading both editions and the Ming recension print.
     // A lineage's whole ten stems was being asked for where the test is
     // whether two practitioners would draw different boards. See
     // `docs/parameters.md` § "What a school value must show".
@@ -1789,7 +1789,7 @@ export const ZIWEI_PARAMETERS: ParameterSet<Omit<ZiweiOptions, 'gender'>> = {
         says: 'form.ziwei.sihua.zuofu',
         note: 'form.ziwei.sihua.note',
         implemented: true,
-        heldBy: ['han', 'beipai', 'yisisijue'],
+        heldBy: ['jielan', 'han', 'beipai', 'yisisijue'],
       },
       // 庚's 忌 to 天相: the 占驗派 material of the anthology's seventh volume.
       {
@@ -1853,6 +1853,31 @@ export const ZIWEI_PARAMETERS: ParameterSet<Omit<ZiweiOptions, 'gender'>> = {
       },
     ],
     default: 'adjacent',
+  },
+  changsheng: {
+    board: 'ziwei',
+    // One seat to start from and two ways to walk: by the sex alone, which is
+    // the sentence of the 《全書》, or by the polarity of the year with it, which
+    // the 捷覽 states and the charts of both books draw. See `docs/sources.md`
+    // § "The 114 charts of 卷之六, and what the 捷覽 states for the same seats".
+    label: 'form.ziwei.changsheng',
+    values: [
+      {
+        id: 'gender',
+        says: 'form.ziwei.changsheng.gender',
+        note: 'form.ziwei.changsheng.note',
+        implemented: true,
+        heldBy: ['quanshu'],
+      },
+      {
+        id: 'polarity',
+        says: 'form.ziwei.changsheng.polarity',
+        note: 'form.ziwei.changsheng.note',
+        implemented: true,
+        heldBy: ['jielan'],
+      },
+    ],
+    default: 'gender',
   },
   palacePhase: {
     board: 'ziwei',

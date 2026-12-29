@@ -404,20 +404,18 @@ neither disputed.
   a star a telescope finds; none of the names on that board is a body, none
   has a position, none rises or sets. Twelve palaces on twelve branches with
   stars in them invites the reach for planets, and a reading built on that
-  reach is fluent, confident and about a different art. By default three of its
+  reach is fluent, confident and about a different art. By default four of its
   tables also part from what modern software carries — 火星 and 鈴星 take a
-  seat from the year's triplicity and the birth hour never enters, 解神 is placed off the birth
-  year — it is the star modern boards call 年解,
-  and their 解神, placed off the month, is a second star this board does not
-  carry — and 壬 gives 化科 to 天府 rather than 左輔. Those are
-  《紫微斗數全書》 卷二 against later lineages, not errors. Two of the three and
+  seat from the year's triplicity and the birth hour never enters, 解神 is
+  placed off the birth year — it is the star modern boards call 年解, and
+  their 解神, placed off the month, is a second star this board does not
+  carry — 壬 gives 化科 to 天府 rather than 左輔, and the ring of 長生 goes
+  forward for a man and back for a woman whatever the year. Those are
+  《紫微斗數全書》 卷二 against other lines, not errors. Three of the four and
   one thing more are choices a caller can move, each named in the block of
   schools: `huoling` counts the two stars on by the hour, `sihua` moves 壬's
-  科, and `daxian` opens the decades in the 命宮 rather than beside it. The ring
-  of 長生 goes forward for a man and back for a woman, as that book states it;
-  the charts the same book draws, and 《紫微斗數捷覽》 (1581), turn it by the polarity
-  of the birth year as well, so for a man of a yin year or a woman of a yin one
-  another board may show it the other way.
+  科, `changsheng` turns the ring by the polarity of the birth year as well,
+  and `daxian` opens the decades in the 命宮 rather than beside it.
   `palacePhase` moves no star: it says which phase each palace has, its branch's
   or, under `jielan`, 寅卯辰 wood, 巳申 earth, 午未 fire, 酉戌 metal, 亥子丑
   water. And a seat named 妻妾 is a **name

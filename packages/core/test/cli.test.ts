@@ -895,7 +895,7 @@ describe('the flags the declaration gives', () => {
     expect(out).not.toBe(kun);
   });
 
-  it('moves a 紫微斗數 board by its own three', async () => {
+  it('moves a 紫微斗數 board by its own', async () => {
     const birth = ['--date', '1984-05-05', '--time', '14:30', '--tz', 'Asia/Shanghai', '--lon', '120'];
     const laid = async (...flags: string[]) => {
       out = '';
@@ -905,6 +905,7 @@ describe('the flags the declaration gives', () => {
     const book = await laid();
     expect(await laid('--huoling', 'hour')).not.toBe(book);
     expect(await laid('--daxian', 'ming')).not.toBe(book);
+    expect(await laid('--changsheng', 'polarity')).not.toBe(book);
     expect(await laid('--sihua', 'zuofu')).toContain('zuǒfǔ');
   });
 

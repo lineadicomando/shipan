@@ -13522,7 +13522,9 @@ in small type beside 安長生沐浴…養, sheet 154, as both transcriptions do
 engine walks by it. The charts walk forward for 58 陽男 and 2 陰女 and back for 44
 陰男 and 3 陽女; three 陰男 go forward (395, 403, 463), one ring is misprinted (429),
 two charts leave it out (445, 455) and one has 長生 under a blot (389), the rest of
-its ring going back. By the stated rule the 陰男 would go forward and the 陰女 back.
+its ring going back. The palace it opens from is the engine's in every chart that
+draws it but 383 and 397, headed 土五局 and 木三局 over the stars of 火六局, which open
+it from the bureau of the heading. By the stated rule the 陰男 would go forward and the 陰女 back.
 
 **《紫微斗數捷覽》 (1581) states the rule the charts draw.** 定五局長生例, read on the
 Ming leaf, pdf 32, and in the 點校本, pdf 218:
@@ -13532,8 +13534,14 @@ Ming leaf, pdf 32, and in the 點校本, pdf 218:
 
 It is stated, and worked both ways off one birth, as its 大限 is. It does
 not settle which the 《全書》 meant: that book's sentence stands in three copies, and
-its own drawings go against it. The engine has the sentence and no
-parameter for the other.
+its own drawings go against it. **Each is a value since 2026-12-29**:
+`changsheng: gender`, the sentence and the default, held by the 《全書》, and
+`changsheng: polarity`, held by the 捷覽. The second was run against `iztro` 2.7.1
+over 4808 births from 1930 to 2021, one day in forty-five at four hours and for
+both sexes, 立春's weeks and the leap months left out: the ring falls as the
+reference's in every one. Under `gender` it does in the 2424 of a yang year and in
+none of the 2384 of a yin one, which is where the two rules part. A program is no
+witness of the rule; the run says that the transcription is what is practised.
 
 **An intercalary month is counted as the one it repeats, once.** The same chart is
 in the 捷覽 (pdf 376), on the same date and with 命 in 寅. Under the 《全書》's own
@@ -13560,8 +13568,10 @@ in the 點校本 (222 and 224):
   drawn so, 火星 in 午 and 鈴星 in 亥. The 點校本 notes the difference and does not
   settle it.
 
-`packages/core/src/parameters.ts` does not name the 捷覽 for either value yet, nor
-declare the walk of the ring: both are put to the user.
+**What was decided on 2026-12-29.** The 捷覽 is named a holder of `sihua: zuofu`. It
+is not named for `huoling: hour`, which it parts from by one triplicity. 庚 as this
+block prints it, 科 to 天同 and 忌 to 天相, takes no value: it is one print's reading
+of a line that the other copies and the 捷覽 have as shipped.
 
 Last checked 2026-12-29.
 
@@ -13927,8 +13937,9 @@ data, and the rows this section is the argument for are the four at the foot
 of the 紫微斗數 block of `sources.tsv`.
 
 **The board is 《紫微斗數全書》's, and that is a line and not the measure.**
-Four defaults are that book's and are attributed to it: `sihua: quanshu`,
-`leapMonth: following`, `daxian: adjacent` and `huoling: fixed`. The last is
+Five defaults are that book's and are attributed to it: `sihua: quanshu`,
+`leapMonth: following`, `daxian: adjacent`, `changsheng: gender` and
+`huoling: fixed`. The last is
 attributed for what the book lays — a seat apiece from the year's triplicity,
 and no count by the hour in three copies — and the entry above already says
 that a silence is what it rests on. Where the sections above call that book's
@@ -13937,8 +13948,11 @@ as naming two lines; they are left as written.
 
 | Value | Held by | What the attribution rests on |
 |---|---|---|
-| `sihua: zuofu` | Aloysius Han's manual of declared 中州派 lineage (2014), 《紫微斗數 北派》 in 《中國絕學》第七冊 (1986), and 李子陽's 一四四訣 (1985) in 第五冊 | the first prints the table whole, the second draws 左輔 in a worked example decidable on that reading alone; the third prints the ten stems whole, added 2026-12-24 |
+| `sihua: zuofu` | 《紫微斗數捷覽》 (1581), Aloysius Han's manual of declared 中州派 lineage (2014), 《紫微斗數 北派》 in 《中國絕學》第七冊 (1986), and 李子陽's 一四四訣 (1985) in 第五冊 | the 捷覽 prints the ten stems whole, 「壬梁紫左武」, added 2026-12-29; Han prints the table whole, the 北派 draws 左輔 in a worked example decidable on that reading alone, and 李子陽 prints the ten stems whole, added 2026-12-24 |
 | `daxian: ming` | 《紫微斗數捷覽》 (1581), and 《中國絕學》第六冊 p. 437 (1986) | the first works it both ways off one birth, the second states it and draws two boards |
+| `changsheng: polarity` | 《紫微斗數捷覽》 (1581) | its 定五局長生例, worked both ways off one bureau; added 2026-12-29 |
+| `palacePhase: jielan` | 《紫微斗數捷覽》 (1581) | its 十二宮諸星生尅制化論, 「宮分各有所屬」, the twelve stated whole; added 2026-12-25 |
+| `huoling: hour` | 《中國絕學》第六冊 pp. 405–408 (1986) | the count whole, in four diagrams, in the volume's own plotting chapters |
 
 **`daxian: ming` is computed, since 2026-10-07.** One rule serves both values
 for the age and the direction — the bureau's number, 陽男陰女 forward and
@@ -13951,8 +13965,6 @@ forward, 亥 holds fourteen walking back. For the manual, a 水二局: 命 2–1
 those tests lay were chosen to land on those boards; neither text gives a
 date. Its row is rung 2: two independent texts, four centuries apart, carrying
 one reading.
-| `palacePhase: jielan` | 《紫微斗數捷覽》 (1581) | its 十二宮諸星生尅制化論, 「宮分各有所屬」, the twelve stated whole; added 2026-12-25 |
-| `huoling: hour` | 《中國絕學》第六冊 pp. 405–408 (1986) | the count whole, in four diagrams, in the volume's own plotting chapters |
 
 **`huoling: hour` is computed, since 2026-10-07, and whose it is was read on
 the plate first.** Sheets 209 to 211 of the file, printed pp. 404–409, read
@@ -13990,7 +14002,7 @@ them, which is a matter of the calendar and not of these stars. The row is
 rung 1 for that run, on one manual's rule.
 
 **A print of 1581 states two of these before any manual**, read 2026-12-29: 「壬梁紫左
-武」, and 火星 and 鈴星 counted on by the hour. § "The 114 charts of 卷之六, and what the
+武」, which is now named among the holders, and 火星 and 鈴星 counted on by the hour. § "The 114 charts of 卷之六, and what the
 捷覽 states for the same seats" has both, and where the second parts by a seat.
 
 **These values are not yet attributed, which is a state and is said.**

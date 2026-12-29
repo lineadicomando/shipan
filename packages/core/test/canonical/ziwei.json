@@ -1233,6 +1233,7 @@
       "sihua": "quanshu",
       "huoling": "fixed",
       "daxian": "adjacent",
+      "changsheng": "gender",
       "palacePhase": "branch",
       "yearBoundary": "chunjie"
     }
@@ -2472,6 +2473,7 @@
       "sihua": "quanshu",
       "huoling": "fixed",
       "daxian": "adjacent",
+      "changsheng": "gender",
       "palacePhase": "branch",
       "yearBoundary": "chunjie"
     }

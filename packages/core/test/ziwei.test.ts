@@ -510,6 +510,39 @@ describe('the limits, and what a missing gender costs', () => {
   });
 
   /**
+   * `changsheng: polarity`, on the leaf that states it and works it both ways:
+   * 定五局長生例, 「假如金四局，則巳宮安長生，陽男陰女順行，午宮安沐浴，未宮安冠帶…
+   * 如陰男陽女，逆行，辰宮安沐浴，卯宮安冠帶」.
+   */
+  describe('the ring of 長生 by the polarity of the year, as the 捷覽 has it', () => {
+    const ring = (b: ZiweiBoard) =>
+      ['changsheng', 'muyu', 'guandai'].map(
+        (id) => b.palaces.find((p) => p.changsheng?.id === id)?.branch.hanzi,
+      );
+
+    it('works the 捷覽: 金四局 from 巳, forward to 午 and 未 or back to 辰 and 卯', () => {
+      // 1983 is 癸亥, a yin year.
+      const woman = board('1983-02-19', '04:30', { gender: 'female', changsheng: 'polarity' });
+      const man = board('1983-02-19', '04:30', { gender: 'male', changsheng: 'polarity' });
+      expect(woman.bureau.number).toBe(4);
+      expect(ring(woman)).toEqual(['巳', '午', '未']);
+      expect(ring(man)).toEqual(['巳', '辰', '卯']);
+    });
+
+    it('parts from the 《全書》 in a yin year alone, and by nothing but the ring', () => {
+      const without = (b: ZiweiBoard) => b.palaces.map(({ changsheng: _stage, ...rest }) => rest);
+      for (const gender of ['male', 'female'] as const) {
+        for (const [date, parts] of [['1984-05-05', false], ['1983-05-05', true]] as const) {
+          const book = board(date, '14:30', { gender });
+          const other = board(date, '14:30', { gender, changsheng: 'polarity' });
+          expect(ring(book)[1] !== ring(other)[1]).toBe(parts);
+          expect(without(other)).toEqual(without(book));
+        }
+      }
+    });
+  });
+
+  /**
    * `daxian: ming`, on the two witnesses that state it.
    *
    * Each prints the rule and then works it, and the births below were chosen
@@ -981,6 +1014,7 @@ describe('the 114 charts the 南陽堂 block draws', () => {
   it('walks the ring of 長生 by the polarity of the year and not by the sex alone', () => {
     const walked = new Map<string, number>();
     const other: string[] = [];
+    const opened: string[] = [];
     for (const chart of charts) {
       const from = marked(chart, '生');
       const to = marked(chart, '沐');
@@ -991,7 +1025,16 @@ describe('the 114 charts the 南陽堂 block draws', () => {
       const step = (SEATS.indexOf(to) - SEATS.indexOf(from) + 12) % 12;
       const way = step === 1 ? 'forward' : step === 11 ? 'back' : `${step} on`;
       walked.set(`${chart.sex} ${way}`, (walked.get(`${chart.sex} ${way}`) ?? 0) + 1);
-      const due = chart.sex === '陽男' || chart.sex === '陰女' ? 'forward' : 'back';
+      const laid = lay(
+        { ...chart, leap: false, ...DRAWN_ON[chart.sheet] },
+        { changsheng: 'polarity' },
+      );
+      const at = (id: string) =>
+        SEATS.indexOf(laid.palaces.find((palace) => palace.changsheng?.id === id)!.branch.hanzi);
+      if (at('changsheng') !== SEATS.indexOf(from)) {
+        opened.push(`${chart.sheet} ${from}, not ${SEATS[at('changsheng')]}`);
+      }
+      const due = (at('muyu') - at('changsheng') + 12) % 12 === 1 ? 'forward' : 'back';
       if (way !== due) other.push(`${chart.sheet} ${way}`);
     }
     expect(Object.fromEntries(walked)).toEqual({
@@ -1002,6 +1045,8 @@ describe('the 114 charts the 南陽堂 block draws', () => {
       '陽女 back': 3,
       '陰女 forward': 2,
     });
+    // The two headed with a bureau their stars are not of open it from the heading's.
+    expect(opened).toEqual(['383 申, not 寅', '397 亥, not 寅']);
     expect(other).toEqual([
       // 389 has it under a blot, 445 and 455 leave the ring out, 429 misprints it.
       '389 not drawn',

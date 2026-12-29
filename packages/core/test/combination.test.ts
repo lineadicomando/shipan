@@ -50,7 +50,7 @@ describe('the combination a board stands on', () => {
       attributed: true,
       together: ['quanshu'],
     });
-    // Move the one cell two modern schools hold, and no text holds the rest
+    // Move the one cell the 捷覽 and the modern schools hold, and no text holds the rest
     // with it.
     expect(combinationOf('ziwei', { ...DEFAULT_ZIWEI_OPTIONS, sihua: 'zuofu' })).toEqual({
       state: 'unattributed',

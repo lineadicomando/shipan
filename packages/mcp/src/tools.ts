@@ -612,7 +612,9 @@ export function registerComputeZiwei(server: McpServer, context: ToolContext): v
         'the star they call 解神, placed off the month, is another one this board does not ' +
         'carry — neither board is wrong where the two differ. **Under the default sihua, 壬 ' +
         'gives 化科 to 天府**, not to 左輔; sihua set to zuofu moves that one cell, and ' +
-        'tianxiang moves 庚’s 化忌 from 天同 to 天相. ' +
+        'tianxiang moves 庚’s 化忌 from 天同 to 天相. **The ring of 長生 goes forward for a man ' +
+        'and back for a woman whatever the year**; most modern boards turn it by the polarity ' +
+        'of the year as well, which is changsheng set to polarity. ' +
         'gender is needed only for the 大限, the 小限 and the two rings; without it the seats ' +
         'are complete and those four are absent, which is the right answer and not a degraded ' +
         'one. Do not guess it. ' +
@@ -634,7 +636,7 @@ export function registerComputeZiwei(server: McpServer, context: ToolContext): v
           .enum(['quanshu', 'zuofu', 'tianxiang'])
           .optional()
           .describe(
-            'Which table of the four transformations. Default quanshu, the Ziwei Doushu Quanshu\'s own, which gives ren its ke to tianfu. zuofu is that table with the one cell moved to zuofu, as some modern schools teach it — tianxiang is the book\'s table with geng\'s ji moved from tiantong to tianxiang, as the Zhanyan school reads it. Each moves one cell and everything else on the table is the book\'s.',
+            'Which table of the four transformations. Default quanshu, the Ziwei Doushu Quanshu\'s own, which gives ren its ke to tianfu. zuofu is that table with the one cell moved to zuofu, as the Ziwei Doushu Jielan of 1581 and some modern schools have it — tianxiang is the book\'s table with geng\'s ji moved from tiantong to tianxiang, as the Zhanyan school reads it. Each moves one cell and everything else on the table is the book\'s.',
           ),
         huoling: z
           .enum(['fixed', 'hour'])
@@ -647,6 +649,12 @@ export function registerComputeZiwei(server: McpServer, context: ToolContext): v
           .optional()
           .describe(
             'Where the first decade of the 大限 opens. Default adjacent, the palace beside the 命宮, which is the Ziwei Doushu Quanshu\'s. ming opens it in the 命宮 itself, as the Ziwei Doushu Jielan of 1581 works it and a manual of 1986 states it. Same opening age and same direction under both; every decade stands one palace apart between them. Needs gender, like the 大限 itself.',
+          ),
+        changsheng: z
+          .enum(['gender', 'polarity'])
+          .optional()
+          .describe(
+            'Which way the ring of 長生 is walked. Default gender: forward for a man and back for a woman, as the Ziwei Doushu Quanshu states it. polarity goes forward for a man of a yang year or a woman of a yin year and back for the others, as the Ziwei Doushu Jielan of 1581 states it and most modern boards are drawn. The two part only for a birth in a yin year. Needs gender, like the ring itself.',
           ),
         palace_phase: z
           .enum(['branch', 'jielan'])
@@ -673,6 +681,7 @@ export function registerComputeZiwei(server: McpServer, context: ToolContext): v
         if (args.sihua) options.sihua = args.sihua;
         if (args.huoling) options.huoling = args.huoling;
         if (args.daxian) options.daxian = args.daxian;
+        if (args.changsheng) options.changsheng = args.changsheng;
         if (args.palace_phase) options.palacePhase = args.palace_phase;
         if (args.ziwei_year_boundary) options.yearBoundary = args.ziwei_year_boundary;
 

@@ -197,6 +197,7 @@ phase.
 | 162 | [a third table of the 720](162-a-third-table-of-the-720.md) | done — 0.85.1: the 720 boards of the 《御定六壬直指析義》 transcribed and laid, and two rules of the 《大六壬心鏡》 behind the defaults |
 | 163 | [the pages of the 遁局](163-the-pages-of-the-dunju.md) | done — 0.85.2: the 144 boards of 《太乙遁局》 transcribed and laid, and the years and hours 《太乙淘金歌》 works |
 | 164 | [the charts of the sixth juan](164-the-charts-of-the-sixth-juan.md) | done — 0.85.3: the 114 charts of the 南陽堂 《紫微斗數全書》 transcribed and laid, and what the 捷覽 states for the same seats |
+| 165 | [the ring by the polarity of the year](165-the-ring-by-the-polarity-of-the-year.md) | done — 0.86.0: `changsheng` declared for the ring of 長生, and the 捷覽 named for `sihua: zuofu` |
 
 ## The rest of the record
 

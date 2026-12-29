@@ -120,6 +120,18 @@ export interface ZiweiOptions {
    */
   daxian: 'adjacent' | 'ming';
   /**
+   * Which way the ring of 長生 is walked from the seat of the bureau.
+   *
+   * `gender` is 《紫微斗數全書》 as it states it, 「男命順數、女命逆數」: a man
+   * forward and a woman back, whatever the year. `polarity` is 《紫微斗數捷覽》
+   * (1581), 「陽男陰女順行…如陰男陽女，逆行」, worked both ways. The two agree
+   * for a birth in a yang year and walk opposite ways for one in a yin year.
+   * The charts the Ming block of the 《全書》 draws follow the second, against
+   * the block's own sentence. See `docs/sources.md` § "The 114 charts of
+   * 卷之六, and what the 捷覽 states for the same seats".
+   */
+  changsheng: 'gender' | 'polarity';
+  /**
    * Which phase of the five each palace has: what a star's phase is read
    * against where it fell, and what the drawing tints the cell by.
    *
@@ -149,6 +161,7 @@ export const DEFAULT_ZIWEI_OPTIONS: ZiweiOptions = Object.freeze({
   sihua: 'quanshu',
   huoling: 'fixed',
   daxian: 'adjacent',
+  changsheng: 'gender',
   palacePhase: 'branch',
   yearBoundary: 'chunjie',
 });
@@ -260,6 +273,7 @@ export function computeZiwei(moment: Moment, options: ZiweiOptions): ZiweiBoard 
     'sihua',
     'huoling',
     'daxian',
+    'changsheng',
     'palacePhase',
     'yearBoundary',
   );
@@ -434,9 +448,10 @@ export function computeZiwei(moment: Moment, options: ZiweiOptions): ZiweiBoard 
   const limitAt = new Map<number, { from: number; to: number }>();
   const minorAt = new Map<number, number>();
   if (gender) {
-    // 「男命順數、女命逆數」.
+    // `gender`: 「男命順數、女命逆數」. `polarity`: 「陽男陰女順行…如陰男陽女，逆行」.
+    const forward = options.changsheng === 'polarity' ? yangManYinWoman : forwardByGender;
     for (const [n, stage] of TWELVE_STAGES.entries()) {
-      changshengAt.set(step(changshengStart, forwardByGender ? n : -n), stage);
+      changshengAt.set(step(changshengStart, forward ? n : -n), stage);
     }
     // 「陽男陰女順推輪，陰男陽女逆流行」, walking from 祿存.
     for (const [n, god] of BOSHI_GODS.entries()) {

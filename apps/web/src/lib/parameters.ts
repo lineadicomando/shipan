@@ -838,6 +838,19 @@ export const DIVERGENCES: readonly Divergence[] = [
     notes: { adjacent: 'form.ziwei.daxian.note', ming: 'form.ziwei.daxian.note' },
   },
   {
+    id: 'changsheng',
+    board: 'ziwei',
+    values: ['gender', 'polarity'],
+    implemented: ['gender', 'polarity'],
+    fallback: 'gender',
+    label: 'form.ziwei.changsheng',
+    says: {
+      gender: 'form.ziwei.changsheng.gender',
+      polarity: 'form.ziwei.changsheng.polarity',
+    },
+    notes: { gender: 'form.ziwei.changsheng.note', polarity: 'form.ziwei.changsheng.note' },
+  },
+  {
     id: 'palacePhase',
     board: 'ziwei',
     values: ['branch', 'jielan'],

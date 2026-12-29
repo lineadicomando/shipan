@@ -1637,11 +1637,11 @@ export const it: Record<MessageKey, string> = {
     'Un mese va da un 節 jié al successivo, e ogni suo giorno è governato da un tronco, 人元司令 rényuán sīlìng. I due libri danno ai tronchi un numero di giorni diverso, e in alcuni mesi nominano tronchi diversi. Il giorno del 節 conta come primo, e l’ultimo tronco tiene tutti i giorni che restano. Nel 《三命通會》 sānmìngtōnghuì l’ultimo tronco ha un numero fisso di giorni, e in un mese più lungo di trenta giorni qui gli restano anche quelli in più.',
   'form.ziwei.sihua': 'Le quattro trasformazioni seguono',
   'form.ziwei.sihua.quanshu': 'il 《紫微斗數全書》 zǐwēidǒushùquánshū, che dà a 壬 rén il suo 科 kē a 天府 tiānfǔ',
-  'form.ziwei.sihua.zuofu': 'la lettura che insegnano alcune scuole moderne, che sposta quel 科 kē a 左輔 zuǒfǔ',
+  'form.ziwei.sihua.zuofu': 'la lettura del 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn e di alcune scuole moderne, che sposta quel 科 kē a 左輔 zuǒfǔ',
   'form.ziwei.sihua.tianxiang':
     'la lettura della 占驗派 zhānyànpài, che sposta il 忌 jì di 庚 gēng da 天同 tiāntóng a 天相 tiānxiàng',
   'form.ziwei.sihua.note':
-    'Ciascuna delle altre due letture è la tavola del libro con una cella spostata. Un manuale 中州派 zhōngzhōupài stampa il 科 kē di 壬 rén su 左輔 zuǒfǔ, un manuale di 李子陽 Lǐ Zǐyáng lo stampa nello stesso posto, e un manuale 北派 běipài lo traccia così due volte in esempi svolti. La 占驗派 zhānyànpài legge il 忌 jì di 庚 gēng su 天相 tiānxiàng in un giudizio svolto. Entrambe stanno contro una lettura che le due edizioni del 《全書》 quánshū portano, e la cella che una lettura sposta è segnata sulla tavola sotto ciascuna delle tre.',
+    'Ciascuna delle altre due letture è la tavola del libro con una cella spostata. Il 《捷覽》 jiélǎn, una stampa del 1581, dà il 科 kē di 壬 rén a 左輔 zuǒfǔ. Lo stampano nello stesso posto un manuale 中州派 zhōngzhōupài e un manuale di 李子陽 Lǐ Zǐyáng, e un manuale 北派 běipài lo traccia così due volte in esempi svolti. La 占驗派 zhānyànpài legge il 忌 jì di 庚 gēng su 天相 tiānxiàng in un giudizio svolto. Entrambe stanno contro una lettura che le due edizioni del 《全書》 quánshū portano, e la cella che una lettura sposta è segnata sulla tavola sotto ciascuna delle tre.',
   'form.taiyi.geHost': 'La condizione 格 gé, un corpo nel palazzo di fronte a 太乙 tàiyǐ, è segnata',
   'form.taiyi.geHost.ke':
     'soltanto per l’occhio, il gran generale e l’aiutante di chi arriva, come nel 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng',
@@ -1700,6 +1700,13 @@ export const it: Record<MessageKey, string> = {
     'nel 命宮 mìnggōng stesso, come nel 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn',
   'form.ziwei.daxian.note':
     'Le due letture aprono il primo decennio alla stessa età, che è il numero del quadro 五行局 wǔxíngjú, e camminano nello stesso verso. Si separano sul palazzo in cui sta quel decennio, perciò ogni decennio di una vita cade a un palazzo di distanza tra le due. La prima lettura è del 《全書》 quánshū, in tre copie. La seconda è svolta nei due versi in una stampa del 1581 ed enunciata di nuovo in un manuale del 1986.',
+  'form.ziwei.changsheng': 'L’anello di 長生 chángshēng si percorre',
+  'form.ziwei.changsheng.gender':
+    'in avanti per un uomo e a ritroso per una donna, come enuncia il 《紫微斗數全書》 zǐwēidǒushùquánshū',
+  'form.ziwei.changsheng.polarity':
+    'in avanti per un uomo nato in un anno yang o una donna nata in un anno yin, e a ritroso per gli altri, come enuncia il 《紫微斗數捷覽》 zǐwēidǒushùjiélǎn',
+  'form.ziwei.changsheng.note':
+    'Le due letture fanno partire l’anello dallo stesso palazzo, che dà il quadro 五行局 wǔxíngjú. Lo percorrono nello stesso verso per una nascita in un anno yang e in versi opposti per una nascita in un anno yin. La prima lettura è la frase del 《全書》 quánshū, in tre copie. La seconda è svolta nei due versi in una stampa del 1581, e la segue anche la maggior parte delle carte disegnate in una stampa Ming del 《全書》 quánshū.',
   'form.ziwei.palacePhase': 'La fase di ciascun palazzo è',
   'form.ziwei.palacePhase.branch': 'la fase del suo ramo terrestre',
   'form.ziwei.palacePhase.jielan':
@@ -2249,6 +2256,7 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.sihua': 'Quale tavola delle quattro trasformazioni.',
   'notes.parameter.huoling': 'Come si collocano 火星 huǒxīng e 鈴星 língxīng.',
   'notes.parameter.daxian': 'Dove si apre il primo decennio dei grandi limiti.',
+  'notes.parameter.changsheng': 'In quale verso si percorre l’anello di 長生 chángshēng.',
   'notes.parameter.palacePhase': 'Quale delle cinque fasi ha ciascun palazzo.',
   'notes.parameter.spirits': 'Che cosa nomina il quinto e il sesto spirito.',
   'notes.parameter.spiritSeat': 'Da dove comincia l’anello degli spiriti.',
@@ -2688,7 +2696,7 @@ export const it: Record<MessageKey, string> = {
     'Le 四化 (化祿, 化權, 化科, 化忌) sono operate dal tronco dell’anno di nascita su quattro delle stelle già insediate. Questa tavola usa la tabella che stampa il 《全書》, che si scosta da quelle posteriori a 戊, 庚 e 壬; se conosci un’altra tabella, questa non è quella, e lo scostamento è del libro e non un errore. 化忌 non è una maledizione e 化祿 non è una ricompensa.',
   // La regola della tavola sola, affilata sulla tavola con cui si sovrappone di più.
   'prompt.ziwei.sihua.zuofu':
-    'Le 四化 (化祿, 化權, 化科, 化忌) sono operate dal tronco dell’anno di nascita su quattro delle stelle già insediate. Questa tavola usa la tabella che stampa il 《全書》 con una casella spostata, come la insegnano alcune scuole moderne: il 化科 di 壬 cade su 左輔 e non su 天府. Se conosci un’altra tabella, questa non è quella, e lo scostamento è di una scuola e non un errore. 化忌 non è una maledizione e 化祿 non è una ricompensa.',
+    'Le 四化 (化祿, 化權, 化科, 化忌) sono operate dal tronco dell’anno di nascita su quattro delle stelle già insediate. Questa tavola usa la tabella che stampa il 《全書》 con una casella spostata, come la danno il 《紫微斗數捷覽》 del 1581 e alcune scuole moderne: il 化科 di 壬 cade su 左輔 e non su 天府. Se conosci un’altra tabella, questa non è quella, e lo scostamento è di una scuola e non un errore. 化忌 non è una maledizione e 化祿 non è una ricompensa.',
   'prompt.ziwei.sihua.tianxiang':
     'Le 四化 (化祿, 化權, 化科, 化忌) sono operate dal tronco dell’anno di nascita su quattro delle stelle già insediate. Questa tavola usa la tabella che stampa il 《全書》 con una casella spostata, come la legge la 占驗派: il 化忌 di 庚 cade su 天相 e non su 天同. Se conosci un’altra tabella, questa non è quella, e lo scostamento è di una scuola e non un errore. 化忌 non è una maledizione e 化祿 non è una ricompensa.',
   'prompt.ziwei.substrate':
