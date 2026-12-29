@@ -971,10 +971,6 @@ export function formatLiuren(board: LiurenBoard, t: Translator): string {
   }
   lines.push('', ...table(rows, 4));
 
-  // Said where it applies and not in a footnote: a board drawn by 返吟 rests on
-  // a rule no reference implementation covers.
-  if (board.unverified) lines.push('', `  ${t('cli.value.liurenUnverified')}`);
-
   return lines.join('\n');
 }
 

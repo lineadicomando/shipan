@@ -289,8 +289,6 @@ export interface PlateLiuren {
   transmissions: readonly PlateTransmission[];
   rule: string;
   keti?: string | undefined;
-  /** Set on a board drawn by a rule no reference implementation covers. */
-  unverified?: true | undefined;
 }
 
 export interface PlateCourse {
@@ -329,8 +327,6 @@ export interface PlateLiurenLabels {
   transmission?: Record<string, string>;
   /** A word for 空亡, written where a transmission has no stem under it. */
   empty?: string;
-  /** The line said on a board whose rule nothing could check. */
-  unverified?: string;
 }
 
 export interface PlateLiurenOptions {

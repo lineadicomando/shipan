@@ -2030,12 +2030,12 @@ describe('the address every board cites', () => {
  * move when a text is read.
  */
 describe('who lays the combination', () => {
-  it('names 陳公獻 for a default 六壬 board, outside the board itself', async () => {
+  it('names 陳公獻 and the 經緯 for a default 六壬 board, outside the board itself', async () => {
     // His 增注 grades 涉害 by palace; his 125 cases lay the rest.
     const { body } = await call(liuren, MOMENT);
     const answer = body as { laidBy: { state: string; by: { id: string }[] }; liuren: object };
     expect(answer.laidBy.state).toBe('together');
-    expect(answer.laidBy.by.map((witness) => witness.id)).toEqual(['zhinan']);
+    expect(answer.laidBy.by.map((witness) => witness.id)).toEqual(['jingwei', 'zhinan']);
     expect(answer.liuren).not.toHaveProperty('laidBy');
   });
 

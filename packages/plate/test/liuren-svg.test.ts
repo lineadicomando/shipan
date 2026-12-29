@@ -179,33 +179,6 @@ describe('the Liu Ren drawing', () => {
     expect(glossed).toContain('empty');
   });
 
-  it('says on the face of a board when its rule could not be checked', () => {
-    const unverified = renderLiurenSvg(
-      { ...BOARD, rule: 'fanyin', unverified: true },
-      { labels: { unverified: 'this rule is unfalsified' } },
-    );
-    expect(unverified).toContain('this rule is unfalsified');
-    // And the paper is taller by exactly what that line needs.
-    expect(heightOf(unverified)).toBeGreaterThan(heightOf(svg));
-  });
-
-  it('folds the line about an unchecked rule inside the paper', () => {
-    const sentence =
-      'no reference implementation covers this rule; the classical text enumerates every board it can draw, and this engine matches them';
-    const drawn = renderLiurenSvg(
-      { ...BOARD, rule: 'fanyin', unverified: true },
-      { labels: { unverified: sentence } },
-    );
-    const lines = [...drawn.matchAll(/<text x="450" y="([\d.]+)" font-size="([\d.]+)"[^>]*>([^<]+)</g)]
-      .filter(([, , , content]) => sentence.includes(content as string));
-
-    expect(lines.map(([, , , content]) => content).join(' ')).toBe(sentence);
-    for (const [, y, size, content] of lines) {
-      expect(measure(content as string) * Number(size)).toBeLessThanOrEqual(900);
-      expect(Number(y)).toBeLessThan(heightOf(drawn));
-    }
-  });
-
   it('writes a word under every name it is given one for', () => {
     // The point of the whole file: a reader who does not read Chinese has to
     // be able to read the picture, and the picture is what travels.
@@ -326,20 +299,6 @@ describe('the band of readings', () => {
     // the paper the ring grew, exactly as on the other board.
     const cells = (svg: string): string[] => svg.match(/<rect[^>]*class="cell"\/>/g) ?? [];
     expect(cells(banded)).toEqual(cells(bare));
-  });
-
-  it('keeps the line about an unchecked rule under it', () => {
-    // The band is between the ring and that line, and the line is the last
-    // thing on the paper wherever it stands.
-    const svg = renderLiurenSvg(
-      { ...BOARD, rule: 'fanyin', unverified: true },
-      { ...ALOUD, labels: { unverified: 'No reference implementation covers this rule' } },
-    );
-    const at = (content: string): number =>
-      Number(new RegExp(`<text x="[\\d.]+" y="([\\d.]+)"[^>]*>(<tspan[^>]*>)?${content}`).exec(svg)?.[1]);
-
-    expect(at('Said aloud')).toBeLessThan(at('No reference'));
-    expect(at('No reference')).toBeLessThan(Number(/viewBox="0 0 900 ([\d.]+)"/.exec(svg)?.[1]));
   });
 
   it('lists nothing that arrived without a reading', () => {

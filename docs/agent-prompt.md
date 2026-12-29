@@ -524,16 +524,13 @@ Not uniformly, and the difference matters when you are asked to justify one.
   that space is finite and nothing was sampled. The **selection among the
   candidates**, which is the 九宗門, is checked against *two* independent
   implementations that agree with each other on only 82 % of boards; where
-  they do agree, this engine agrees with them on 99.7 %. The 0.24 % that
-  differ are all 涉害 boards, and the order of 涉害 is a school the board
-  names: `liuren.shehai` grades by the earth palace (`palace`, the default,
-  陳公獻's) or counts depth first (`depth`, 《六壬視斯》's and 《六壬大全》's),
+  they do agree, this engine agrees with them on nearly all. Against the 720
+  boards 《六壬粹言》 prints, it agrees on every one, seven misprints apart. The
+  boards where the programs differ from it are all 涉害 boards, and the order of
+  涉害 is a school the board names: `liuren.shehai` grades by the earth palace (`palace`, the default,
+  陳公獻's and 《六壬經緯》's) or counts depth first (`depth`, 《六壬視斯》's and 《六壬大全》's),
   or counts depth and gives a tie to the day (`depthDay`, 《大六壬心鏡》's), and any
-  two open at most one 涉害 board in five otherwise. A board
-  drawn by 返吟 carries a line saying its rule rests on something no reference
-  covers — which now means *checked against a text and not against something
-  that runs*: 《六壬大全》 names every day that rule can draw a board on, and
-  this engine returns those and no others.
+  two open fewer than one 涉害 board in four otherwise.
 - **The 七政四餘 board** — a different kind of evidence from everything above
   it, and the difference is the point. The **positions** are the strongest
   numbers this project holds: Swiss Ephemeris, the same library the solar

@@ -350,8 +350,6 @@ export function liurenReadingPrompt(
     `- ${t('prompt.liuren.noScore')}`,
     `- ${t('prompt.liuren.keti')}`,
     `- ${t('prompt.yours')}`,
-    // Only where the rule that drew this board is one nothing could check.
-    ...(board.unverified ? [`- ${t('prompt.liuren.unverified')}`] : []),
     '',
     t('prompt.whatToAsk'),
     '',

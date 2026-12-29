@@ -7384,14 +7384,9 @@ rounds of scoring. The order phase 13 set — find a runnable reference before
 writing a rule down — is right against memory and wrong against a text that can
 be quoted. Phase 15 was written with that in front of it.
 
-### 返吟, which no reference could check, and the text checks exhaustively
+### 返吟, which the text checks exhaustively
 
-`liurenBoard` marks every 返吟 board `unverified`, and still does — but what
-the surfaces say under that flag has changed, because what they said became
-false. «This rule is unfalsified» was true when no implementation covered it
-and nothing else did either. `kinliuren` defines
-the method and never dispatches to it. The verse closes that gap and closes it
-completely: 「若知六日該無尅，丑未同干丁己辛，丑日登眀未太乙」 — only six day
+The verse settles the rule's one exception: 「若知六日該無尅，丑未同干丁己辛，丑日登眀未太乙」 — only six day
 pillars can reach a 返吟 with no control, they are the 丑 and 未 days of stems
 丁 · 己 · 辛, and the 初傳 is 登明 on a 丑 day and 太乙 on a 未 day.
 
@@ -7402,16 +7397,13 @@ Laying every 返吟 board this engine can produce gives **丁丑 己丑 辛丑 �
 and this implementation agree on the whole of the rule's domain by two different
 routes — the verse enumerating six cases, the engine deriving them.
 
-**So the flag stays and the sentence under it goes.** The field still names a
-true fact — no runnable reference covers this rule — and that fact is worth
-raising, because it is the one board here whose doctrine no second
-implementation could contradict. What it may no longer say is that the rule is
-unchecked. The CLI, the drawing, the page and the prompt now report the flag
-for what it is: a rule checked against a text rather than against something
-that runs, with the text naming every board it can draw. Removing the flag
-outright was the other option and was refused for the same reason it exists —
-a surface that stops distinguishing kinds of evidence is a surface whose
-confidence is uniform and whose accuracy is not.
+**A 返吟 board carried a flag saying no program covered its rule, until
+2026-12-29.** `kinliuren` defines the method and never dispatches to it, and the
+flag was written for that. `liuren-ts-lib` lays all sixty boards, the six without
+a control included, and agrees with this engine on fifty-eight; two printed
+tables lay all sixty as the engine does (§ "The 720 boards, read in two works").
+The flag and the sentence under it were taken out of every surface on the
+user's word.
 
 The same passage's 別責 note enumerates the day pillars that rule arises on —
 戊辰 戊午 丙辰 辛未 辛丑 丁酉 辛酉 — and the engine produces exactly those seven
@@ -7446,9 +7438,10 @@ two of them into something other than what they looked like.
   | the seat itself | 540 | 24 | 516 | **0** |
   | standing on that palace | 540 | 240 | 300 | **0** |
 
-  So the clause is not carried. A branch that cannot be taken is not a rule,
-  and the engine already satisfies the verse wherever the verse has anything
-  to say. That the two coincide over 8 640 boards is itself the check.
+  That was measured with depth deciding inside the grade, a count no text
+  holding the grade makes. **Without it the clause decides three boards of the
+  720**, and on two of them the engine had been wrong: § "The 720 boards, read
+  in two works".
 
 - **孟深仲淺季當休 — the one place text and implementations part.** The verse's
   own order puts depth first and the palaces second: 「路逢多尅為用取」 then
@@ -7465,7 +7458,7 @@ two of them into something other than what they looked like.
   the plate". A verse is not a program and its clause order need not be its
   evaluation order, so the line above settles neither; the scores against one
   program weigh neither order against the other either. The default, `palace`,
-  is the grouping the two programs use.
+  is the grouping, with nothing counted inside it since 2026-12-29.
 
 - **井欄, not 無親 — a name the register caught.** The verse names the 返吟
   board that shows no control 井欄: 「無尅别有井欄名」. This engine's `KETI`
@@ -7476,11 +7469,12 @@ two of them into something other than what they looked like.
   訂訛 calls the 返吟 that shows a control 無依, 「亦名無依」, which is this
   engine's `wuyi`. Read 2026-12-24.
 
-- **One clause is still the engine's own.** `fuyin` takes the 冲 for the last
-  transmission when the punishment revisits the middle *or the opening*. The
-  verse gives only the first — 「次傳更復自刑者，冲取末傳不論刑」 — and the
-  second disjunct is this implementation's reading of a case the line does not
-  address. It is marked here rather than left in a comment.
+- **The second 冲 of a 伏吟 is the 大全's too.** `fuyin` takes the 冲 for the
+  last transmission when the punishment revisits the middle *or the opening*.
+  The verse gives only the first, 「次傳更復自刑者，冲取末傳不論刑」. 卷五 gives
+  the second, in its list of the sixty days: 「丁卯、己卯、辛卯日卯子午…子卯兩刑，不
+  復再傳，以子冲午為末傳」. Read 2026-12-29; § "The 720 boards, read in two
+  works" has who else carries it and who does not.
 
 ### The runnable references, and what they weigh
 
@@ -7735,7 +7729,7 @@ data.
 | `yuejiang: true` | 《景祐六壬神定經》 | 釋歷度第二十四's twelve stretches of 宿度 and 釋日度第二十五's case, read on the plate; added 2026-12-24 |
 | `guiren: chou` | 《六壬大全》, 《大六壬精解》; 陳公獻's 《大六壬指南》 | the verse with the branches interlined, and the same verse glossed stem by stem; 陳公獻 states no verse, and his 125 cases seat the noble by this one on every day-hour case that can tell (§ "陳公獻's cases, read for the noble and the day's cut") |
 | `zhouye: branch` | 《大六壬精解》; 陳公獻's 《大六壬指南》 | p. 26, with a worked example. 《六壬大全》 and 《大六壬課經集》 use the distinction and define neither half. 陳公獻 states no cut, and his cases follow this one by day without exception and two nights in three |
-| `shehai: palace` | 陳公獻's 《大六壬指南》 | the 增注 to the 《指掌賦》, 「涉害取地盤孟仲季發用」, read on the plate 2026-10-30. It grades and counts nothing: depth inside the grade is the engine's |
+| `shehai: palace` | 陳公獻's 《大六壬指南》, 《六壬經緯》 | the 增注 to the 《指掌賦》, 「涉害取地盤孟仲季發用」, read on the plate 2026-10-30; and 卷一 三傳, leaf 五, the same grade with its tie-break in words, read 2026-12-29. Neither counts anything |
 | `shehai: depth` | 《六壬視斯》, 《大六壬精解》, 《六壬大全》 | the 視斯's rule, which the 精解 teaches in its words at pp. 10–11; the 大全卷五's article, 訂訛, 觀月經 and 袖中金 |
 | `shehai: depthDay` | 《大六壬心鏡》 | 涉害第三 and its note, p. 41, read on the plate; added 2026-12-24. It works no case |
 | `shehaiFrom: next` | 《六壬大全》 | 卷五's article, 訂訛 and 觀月經 start the count one palace on |
@@ -7801,8 +7795,8 @@ which is a rule with an author and not the one this value names.
 
 **Recorded, with no parameter.**
 
-- **The 末傳 of a 伏吟 taken by 冲** where the punishment returns to the
-  opening, which the section above marks as the engine's own clause.
+- **The 末傳 of a 返吟 and of a 伏吟**, which two works take otherwise: §
+  "The 720 boards, read in two works".
 
 ### Where day parts from night, and 涉害 by depth alone: 《大六壬心鏡》 and 《壬學瑣記》
 
@@ -7880,9 +7874,9 @@ is neither of the two orders here.
 **Palace first is 陳公獻's**, in his 增注 to the 《大六壬九天玄女指掌賦》, read
 on the plate of `liuren-zhinan.pdf` sheet 18: 「涉害取地盤孟仲季發用，涉四孟乃
 見機課，涉仲季乃察微課是也。涉害比用復等，則剛用日，柔用辰」. That sentence
-grades by the earth palace and counts nothing. Depth inside the group, which
-the engine computes, is the engine's own, and so is what the two runnable
-references do. The web transcription the `shushu` skill quoted for him,
+grades by the earth palace and counts nothing, and so does the engine since
+2026-12-29. Depth inside the group is what the two runnable references do, and
+no text read holds it. The web transcription the `shushu` skill quoted for him,
 「先以寅申巳亥上乘之神為用」, was not found on sheets 14 and 18; it may stand
 elsewhere in the 指南, and the sentence above is the one read. Sheet 14, the
 《心印賦》's own line 「涉害之深者曰見機」, names the deep case and states no
@@ -7922,8 +7916,9 @@ The script's copy of the engine's order reproduces the engine on all 1 380
 | depth first | the 大全's (lodged stems, by kind, start excluded) | 204 |
 | depth first | the 視斯's (lodged stems, by kind, start included) | 276 |
 
-**Under the engine's order the count never decides**, so the engine could
-take the count the texts agree on without moving one address. Under depth
+**The engine's column counts depth inside the grade**, as it did until
+2026-12-29; § "The 720 boards, read in two works" has the figures since. The
+count could then be changed without moving one address. Under depth
 first the starting palace parts the 大全 from the 視斯 on 72 boards. The
 cases each text works open as the text has them under its own order: 丁卯
 and 甲辰 to 亥 and 子 under depth, which the engine opens 丑 and 戌. 庚子,
@@ -8003,11 +7998,13 @@ earlier and three weeks before, which suggests a board copied and half
 corrected.
 
 **The transmissions, measured for nothing and found anyway.** Under the
-engine's defaults the three transmissions agree with the book's in 122 of
-the 125 cases. Two of the three are misprinted days that the board itself
+engine's defaults the three transmissions agree with the book's in 121 of
+the 125 cases. Two of the four are misprinted days that the board itself
 corrects. 58B2's lessons stand on 癸未, where its date line prints 丁亥. 60B2's
 generals and lessons are a 丙午 day's, where it prints 戊午, and the two stems
-lodge alike at 巳. Read so, both agree. The third, 50T1, is an 八專 board
+lodge alike at 巳. Read so, both agree. The third, 39B1, is a
+伏吟 whose 末傳 returns to the opening (§ "The 720 boards, read in two works").
+The fourth, 50T1, is an 八專 board
 that prints two generals on 卯, which no board can carry. **Two of the cases
 part `shehai: palace` from `depth`**, 49B1 and 51T1, and both open as
 `palace` opens. That is 陳公獻's practice agreeing with his own 增注.
@@ -8030,7 +8027,85 @@ Recorded as found:
   names and no text states.
 - `shehai: palace` holds on both of his boards where it is at issue. Being
   the same author, that is a single text checking itself: its row moves from
-  rung 5 to rung 4.
+  rung 5 to rung 4, and to rung 2 with the 《六壬經緯》.
+
+### The 720 boards, read in two works
+
+Read 2026-12-29, on the plate, when the art was put to its texts a second time.
+A day and the turn of the plate make 720 boards, and two works of the
+故宮珍本叢刊 第419冊 print them all.
+
+- **《六壬粹言》** (劉赤江, 1826), 卷首 圖說, leaves 二 to 十二: a table a stem, twelve
+  cells to a table, the days and their three transmissions in each. All of it
+  was transcribed before the engine was asked. The transcription is
+  `packages/core/test/cuiyan-720.txt`.
+- **《六壬經緯》** (毛志道), 卷之二 定式: every board drawn, twelve to a day. Its
+  sixty 返吟, the twenty-three boards that part `palace` from `depth`, and the cells
+  where the 粹言 slips were read, and the rest was not. Its 卷之一, leaves 五 to
+  七, states the rules in prose.
+
+**The engine agrees with the 粹言 on 713 cells of the 719 it prints**, and the
+other six are the plate's slips, with a seventh it leaves out. The 經緯 prints the
+engine's transmissions on all seven. Six are days set over the wrong column or
+dropped, on 辛 and 己 days. The seventh, 甲寅 under 亥, exchanges two characters,
+and the 粹言's own 庚申 under 亥 is printed right.
+
+**Two boards were wrong until that day**, the 返吟 of 戊辰 and of 戊戌. The engine
+opened 亥巳亥 and four works print 巳亥巳: the two tables; the 畢法賦's rule 90 in
+《六壬大全》, 「戊辰日返吟，三傳巳亥巳」, whose rule 93 names both days among those
+people open wrongly; and 陳公獻's case 42T1, a 戊辰 day at 辰, whose judgement
+rests on it, 「戊日返吟，是德入天門發用」. The two programs both give 亥巳亥. Two
+programs agreeing had been called the transmitted board, and here they are not.
+
+**The cause was a count no text makes.** Under `palace` the engine graded the
+candidates and let depth decide inside the grade. 陳公獻 counts nothing, and the
+經緯 says what comes next: 「先取寅申巳亥位上為初傳，如無寅申巳亥所乘，則取子午卯酉位上
+為初傳。或俱是寅申巳亥所乘，或俱是子午卯酉所乘，陽日干則取干兩課屬日中先見之時為初傳，
+陰日干則取支兩課」. The grade leaves a tie on three boards of the 720. 戊辰 under
+子 goes to the stem's side, 子未寅, as printed. On the two 返吟 both candidates
+stand on that side, 亥 on 巳 and 巳 on 亥, and the hour seen first in the day is 巳.
+Reading 「日中先見之時」 as the order of the hours is this register's; what it
+gives is what four works print. The works that count depth say 「干上神」, the
+seat over the stem, and print no table, so `depth` and `depthDay` still open 亥
+there. The 大全, which holds `depth`, parts from its own count on that board.
+
+**`shehai: palace` gains a holder and goes to rung 2.** On the twenty-five boards
+that part it from a count of depth the 粹言 opens as `palace` opens every time,
+and the 經緯 on every one. The 大全 is not of one mind: beside the cases it works
+by depth, its boards of 庚辰日午時辰將 and 庚午日寅時子將 print 午辰寅, which only the
+grade gives. Over the 1 380 boards of the space `palace` parts from `depth` on 228
+under `next` and 300 under `seat`, and from `depthDay` on 240 and 300.
+
+**The 末傳 of a 返吟 is taken two ways.** The 大全, the 經緯 and the 粹言 take the
+seat over the 中傳, which is the opening again, and so does the engine. The
+《御定六壬直指》卷上, leaves 四 and 五, takes what the 中傳 punishes, 「先冲後刑中共末…
+中傳所刑者是末傳。中若自刑復冲行」, and so does the 《六壬視斯》 in 《大六壬精解》 p. 21,
+「返吟有克克初生，理取先冲而后刑。次傳如在自刑上，須求破法是原因」. The 精解's editor
+notes the other, 「一說返吟有克，以克取初傳，初上為中傳，中上為末傳…可從」. It is a
+divergence with two holders to one side and three to the other. It moves the 末傳
+on eight days: 丙子, 壬午, 戊子, 丙午, 壬子 and 戊午 from 午 to 卯, 癸未 and 癸丑 from 未
+to 戌. Recorded, with no parameter.
+
+**So is the 伏吟 of the six 乙 days**, in the same two works: 「六乙還從辰戌未」, the
+opening's 冲 and then its 刑, where the 大全, the 經緯 and the 粹言 take the branch
+and what it punishes. The 直指 notes the second as another practice.
+
+**The 冲 where a 伏吟 comes back to its opening** is stated by the 大全 卷五 and the
+經緯 卷一 and printed by the 粹言: 卯子午 on 丁卯, 己卯 and 辛卯. All sixty days of the
+大全's list and of the 經緯's agree with the engine. 陳公獻's case 39B1, 辛卯, has
+卯子卯.
+
+**A 比 that is not the polarity.** The 畢法賦's rule 93 opens 甲辰 under 戌 on 子 and
+甲戌 under 辰 on 子, because 「甲木與子水比和」: the candidate akin to the day in its
+phase, where 比用 asks for its yin or yang. Both tables open 戌午寅 and 辰午申, as
+the engine does. It is the test the 大全 卷五's note under 比用 names on six days.
+
+**The noble by night.** The boards the 大全 prints with their generals seat the
+noble by `chou` at every day hour that can tell, and by night mostly so. Five
+take the day seat at a night hour, one saying so, 癸酉日酉時, 「又為日貴」. It is
+the practice found in ten of 陳公獻's nights, and no text read states a rule for it.
+
+Last checked 2026-12-29.
 
 ### The phases of the twelve generals, read in 《六壬大全》卷二
 
@@ -13837,7 +13912,7 @@ reopened, never quietly rewritten.
 | 寄宮 `dun` | **No longer refused: computed since 2026-10-07**, as one of five readings of where the centre lodges, each declared for what its text says — see § "The 折衷 on the plate, chapter by chapter". What follows is the reading as it stood, left as it was written. the parameter exists and the second value is refused rather than guessed. The first witness searched for it does not know it: 《圖解奇門遁甲大全》 states the lodging with no condition on it — 「中宮無位：無論是奇門遁甲圓盤還是方盤，中五宮都無位，所以在中五宮的星和門都寄於坤二宮」 — and then applies it inside 陰遁, in a passage it quotes rather than writes: 「假令陰七局，甲己之日丙寅時 … 值使在五宮寄二宮西南」. A witness that lodges the 值使 in 坤二 in a yin board is evidence for `kun` and none at all for the divergence, which still has no text. Read on the plate 2026-08-27. **A transmitted text has since said the same thing, which is what that row was missing.** 《遁甲符應經》, in 《遁甲集成》第三冊 at its p. 1137 — a volume attribution the series' own 總目錄 contests, see the 奇門 section — derives the lodging from the 洛書 in one clause — 「以靈龜出洛，戴九履一，左三右七，二四為肩，六八為足，五在中央者，土火之子、金之母，**所寄理於西南坤之位也**」 — with no condition on the 遁 and no second position named anywhere near it. So `kun` no longer stands on a divulgation alone, and `dun` is still what nobody states. Read on the plate at 400 dpi 2026-08-28. **And a yin board has since been read with 坤's gate printed in it**: 《奇門遁甲金鏡寶鑑》's 陰遁一局起門訣 names the 直使 of all six decades and gives the centre's — 甲寅癸 — 「死門 甲寅五」, where `dun` would give it 艮八's 生門. That is the first witness for `kun` that is a board rather than a rule, and it is a yin one, which is the half `dun` would change. Read on the plate at 600 dpi 2026-08-28. **And `dun` is no longer what nobody states.** 《御定奇門寶鑑》卷二 起例 prints 「陽遁陰遁俱寄坤宮。一本陰遁寄艮」 — the shipped reading for both dun without a condition, and the refused one named beside it. It does not move the value: 一本 flags a variant copy, and `CLAUDE.md` settles a recension in the register rather than naming a parameter value for it. What it settles is that the 艮 reading is transmitted and that an imperial compiler chose against it. The same juan lodges the centre a second time inside the laying — 「甲辰在中宮，寄於坤二，天禽為本旬直符，死門為本旬直使」 — which is also the counter-witness to 《金鏡寶鑑》's palace 5. Read on the plate at 600 dpi 2026-08-28. **And the same work argues both readings at length, in a section nobody had opened.** 釋虛中合宮, in the 釋義四十四則 of 卷一 — 御定 series p. 7, 遁甲集成 第四冊 series pp. 1733–1734 — derives 坤二 from the 五行 turning left through the five directions, then gives the variant with a derivation of its own: 「一本：陽局中五寄於二，陰局中五合於八。先天巽以一陰生於西南，震以一陽生於東北。冬至一陽生於陰之極，故用陽局而以中五寄坤以始其陰氣；夏至一陰生於陽之極，故用陰局而以中五寄震以復其陽氣」 — 震 being 先天's occupant of the 東北 seat 卷二's note calls 艮. Then the compiler decides: 「其說於理尤為周備，但本多從前說，故遵之」. He judges the two-board lodging the sounder and keeps 坤 for both because the **copies** mostly read that way, which is why the value does not move: 本 is an edition and not a lineage, and an edition can only be preferred. Read on both plates at 600 dpi 2026-08-31 **And a named author argues it down.** 《奇門遁甲折衷》, quoting 《三才發秘》, prints both values in one sentence with their derivations — 「有獨寄於坤宮者，以取坤位為土位之義；有分陰陽而寄於坤艮兩宮者，以艮為陽土，陽遁寄之，又取火土長生在寅之義；坤為陰土，陰遁寄之，又取水土長生在申之義」 — and rejects the pair of them for a lodging that walks all eight palaces three terms at a time. So `dun` is stated a second time and held by nobody, which is what this row has been short of; and 折衷 names 顧陵岡池本理 for `kun`, which is the first attribution the shipped value has. Read on the plate 2026-09-10 |
 | 六壬 `yuejiang` `jieqi` · `true` | the 四庫 verse's own table turns the general at the 中氣, both references read it so, and two further transmitted witnesses say it in words — 陳公獻's 增注 to the 《心印賦》 and 《六壬視斯》's 「中氣後過宮」. **The first of those has since been read on the plate and it says it entire**, not in passing: 「以月將加占時之上。月將即日宿太陽也」, and then twelve months enumerated — 正月雨水後日躔娵訾之次入亥宮乃登明將, 二月春分入戌乃河魁, 三月穀雨入酉乃從魁, 四月小滿入申乃傳送, 五月夏至入未乃小吉, 六月大暑入午乃勝光, 七月處暑入巳乃太乙, 八月秋分入辰乃天罡, 九月霜降入卯乃太衝, 十月小雪入寅乃功曹, 十一月冬至入丑乃大吉, 十二月大寒入子乃神后. Twelve 中氣 and not one 節氣, with the 次, the palace and the general's name beside each, which is an enumeration that checks itself against its own order. It is the same witness rather than a new one — the same man, in his own 增注 — and what changed is that it is now a complete procedure on this shelf instead of a phrase cited from elsewhere. Read on the plate 2026-08-27. 《大六壬精解》 prints the 節 and the 氣 of every month side by side, which pins what `jieqi` would be without endorsing it. Nothing yet states it. **`true` is no longer refused: computed since 2026-12-24** on 《景祐六壬神定經》. See the 六壬 section |
 | 六壬 `zhouye` `solar` | the divergence is transmitted and the rule is not: 《大六壬精解》 p. 26 gives the branch division with a worked example and then says 「古來亦有更嚴格地准星之出沒或日之出沒而分晝夜者」. That names no text, works no example, and bundles 星之出沒 with 日之出沒 as one option, which they are not. Refused for want of a procedure rather than for want of a school. **《大六壬心鏡》 gives one for the stars**, 「每以星沒為旦，星出為暮」, read 2026-12-24, which is not sunrise. `OPTION_NOT_IMPLEMENTED` |
-| the 涉害 復等 clause | implemented, measured, and dropped: it moves none of the 8 640 boards under any of three readings, because the order of the courses already gives what it asks for. See the 六壬 section |
+| the 涉害 復等 clause | **No longer dropped: applied under every value of `shehai`.** It had moved no board while a count of the engine's own decided inside the grade. See § "The 720 boards, read in two works" |
 | 二十八宿值日's 宜忌 | 《協紀辨方書》卷三十六 辨訛 rejects the lodge-day selection outright as an import: 來自西域, 並不可從. The count may still travel; the doctrine attached to it may not, and the epoch takes its warrant elsewhere |
 | the 宜忌 of the twelve officers | the largest thing in the 協紀 and the clearest refusal here: 宜 and 忌 are advice — ordering days, dating an act — which is `purposes.ts`'s line in a second place |
 | the verse's clause order in 涉害 | **No longer refused: a parameter since 2026-10-30**, `shehai: palace` or `depth`, each held by a named work — see § "The order of 涉害 and what it counts, read on the plate". What follows is the reason as it stood, left as it was written. 「孟深仲淺季當休」 read as evaluation order scores 98.19 % where the grouping this engine uses scores 99.58 %. Both references take the deeper 季; the divergence is recorded rather than resolved by preference |

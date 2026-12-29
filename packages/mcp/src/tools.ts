@@ -389,11 +389,11 @@ export function registerComputeLiuren(server: McpServer, context: ToolContext): 
           .optional()
           .describe(
             'Which comes first in 涉害 shèhài, where several lessons control: palace grades the ' +
-              'candidates by the 孟 · 仲 · 季 of the earth palace they stand on (陳公獻), depth ' +
+              'candidates by the 孟 · 仲 · 季 of the earth palace they stand on and counts nothing (陳公獻, 《六壬經緯》), depth ' +
               'counts the controls met on the way home first and then asks that palace (《六壬視斯》, ' +
               '《六壬大全》卷五), depthDay counts them first and gives a tie to the day\'s side, the ' +
               'stem\'s lessons on a yang day and the branch\'s on a yin one (《大六壬心鏡》). Any two ' +
-              'part on at most one 涉害 board in five. Default palace.',
+              'part on fewer than one 涉害 board in four. Default palace.',
           ),
         shehai_from: z
           .enum(['next', 'seat'])

@@ -318,7 +318,7 @@ export function coveringStem(day: Ganzhi, branch: Branch): Stem | undefined {
 
 /** Where the noble sits by day and by night, under each verse. */
 const GUIREN: Record<LiurenOptions['guiren'], readonly (readonly [number, number])[]> = {
-  // 甲戊庚牛羊, 乙己鼠猴鄉, 丙丁豬雞位, 壬癸兔蛇藏, 六辛逢馬虎 — by stem index,
+  // 甲戊庚牛羊, 乙己鼠猴鄉, 丙丁豬雞位, 壬癸蛇兔藏, 六辛逢馬虎 — by stem index,
   // day seat first.
   chou: [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [6, 2], [5, 3], [5, 3]],
   // The finer table, which stands 甲 apart and splits the pairs the verse
@@ -449,19 +449,6 @@ export interface LiurenBoard {
   rule: LiurenRuleId;
   /** The named course, where this engine has a witness for the name. */
   keti?: KetiId;
-  /**
-   * True when the rule that drew this board has no runnable reference.
-   *
-   * Only 返吟 sets it. `kinliuren` defines the method and never dispatches to
-   * it, so a 返吟 board there falls through to 遙剋 and returns a degenerate
-   * answer. **What this no longer means is unchecked.** 《六壬大全》卷一
-   * enumerates the six days a 返吟 can show no control on and names the 初傳
-   * for each, and this engine reproduces all six and nothing else — so the
-   * rule is attested over the whole of its domain, by a text rather than by
-   * something that runs. Whether a flag naming the weaker of the two kinds of
-   * evidence should still be raised here is open; see `docs/sources.md`.
-   */
-  unverified?: true;
   options: LiurenOptions;
 }
 
@@ -566,7 +553,6 @@ export function liurenBoard(
     options,
   };
   if (drawn.keti) board.keti = drawn.keti;
-  if (drawn.rule === 'fanyin') board.unverified = true;
   return board;
 }
 
@@ -711,19 +697,19 @@ function biyong(context: Context, candidates: readonly Course[], kind: 'zei' | '
  * case counts 午加庚 so. The home palace is where the count stops.
  *
  * **Which comes first is a school**, `shehai`. Under `palace` the candidates
- * are graded by where they stand — 見機 a 孟, then 察微 a 仲 — and depth
- * decides inside the grade; under `depth` the count decides and the palaces
- * break a tie; under `depthDay` the count decides and no palace is asked.
- * Whether the palace a candidate stands on is counted is the second
- * divergence, `shehaiFrom`, and it can only decide where the count is first:
- * under `palace` no count ever moves a board, over the 1 380 涉害 boards of
- * the space.
+ * are graded by where they stand — 見機 a 孟, then 察微 a 仲 — and nothing is
+ * counted; under `depth` the count decides and the palaces break a tie; under
+ * `depthDay` the count decides and no palace is asked. Whether the palace a
+ * candidate stands on is counted is the second divergence, `shehaiFrom`, and
+ * it is asked only where there is a count.
  *
  * A tie that survives is 綴瑕, 亦名復等: 「陽日取干上神，陰日取支上神」, the
- * first on the stem's side on a yang day and on the branch's on a yin one.
- * Under `palace` the order of the courses already gives what it asks for on
- * every board (the 六壬 section of `docs/sources.md`), and the clause is
- * applied under all three.
+ * stem's side on a yang day and the branch's on a yin one. Under `palace` two
+ * candidates still stand on that side on the 返吟 of 戊辰 and of 戊戌, and the
+ * one whose hour comes first in the day is taken: 《六壬經緯》卷之一, 「陽日干則取
+ * 干兩課屬日中先見之時為初傳」. It gives 巳亥巳, as four works print it
+ * (`docs/sources.md` § "The 720 boards, read in two works"). The texts that
+ * count name the seat over the stem or the branch, the first lesson of its side.
  */
 function shehai(context: Context, candidates: readonly Course[], kind: 'zei' | 'ke'): Drawn {
   const { shehai: order, shehaiFrom } = context.options;
@@ -757,14 +743,16 @@ function shehai(context: Context, candidates: readonly Course[], kind: 'zei' | '
   };
 
   let pool: readonly Course[];
-  if (order === 'palace') pool = deepest(byGrade(candidates));
+  if (order === 'palace') pool = byGrade(candidates);
   else if (order === 'depth') pool = byGrade(deepest(candidates));
   else pool = deepest(candidates);
   if (pool.length > 1) {
     const side = pool.filter((course) => (context.day.stem.yang ? course.number <= 2 : course.number >= 3));
     if (side.length > 0) pool = side;
   }
-  const chosen = pool[0] as Course;
+  const earliest = (first: Course, course: Course): Course =>
+    course.upper.index < first.upper.index ? course : first;
+  const chosen = order === 'palace' ? pool.reduce(earliest) : (pool[0] as Course);
   return { branches: chain(context, chosen.upper), rule: 'shehai', keti: 'shehai' };
 }
 
@@ -884,10 +872,9 @@ function fuyin(context: Context): Drawn {
   // branch's if the stem's — and where the middle punishes itself in turn the
   // last is its opposite, 「次傳更復自刑者，冲取末傳不論刑」.
   //
-  // The second is this engine's own reading and is marked as such in
-  // `docs/sources.md`: a punishment that leads back to the opening is no
-  // advance either, so it is taken the same way. 《六壬大全》卷一 addresses
-  // only the self-punishing middle, and no witness has been found for this.
+  // The second is 《六壬大全》卷五's: a punishment that leads back to the opening
+  // is no advance either, and is taken the same way. 「子卯兩刑，不復再傳，以子冲
+  // 午為末傳」, said of 丁卯, 己卯 and 辛卯, the days it arises on.
   const other = opening.index === lodging.index ? day.branch : lodging;
   const punished = punishment(opening);
   const middle = punished.index === opening.index ? other : punished;
@@ -907,12 +894,10 @@ function fuyin(context: Context): Drawn {
  * course is 無依 — 「返吟有尅亦為用」; where it shows none, the tradition puts
  * the 驛馬 in front and follows it with the branch's seat and the stem's.
  *
- * **This is the one rule here with no runnable reference.** `kinliuren`
- * defines a `fanyin` and never dispatches to it, and what it returns is not a
- * set of transmissions at all. Every board drawn by this rule is marked
- * `unverified`, and every surface says so.
+ * `kinliuren` defines a `fanyin` and never dispatches to it; `liuren-ts-lib`
+ * lays the rule, and so do two printed tables of the 720 boards.
  *
- * The text checks it where no implementation could. 《六壬大全》卷一 does not
+ * The text checks it over its whole domain. 《六壬大全》卷一 does not
  * carry the formula 「返吟無剋以馬推」 this comment used to cite; it enumerates
  * instead — 「若知六日該無尅，丑未同干丁己辛，丑日登眀未太乙」 — and the six
  * days it names are the six this engine produces, opening on 亥 and 巳, which

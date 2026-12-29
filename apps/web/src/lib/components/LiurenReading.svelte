@@ -161,18 +161,10 @@
     {/if}
   </p>
 
-  <!-- Said where it applies and never in a footnote: this board rests on a
-       rule no reference implementation covers. -->
   <!-- The calendar this board was laid from and the almanac page it is read
        beside, named apart. One component with the chart's, so the two cannot
        drift. See `CalendarAndAlmanac`. -->
   <CalendarAndAlmanac {moment} {t} />
-
-
-  {#if board.unverified}
-    <p class="note">{t('cli.value.liurenUnverified')}</p>
-  {/if}
-
 </div>
 
 <style>

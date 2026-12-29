@@ -95,8 +95,6 @@ export interface LiurenLabels {
   transmission: Record<string, string>;
   /** The word for 空亡, where a transmission has no stem under it. */
   empty: string;
-  /** The line a board carries when nothing could check the rule that drew it. */
-  unverified: string;
 }
 
 export function liurenLabels(t: Translator): LiurenLabels {
@@ -120,7 +118,6 @@ export function liurenLabels(t: Translator): LiurenLabels {
       ['chu', 'zhong', 'mo'].map((id) => [id, t(`label.transmission.${id}` as MessageKey)]),
     ),
     empty: t('cli.value.emptyBranch'),
-    unverified: t('cli.value.liurenUnverified'),
   };
 }
 

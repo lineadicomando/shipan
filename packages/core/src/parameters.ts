@@ -1285,8 +1285,9 @@ export const LIUREN_PARAMETERS: ParameterSet<LiurenOptions> = {
         note: 'form.liuren.shehai.note',
         implemented: true,
         // 陳公獻's 增注 to the 《指掌賦》, 「涉害取地盤孟仲季發用」: the grade by
-        // the earth palace. Depth inside the grade is the engine's.
-        heldBy: ['zhinan'],
+        // the earth palace. 《六壬經緯》卷一 三傳: 「先取寅申巳亥位上為初傳…則取子午卯酉
+        // 位上」, and a tie to the day's side. Neither counts.
+        heldBy: ['zhinan', 'jingwei'],
       },
       {
         id: 'depth',

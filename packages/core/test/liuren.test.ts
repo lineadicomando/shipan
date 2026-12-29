@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { LodgeId } from '../src/almanac.js';
 import { initEphemeris, rightAscensions, sunCrossing } from '../src/ephemeris.js';
@@ -174,7 +175,7 @@ describe('九宗門', () => {
     expect(laid.transmissions.map((t) => t.branch.hanzi)).toEqual(['寅', '酉', '辰']);
   });
 
-  it('涉害 — several alike, and the deepest wading inside its own group', () => {
+  it('涉害 — several alike, and the palace each stands on', () => {
     const laid = board('dahan', '甲子', '寅');
     expect(laid.rule).toBe('shehai');
     expect(laid.transmissions.map((t) => t.branch.hanzi)).toEqual(['戌', '申', '午']);
@@ -342,6 +343,17 @@ describe('涉害, under each school', () => {
     expect(opening('yushui', '甲辰', '卯', { shehai: 'depthDay' }).startsWith('子')).toBe(true);
   });
 
+  it('gives two candidates level on the stem\'s side to the hour that comes first', () => {
+    // 返吟 of 戊辰 and 戊戌, 亥 on 巳 and 巳 on 亥, each on a 孟. 《六壬經緯》卷一,
+    // 「取干兩課屬日中先見之時為初傳」; its table, 《六壬粹言》's, the 畢法賦 and a case
+    // of 陳公獻's print 巳亥巳. The texts that count name the seat over the stem.
+    for (const d of ['戊辰', '戊戌']) {
+      expect(opening('dahan', d, '午')).toBe('巳亥巳');
+      expect(opening('dahan', d, '午', { shehai: 'depth' })).toBe('亥巳亥');
+      expect(opening('dahan', d, '午', { shehai: 'depth', shehaiFrom: 'seat' })).toBe('亥巳亥');
+    }
+  });
+
   it('asks the starting palace only where the count is first', () => {
     // Under the grade no count decides, so the two counts lay one board.
     expect(opening('yushui', '甲辰', '卯', { shehaiFrom: 'seat' })).toBe(opening('yushui', '甲辰', '卯'));
@@ -428,5 +440,60 @@ describe('yuejiang: true, the general by the lodge the Sun is in', () => {
     );
     expect(byTerm.yuejiang).toMatchObject({ id: 'daji', term: { id: 'dongzhi' } });
     expect((board.heaven[0]!.index - byTerm.heaven[0]!.index + 12) % 12).toBe(1);
+  });
+});
+
+/**
+ * The whole space against a printed table. `cuiyan-720.txt` is the plate of
+ * 《六壬粹言》 read cell by cell; `docs/sources.md` § "The 720 boards, read in two
+ * works" says how, and what 《六壬經緯》卷二 prints where this plate slips.
+ */
+describe('the 720 boards of 《六壬粹言》', () => {
+  const Z = '子丑寅卯辰巳午未申酉戌亥';
+  // Under the default general of 大寒, 子, the hour alone turns the plate.
+  const engine = (d: string, top: string): string => {
+    const turn = (Z.indexOf(top) - lodgingOf(day(d).stem).index + 12) % 12;
+    return chuan('dahan', d, Z[(12 - turn) % 12] as string);
+  };
+  const printed = new Map<string, string>();
+  let stem = '';
+  const plate = readFileSync(new URL('./cuiyan-720.txt', import.meta.url), 'utf8');
+  for (const line of plate.split('\n').filter((l) => l && !l.startsWith('#'))) {
+    if (line.length === 1) {
+      stem = line;
+      continue;
+    }
+    const days = [...Z].filter((_, i) => i % 2 === '甲乙丙丁戊己庚辛壬癸'.indexOf(stem) % 2);
+    const left = new Set(days);
+    for (const entry of line.slice(2).split('|')) {
+      const [which, three] = entry.trim().split(' ') as [string, string];
+      for (const b of which === '*' ? [...left] : [...which]) {
+        left.delete(b);
+        printed.set(`${stem}${b}/${line[0]}`, three);
+      }
+    }
+  }
+
+  // Seven cells the plate misprints, six of them by a day set over the wrong
+  // column or left out. The second work prints what stands here.
+  const SLIPS: Record<string, string> = {
+    '甲寅/亥': '丑亥亥',
+    '己未/亥': '亥卯未',
+    '辛巳/卯': '卯申丑',
+    '辛酉/卯': '未子巳',
+    '辛巳/子': '寅辰午',
+    '辛卯/子': '巳未酉',
+    '辛丑/子': '卯巳未',
+  };
+
+  it('open as the engine opens them, the plate\'s own slips apart', () => {
+    expect(printed.size).toBe(719);
+    const parted = [...printed].filter(([cell, three]) => engine(cell.slice(0, 2), cell[3] as string) !== three);
+    expect(parted.map(([cell]) => cell).sort()).toEqual(
+      Object.keys(SLIPS).filter((cell) => cell !== '辛丑/子').sort(),
+    );
+    for (const [cell, three] of Object.entries(SLIPS)) {
+      expect(engine(cell.slice(0, 2), cell[3] as string), cell).toBe(three);
+    }
   });
 });

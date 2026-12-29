@@ -193,9 +193,9 @@ Where other witnesses part from it:
      - *Depth alone, ties to 日上 on a 剛日 and 辰上 on a 柔日*: 《金匱經》
        quoted in 神定經, and 《心鏡》 涉害第三 (web transcriptions).
      - *By the earth palace, no count*: 陳公獻's 增注 to the 《指掌賦》 ★,
-       `liuren-zhinan.pdf` sheet 18: 「涉害取地盤孟仲季發用」.
-     - *Palace first, depth inside the group*: the engine and both runnable
-       references. The depth step inside is the engine's own.
+       `liuren-zhinan.pdf` sheet 18: 「涉害取地盤孟仲季發用」; and 《六壬經緯》卷一
+       三傳 ★, leaf 五, with the tie-break in words. The engine's `palace`.
+     - *Palace first, depth inside the group*: the two runnable references.
    - **(b) What is counted.**
      - The **寄干** lodged along the way: the 視斯, the 大全卷五 and the
        金匱玉衡經 (via 盧央) all count them.
@@ -231,10 +231,12 @@ Where other witnesses part from it:
 8. **伏吟 fúyín**: 「伏吟有尅還為用」. Without a control: 剛日 日上 (自任
    zìrèn), 柔日 辰上 (自信 zìxìn), then punished onward. Where it punishes
    itself, cross to the other seat (杜傳 dùchuán). Where the second
-   transmission punishes itself, take the 冲 for the 末傳. The engine extends
-   the 冲 to a punishment returning to the *opening*; that clause is its own
-   (register).
-9. **返吟 fǎnyín**: a control is answered by the ordinary rule. Without one,
+   transmission punishes itself, take the 冲 for the 末傳. A punishment
+   returning to the *opening* is taken the same way, 卯子午 on 丁卯, 己卯 and
+   辛卯: 大全卷五 and 經緯卷一 ★. One case of 陳公獻's (39B1) has 卯子卯. The 直指
+   and the 視斯 give every 乙 day 辰戌未.
+9. **返吟 fǎnyín**: a control is answered by the ordinary rule, and the 直指 and
+   the 視斯 take the 末傳 by 刑 instead (register). Without one,
    井欄 jǐnglán: 丑 days open on 亥, 未 days on 巳, then 辰上, then 日上.
    - 大全卷一 ★ says six days.
    - 大全卷五 and 《金匱經》 (神定經) say **four**: 丁未 and 己未 「猶屬八專」.
@@ -492,7 +494,6 @@ generals by kind, unrelated.
 | `rule` (one of nine `LiurenRuleId`) | 3.6 |
 | `keti` (a `KetiId`: the 九宗門 shapes and their named sub-cases) | 4.8, the 九宗門 shapes only |
 | `generals[12]`, `half: day/night` | 3.7, 4.6–4.7 |
-| `unverified` (返吟 only: checked against a text, not a program) | 3.6 (9) |
 | `options` {`yuejiang`, `guiren`, `zhouye`, `shehai`, `shehaiFrom`} | 3.2, 3.6 (3), 3.7 |
 
 **Refused, and why.**

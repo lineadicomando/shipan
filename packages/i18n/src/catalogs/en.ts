@@ -2920,8 +2920,6 @@ export const en = {
   // The 課體 are `Pattern` by another name, and the same rule governs them.
   'prompt.liuren.keti':
     'The named course 課體 kètǐ (元首 yuánshǒu, 重審 zhòngshěn, 涉害 shèhài and the rest) is a name for the shape the board fell into, in the way a configuration of the nine palaces is. It is not a verdict on the matter and not a fortune for the person. Where the transcript gives a name, report it as a name.',
-  'prompt.liuren.unverified':
-    'This board was drawn by 返吟 fǎnyín, the one rule here no independent implementation covers. It is not unchecked: 《六壬大全》 names every day this rule can draw a board on and every opening it gives, and this engine returns those and no others. Weigh it as a rule checked against a text rather than against something that runs.',
   'prompt.liuren.board': 'The board',
   'prompt.liuren.noQuestion':
     'No question was asked. Describe how the board stands — what the plate turned, what the four courses hold, which rule drew the transmissions and what they are — and stop there. Do not choose a course, do not read a fortune for anybody, and do not advise.',
@@ -3289,11 +3287,12 @@ export const en = {
   // its way home. The label names the rule with its gloss, and each value says
   // which of the two tests comes first, since that is the whole divergence.
   'form.liuren.shehai': 'When several candidates wade the harm (涉害 shèhài), the first transmission is chosen by',
-  'form.liuren.shehai.palace': 'the palace each one stands on, then the controls it meets on its way home',
+  'form.liuren.shehai.palace': 
+    'the palace each one stands on, then the side of the day: the lessons of the stem on a yang day and those of the branch on a yin day',
   'form.liuren.shehai.depth': 'the controls each one meets on its way home, then the palace it stands on',
   'form.liuren.shehai.depthDay':
     'the controls each one meets on its way home, then the side of the day: the lessons of the stem on a yang day and those of the branch on a yin day, as 《大六壬心鏡》 dàliùrénxīnjìng has it',
-  'form.liuren.shehai.note': 'It changes the three transmissions on at most one 涉害 shèhài board in five, and nothing else on the board.',
+  'form.liuren.shehai.note': 'It changes the three transmissions on fewer than one 涉害 shèhài board in four, and nothing else on the board.',
   'form.liuren.shehaiFrom': 'When the controls of 涉害 shèhài are counted, the palace a candidate stands on',
   'form.liuren.shehaiFrom.next': 'is left out, and the count starts one palace on',
   'form.liuren.shehaiFrom.seat': 'is counted as well',
@@ -3346,11 +3345,6 @@ export const en = {
   'cli.value.dayHalf': 'day, 卯 mǎo to 申 shēn',
   'cli.value.nightHalf': 'night, 酉 yǒu to 寅 yín',
   'cli.value.emptyBranch': 'empty',
-  // Said on a board no reference could check. The other rules were compared
-  // against two independent implementations; this one has a clause neither
-  // settles. See `docs/history/` phase 13.
-  'cli.value.liurenUnverified':
-    'no reference implementation covers this rule; the classical text enumerates every board it can draw, and this engine matches them',
   'cli.heading.qizheng': 'The seven governors and the four remainders',
   'cli.field.governors': 'the seven',
   'cli.field.remainders': 'the remainders',

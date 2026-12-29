@@ -2637,8 +2637,6 @@ export const it: Record<MessageKey, string> = {
     'Non pesare i dodici generali gli uni contro gli altri per ricavarne un verdetto sull’ora. Non mettere in classifica le tre trasmissioni: sono un inizio, un mezzo e una fine, in quest’ordine perché la procedura le ha prodotte così, non un primo, un secondo e un terzo posto. Non mettere in classifica le ore.',
   'prompt.liuren.keti':
     'La figura nominata 課體 kètǐ (元首 yuánshǒu, 重審 zhòngshěn, 涉害 shèhài e le altre) è un nome per la forma in cui il quadro è caduto, nel modo in cui lo è una configurazione dei nove palazzi. Non è un verdetto sulla faccenda né una sorte per la persona. Dove la trascrizione dà un nome, riportalo come un nome.',
-  'prompt.liuren.unverified':
-    'Questo quadro è stato tratto per 返吟 fǎnyín, la sola regola qui che nessuna implementazione indipendente copre. Non è per questo non verificata: 《六壬大全》 nomina ogni giorno in cui la regola può trarre un quadro e ogni apertura che dà, e questo motore restituisce quelli e nessun altro. Pesala come una regola verificata contro un testo anziché contro qualcosa che gira.',
   'prompt.liuren.board': 'Il quadro',
   'prompt.liuren.noQuestion':
     'Nessuna domanda è stata posta. Descrivi come sta il quadro (cosa ha girato il piano, cosa tengono le quattro lezioni, quale regola ha tratto le trasmissioni e quali sono) e fermati lì. Non scegliere una lezione, non leggere una sorte per nessuno, e non dare consigli.',
@@ -2896,11 +2894,12 @@ export const it: Record<MessageKey, string> = {
   // tornando a casa. Ogni valore dice quale delle due prove viene prima,
   // perché la divergenza è tutta lì.
   'form.liuren.shehai': 'Quando più candidati guadano il danno (涉害 shèhài), la prima trasmissione la sceglie',
-  'form.liuren.shehai.palace': 'il palazzo su cui ciascuno sta, e poi i domìni che incontra tornando a casa',
+  'form.liuren.shehai.palace': 
+    'il palazzo su cui ciascuno sta, e poi il lato del giorno: le lezioni del tronco in un giorno yang e quelle del ramo in un giorno yin',
   'form.liuren.shehai.depth': 'il numero di domìni che ciascuno incontra tornando a casa, e poi il palazzo su cui sta',
   'form.liuren.shehai.depthDay':
     'il numero di domìni che ciascuno incontra tornando a casa, e poi il lato del giorno: le lezioni del tronco in un giorno yang e quelle del ramo in un giorno yin, come nel 《大六壬心鏡》 dàliùrénxīnjìng',
-  'form.liuren.shehai.note': 'Cambia le tre trasmissioni al massimo su un quadro di 涉害 shèhài ogni cinque, e nient’altro sul quadro.',
+  'form.liuren.shehai.note': 'Cambia le tre trasmissioni su meno di un quadro di 涉害 shèhài ogni quattro, e nient’altro sul quadro.',
   'form.liuren.shehaiFrom': 'Quando si contano i domìni del 涉害 shèhài, il palazzo su cui il candidato sta',
   'form.liuren.shehaiFrom.next': 'resta fuori, e il conto parte dal palazzo successivo',
   'form.liuren.shehaiFrom.seat': 'si conta anch’esso',
@@ -2944,8 +2943,6 @@ export const it: Record<MessageKey, string> = {
   'cli.value.dayHalf': 'giorno, da 卯 mǎo a 申 shēn',
   'cli.value.nightHalf': 'notte, da 酉 yǒu a 寅 yín',
   'cli.value.emptyBranch': 'vuoto',
-  'cli.value.liurenUnverified':
-    'nessuna implementazione di riferimento copre questa regola; il testo classico enumera ogni quadro che essa può trarre, e questo motore li restituisce tutti',
   'cli.heading.qizheng': 'I sette governatori e i quattro complementi',
   'cli.field.governors': 'i sette',
   'cli.field.remainders': 'i complementi',
