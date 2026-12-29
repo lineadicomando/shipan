@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { LODGES } from '../src/almanac.js';
 import { ChartError } from '../src/errors.js';
@@ -19,6 +20,7 @@ import {
   ziqiLongitude,
   type QizhengOptions,
 } from '../src/qizheng.js';
+import { SHOUSHI_CIRCLE, shoushiBoundaries } from '../src/shoushi.js';
 import { resolveTime } from '../src/time.js';
 
 let context: EphemerisContext;
@@ -553,5 +555,226 @@ describe('the options it does not implement', () => {
   it('carries the options it was cast with', () => {
     expect(board(julianDay, '午').options).toEqual(DEFAULT_QIZHENG_OPTIONS);
     expect(board(julianDay, '午', { luohou: 'ascending' }).options.luohou).toBe('ascending');
+  });
+});
+
+/** Where a wheel's 紫氣 leaves the line the others keep, by more than a degree and a half. */
+const ZIQI_APART = ['59a', '63a', '71a', '72b'];
+
+/**
+ * Clear on the plate and off the sky. Five are the plate against itself: 羅 on
+ * 62c, 63c and 70b is not opposite its own 計, and 64a has the degrees of 火 and
+ * 土 exchanged. Twelve are Mercury. Nobody has explained the rest, of which 66a
+ * and 71c, twenty days apart in one autumn, are the worst.
+ */
+const APART = [
+  '57a 水婁8', '57b 水虛6', '58a 水斗11', '58a 木胃6', '58b 水角9', '58b 孛井10',
+  '60a 水女10', '60a 孛井9', '60b 水奎3', '61b 月角6', '61b 水奎11', '61c 土奎5',
+  '62b 金尾9', '62c 金胃2', '62c 羅斗15', '62c 孛昴2', '63a 水室14', '63a 孛井4',
+  '63c 月胃0', '63c 羅斗15', '64a 火翼0', '64a 土翼13', '64c 孛斗9', '65b 水參3',
+  '65c 水軫14', '66a 金軫10', '66a 火氐6', '68b 孛張8', '69a 月尾3', '69b 木翼8',
+  '70b 月柳4', '70b 羅女4', '70c 日軫4', '71a 水張3', '71b 日尾7', '71c 月張6',
+  '71c 金角7', '71c 火亢5', '71c 木虛3', '72a 月角2', '72b 月危14', '72b 水斗0',
+];
+
+/**
+ * `xingan-40.txt` is the 鄭氏星案 of 《張果星宗》: forty births laid by somebody
+ * else, on paper, in the fourteenth century. It prints four pillars and no year,
+ * so the year is found here, by the pillars and the bodies, before anything is
+ * compared.
+ */
+describe('the forty wheels of the 鄭氏星案', () => {
+  const STEMS = [...'甲乙丙丁戊己庚辛壬癸'];
+  const SEATS = [...'子丑寅卯辰巳午未申酉戌亥'];
+  const LODGE = LODGES.map((lodge) => lodge.hanzi);
+  const BODY: Record<string, string> = {
+    日: '太陽', 月: '太陰', 水: '水星', 金: '金星', 火: '火星', 木: '木星', 土: '土星',
+    羅: '羅睺', 計: '計都', 孛: '月孛',
+  };
+  /** One 度 in degrees: the wheels count 365.2575 of them to the circle. */
+  const DU = 360 / SHOUSHI_CIRCLE;
+  const FRAME = { xiudu: 'shoushi', gong: 'ci' } as const;
+
+  const signed = (angle: number): number => ((((angle + 180) % 360) + 360) % 360) - 180;
+  const median = (values: number[]): number =>
+    [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+  const sexagenary = (pillar: string): number =>
+    Array.from({ length: 60 }, (_, n) => n).find(
+      (n) => STEMS[n % 10] + SEATS[n % 12] === pillar,
+    ) as number;
+
+  interface Placed {
+    name: string;
+    lodge: string;
+    du: number;
+    doubtful: boolean;
+    text: string;
+  }
+  const wheels = readFileSync(new URL('./xingan-40.txt', import.meta.url), 'utf8')
+    .split('\n')
+    .filter((line) => /^\d/.test(line))
+    .map((line) => {
+      const [id, pillars, year, ming, bodies] = line.split('|').map((part) => part.trim());
+      const placed: Placed[] = bodies
+        .split(' ')
+        .filter((text) => !text.includes('-'))
+        .map((text) => ({
+          name: text[0],
+          lodge: text[1],
+          du: parseInt(text.slice(2), 10),
+          doubtful: text.includes('?'),
+          text,
+        }));
+      return { id, pillars: pillars.split(' '), year: Number(year), ming, placed };
+    });
+  type Wheel = (typeof wheels)[number];
+
+  /** Where the wheel puts a body, as a longitude of the date. */
+  const longitudeOf = (julianDay: number, lodge: string, du: number): number =>
+    shoushiBoundaries(julianDay)[LODGE.indexOf(lodge)] + du * DU;
+
+  const lay = (wheel: Wheel, julianDay: number, options: Partial<QizhengOptions> = {}) =>
+    board(julianDay, wheel.pillars[3][1], { ...FRAME, ...options });
+
+  /** Wheel less engine, in 度, for every body of the wheel but 紫氣. */
+  const gaps = (wheel: Wheel, julianDay: number, options: Partial<QizhengOptions> = {}) => {
+    const laid = lay(wheel, julianDay, options);
+    const starts =
+      options.xiudu === 'juxing' ? lodgeBoundaries(julianDay, context) : shoushiBoundaries(julianDay);
+    const all = [...laid.governors, ...laid.remainders];
+    return wheel.placed
+      .filter((placed) => placed.name !== '炁')
+      .map((placed) => {
+        const body = all.find((one) => one.body.hanzi === BODY[placed.name]) as { longitude: number };
+        const drawn = starts[LODGE.indexOf(placed.lodge)] + placed.du * DU;
+        return { ...placed, id: wheel.id, gap: signed(drawn - body.longitude) / DU };
+      });
+  };
+
+  /**
+   * Every day from 1000 to 1700 with the wheel's year, month and day pillars, and
+   * the mean distance of its undoubted bodies there. The month is held to its
+   * thirty degrees of the Sun with four each side, the calendar having cut its
+   * terms by mean time.
+   */
+  const candidates = (wheel: Wheel): { year: number; julianDay: number; mean: number }[] => {
+    const [year, month, day] = wheel.pillars.map(sexagenary);
+    const hour = SEATS.indexOf(wheel.pillars[3][1]);
+    const found: { year: number; julianDay: number; mean: number }[] = [];
+    for (let y = 1000; y < 1700; y++) {
+      if ((y + 56) % 60 !== year) continue;
+      const opens = Math.round(1721058 + 365.25 * y);
+      for (let noon = opens + 15; noon < opens + 420; noon++) {
+        if ((noon + 49) % 60 !== day) continue;
+        const julianDay = noon - 0.5 + (hour * 2 - 7.7) / 24;
+        const middle = 330 + ((month + 10) % 12) * 30;
+        if (Math.abs(signed(sunLongitude(julianDay, context) - middle)) > 19) continue;
+        const sure = gaps(wheel, julianDay).filter((one) => !one.doubtful);
+        const mean = sure.reduce((sum, one) => sum + Math.min(30, Math.abs(one.gap)), 0) / sure.length;
+        found.push({ year: y, julianDay, mean });
+      }
+    }
+    return found.sort((a, b) => a.mean - b.mean);
+  };
+
+  const dated = new Map<string, number>();
+  const instant = (wheel: Wheel): number => dated.get(wheel.id) as number;
+
+  beforeAll(() => {
+    context = initEphemeris();
+    for (const wheel of wheels) dated.set(wheel.id, candidates(wheel)[0].julianDay);
+  });
+
+  /** Read before the engine was asked, and not in doubt: what the figures below are taken on. */
+  const blind = (placed: Placed): boolean => !placed.doubtful && !placed.text.endsWith('*');
+
+  const spread = (name: string, xiudu: QizhengOptions['xiudu']): number =>
+    median(
+      wheels
+        .flatMap((wheel) => gaps(wheel, instant(wheel), { xiudu }))
+        .filter((one) => blind(one) && one.name === name)
+        .map((one) => Math.abs(one.gap)),
+    );
+
+  it('dates every wheel to one year, and to the one the fixture carries', () => {
+    expect(wheels).toHaveLength(40);
+    for (const wheel of wheels) {
+      const [first, second] = candidates(wheel);
+      expect(first.year, wheel.id).toBe(wheel.year);
+      // Two readings chance to agree at twenty degrees and more: 71c is the closest call.
+      expect(second.mean - first.mean, wheel.id).toBeGreaterThan(5);
+    }
+    expect(Math.min(...wheels.map((wheel) => wheel.year))).toBe(1312);
+    expect(Math.max(...wheels.map((wheel) => wheel.year))).toBe(1376);
+  });
+
+  it('lays the 命度 of all forty under `gong: ci`, and fewer under the 中氣', () => {
+    const off = (gong: QizhengOptions['gong']): number[] =>
+      wheels.map((wheel) => {
+        const julianDay = instant(wheel);
+        const laid = lay(wheel, julianDay, { gong }).mingdu as { longitude: number };
+        const drawn = longitudeOf(julianDay, wheel.ming[0], parseInt(wheel.ming.slice(1), 10));
+        return Math.abs(signed(drawn - laid.longitude)) / DU;
+      });
+    expect(Math.max(...off('ci'))).toBeLessThan(3.1);
+    expect(off('ci').filter((gap) => gap < 2)).toHaveLength(37);
+    expect(off('zhongqi').filter((gap) => gap < 2)).toHaveLength(22);
+  });
+
+  it('stands nearer in the 授時 frame than among the stars, Mercury excepted', () => {
+    for (const name of [...'日火木土羅計']) expect(spread(name, 'shoushi'), name).toBeLessThan(1.3);
+    for (const name of [...'日月金火木土羅計孛']) {
+      expect(spread(name, 'shoushi'), name).toBeLessThan(spread(name, 'juxing'));
+    }
+    expect(spread('水', 'shoushi')).toBeGreaterThan(5);
+  });
+
+  it('puts 羅睺 at the descending node on every wheel that prints one', () => {
+    for (const wheel of wheels) {
+      // A doubtful reading strays seventeen; the other node would be a hundred and eighty.
+      const luo = gaps(wheel, instant(wheel)).find((one) => one.name === '羅');
+      if (luo !== undefined) expect(Math.abs(luo.gap), wheel.id).toBeLessThan(20);
+    }
+  });
+
+  it('moves 紫氣 once round in twenty-eight years, some nine degrees ahead of the engine', () => {
+    const drawn = wheels.flatMap((wheel) =>
+      wheel.placed
+        .filter((placed) => placed.name === '炁' && blind(placed))
+        .map((placed) => {
+          const julianDay = instant(wheel);
+          return { id: wheel.id, julianDay, at: longitudeOf(julianDay, placed.lodge, placed.du) };
+        }),
+    );
+    const ahead = drawn.map((one) => ({ ...one, by: signed(one.at - ziqiLongitude(one.julianDay)) }));
+    const middle = median(ahead.map((one) => one.by));
+    expect(middle).toBeGreaterThan(9);
+    expect(middle).toBeLessThan(10);
+    expect(ahead.filter((one) => Math.abs(one.by - middle) > 1.5).map((one) => one.id)).toEqual(
+      ZIQI_APART,
+    );
+
+    // The rule of twenty-nine, laid through the same wheels at its own best origin.
+    const strays = (days: number): number => {
+      const origins = drawn.map((one) => one.at - (360 * (one.julianDay - 2210000)) / days);
+      return Math.min(
+        ...origins.map((origin) => median(origins.map((one) => Math.abs(signed(one - origin))))),
+      );
+    };
+    expect(strays(10228)).toBeLessThan(0.6);
+    expect(strays(29 * 365.25)).toBeGreaterThan(3);
+
+    // Carried to 1886 at that rate the wheels reach the palace the 《星度指南》 prints.
+    const in1886 = ziqiLongitude(at('1886-11-06', '04:00')) + middle;
+    expect(in1886).toBeGreaterThan(150);
+    expect(in1886).toBeLessThan(180);
+  });
+
+  it('parts from the sky by more than five 度 at these readings and no others', () => {
+    const apart = wheels
+      .flatMap((wheel) => gaps(wheel, instant(wheel)))
+      .filter((one) => !one.doubtful && Math.abs(one.gap) > 5)
+      .map((one) => `${one.id} ${one.text}`);
+    expect(apart).toEqual(APART);
   });
 });

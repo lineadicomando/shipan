@@ -10587,7 +10587,7 @@ test any solved origin has to pass. **It is also an epoch, in the sense the
 arithmetic needs**: a linear rule is fixed by a rate and any one dated position,
 and the 積日 origin the printed procedure asks for is redundant once a dated
 position is in hand. What was missing was never a citable epoch. What is missing
-is a second one.
+is a second one. **It arrived on 2026-12-29**: § "The forty wheels of the 鄭氏星案".
 
 **Where the two quantities stand on the ladder, and it is the same rung.** The
 **rate** is one work — 《張果星宗》, in two impressions of itself — which
@@ -10599,7 +10599,8 @@ argued and rung 5 can, and `docs/notes.md` says the register takes the weaker.
 Both at 5. **That is a fall**: this entry stood on «two witnesses, which is the
 count this file asks for», and the count was wrong. Nothing was overturned by a
 better source — the shelf grew and the reading of what was already on it
-corrected.
+corrected. **At 4 since 2026-12-29**, when the cases of the 《張果星宗》 were found to
+keep its 大數 and to reach the 1886 palace by it.
 
 **And the 講義 is a third impression rather than a third witness.** 楊國正's
 七政四餘論命術講義 p. 42 prints the 紫炁總論 word for word, including 「在天無
@@ -10609,6 +10610,63 @@ nodes — 廿日 against 十八日 — the 講義 sides with the 集成. Its 119
 **no worked chart**: 命例, 排盤, 年生 and 民國 return nothing on its text layer,
 which locates no second anchor there and, the layer being an aid rather than a
 plate, closes nothing.
+
+### The forty wheels of the 鄭氏星案
+
+《張果星宗》 closes on worked cases, and two juan of them are drawn: 卷584–585 of the
+星命部 (集成 第469冊, djvu pp. 57–72) print forty wheels, each with four pillars, a
+命度 and eleven bodies in 宿 and 度. **No wheel prints its year.** They were
+transcribed on 2026-12-29, eleven and then twenty-eight before the engine was
+asked, the fortieth being the trial the method was found on. The transcription is
+`packages/core/test/xingan-40.txt`, and the figures below are the test's.
+
+**The pillars and the bodies give one year to each.** Every day from 1000 to 1700
+with a wheel's year, month and day pillars was laid, and the best stands at least
+five 度 of mean distance clear of the second, twenty being what chance gives. The
+forty fall between 1312 and 1376. That is a deduction of this project's and not a
+statement of the book's.
+
+| the wheels against the engine, median of the undoubted blind readings, in 度 | 日 | 月 | 水 | 金 | 火 | 木 | 土 | 羅 | 計 | 孛 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `xiudu: shoushi` | 0.7 | 2.3 | 6.1 | 1.8 | 0.9 | 1.0 | 0.8 | 0.7 | 0.5 | 1.3 |
+| `xiudu: juxing` | 2.4 | 3.7 | 5.4 | 2.9 | 4.0 | 1.9 | 3.5 | 2.5 | 1.2 | 3.3 |
+
+- **They are laid in the 授時 frame.** Nine bodies of ten stand nearer in it than
+  among the stars. A wheel writes whole 度, so half of one is lost in the writing.
+- **The 命度 is the engine's under `gong: ci`, forty of forty**, none off by more
+  than 3.1 度 and thirty-seven by less than two. Under `gong: zhongqi`
+  twenty-two are.
+- **羅睺 is at the descending node on every wheel that prints one**, which is
+  `luohou: descending`. The other law would put it half a turn away.
+- **紫氣 goes round in twenty-eight years.** The undoubted readings keep one line at
+  the 大數 of 10228, half a degree off it in the middle case; at twenty-nine years no
+  line fits them. So the cases side with the 算法 of their own work against its 總論.
+- **The line runs nine and a half degrees ahead of this engine's.** The engine's is
+  anchored on the middle of a palace, ±15°, and this is inside it. Carried from the
+  fourteenth century to 1886 at 10228 days the wheels reach 巳, the palace the
+  《星度指南》 prints: two dated positions in two works, nineteen circuits apart.
+  Four wheels leave the line, 59a, 63a, 71a and 72b.
+
+**Forty-two readings are clear on the plate and more than five 度 from the sky**, of
+the two hundred and seventy-two undoubted, and the test lists them. Twelve are
+Mercury. Five are the plate against itself: 羅 on 62c, 63c and 70b is not opposite
+its own 計, and 64a has the degrees of 火 and 土 exchanged. The rest have no
+explanation here. On 66a and 71c, twenty days apart in the autumn of 1357, 火 is
+forty 度 off and 水 is farther from the Sun than Mercury goes; no year within
+twelve does better by them.
+
+**What the comparison cost the transcription.** The cells that parted were read again
+enlarged, knowing where the engine had the body. Such a reading weighs less: it
+is starred in the fixture and enters none of the figures.
+
+**What it is worth.** One work, and the same one that prints the 宿度過宮 wheel and
+the 大數: for `gong: ci` and for the rate of 紫氣 this is a text checked against
+its own cases. For the 命度 and for 羅睺, 計都 and 月孛 it is a second work
+beside the 《星度指南》. **What is not decided**: whether the engine's 紫氣 moves to
+this line, and whether it is then given a degree. Nine degrees is a change of
+palace for about a birth in three.
+
+Last checked 2026-12-29.
 
 ### 命宮 and the twelve 宮
 
@@ -10717,7 +10775,7 @@ text lays, and the first frame a line holds is `xiudu: shoushi`.
 |---|---|---|
 | `xiudu: shoushi` | 《授時曆故》, 黃宗羲 | 卷二 carries the 黃道宿次 at 至元辛巳, twenty-seven lodges of twenty-eight on this print, the quadrants closing on their own sums |
 | `ziqi: yinianyisu` | 《張果星宗》, 《星度指南》 | the rate from the first's 算法, which its own 總論 contradicts by a year; the anchor from the second's one dated board, good to a palace |
-| `luohou: descending` | 《星度指南》 | the same board, 羅 in 亥 and 計 in 巳. The section calls it «the art's convention» and names no other text for it |
+| `luohou: descending` | 《星度指南》 | the same board, 羅 in 亥 and 計 in 巳. The section calls it «the art's convention» and names no other text for it. The forty wheels of the 《張果星宗》 draw it too, read 2026-12-29 and not declared a holder yet |
 | `minggong: yuejiang` | 《星學大成》, 《張果星宗》 | 起立命 in the first and 安命度法 in the second, each with a case on the Sun's palace. 《三命通會》 was named here until 2026-12-24 and lays the hour on the month's palace |
 | `qixian: du` | 《張果星宗》, 《御定五星精義》, 《星學大成》 | 定限度法, 起大限法 and 起大限, each counting three degrees to a year from the 命度 with ten added |
 | `qixian: ri` | 《星度指南》 | 起大限法 and the 丙戌 case, counting three days to a year from the 中氣 with ten added |

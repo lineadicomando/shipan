@@ -279,10 +279,13 @@ to a name it did not carry. So the fourth is on the board, at the resolution its
 rule gives, with the line under the board saying what it stands on. `ziqi: off`
 lays it without, and the board then says it carries three.
 
-What would strengthen it is ordinary: a second dated chart with 炁 on it, a
-century or more from 1886, which makes the anchor two witnesses and decides
-twenty-eight against twenty-nine at the same time, the two parting by 44° a
-century.
+What would strengthen it was named here as a second dated chart with 炁 on it, a
+century or more from 1886, and forty arrived on 2026-12-29: the wheels of the
+鄭氏星案, of 1312 to 1376 (`docs/sources.md` § "The forty wheels of the 鄭氏星案").
+They decide twenty-eight against twenty-nine, reach the palace of 1886 at that
+rate, and print a lodge and a degree. So the reason above holds for the anchor the
+engine uses and no longer for the shelf. Whether the anchor moves to theirs, and a
+degree with it, is the user's to say: `docs/open.md`.
 
 ## The 十八飛星 placements
 

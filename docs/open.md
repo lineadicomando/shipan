@@ -28,6 +28,14 @@ a work already held is not a witness.
 
 ## Held on the user's word
 
+**Asked on 2026-12-29 and not answered**, both from the wheels of the 鄭氏星案
+(`docs/sources.md`):
+- **紫氣's anchor and degree.** The wheels' line runs nine and a half degrees ahead of
+  the engine's, which would change its palace for about a birth in three, and they
+  print a lodge and a degree where the engine refuses one.
+- **《張果星宗》 as a holder** of `xiudu: shoushi` and `luohou: descending`, which its
+  forty cases draw.
+
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,
   being 7 of the 19 seats `liurenLens` presses.
@@ -80,7 +88,6 @@ No section is waiting to be read. The leads of each art are in its file of the
   `gong: ci` stands on, which would settle cells and move no rung;
 - a plate of 《五行大義》, whose 論諸神 gives all twelve generals of 六壬 a phase in a
   web transcription: it would take their row from rung 4 to rung 2;
-- a second dated chart with 炁 on it;
 - a 中州派 講義 or 王亭之's own 《安星法及推斷實例》, for his 四化 and for `leapMonth:
   split`; the six volumes sold as his are not his;
 - a 《太乙淘金歌》 with its 大遊 section, for 順 or 逆.

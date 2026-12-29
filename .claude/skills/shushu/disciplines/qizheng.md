@@ -477,10 +477,12 @@ Western ones — the art's own 宮主 and 照 are fair to use, attributed.
   交宮宿度. That is the 新法's, not the 時憲's own 1645 table, and is a
   candidate value if a line holds it. Not held. 《欽定儀象考成續編》 ★ dates its
   star tables to 1844 and gives each 距星 by ecliptic palace (卷四–十五).
-- **A second 紫氣 anchor.** (a) 鄭氏星案 in 張果星宗十八ff. (集成 卷584ff.,
-  ★ 第469–470冊): worked boards with 「炁」 placed and dates given by 流年
-  (「今歲丙辰」) and ages — a Yuan/Ming anchor, centuries from 1886, as
-  `docs/refusals.md` asks. Read the 圖 on the plate. (b) Ming 七政曆 printed
+- **A second 紫氣 anchor.** (a) Held since 2026-12-29: the forty wheels of the
+  鄭氏星案 (集成 卷584–585, 第469冊, djvu pp. 57–72), 1312–1376, in
+  `packages/core/test/xingan-40.txt` and `docs/sources.md` § "The forty wheels of
+  the 鄭氏星案": 大數 10228, nine and a half degrees ahead of the engine. The
+  commentary beside each wheel is not read; it gives ages and 流年, which could
+  confirm the years. (b) Ming 七政曆 printed
   紫炁 躔度 until 康熙九年 (清史稿; 丹鉛總錄): any surviving 大統 七政躔度
   for a dated year would give official 炁 positions — not held. (c)
   星平會海's case charts (翁正春 etc.) — not held.
