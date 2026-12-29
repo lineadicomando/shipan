@@ -539,6 +539,21 @@ describe('the charts of 《滴天髓闡微》', () => {
     expect([sixth.siling.day, sixth.siling.governor.hanzi]).toEqual([6, '戊']);
     expect(governor('1754-02-09', '16:00', 'sanming').siling.governor.hanzi).toBe('丙');
   });
+
+  it.each([
+    // pdf page, birth, chart, day of the month, the engine's stem, the book's.
+    [255, '1765-02-25', '20:00', '乙酉 戊寅 壬午 庚戌', 23, '甲', '甲'],
+    [256, '1730-03-02', '02:00', '庚戌 戊寅 癸未 癸丑', 27, '甲', '甲'],
+    [307, '1785-05-09', '16:00', '乙巳 辛巳 庚辰 甲申', 5, '戊', '戊'],
+    // 「立夏後十天，戊土司令」: neither table has it, and the register says so.
+    [419, '1755-05-15', '04:00', '乙亥 辛巳 戊申 甲寅', 10, '庚', '戊'],
+  ])('p. %i: the day he counts from the 節', (_page, date, time, pillars, day, stem, book) => {
+    const yuanhai = chart(date, time);
+    const sanming = chart(date, time, { siling: 'sanming' });
+    expect(column(yuanhai, (p) => p.ganzhi.hanzi)).toBe(pillars);
+    expect([yuanhai.siling.day, yuanhai.siling.governor.hanzi]).toEqual([day, stem]);
+    expect(sanming.siling.governor.hanzi === book).toBe(stem === book);
+  });
 });
 
 describe('the engine does not interpret', () => {

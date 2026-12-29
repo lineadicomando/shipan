@@ -221,7 +221,7 @@ Each step names the witness for each reading and the engine parameter, or says
    - **人元司令 is another table**: the days of a month each stem governs, with
      戊 in 亥, 丙 in 午, 甲 in 卯, 壬 in 子. The 淵海 prints it apart, as
      月律分野之圖; 《三命通會》 卷二 論人元司事 has two more, and 醉醒子 against them
-     all. The 原注 in the 滴天髓闡微 has the 淵海's days for 寅. The one in the 真詮評註 is 徐樂吾's appendix, not 沈孝瞻's. Computed as `siling`, by the song or by the 三命通會's first
+     all. The 原注 in the 滴天髓闡微 has the 淵海's days for 寅; 任鐵樵 gives the tenth day of 巳 to 戊 (pdf 419), against both tables. The one in the 真詮評註 is 徐樂吾's appendix, not 沈孝瞻's. Computed as `siling`, by the song or by the 三命通會's first
      table; it is no 用神.
    - **The ranks.** In 辰, 戌, 丑, 未 the 餘氣 is the stem of the season that
      closes (乙 in 辰), by 《子平真詮》 卷一 and the 三命通會 (★ plates), and it
@@ -284,8 +284,9 @@ Each step names the witness for each reading and the engine parameter, or says
       engine reports the decade whole):
       - five years each to the stem and the branch: the 中国古代算命术 p. 65
         「每個干各支各管五年」; 沈孝瞻 by web report;
-      - the decade whole: 《滴天髓》 「一運看十年，切勿上下截看」 (web
-        transcription);
+      - the decade whole: 任鐵樵 on 歲運, 「一運看十年，切勿上下截看」, the branch
+        weighing more, 「以地支為重」 (《滴天髓闡微》 pdf 510, ★ plate); yet in his
+        charts he names 庚運 and 寅運 apart;
       - **the branch weighs more**: 《三命通會》 「在支則棄天干之物。蓋大運重地支」,
         and 徐樂吾 「運以方為重」;
       - the 淵海 by web report: 「大運看支，歲君看干」.

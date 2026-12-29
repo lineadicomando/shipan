@@ -4995,9 +4995,19 @@ and what is left. 任鐵樵 counts by it on two charts, 甲戌 丙寅 戊寅 丙
 正當甲木司令」, and 甲戌 丙寅 戊辰 庚申, 「生于立春後六日，正戊土司令」. Of the 甲戌
 years from 1634 to 1814 only 1754 seats both on the days he says, where they are the sixteenth day and the sixth of the
 engine's count, and under `siling: sanming` the sixth would be 丙's. Of 子 he says
-「大雪十日前壬水用事」, the song's ten. The other ten months he does not count in the
-pages read, so the row keeps its rung; on the user's word the work is declared a
+「大雪十日前壬水用事」, the song's ten. No other month has its days laid out in the work,
+read to its end, so the row keeps its rung; on the user's word the work is declared a
 holder of `siling: yuanhai`.
+
+**His practice outside those two months is mixed.** Four more charts name a day after the
+節, dated by the engine to the year whose day is his. Two of 寅, on 「立春二十二日」 of 1765
+(p. 255) and 「立春二十六日」 of 1730 (p. 256), have 甲 as he says, which both tables give. Of
+巳 he has one 「生于立夏前五日，土當令，火未司權」 (p. 307), the fifth day in 1785 and 戊 in both
+tables; and one 「喜在立夏後十天，戊土司令」 (p. 419), 乙亥 辛巳 戊申 甲寅, **the tenth day in 1755,
+where the song and the 三命通會 both have 庚**. Elsewhere he names the stem and no day: 辛 in
+戌 (p. 492, 1773) and 丙 in 巳 (p. 449, 1778) are the engine's, while 丙 in 寅 (p. 482) falls on the
+twenty-third day in 1772 and 丁 in 未 (p. 93) on the fifteenth in 1691, where both tables have
+moved on. So he counts 寅 and 子 by the song, and 司令 with him is not always a count.
 
 The same leaves divide the 子 hour as the month is divided: 「子時前三刻三分壬水用事者，
 乃亥中餘氣，即所謂夜子時也」, the first three 刻 and three 分 to 壬 and the rest to 癸. It
@@ -5024,6 +5034,15 @@ says**: 209 run as a man's, and the 29 of the chapter on women all run as a woma
 last, 戊戌 乙丑 丙辰 己丑 (p. 178), stands among the men and runs as a woman's, and a note under
 it says so: 「此造運用逆行，大抵是右命」. The book states no birth date for these, so they
 test the steps and not the calendar.
+
+**The years he names say little about the opening.** In 38 charts a year is tied to a
+decade, 「庚運丙寅年」, 46 in all. With the opening the engine computes, 30 charts have every
+year inside its decade, on at least one of their possible births; with an opening drawn at
+random, 26 do on average, and one draw in twenty does as well. Moved by up to two years later or
+five earlier, the opening still fits between 27 and 29. The eight that miss include
+two of June 1771, 辛卯 甲午 丙辰 庚寅 and 辛卯 甲午 乙卯 乙酉 (pp. 516–517), whose 庚寅 opens in 1808 against his
+1806. The test leans towards the count and is too coarse to bear it out, and the work states no
+rule for it.
 
 **Six dated births test the calendar.** 任鐵樵 gives his own, 「乾隆三十八年四月十八日辰時」 (p.
 218), 癸巳 戊午 丙午 壬辰, on 7 June 1773; 徐樂吾's commentary on the 《子平真詮》, read in a

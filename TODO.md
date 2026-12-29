@@ -35,7 +35,7 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-29
 
-**0.91.0 is on `main` and not released**: phase 172, 八字 held to its printed texts, and the
+**0.91.0 is on `main` and not released**: phases 172 and 173, 八字 held to its printed texts, and the
 opening of the 大運 counted from the hour the board prints. https://shipan.it reads 0.90.0,
 tagged `v0.90.0`.
 
@@ -48,7 +48,7 @@ tagged `v0.90.0`.
   `xiudu: shoushi` in 1531 and say what a 時憲 frame was (`leads/qizheng.md` of the `shushu` skill).
 
 **The boards were held to their printed texts**, 奇門, 六壬, 太乙, 紫微斗數, 七政四餘 and 八字, in
-phases 158 to 172. The review by levels closed on
+phases 158 to 173. The review by levels closed on
 2026-12-25. The lens's leads (`docs/open-errands.md` § "The lens elsewhere") wait on a text.
 
 ## 1. Parameters that are declared and refused
