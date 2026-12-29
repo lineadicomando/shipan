@@ -35,9 +35,9 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-29
 
-**0.85.3** is what https://shipan.it reads, tagged `v0.85.3`: phase 164, the 114
-charts of the 南陽堂 《紫微斗數全書》. **0.86.0** is committed and waits on the word:
-phase 165, the ring of 長生 by the polarity of the year.
+**0.86.0** is what https://shipan.it reads, tagged `v0.86.0`: phase 165, the ring
+of 長生 by the polarity of the year. 0.85.3 before it was phase 164, the 114 charts
+of the 南陽堂 《紫微斗數全書》.
 
 ## What to do next, in the user's order
 
