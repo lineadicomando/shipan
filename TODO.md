@@ -33,11 +33,11 @@ the direction from § "What to do next". Read a section of a file, not the file.
   the `shushu` skill, the open-question files and this one for sentences the
   session outlived.
 
-## Where it stands, 2026-12-28
+## Where it stands, 2026-12-29
 
 **0.80.7** is what https://shipan.it reads, tagged `v0.80.7`. **0.81.0** (phase
-156, 太乙's board of an hour) and **0.82.0** (phase 157, 人元司令 on the 八字 board)
-are built and neither tagged nor deployed.
+156, 太乙's board of an hour), **0.82.0** (phase 157, 人元司令 on the 八字 board) and
+**0.83.0** (phase 158, four names of the 干論 read again) are built and neither tagged nor deployed.
 
 ## What to do next, in the user's order
 

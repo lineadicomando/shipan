@@ -332,9 +332,9 @@ const XIANJI: readonly [string, string][] = [
   ['戊壬', 'qinglongpoyu'], // 青龍破獄, 361R
   ['戊癸', 'qinglongxianghe'], // 青龍相合, 361R
   ['乙乙', 'qizhongfuqige'], // 奇中伏奇格, 363L
-  ['乙丙', 'qidimingtang'], // 奇敵明堂, 364R
+  ['乙丙', 'qichangmingtang'], // 奇敞明堂, 364R
   ['乙丁', 'qizhuyunv'], // 奇助玉女, 364R
-  ['乙己', 'rirudixiang'], // 日入地鄉, 364L
+  ['乙己', 'rirudihu'], // 日入地戶, 364L
   ['乙庚', 'qihetaibai'], // 奇合太白, 365R
   ['乙辛', 'qinglongtaozou'], // 龍逃走, 365L
   ['乙壬', 'qishenruyu'], // 奇神入獄, 366R
@@ -345,7 +345,7 @@ const XIANJI: readonly [string, string][] = [
   ['丙戊', 'qifengchongsheng'], // 奇逢重生生, 396L
   ['丙己', 'qirumingtang'], // 奇入明堂, 396L
   ['丙庚', 'gengrutaibai'], // 庚入太白, 397R
-  ['丙辛', 'qishenshengtai'], // 奇神生台, 397L
+  ['丙辛', 'qishenshenghe'], // 奇神生合, 397L
   ['丙壬', 'shenqiyouhai'], // 神奇遊海, 397L
   ['丙癸', 'qifenghuagai'], // 奇逢華蓋, 397L
   ['丁丙', 'qishenheming'], // 奇神合明, 400L
@@ -397,12 +397,15 @@ const XIANJI: readonly [string, string][] = [
   ['癸己', 'huagairumingtang'], // 華蓋入明堂, 413L
   ['癸庚', 'huagaishouen'], // 華蓋受恩, 413L
   ['癸辛', 'tianwangchongfan'], // 天網冲犯, 414R
-  ['癸壬', 'tianwangyiyu'], // 天網役獄, 414R
+  ['癸壬', 'tianwangfuyu'], // 天網復獄, 414R
   ['癸癸', 'tianwangchongzhang'], // 天網重張, 414R
 ];
 
 describe('the 干論 of 《奇門仙機》, under stemPairs: xianji', { timeout: 60_000 }, () => {
   const XIANJI_CLOCK: ChartOptions = { ...CLOCK, stemPairs: 'xianji' };
+
+  // The fortune each cell carried on the boards the sweep laid.
+  const fortunes = new Map<string, Set<string>>();
 
   function sweep(options: ChartOptions): Map<string, Set<string>> {
     const ids = new Set(XIANJI.map(([, id]) => id));
@@ -423,6 +426,7 @@ describe('the 干論 of 《奇門仙機》, under stemPairs: xianji', { timeout:
               const key = `${cell.heaven.id}/${cell.earth.id}`;
               if (!ids.has(pattern.id) && !PAIR_IDS.includes(pattern.id) && pattern.id !== 'shangge') continue;
               seen.set(key, (seen.get(key) ?? new Set()).add(pattern.id));
+              fortunes.set(key, (fortunes.get(key) ?? new Set()).add(pattern.valence?.id ?? 'none'));
             }
           }
         }
@@ -448,8 +452,19 @@ describe('the 干論 of 《奇門仙機》, under stemPairs: xianji', { timeout:
     const JI = '丙癸 丁丙 丁戊 丁己 丁壬 己戊 己庚 己辛 庚乙 辛丙';
     const XIONG =
       '丁辛 丁癸 己乙 己壬 己癸 庚己 庚癸 辛戊 辛庚 辛辛 辛壬 壬乙 壬丙 壬丁 壬己 壬庚 壬辛 壬壬 壬癸 癸丙 癸丁 癸庚 癸壬';
+    // Read off the boards and not off the names: 日入地戶 stands at three cells
+    // and has a fortune at two, 乙 over 己 handing its own to the gate.
+    sweep(XIANJI_CLOCK);
+    const cell = (pair: string) => [...pair].map((stem) => STEM_ID[stem]).join('/');
     const weighed = (v: string) =>
-      XIANJI.filter(([, id]) => valenceOf(id as never, 'xianji')?.id === v).map(([pair]) => pair).sort();
+      XIANJI.filter(([pair]) => {
+        const carried = [...(fortunes.get(cell(pair)) ?? [])];
+        expect(carried, pair).toHaveLength(1);
+        return carried[0] === v;
+      })
+        .map(([pair]) => pair)
+        .sort();
+    expect(weighed('none')).toContain('乙己');
     expect(weighed('ji')).toEqual(JI.split(' ').sort());
     expect(weighed('xiong')).toEqual(XIONG.split(' ').sort());
   });

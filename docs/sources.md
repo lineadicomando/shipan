@@ -607,6 +607,11 @@ the spirit after 六合 is 白虎 and the one after it 勾陳 — 「離景英�
 白虎」 and 「兌景芮勾陳」 at 丙寅. Three palaces, one pair of seats: a system and
 not a slip.
 
+**Eight yang plates of 陽遁一局, 甲子 to 辛未, were read on 2026-12-29**, series
+pp. 129–130. Under `spirits: baihu` the engine gives gate, star and spirit as
+printed in sixty-three palaces of sixty-four. The odd one is 艮 at 己巳, which
+prints 任 where 英 belongs, 任 standing in the same plate at 兌 as well.
+
 **Nothing moved for as long as this said nothing moves, and then the rule
 changed rather than the evidence.** What follows was written when the naming
 was a convention weighed against implementations; on 2026-08-29 `spirits`
@@ -1851,7 +1856,7 @@ under the naming of the spirits alone.
 | `method: chaibu` | 張志春《神奇之門》 | p. 74 defines 拆補 by the term and the 符頭 at once, and sets the other two methods aside as impractical |
 | `method: maoshan` | 劉文元《奇門啟悟》 (2008), 唐頤《圖解奇門遁甲大全》 (2009) | each states the rule complete with its two edge cases; the credit to the 茅山道士 is theirs and travels as theirs |
 | `spirits: fixed` | 《御定奇門寶鑑》 | the eight standing in both dun |
-| `spirits: baihu` | 《奇門遁甲全局》 | three yang plates with 白虎 fifth and 勾陳 sixth |
+| `spirits: baihu` | 《奇門遁甲全局》 | yang plates of 陽遁一局 with 白虎 fifth and 勾陳 sixth: three read first, eight on 2026-12-29 |
 | `method: zhirun`, `leap: solstice` | 《御定奇門大全》, beside the 統宗 | its 遁甲通明鈐 states 置閏 with the block before the solstices, refuses the leap month as what places it, and works 淳祐六年 through a 閏芒種 block for block; added 2026-10-16, on the user's word |
 | `spirits: huwu`, `centreStem: host` | 《御定奇門大全》 | its 卷五–十 lay the eighteen 局 hour by hour, naming 白虎 and 玄武 on yang boards and setting the centre's stem where 坤's goes; added 2026-10-16, with the same tables beside the 統宗 for `plate: zhuan`, `centreLodging: kun` and `earthPlate: yuan` |
 | `centreStem: host` | 《遁甲演義》, beside the 大全 | 卷二's 刑格 and 飛干格, each worked on a board that lays only with the centre's stem carried off with 坤's: 「即得天禽為六庚下臨六己於四宮」, 「即得日干六甲下臨六庚於七宮」, read on the 四庫 plate, pp. 950–951; the 大全's 景祐秘纂 卷二 copies both cases; added 2026-10-24. On the year and the month, the tables of 遁甲集成 第三冊, whose 四局 prints 乙奇 with 坤's stem; read 2026-12-24 |
@@ -5510,7 +5515,7 @@ verse's formations and J's 青龍耀明: 龍逃走, 白虎猖狂, 朱雀投江, 
 | above + below | shipped | 卷十五, J's line | 干論 |
 |---|---|---|---|
 | 戊 + 丁 | 青龍耀明 | no name: 「龍更臨門值門休生貴榮」 | **青龍燿明** |
-| 乙 + 己 | 日奇入霧 | **奇入墓** | 日入地鄉, 三奇得使, 地遁格 |
+| 乙 + 己 | 日奇入霧 | **奇入墓** | 日入地戶, 三奇得使, 地遁格 |
 | 庚 + 庚 | 太白同宮 | 伏格 | 太白重刑 |
 | 庚 + 壬 | 上格 | **蛇格** | 太白退位 |
 | 庚 + 癸 | 大格 | 天格, printed 名天格 | 太白刑融 |
@@ -5665,14 +5670,14 @@ can be held to the sentence under it. Renders and the cell list in
 | 丙加戊 with a rule in place of a name | **settled**: the rule 「加直符又為跌穴」 stands in the right column and the name in the left, 奇逢重生, printed with its 生 twice; the 丙 row names every other cell in the same shape, 奇逢華蓋, 奇入明堂 |
 | 庚加辛 with no name | **confirmed**: the entry and its prose are printed and the small characters are not. Nothing to lay |
 | 庚加丙 twice and no 庚加丁 | **not settled**: the first is 太白入熒, 熒 being 丙; the second, 太白受制, names no pair in its prose — 「若奇臨生旺…若庚儀臨生旺」 — and 丁 stands for it only by its place in the run |
-| 丁加巳 where 乙 is wanted | **read otherwise**: the entry is not a cell at all. Its small characters are 丁's 遁, 「逢太[陰]門生門人遁，逢九[地]開休二門為鬼遁」, the shape of the 乙 row's 乙加己逢開門 地遁. So the 丁 row has no plain 丁加乙, and its 丁加甲 玉女奇生, which could be the cell, says 「丁己」 in its prose, where 丁加己 has a name of its own |
+| 丁加巳 where 乙 is wanted | **read otherwise**: the entry is not a cell at all. Its small characters are 丁's 遁, 「逢太[陰]門生門人遁，逢九[地]開休二門為鬼遁」, the shape of the 乙 row's 乙加己逢開門 地遁. So the 丁 row has no plain 丁加乙, and its 丁加甲 玉女寄生, which could be the cell, says 「丁己」 in its prose, where 丁加己 has a name of its own |
 
 Two more were found that the list above did not carry. **乙 over 戊 has no
 entry**: the 乙 row runs 乙乙, 乙丙, 乙丁, then four entries headed 乙加己 —
-two of them 遁 conditioned on a gate, one 日入地鄉 and one 三奇得使 — and
+two of them 遁 conditioned on a gate, one 日入地戶 and one 三奇得使 — and
 on to 乙庚. And **甲戊加己 and 甲戊加癸 both read 青龍相合**, as do 甲戊加戊
-and 癸加戊 青龍入地, and 己加乙 and 壬加乙 日入地戶: one name at two cells, the
-shape 天網四張 has in other tables, printed and not a slip anyone can show.
+and 癸加戊 青龍入地, and 乙加己, 己加乙 and 壬加乙 日入地戶: one name at two
+cells or three, the shape 天網四張 has in other tables, printed and not a slip anyone can show.
 
 **So the table reconstructs without guessing at seventy-seven cells, and
 `stemPairs: xianji` lays those** — the 干論 its holder as `qimenxianji`, a
@@ -5695,7 +5700,7 @@ section above. Set against J and 《元靈經》's first two blocks, it gives:
 | 戊 + 乙 | 青龍合靈 | 青龍入雲格 | 即為青龍入雲之格 | **laid**: 干論 and 元靈經 |
 | 戊 + 癸 | 青龍華蓋 | 青龍相合 | 青龍華蓋格 | **laid**: J and 元靈經 |
 | 乙 + 庚 | 日奇被刑 | 奇合太白 | 日奇受刑 | one character apart, not laid |
-| 乙 + 丙 | 奇儀順遂 | 奇敵明堂 | 奇儀得順格 | a word apart, not laid |
+| 乙 + 丙 | 奇儀順遂 | 奇敞明堂 | 奇儀得順格 | a word apart, not laid |
 
 **Neither carries a fortune, and neither needed a fourth valence.** Every
 line hands both verdicts to the gate — J 「門吉事吉，門凶事凶」 and 「吉格者吉
@@ -5708,6 +5713,23 @@ as J does in its third block** — 火入勾陳, 朱雀入獄, 人遁, 奇入太
 for the reason § "Y's third block is the 丁 row" gives: the transcription on
 the shelf, `texts/qimen/qimen-dunjia-yuanlingjing.txt`, heads that block 丙
 as the mirror did, and no print of the work is held.
+
+**The seventy-seven were read a second time on 2026-12-29, blind**: every name
+transcribed from sheets 358–414 before the engine's table was opened. Seventy-three
+came back alike and the four unlaid cells were confirmed. **Four names had been
+misread and are corrected**, two of them with a doubt that stays:
+
+| cell | read before | read now | on what |
+|---|---|---|---|
+| 乙 over 己, 364L | 日入地鄉 | **日入地戶** | a small 戶 is printed beside the wrong character as its correction, which is how this block mends 負 with 附 and others elsewhere; the same name stands at 己 over 乙 and 壬 over 乙 |
+| 丙 over 辛, 397L | 奇神生台 | **奇神生合** | the shape; 丙 and 辛 being one of the five unions of stems; and the entry's own prose, 「有恩威並濟之美，禮義投合之情」. The first reading had looked at 600 dpi and written «台 as printed (not 合)», so the two readings disagree and the prose decides |
+| 乙 over 丙, 364R | 奇敵明堂 | **奇敞明堂**, doubted | not 敵, which stands on 366L with a stroke over it that this character has not. 敞 fits the shape and the hall; 敝 is possible |
+| 癸 over 壬, 414R | 天網役獄 | **天網復獄**, doubted | the 復 of 411L and 412R is the nearest shape in the same hand. The first reading had marked its 役 doubtful as well |
+
+A second copy of the 仙機 would settle 敞 and 復. The entry of 丁加甲 reads 玉女寄生,
+with 寄 where the first reading had 奇, and is still not a cell. The evidence is in
+`texts/qimen/recheck-2026-12-29/`. **日入地戶 carries a fortune at two of its three
+cells**: 乙 over 己 turns on the gate, in the section below, and is laid with none.
 
 ### The 干論's verdicts, read cell by cell
 
@@ -5744,7 +5766,7 @@ here; and 白虎猖狂 takes back its loss, 「若辛乘旺而乙逢生反可得
 
 **The engine lays these since 2026-12-24, on the user's word**: the thirty-three
 fortunes under `stemPairs: xianji`, and none for the four, which keep the
-verse's under the other two values. `test/stem-pairs.test.ts` holds each cell.
+verse's under the other two values, nor for 日入地戶 at 乙 over 己. `test/stem-pairs.test.ts` holds each cell.
 No rung moves: the fortunes are one line's.
 
 ### What is deliberately not imported
@@ -6732,7 +6754,7 @@ is to be recomputed and not read.
 
 **What that does to the section below.** «The sources give the point of entry and
 the step, not the tables» was true of the day family and is not any more: 120
-charts with one known-bad block is a suite to check an implementation against.
+charts with their bad blocks named is a suite to check an implementation against.
 It moves no value — a bench is not a lineage, the 三元 disagreement stands and so
 does the anchor — and it removes the reason a future implementer would have had
 to derive the tables before being able to test them. 年家 and 月家 are unchanged:
@@ -6748,6 +6770,11 @@ in ninety and the stars in ninety. **The six that part are slips, and each is
 named in the test**: 傷 and 杜 exchanged in the yin blocks of 戊辰, 壬辰 and
 丙辰, which are one palace's turn copied forward twice, and two or four stars
 out of series in 陰庚辰, 陽癸巳 and 陽庚申, between neighbours that keep it.
+
+**On 2026-12-29 the gates of all hundred and twenty blocks were put to the rule**,
+those the text layer had broken included. A hundred and nine agree. Three are the
+exchange of 傷 and 杜 just named. Eight are misprints: 陰丁亥, 陽庚寅, 陰辛卯,
+陽辛丑 and 陰丁巳 print one gate twice, and 陰戊戌, 陰己亥 and 陽癸亥 print 天 for 開.
 
 #### The 定局, read on the plate, and the table parting from its own source
 
@@ -6787,7 +6814,7 @@ only as far as their first three days.
 
 The table says it is drawn from the 金函奇門遁甲 and lays the gates another
 way on every day but those with 休門 on 坎 or 離 and a yang stem. It states no
-rule for what it does; the rule here is read off ninety blocks of it. Neither
+rule for what it does; the rule here is read off a hundred and nine blocks of it. Neither
 is a corruption of the other that anybody can show, and a line's own table is
 that line's witness: each is a value, and the default is the one with a rule
 and an enumeration behind it.

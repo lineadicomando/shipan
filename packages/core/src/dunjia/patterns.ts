@@ -110,9 +110,8 @@ export type PatternId =
   | 'qinglongxiangqin'
   | 'qinglongpoyu'
   | 'qizhongfuqige'
-  | 'qidimingtang'
+  | 'qichangmingtang'
   | 'qizhuyunv'
-  | 'rirudixiang'
   | 'qihetaibai'
   | 'qishenruyu'
   | 'qifengluowang'
@@ -122,7 +121,7 @@ export type PatternId =
   | 'qifengchongsheng'
   | 'qirumingtang'
   | 'gengrutaibai'
-  | 'qishenshengtai'
+  | 'qishenshenghe'
   | 'shenqiyouhai'
   | 'qifenghuagai'
   | 'qishenheming'
@@ -168,7 +167,7 @@ export type PatternId =
   | 'huagairumingtang'
   | 'huagaishouen'
   | 'tianwangchongfan'
-  | 'tianwangyiyu'
+  | 'tianwangfuyu'
   | 'tianwangchongzhang';
 
 /**
@@ -332,9 +331,8 @@ const CONFIGURATIONS: Record<PatternId, { hanzi: string; pinyin: string; valence
   qinglongxiangqin: { hanzi: '青龍相侵', pinyin: 'qīnglóngxiāngqīn' },
   qinglongpoyu: { hanzi: '青龍破獄', pinyin: 'qīnglóngpòyù' },
   qizhongfuqige: { hanzi: '奇中伏奇格', pinyin: 'qízhōngfúqígé' },
-  qidimingtang: { hanzi: '奇敵明堂', pinyin: 'qídímíngtáng' },
+  qichangmingtang: { hanzi: '奇敞明堂', pinyin: 'qíchǎngmíngtáng' },
   qizhuyunv: { hanzi: '奇助玉女', pinyin: 'qízhùyùnǚ' },
-  rirudixiang: { hanzi: '日入地鄉', pinyin: 'rìrùdìxiāng' },
   qihetaibai: { hanzi: '奇合太白', pinyin: 'qíhétàibái' },
   qishenruyu: { hanzi: '奇神入獄', pinyin: 'qíshénrùyù' },
   qifengluowang: { hanzi: '奇逢羅網', pinyin: 'qíféngluówǎng' },
@@ -344,7 +342,7 @@ const CONFIGURATIONS: Record<PatternId, { hanzi: string; pinyin: string; valence
   qifengchongsheng: { hanzi: '奇逢重生', pinyin: 'qíféngchóngshēng' },
   qirumingtang: { hanzi: '奇入明堂', pinyin: 'qírùmíngtáng' },
   gengrutaibai: { hanzi: '庚入太白', pinyin: 'gēngrùtàibái' },
-  qishenshengtai: { hanzi: '奇神生台', pinyin: 'qíshénshēngtái' },
+  qishenshenghe: { hanzi: '奇神生合', pinyin: 'qíshénshēnghé' },
   shenqiyouhai: { hanzi: '神奇遊海', pinyin: 'shénqíyóuhǎi' },
   qifenghuagai: { hanzi: '奇逢華蓋', pinyin: 'qífénghuágài', valence: 'ji' },
   qishenheming: { hanzi: '奇神合明', pinyin: 'qíshénhémíng', valence: 'ji' },
@@ -390,7 +388,7 @@ const CONFIGURATIONS: Record<PatternId, { hanzi: string; pinyin: string; valence
   huagairumingtang: { hanzi: '華蓋入明堂', pinyin: 'huágàirùmíngtáng' },
   huagaishouen: { hanzi: '華蓋受恩', pinyin: 'huágàishòuēn', valence: 'xiong' },
   tianwangchongfan: { hanzi: '天網冲犯', pinyin: 'tiānwǎngchōngfàn' },
-  tianwangyiyu: { hanzi: '天網役獄', pinyin: 'tiānwǎngyìyù', valence: 'xiong' },
+  tianwangfuyu: { hanzi: '天網復獄', pinyin: 'tiānwǎngfùyù', valence: 'xiong' },
   tianwangchongzhang: { hanzi: '天網重張', pinyin: 'tiānwǎngchóngzhāng' },
 };
 
@@ -881,24 +879,38 @@ const JINHAN_PAIRS: readonly { above: string; below: string; id: PatternId }[] =
   { above: 'gui', below: 'gui', id: 'tianwangsizhang' },
 ];
 
+/** One cell of a table of 十干克應: the stem above, the stem below, the name. */
+interface StemPair {
+  above: string;
+  below: string;
+  id: PatternId;
+  /** Set where the name has a fortune at its other cells and none at this one. */
+  unweighed?: true;
+}
+
 /**
  * 《奇門仙機》's 干論, 《御定奇門大全》卷十四 and 卷十六, under `stemPairs: xianji`.
  *
  * A line of its own, naming each cell by an image of the stem above — 戊 the
  * 青龍, 丁 the 玉女, 己 the 明堂, 庚 the 太白, 壬 the 天牢, 癸 the 華蓋 or the
  * 天網. Read on the plate of the woodblock, sheets 359–414, and laid as
- * printed: 青龍相合 stands at two cells, and so do 青龍入地 and 日入地戶. The
- * six names it shares with the verse are the engine's own ids — 龍逃走,
- * 白虎猖狂, 朱雀投江, 螣蛇妖嬌, 太白入熒, 青龍燿明. The fortune here is the
- * 干論's: it states the verse's for 朱雀投江 and 螣蛇妖嬌, and none for the
- * other four, `XIANJI_UNWEIGHED`.
+ * printed: 青龍相合 stands at two cells, and so does 青龍入地; 日入地戶 stands
+ * at three. The six names it shares with the verse are the engine's own ids —
+ * 龍逃走, 白虎猖狂, 朱雀投江, 螣蛇妖嬌, 太白入熒, 青龍燿明. The fortune here is
+ * the 干論's: it states the verse's for 朱雀投江 and 螣蛇妖嬌, and none for the
+ * other four, `XIANJI_UNWEIGHED`. A name's fortune is the same at each of its
+ * cells but one: 日入地戶 is 凶 over 乙 and turns on the gate at 乙 over 己,
+ * which is laid `unweighed`.
+ *
+ * **Two characters are the best reading of a blurred print and not a sure
+ * one**: 敞 at 乙 over 丙, where 敝 is possible, and 復 at 癸 over 壬.
  *
  * **Seventy-seven cells, and four are not laid**, because the print names
  * nothing there that can be read without guessing: 乙 over 戊 has no entry;
  * 庚 over 辛 has an entry and no name; 庚 over 丁 has none, the run printing
  * 庚加丙 twice, and its second, 太白受制, names no pair in its prose; and
  * 丁 over 乙 has none either — 丁加巳 is the rule of 丁's 遁, and 丁加甲
- * 玉女奇生 says 「丁己」 in its prose. Entries the 干論 conditions on a gate or
+ * 玉女寄生 says 「丁己」 in its prose. Entries the 干論 conditions on a gate or
  * a palace — 乙加己逢開門, 丙加直符之己 — are not cells and are not laid; nor is
  * its 乙加己 三奇得使, which `deshi` marks on its own rule. Two were settled
  * on the page: 己甲乙 is 己 over 乙, its prose reading 「再詳己乙所臨」, and
@@ -906,7 +918,7 @@ const JINHAN_PAIRS: readonly { above: string; below: string; id: PatternId }[] =
  * "The 干論 read on the plate", and the cells with their sheets in
  * `texts/qimen/daquan-juan14-16-stems/xianji/cells.tsv`.
  */
-const XIANJI_PAIRS: readonly { above: string; below: string; id: PatternId }[] = [
+const XIANJI_PAIRS: readonly StemPair[] = [
   { above: 'wu', below: 'yi', id: 'qinglongruyunge' }, // 戊加乙 青龍入雲格, 359L
   { above: 'wu', below: 'bing', id: 'qinglongdemingge' }, // 戊加丙 青龍得明格, 359L
   { above: 'wu', below: 'ding', id: 'qinglongyaoming' }, // 戊加丁 青龍燿明, 360R
@@ -917,9 +929,9 @@ const XIANJI_PAIRS: readonly { above: string; below: string; id: PatternId }[] =
   { above: 'wu', below: 'ren', id: 'qinglongpoyu' }, // 戊加壬 青龍破獄, 361R
   { above: 'wu', below: 'gui', id: 'qinglongxianghe' }, // 戊加癸 青龍相合, 361R
   { above: 'yi', below: 'yi', id: 'qizhongfuqige' }, // 乙加乙 奇中伏奇格, 363L
-  { above: 'yi', below: 'bing', id: 'qidimingtang' }, // 乙加丙 奇敵明堂, 364R
+  { above: 'yi', below: 'bing', id: 'qichangmingtang' }, // 乙加丙 奇敞明堂, 364R, its 敞 doubted
   { above: 'yi', below: 'ding', id: 'qizhuyunv' }, // 乙加丁 奇助玉女, 364R
-  { above: 'yi', below: 'ji', id: 'rirudixiang' }, // 乙加己 日入地鄉, 364L
+  { above: 'yi', below: 'ji', id: 'rirudihu', unweighed: true }, // 乙加己 日入地戶, 364L
   { above: 'yi', below: 'geng', id: 'qihetaibai' }, // 乙加庚 奇合太白, 365R
   { above: 'yi', below: 'xin', id: 'qinglongtaozou' }, // 乙加辛 龍逃走, 365L
   { above: 'yi', below: 'ren', id: 'qishenruyu' }, // 乙加壬 奇神入獄, 366R
@@ -930,7 +942,7 @@ const XIANJI_PAIRS: readonly { above: string; below: string; id: PatternId }[] =
   { above: 'bing', below: 'wu', id: 'qifengchongsheng' }, // 丙加戊 奇逢重生生, 396L
   { above: 'bing', below: 'ji', id: 'qirumingtang' }, // 丙加己 奇入明堂, 396L
   { above: 'bing', below: 'geng', id: 'gengrutaibai' }, // 丙加庚 庚入太白, 397R
-  { above: 'bing', below: 'xin', id: 'qishenshengtai' }, // 丙加辛 奇神生台, 397L
+  { above: 'bing', below: 'xin', id: 'qishenshenghe' }, // 丙加辛 奇神生合, 397L
   { above: 'bing', below: 'ren', id: 'shenqiyouhai' }, // 丙加壬 神奇遊海, 397L
   { above: 'bing', below: 'gui', id: 'qifenghuagai' }, // 丙加癸 奇逢華蓋, 397L
   { above: 'ding', below: 'bing', id: 'qishenheming' }, // 丁加丙 奇神合明, 400L
@@ -982,7 +994,7 @@ const XIANJI_PAIRS: readonly { above: string; below: string; id: PatternId }[] =
   { above: 'gui', below: 'ji', id: 'huagairumingtang' }, // 癸加己 華蓋入明堂, 413L
   { above: 'gui', below: 'geng', id: 'huagaishouen' }, // 癸加庚 華蓋受恩, 413L
   { above: 'gui', below: 'xin', id: 'tianwangchongfan' }, // 癸加辛 天網冲犯, 414R
-  { above: 'gui', below: 'ren', id: 'tianwangyiyu' }, // 癸加壬 天網役獄, 414R
+  { above: 'gui', below: 'ren', id: 'tianwangfuyu' }, // 癸加壬 天網復獄, 414R, its 復 doubted
   { above: 'gui', below: 'gui', id: 'tianwangchongzhang' }, // 癸加癸 天網重張, 414R
 ];
 
@@ -999,10 +1011,7 @@ const XIANJI_UNWEIGHED: ReadonlySet<PatternId> = new Set<PatternId>([
 ]);
 
 /** The cells each table lays, keyed by the value of `stemPairs` that lays it. */
-const STEM_PAIR_TABLES: Record<
-  ChartOptions['stemPairs'],
-  readonly { above: string; below: string; id: PatternId }[]
-> = {
+const STEM_PAIR_TABLES: Record<ChartOptions['stemPairs'], readonly StemPair[]> = {
   shared: [...STEM_PAIRS, ...SHARED_ONLY],
   jinhan: [...STEM_PAIRS, ...JINHAN_PAIRS],
   xianji: XIANJI_PAIRS,
@@ -1038,7 +1047,9 @@ function stemPairs(
     const below = earth[number] as Stem;
     for (const pair of pairs) {
       if (above.id === pair.above && below.id === pair.below) {
-        found.push(mark(pair.id, { palace: number }, table));
+        const pattern = mark(pair.id, { palace: number }, table);
+        if (pair.unweighed) delete pattern.valence;
+        found.push(pattern);
       }
     }
   }

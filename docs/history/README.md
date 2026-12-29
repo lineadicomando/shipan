@@ -190,6 +190,7 @@ phase.
 | 155 | [the snow is blue, and a fork names its source](155-the-snow-is-blue.md) | done — 0.80.2: a light blue for the snow on a light page, and `PUBLIC_SOURCE_URL` handed to the container |
 | 156 | [the board of an hour](156-the-board-of-an-hour.md) | done — 0.81.0: 太乙's 時計 on an instant and a place, one 局 a double hour, and the 時憲 frame measured and kept refused |
 | 157 | [who governs the month](157-who-governs-the-month.md) | done — 0.82.0: 人元司令 on the 八字 board, by the song of 《淵海子平》 or the first table of 《三命通會》 |
+| 158 | [the 奇門 plates read again](158-the-qimen-plates-read-again.md) | done — 0.83.0: the rows of 奇門 that stand on one print put to their plates blind, and four names of `stemPairs: xianji` corrected, two of them with a doubt recorded |
 
 ## The rest of the record
 

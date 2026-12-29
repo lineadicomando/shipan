@@ -411,9 +411,8 @@ export const it: Record<MessageKey, string> = {
   'label.pattern.qinglongxiangqin': 'il drago in un’invasione reciproca',
   'label.pattern.qinglongpoyu': 'il drago evade dalla prigione',
   'label.pattern.qizhongfuqige': 'una meraviglia nascosta in una meraviglia',
-  'label.pattern.qidimingtang': 'la meraviglia affronta la sala della luce',
+  'label.pattern.qichangmingtang': 'la meraviglia apre la sala della luce',
   'label.pattern.qizhuyunv': 'la meraviglia aiuta la fanciulla di giada',
-  'label.pattern.rirudixiang': 'il sole entra nel paese della terra',
   'label.pattern.qihetaibai': 'la meraviglia si unisce alla stella bianca',
   'label.pattern.qishenruyu': 'lo spirito della meraviglia va in prigione',
   'label.pattern.qifengluowang': 'la meraviglia presa nella rete',
@@ -423,7 +422,7 @@ export const it: Record<MessageKey, string> = {
   'label.pattern.qifengchongsheng': 'la meraviglia incontra una seconda vita',
   'label.pattern.qirumingtang': 'la meraviglia entra nella sala della luce',
   'label.pattern.gengrutaibai': 'il metallo entra nella stella bianca',
-  'label.pattern.qishenshengtai': 'lo spirito della meraviglia sale sulla terrazza',
+  'label.pattern.qishenshenghe': 'lo spirito della meraviglia genera l’unione',
   'label.pattern.shenqiyouhai': 'la meraviglia divina vaga sul mare',
   'label.pattern.qifenghuagai': 'la meraviglia incontra il parasole',
   'label.pattern.qishenheming': 'gli spiriti delle meraviglie uniscono la loro luce',
@@ -469,7 +468,7 @@ export const it: Record<MessageKey, string> = {
   'label.pattern.huagairumingtang': 'il parasole entra nella sala della luce',
   'label.pattern.huagaishouen': 'il parasole riceve un favore',
   'label.pattern.tianwangchongfan': 'la rete del cielo urta e offende',
-  'label.pattern.tianwangyiyu': 'la rete del cielo serve la prigione',
+  'label.pattern.tianwangfuyu': 'la rete del cielo torna alla prigione',
   'label.pattern.tianwangchongzhang': 'la rete del cielo tesa due volte',
 
   // La sorte con cui ciascuna configurazione è trasmessa. Traduzioni piane e

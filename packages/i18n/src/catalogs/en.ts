@@ -417,9 +417,8 @@ export const en = {
   'label.pattern.qinglongxiangqin': 'the dragon in a mutual trespass',
   'label.pattern.qinglongpoyu': 'the dragon breaks out of prison',
   'label.pattern.qizhongfuqige': 'a marvel hidden in a marvel',
-  'label.pattern.qidimingtang': 'the marvel faces the hall of light',
+  'label.pattern.qichangmingtang': 'the marvel opens the hall of light',
   'label.pattern.qizhuyunv': 'the marvel helps the jade maiden',
-  'label.pattern.rirudixiang': 'the sun enters the country of earth',
   'label.pattern.qihetaibai': 'the marvel joins the white star',
   'label.pattern.qishenruyu': 'the marvel spirit goes to prison',
   'label.pattern.qifengluowang': 'the marvel caught in the net',
@@ -429,7 +428,7 @@ export const en = {
   'label.pattern.qifengchongsheng': 'the marvel meets a second life',
   'label.pattern.qirumingtang': 'the marvel enters the hall of light',
   'label.pattern.gengrutaibai': 'metal enters the white star',
-  'label.pattern.qishenshengtai': 'the marvel spirit rises to the terrace',
+  'label.pattern.qishenshenghe': 'the marvel spirit gives rise to union',
   'label.pattern.shenqiyouhai': 'the divine marvel roams the sea',
   'label.pattern.qifenghuagai': 'the marvel meets the parasol',
   'label.pattern.qishenheming': 'the marvel spirits join their light',
@@ -475,7 +474,7 @@ export const en = {
   'label.pattern.huagairumingtang': 'the parasol enters the hall of light',
   'label.pattern.huagaishouen': 'the parasol receives a favour',
   'label.pattern.tianwangchongfan': 'the net of heaven clashes and offends',
-  'label.pattern.tianwangyiyu': 'the net of heaven serves the prison',
+  'label.pattern.tianwangfuyu': 'the net of heaven returns to the prison',
   'label.pattern.tianwangchongzhang': 'the net of heaven spread twice',
 
   // The fortune each configuration is transmitted with. These are the plain

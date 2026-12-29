@@ -27,7 +27,9 @@ of [`docs/open.md`](open.md), and held to the code with it by
     (`texts/qimen/daquan-juan14-16-stems/compare.tsv`). 日奇入霧 is 奇入墓 in J's own
     line as the 仙機 versifies it.
   - **The 干論 under `xianji`**: 庚 over 丁 and 丁 over 乙, which a second copy
-    could name; 庚入太白 and 地戶理光, as printed.
+    could name; 庚入太白 and 地戶理光, as printed; and two characters of a blurred
+    print, laid as best read, which the same copy would settle: 敞, or 敝, at 乙
+    over 丙 (364R), and 復 at 癸 over 壬 (414R).
   - **The 置閏 pin at ten days**: the 大全's 遁甲通明鈐 卷十二 states 「凡過超十日則閏」 and works
     a case (1265–66) letting nine pass, where its 卷十三, 奇門秘訣 卷四十六 and
     `MAX_CHAOSHEN` intercalate at nine. Waits on a text stating ten as its own
