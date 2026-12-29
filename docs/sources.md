@@ -9295,9 +9295,9 @@ So the boundaries here are not tabulated. `packages/core/data/sefstars.txt`
 holds the twenty-eight 距星 and sweph places them at the instant of the chart,
 proper motion and precession included. **No epoch is chosen, because none has
 to be**, and the frame is correct in the eleventh century and the twenty-third
-alike. `xiudu` keeps `shixian` as a declared value, refused with
-`OPTION_NOT_IMPLEMENTED`, for whenever that table arrives with an epoch that
-can be cited; `shoushi` arrived with one and is computed, as this section goes
+alike. `shoushi` and `shixian` are tables with an epoch that can be cited and
+are computed, the second in § "The lodges of three Qing almanacs, and the star that opens 奎"
+and the first as this section goes
 on to say.
 
 **The tables have now been seen, and what they show is why they stay
@@ -9334,9 +9334,10 @@ conversion, and nobody has said as of when».
 its ecliptic palace, in 度, 分 and 秒, with its equatorial place and the yearly
 change of it; 亢宿一 stands at 卯 2° 20′ there. So the longitudes of the
 twenty-eight 距星 can be read off it, and the widths taken as their differences:
-it prints no table of widths on the leaves looked at. **What is left of the
-refusal is the transcription and a doubt of name**: this is a catalogue of
-1844, and the 時憲曆 was cast from 1645 on earlier ones. Last checked 2026-12-24.
+it prints no table of widths on the leaves looked at. **The refusal of
+`shixian` is lifted since 2026-12-30**, the state almanacs of 1887 and
+1911 laying their lodges on this catalogue, as that of 1833 does on 《儀象考成》's of 1744
+(§ "The lodges of three Qing almanacs, and the star that opens 奎"). Last checked 2026-12-30.
 
 **What that frame would move has been measured, and it is little.** Simulated on
 2026-12-28, the stars not being transcribed: the engine's own places of the
@@ -9345,8 +9346,9 @@ twenty-eight in 1844, carried at 52″ a year, against `juxing` at the instant.
 beginnings of the lodges stand 5′ to 8′ apart in 2026, 5′ to 7′ in 2000 and as
 much the other way in 1645, so a body falls in another lodge over 0.74% of the
 circle in 2026. The residue is the rate, 52″ where the sky moves a little over
-50″. A larger one lies outside this value: which star opens 觜 and which 參, on
-which the catalogues part. Kept refused on the user's word of 2026-12-28.
+50″. A larger one was not seen then, the engine's own stars standing in for the catalogue's: 奎,
+which the catalogue opens at another star, 1° 50′ on. Which star opens 觜 and which 參 lies outside
+this value. Kept refused on the user's word of 2026-12-28, and computed on that of 2026-12-30.
 
 **A primary has since answered the third objection and unsettled the first.**
 《授時曆故》, 黃宗羲, carries the complete 黃道宿次 for all twenty-eight lodges
@@ -9531,16 +9533,18 @@ laid for an epoch of 1864 — and then annotates its own table: 「按各宿度�
 matter; once enough time has passed the ruler has to be replaced, and
 precession is how a 星曆家 knows the new one. That is this section's argument,
 made by a practitioner in 1941 about a table of his own — and it is the reason
-the two 曆 tables stay refused rather than shipped as constants: a constant is
+no 曆 table is shipped as a constant: a constant is
 a ruler nobody replaces.
 
-Twenty-six of the twenty-eight lines are copied **verbatim** from the
+Twenty-six of the twenty-nine lines are copied **verbatim** from the
 `sefstars.txt` distributed with Swiss Ephemeris, which is AGPL as this project
 is. Two are below its magnitude 5 cut — 胃宿一 (35 Ari, V 4.67) and 鬼宿一
 (θ Cnc, V 5.34) — and carry SIMBAD's ICRS astrometry in the same columns,
-marked as such in the file. The identification of all twenty-eight is the
+marked as such in the file. The third is η And, 奎's star since 2026-12-30, on Gaia's astrometry; ζ And stays for
+六壬. The identification of the others is the
 standard one and is the list the Chinese Wikipedia article on the 二十八宿
-gives; three of them are corroborated from inside the Swiss Ephemeris file
+gives, and at 奎 that list is not 《儀象考成》's (§ "The lodges of three Qing almanacs, and the star that
+opens 奎"); three of them are corroborated from inside the Swiss Ephemeris file
 itself, which happens to carry 亢, 房 and 張 under their Chinese names against
 κ Vir, π Sco and υ¹ Hya.
 
@@ -9576,9 +9580,9 @@ row of `xiudu: shoushi` gains it as a collation.
 subtraction — 參's 黃道 width, 10.28, from its quadrant's sum — is not
 answered here. It is answered in the section below, on a wheel.
 
-**And it says which stars the 至元 frame was measured from.** Twenty-six of
-潘鼐's identifications, read against the list, are the twenty-six
-`sefstars.txt` carries for the same lodges. The two that part are the two this register already records as a
+**And it says which stars the 至元 frame was measured from.** Twenty-five of
+潘鼐's identifications are the engine's stars for the same lodges. One that parts is 奎, ζ And with him and η And in the
+Qing catalogues and here (§ "The lodges of three Qing almanacs, and the star that opens 奎"). The two others are recorded as a
 choice: he gives 觜 φ¹ Ori and 參 δ Ori, the older pair, where the engine
 takes 《儀象考成》's λ Ori and ζ Ori. 表72 on p. 274 follows 觜's width down
 through the measurements — 一度 under 一行 and through the Song to 元豐, 半度
@@ -11002,6 +11006,70 @@ The transcription is `packages/core/test/sun-1531.txt`, and the figures are the 
 
 Last checked 2026-12-29.
 
+### The lodges of three Qing almanacs, and the star that opens 奎
+
+The 七政經緯躔度時憲書 of 1833, 1887 and 1911 (`texts/lifa/daoguang-13-qizheng/`,
+`guangxu-13-qizheng/`, `xuantong-3-qizheng/`) print the place of each body twice in one cell: in a
+宮, and in a lodge, both in 度 and 分 of a circle of 360. The one less the other is where the lodge
+begins, with no astronomy between the page and the number. Read on the plate for the Sun and the
+Moon over some three months of each year, until all twenty-eight lodges had been met in all three,
+and before the engine was asked. Cells in doubt are left out.
+
+**The lodge's edge is fixed for the year.** Every cell of a year gives its lodge the same opening
+within one 分. As a check on the reading itself, the Sun's longitude at midnight stands within 1.6′ of the
+engine's on every day read.
+
+**The office used its two star catalogues in turn.** Each lodge opens at its 距星 as the
+catalogue in force places it, carried at one rate for all: 《欽定儀象考成》's places for 1744 at 51″ a
+year in 1833, 《欽定儀象考成續編》's for 1844 at 52″ in 1887 and 1911. All twenty-eight lodges come back in all
+three years within about a 分, with nothing fitted. The fifty-six places were read on the plates of both and are
+`SHIXIAN_PLACES` in `packages/core/src/shixian.ts`; five of them, against the prints:
+
+| | 1833, printed | 1744 + 89 × 51″ | 1887, printed | 1844 + 43 × 52″ | 1911, printed | 1844 + 67 × 52″ |
+|---|---|---|---|---|---|---|
+| 斗 | 277° 51′ | 277° 51′ | 278° 39′ | 278° 39′ | 279° 00′ | 279° 00′ |
+| 虛 | 321° 05′ | 321° 05′ | 321° 54′ | 321° 54′ | 322° 15′ | 322° 15′ |
+| 奎 | 20° 07′ | 20° 07′ | 20° 54′ | 20° 54′ | 21° 15′ | 21° 15′ |
+| 觜 | 81° 23′ | 81° 23′ | 82° 09′ | 82° 09′ | 82° 29′ | 82° 29′ |
+| 參 | 82° 22′ | 82° 22′ | 83° 08′ | 83° 08′ | 83° 29′ | 83° 29′ |
+
+**The second catalogue is the first moved on, for these stars.** Nineteen of the twenty-eight stand exactly 1° 25′ 00″
+further in 1844, a hundred years at 51″, with the same seconds. The other nine, 斗 牛 女 虛 危 奎 觜 參 井, part
+from that by 1′ to 2½′ in whole half minutes. So the two are not two measurements of the sky, and the seconds check one reading by the other.
+
+**`xiudu: shixian` lays this**, since 2026-12-30: the doubt of name over a catalogue of 1844 is answered by a state 時憲書 laid
+on it. Three things in it are the engine's and no text's. The second catalogue is taken up at its own epoch, 1844, the
+year of the change lying between 1833 and 1887 and not read; there nineteen edges run on and nine step by up to 2½′. The edge steps
+once a year at the winter solstice, from which the office counted its epochs, where the prints show only that it stands still within
+the months read. And the places of 1744 are carried back before that year, when the office had an earlier catalogue
+(明史 卷25 prints one of 1628), so a board of 1645 to 1743 under it is laid on stars the office did not yet have.
+
+**It parts from the stars by minutes.** Against `xiudu: juxing` the edges stand within 8′ in 1833, 1887 and 1911, and within some
+11′ in 2026, 52″ being faster than the sky's 50″. The older frames of the 授時曆 part from both by up to nearly ten degrees.
+
+**奎 opens at another star than the engine had.** Until 2026-12-30 the list under `juxing` had ζ And, 潘鼐's
+identification for the 至元 measurement (§ "潘鼐's 表71"), and the prints opened 奎 1° 50′ later in all three years. Both catalogues say why:
+
+| | 1744, 黃道經 | 黃道緯 | 1844, 黃道經 | 黃道緯 |
+|---|---|---|---|---|
+| 奎宿一 | 戌 18° 51′ 08″ | 北 15° 55′ 19″ | 戌 20° 17′ 08″ | 北 15° 55′ 57″ |
+| η And, computed | 18° 48′ 53″ | 15° 55′ 00″ | 20° 12′ 19″ | 15° 55′ 19″ |
+| 奎宿二 | 戌 17° 01′ 29″ | 北 17° 35′ 51″ | 戌 18° 27′ 29″ | 北 17° 36′ 26″ |
+| ζ And, computed | 17° 01′ 29″ | 17° 36′ 29″ | 18° 24′ 47″ | 17° 36′ 47″ |
+
+So the list was mixed, the Qing pair at 觜 and 參 and the older star at 奎, a combination nobody on the shelf has been read
+laying. It is 《儀象考成》's throughout now, on the user's word: 壁 is 1.8° longer and 奎 as much shorter, and a body in that strip, half a
+hundredth of the circle, stands in 壁. **六壬 keeps ζ And** under `yuejiang: true`: the Sun of the 《景祐六壬神定經》, 1034,
+is printed at 奎 2.5 度 at 春分, where η And would still have it in 壁.
+
+η And carries Gaia's astrometry as Wikipedia's article on the star prints it, SIMBAD being out of reach on the
+day; the computed rows are by the IAU 1976 precession.
+
+The transcription of the almanacs is `packages/core/test/lodges-qing.txt` and the figures are
+`lodges-qing.test.ts`'s, but for the computed rows, the Sun's 1.6′ and the years other than the three, which were measured once.
+
+Last checked 2026-12-30.
+
 ### 紫氣 in 1886, to a degree, and what a circuit closes on
 
 **Revised the same day by the section before.** The engine is no longer anchored on this
@@ -11165,7 +11233,7 @@ placed at the instant. The section above argues that this is what a 宿 is, and
 the argument is about the sky. About the art it says something else, which
 [`parameters.md`](parameters.md) already states: a practitioner casts by 授時
 degrees or by 時憲 ones, and both were refused on the day this was written:
-`xiudu: shoushi` is computed since, and `shixian` is not. So the value is
+both are computed since. So the value is
 attributed to the engine, by that name, and it stays the default: a default is
 a convention and does not move for attestation. What follows from it is said
 rather than softened — on this board the frame a reader is handed is one no
@@ -11175,6 +11243,7 @@ text lays, and the first frame a line holds is `xiudu: shoushi`.
 |---|---|---|
 | `xiudu: shoushi` | 《授時曆故》, 黃宗羲; 《張果星宗》 | 卷二 carries the 黃道宿次 at 至元辛巳, twenty-seven lodges of twenty-eight on this print, the quadrants closing on their own sums. The second by its cases, the forty wheels of the 鄭氏星案, since 2026-12-29 |
 | `xiudu: datong` | 《明史》 | 卷三十五, 步日躔, for the place of the solstice; the state almanac of 1531 for the widths held as in 1281, its Sun on 353 days of 354, since 2026-12-29 |
+| `xiudu: shixian` | 《儀象考成》, 《儀象考成續編》 | the places of the twenty-eight 距星 for 1744 and for 1844; the state almanacs of 1833, 1887 and 1911 for the rule, every lodge within about a 分; added 2026-12-30 |
 | `ziqi: yinianyisu` | 《清史稿》 | 卷五十, 紫氣用數: the rate and the dated place from which the 時憲曆 counted from 1744. The almanacs of 1833, 1887 and 1911 print it, since 2026-12-29 |
 | `ziqi: datong` | 《明史》, 《張果星宗》 | 卷三十六, 步四餘, which the almanac of 1531 prints to the day. The second by its cases, the wheels of the 鄭氏星案, since 2026-12-29 |
 | `luohou: descending` | 《星度指南》, 《張果星宗》 | the same board, 羅 in 亥 and 計 in 巳. The section calls it «the art's convention» and names no other text for it. The forty wheels of the 《張果星宗》 draw it too, on every one that prints 羅睺, since 2026-12-29 |
@@ -11192,7 +11261,7 @@ ask that it be undone (`reportedBy`, since 2026-12-24).
 quoted — 「以生時加在太陽所在之宮，順數至卯，即是命宮」 — from «the texts»,
 unnamed; since 2026-10-08 it has a text, 《星學大成》卷三 起立命, which is
 declared its holder. `gong: zhongqi` has no text named on this board at all and gains a
-row saying so. `ziqi: off`, `xiudu: shixian` and `minggong: ascendant` have no
+row saying so. `ziqi: off` and `minggong: ascendant` have no
 holder named either. `gong: ci` is computed since 2026-11-06 and has its row
 in the table above. → § "《星學大成》卷三 起大限's figures, and the 張果星宗's
 tables of the limits and the 量天尺".
@@ -14613,7 +14682,7 @@ reopened, never quietly rewritten.
 | the 宜忌 of the twelve officers | the largest thing in the 協紀 and the clearest refusal here: 宜 and 忌 are advice — ordering days, dating an act — which is `purposes.ts`'s line in a second place |
 | the verse's clause order in 涉害 | **No longer refused: a parameter since 2026-10-30**, `shehai: palace` or `depth`, each held by a named work — see § "The order of 涉害 and what it counts, read on the plate". What follows is the reason as it stood, left as it was written. 「孟深仲淺季當休」 read as evaluation order scores 98.19 % where the grouping this engine uses scores 99.58 %. Both references take the deeper 季; the divergence is recorded rather than resolved by preference |
 | 紫氣's degree | **No longer refused: given since 2026-12-29**, by the count of either of two calendars, § "紫氣 as two calendars counted it". What follows is the reason as it stood, left as it was written. the body itself is placed, by default, under `ziqi: yinianyisu`; what nothing supplies is a position finer than a palace. **Each half of that placement is one witness.** 《張果星宗》 and the 三辰通載 section the register used to count beside it are one work, read on the plate 2026-09-01, and that work's 總論 gives twenty-nine years where its 算法 gives twenty-eight; the anchor is 《星度指南》's single 1886 chart, good to a palace. Nothing weighs 紫氣's own constant, its two checkable siblings in the same table erring by 0.01 % and 0.11 %. Both halves are rung 5, which is a grade written down rather than a body withheld — the refusal is the degree alone, and the type carries it: 紫氣 arrives as a `PalacePlacement`. See the 四餘 section |
-| 七政四餘 `xiudu` `shixian` · `shoushi` | **`shoushi` is no longer refused: computed**, on 《授時曆故》's table and its own method — § "The frame, which is twenty-eight stars and not a table". `shixian` still is. What follows is the reason as it stood for both. The boundaries are taken from the 距星 themselves, so no epoch is chosen. The two 曆 tables are declared and refused until one arrives with an epoch that can be cited, and 《曆法通志》's complete eight-曆 table does not. **《授時曆故》 does**: 至元辛巳, said by the work, with the whole 黃道宿次 in its 卷二 and the text's own rule for carrying it — 「依赤道及冬至歲差所在算定 … 各得當時宿度」. So `shoushi` is refused now for a different reason, and a narrower one: **the table checks itself** — the four quadrant sums close against their entries, and against each other on 365.2575, the 曆's own 周天分 — so what is left is transcribing the remaining cells at a resolution that settles them, and giving the option an epoch as well as a table, because the source makes its numbers a function of a moment. `shixian` has an epoch in print since 2026-12-24, 1844, in a catalogue not yet transcribed. See the frame section |
+| 七政四餘 `xiudu` `shixian` · `shoushi` | **Neither is refused any longer: both are computed**, `shoushi` on 《授時曆故》's table and its own method — § "The frame, which is twenty-eight stars and not a table" — and `shixian` on the Qing office's two catalogues, since 2026-12-30 — § "The lodges of three Qing almanacs, and the star that opens 奎". What follows is the reason as it stood for both. The boundaries are taken from the 距星 themselves, so no epoch is chosen. The two 曆 tables are declared and refused until one arrives with an epoch that can be cited, and 《曆法通志》's complete eight-曆 table does not. **《授時曆故》 does**: 至元辛巳, said by the work, with the whole 黃道宿次 in its 卷二 and the text's own rule for carrying it — 「依赤道及冬至歲差所在算定 … 各得當時宿度」. So `shoushi` is refused now for a different reason, and a narrower one: **the table checks itself** — the four quadrant sums close against their entries, and against each other on 365.2575, the 曆's own 周天分 — so what is left is transcribing the remaining cells at a resolution that settles them, and giving the option an epoch as well as a table, because the source makes its numbers a function of a moment. `shixian` has an epoch in print since 2026-12-24, 1844, in a catalogue not yet transcribed. See the frame section |
 | 七政四餘 `minggong` `ascendant` | 立命 by 加時 is what the texts state and gives a palace. The rising degree is a second method, not a sharper reading of the first. `OPTION_NOT_IMPLEMENTED` |
 | 七政四餘 `gong` `ci` | **No longer refused: computed since 2026-11-06**, on the second copy of the 授時 宿度過宮 wheel, the 《張果星宗》's 度數所在過宮圖, and on the user's word. Each palace opens at the table's lodge and degree, counted in whichever frame `xiudu` lays. See § "《星學大成》卷三 起大限's figures, and the 張果星宗's tables of the limits and the 量天尺". What follows is the reason as it stood, left as it was written: the table is on the shelf since 2026-10-08, 《星學大成》卷一's 宿度過宮之圖 in the 授時 frame, with three of its twelve cells miscopied and bounded by the table's own symmetry. Refused still, for those three and for the work's 起例 being unread |
 | 留 | a station is a threshold on the daily motion and no source consulted states one. The speed travels in the output instead |

@@ -419,7 +419,7 @@ describe('the prompt for a board of 命', () => {
     const instructions = qizhengReadingPrompt(moment(), board(), en);
 
     expect(instructions).toContain('one witness and a check');
-    expect(instructions).toContain('over-determination');
+    expect(instructions).toContain('The nearest printed one agrees with it');
     // 紫氣 is on the board and is the one body there not read off the sky, so
     // the prompt says what it is worth rather than letting a model read it
     // beside the measured three as though it were one of them.
@@ -460,6 +460,10 @@ describe('the prompt for a board of 命', () => {
     const datong = laid({ xiudu: 'datong' });
     expect(datong).toContain('as the Ming calendar 大統曆 dàtǒnglì used them');
     expect(datong).not.toContain('measured from the determinative stars');
+
+    const shixian = laid({ xiudu: 'shixian' });
+    expect(shixian).toContain('as the Qing calendar 時憲曆 shíxiànlì laid them');
+    expect(shixian).not.toContain('measured from the determinative stars');
   });
 
   it('names the 四化 table the 紫微斗數 board was laid on', () => {

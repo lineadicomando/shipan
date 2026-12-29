@@ -652,13 +652,13 @@ describe('a board laid in the 大統 frame', () => {
     expect(caption(stars)).toBe('cli.value.qizhengFrame');
     expect(caption(datong)).toBe('cli.value.qizhengFrame.datong');
     expect(caption(board(julianDay, '午', { xiudu: 'shoushi' }))).toBe('cli.value.qizhengFrame.shoushi');
+    expect(caption(board(julianDay, '午', { xiudu: 'shixian' }))).toBe('cli.value.qizhengFrame.shixian');
   });
 });
 
 describe('the options it does not implement', () => {
   const julianDay = at('2026-08-15', '12:00');
   const refused: [keyof QizhengOptions, string][] = [
-    ['xiudu', 'shixian'],
     ['minggong', 'ascendant'],
   ];
 

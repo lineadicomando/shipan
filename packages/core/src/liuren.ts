@@ -7,7 +7,7 @@ import { BRANCHES, STEMS, decade, type Branch, type Ganzhi, type Stem } from './
 import { ChartError } from './errors.js';
 import { LIUREN_PARAMETERS, requireImplemented } from './parameters.js';
 import type { Moment } from './pillars.js';
-import { DETERMINATIVE_STARS } from './qizheng.js';
+import { OLDER_DETERMINATIVE_STARS } from './qizheng.js';
 import { SOLAR_TERMS, type SolarTermDefinition, type SolarTermId } from './solar-terms.js';
 import type { Element } from './types.js';
 
@@ -231,14 +231,15 @@ const duPast = (at: number, from: number): number => ((((at - from) % 360) + 360
  * twenty-four 氣, and those places are 赤道 度: held to the sky of 1034 on the
  * equator they part by a smooth yearly wave of about three 度, and on the
  * ecliptic by up to ten, in jumps at the lodges. A lodge opens at its 距星 at
- * the instant, as the 七政四餘 board has it.
+ * the instant, and 奎 at the older of its two stars, ζ And, which the work's places
+ * stand nearer than the Qing one of the 七政四餘 board.
  */
 export function sunGeneral(
   julianDayUT: number,
   context: EphemerisContext,
 ): { branch: Branch; sun: SunSeat } {
   const { sun, stars } = rightAscensions(
-    LODGES.map((lodge) => DETERMINATIVE_STARS[lodge.id]),
+    LODGES.map((lodge) => OLDER_DETERMINATIVE_STARS[lodge.id]),
     julianDayUT,
     context,
   );

@@ -623,19 +623,21 @@ export const DIVERGENCES: readonly Divergence[] = [
   {
     id: 'xiudu',
     board: 'qizheng',
-    values: ['juxing', 'shixian', 'shoushi', 'datong'],
-    implemented: ['juxing', 'shoushi', 'datong'],
+    values: ['juxing', 'shoushi', 'datong', 'shixian'],
+    implemented: ['juxing', 'shoushi', 'datong', 'shixian'],
     fallback: 'juxing',
     label: 'form.qizheng.xiudu',
     says: {
       juxing: 'form.qizheng.xiudu.juxing',
       shoushi: 'form.qizheng.xiudu.shoushi',
       datong: 'form.qizheng.xiudu.datong',
+      shixian: 'form.qizheng.xiudu.shixian',
     },
     notes: {
       juxing: 'form.qizheng.xiudu.note',
       shoushi: 'form.qizheng.xiudu.note',
       datong: 'form.qizheng.xiudu.note',
+      shixian: 'form.qizheng.xiudu.note',
     },
   },
   {

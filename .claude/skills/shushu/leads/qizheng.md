@@ -18,14 +18,15 @@ other sections these go by. For development; a consultation needs none of it.
   tables. Question for the register: does any 星命 text cast by 中氣? The state almanac of
   1531 enters the Sun by the 次, which is the 曆 and not an astrologer. Sources:
   明史 天文志 (not held), 張果星宗一 度數所在過宮圖 (★ 卷567).
-- **`xiudu: shixian` has an epoch in print.** 明史 卷25: 崇禎元年 黃道宿度 and
+- **The 時憲 frame before 1744.** `xiudu: shixian` stands on the catalogues of 1744 and 1844. 明史 卷25: 崇禎元年 黃道宿度 and
   交宮宿度. That is the 新法's, not the 時憲's own 1645 table, and is a
   candidate value if a line holds it. Not held. 《欽定儀象考成續編》 ★ dates its
   star tables to 1844 and gives each 距星 by ecliptic palace (卷四–十五).
 - **紫氣's count: closed 2026-12-29** by the almanacs of 1531, 1833, 1887 and 1911
   (register § "紫氣 as two calendars counted it"). Left over: why the office of 1744 took
-  the figure it took; what 曹仁麟 computed his 1886 炁 from; the daily places of
-  the three Qing almanacs, unread, which would give a 時憲 frame. The Sun of 1531 was read on
+  the figure it took; what 曹仁麟 computed his 1886 炁 from; the year between
+  1833 and 1887 when the office went from the stars of 1744 to those of 1844. The three Qing almanacs were read for
+  their lodges on 2026-12-30 (register § "The lodges of three Qing almanacs, and the star that opens 奎"). The Sun of 1531 was read on
   2026-12-29: the office held the 授時 widths of 1281 and moved only the solstice (register §
   "The Sun of 1531, and lodges held at the widths of 1281"). It is `xiudu: datong`.
   An almanac between 1644 and 1669 would say how 紫炁 was counted then (Commons has

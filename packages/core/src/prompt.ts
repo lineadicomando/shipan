@@ -29,9 +29,10 @@ import type { ZiweiBoard } from './ziwei/index.js';
 const QIZHENG_FRAME = {
   shoushi: 'prompt.qizheng.frame.shoushi',
   datong: 'prompt.qizheng.frame.datong',
+  shixian: 'prompt.qizheng.frame.shixian',
 } as const;
 const qizhengFrame = (xiudu: QizhengBoard['options']['xiudu']) =>
-  xiudu === 'shoushi' || xiudu === 'datong' ? QIZHENG_FRAME[xiudu] : 'prompt.qizheng.frame';
+  xiudu === 'juxing' ? 'prompt.qizheng.frame' : QIZHENG_FRAME[xiudu];
 
 /**
  * The chart handed to somebody who will read it, with what they have to know.

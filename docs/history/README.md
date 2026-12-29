@@ -209,6 +209,7 @@ phase.
 | 174 | [a star pressed once](174-a-star-pressed-once.md) | done — 0.91.1: on 紫微斗數 and 七政四餘 a press on a name with a phase starts the lens at once, and the rest of the palace opens it |
 | 175 | [the 曆注 held to their texts](175-the-almanac-held-to-its-texts.md) | done — 0.92.0: the tables of 《協紀辨方書》 卷九 agree with the engine in every cell, the residue against `lunar-javascript` is the program's, and the god of 未 is 寶光 |
 | 176 | [the Sun of 1531](176-the-sun-of-1531.md) | done — 0.93.0: the state almanac lays its Sun on the 授時 lodges with the widths of 1281 held, 353 days of 354, and `xiudu: datong` lays them so |
+| 177 | [three Qing almanacs](177-three-qing-almanacs.md) | done — 0.94.0: the lodges of 1833 stand on the catalogue of 1744 and those of 1887 and 1911 on that of 1844, which `xiudu: shixian` lays; 奎 opens at η And on the default board |
 
 ## The rest of the record
 

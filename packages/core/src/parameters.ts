@@ -1403,7 +1403,6 @@ export const QIZHENG_PARAMETERS: ParameterSet<QizhengOptions> = {
         implemented: true,
         heldBy: ['engine'],
       },
-      { id: 'shixian', name: { hanzi: '時憲曆', pinyin: 'shíxiànlì' }, implemented: false },
       {
         id: 'shoushi',
         name: { hanzi: '授時曆', pinyin: 'shòushílì' },
@@ -1421,6 +1420,15 @@ export const QIZHENG_PARAMETERS: ParameterSet<QizhengOptions> = {
         implemented: true,
         // The procedure of its 卷三十五, and the state almanac of 1531 for the widths held.
         heldBy: ['mingshi'],
+      },
+      {
+        id: 'shixian',
+        name: { hanzi: '時憲曆', pinyin: 'shíxiànlì' },
+        says: 'form.qizheng.xiudu.shixian',
+        note: 'form.qizheng.xiudu.note',
+        implemented: true,
+        // The office's two catalogues, and its almanacs of 1833, 1887 and 1911 for the rule.
+        heldBy: ['yixiangkaocheng', 'yixiangxubian'],
       },
     ],
     default: 'juxing',

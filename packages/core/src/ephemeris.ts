@@ -16,7 +16,7 @@ const REQUIRED_FILES = ['sepl_18.se1', 'semo_18.se1'];
  * downloaded.
  *
  * It goes on the ephemeris path in front of the downloadable directory, and
- * in either mode: the twenty-eight lines of `data/sefstars.txt` are the whole
+ * in either mode: the lines of `data/sefstars.txt` are the whole
  * of the 宿度 frame, so a chart that could not find them would have to refuse
  * rather than fall back, and a reader who downloaded the full Swiss Ephemeris
  * star file must not silently get a different frame from one who did not.

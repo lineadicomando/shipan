@@ -357,15 +357,15 @@
       {
         "longitude": 20.219362973591814,
         "lodge": {
-          "id": "kui",
-          "hanzi": "奎",
-          "pinyin": "kuí",
+          "id": "bi13",
+          "hanzi": "壁",
+          "pinyin": "bì",
           "planet": {
-            "hanzi": "木",
-            "pinyin": "mù"
+            "hanzi": "水",
+            "pinyin": "shuǐ"
           }
         },
-        "lodgeDegree": 0.0880046260286882,
+        "lodgeDegree": 11.513672115963542,
         "palace": {
           "index": 10,
           "id": "xu",

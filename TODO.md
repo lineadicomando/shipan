@@ -38,12 +38,14 @@ the direction from § "What to do next". Read a section of a file, not the file.
 **0.93.0** is what https://shipan.it reads, tagged `v0.93.0`: phase 176, `xiudu: datong`, the lodges
 on which the state almanac of 1531 lays its Sun.
 
+**0.94.0** is committed and not released, phase 177: 奎 opens at η And on 七政四餘's default board, and
+`xiudu: shixian` lays the lodges of the Qing state almanacs. Its strings wait on the user
+(`docs/open-errands.md` § "Catalog strings owed a look by the user"). Not tagged, not pushed, not deployed.
+
 ## What to do next, in the user's order
 
 **The next direction is not chosen.** Ask, and put these forward:
 
-- the daily places of the three Qing almanacs, on the shelf and unread, which would say what a
-  時憲 frame was (`leads/qizheng.md` of the `shushu` skill);
 - the choices the 曆注 leave open, which are the user's more than a text's: 截路空亡 at two
   hours or four, the hour entries of 卷七 not carried, a scan that reads the page
   (`leads/almanac.md`).
@@ -62,7 +64,7 @@ What each waits on: `docs/open.md` § "What each refused value waits on".
 |---|---|
 | 奇門 | `monthYuan: yuejian`, `strengths: star` |
 | 六壬 | `yuejiang: jieqi`, `zhouye: solar` |
-| 七政四餘 | `xiudu: shixian`, `minggong: ascendant` |
+| 七政四餘 | `minggong: ascendant` |
 | 太乙 | `geChong: chong`, `ji: yueji`, `yearBoundary: chunjie` |
 | 紫微斗數 | `leapMonth: current`, `leapMonth: split` |
 

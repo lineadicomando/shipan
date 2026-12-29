@@ -166,7 +166,8 @@ A 宿 begins at its 距星 jùxīng. Who lays which frame:
   widths: it holds them and moves the solstice (register § "The Sun of 1531, and lodges held
   at the widths of 1281"), up to 0.63° from `shoushi` then and two degrees
   today, which is `xiudu: datong`;
-- 時憲/崇禎 table — `xiudu: shixian`, refused. 明史 卷25 天文志 prints the
+- the 時憲 frame — `xiudu: shixian`. The state almanacs lay it on the stars of
+  1744 at 51″ a year (1833) and of 1844 at 52″ (1887, 1911), register § "The lodges of three Qing almanacs, and the star that opens 奎". 明史 卷25 天文志 prints the
   崇禎 黃道宿度 in 360° and 60′ — with 參 before 觜 — and 黃道交宮宿度 for
   **崇禎元年 (1628)**, an epoch (*web transcription*);
 - the 星命 manuals' own rulers: 星學大成 卷一 約二十八宿度數歌 (rounded,
@@ -177,6 +178,9 @@ A 宿 begins at its 距星 jùxīng. Who lays which frame:
 1752, the engine). Precession put φ¹ east of δ after the 13th c.; the
 Jesuits printed 參 before 觜 (明史 卷25 still does); 吳明炫 counted 「顛倒觜參」
 among 湯若望's errors. Recorded, no parameter.
+
+奎 kuí: 距星 ζ And (潘鼐 for the 至元 stars; the engine's 六壬) or η And (both 儀象考成, the state
+almanacs, the engine's 七政四餘), 1°50′ later. Say so when a body stands at the end of 壁 or the start of 奎.
 
 ### 3.3 The twelve palaces and the 次
 
@@ -462,8 +466,7 @@ quantities to compute and sign as 星學大成/張果星宗's;
 順逆 → `motion`, and 留 is refused (no threshold; `speed` travels); 限 → `mingdu`,
 `limitStart` and `HouseSeat.limit`, as § 3.11 says.
 
-Refused, and why (`TODO.md` § 1): `xiudu: shixian` (a table with a citable
-epoch), `minggong: ascendant` (a holder). Which count of 紫氣 is right: `docs/refusals.md`
+Refused, and why (`TODO.md` § 1): `minggong: ascendant` (a holder). Which count of 紫氣 is right: `docs/refusals.md`
 § "紫氣". 留 (no threshold), 化曜, 十神, 度主 and the 生剋恩難 layer as
 doctrine: `docs/sources.md` § "What is not here" (七政四餘). The prompt
 (`prompt.qizheng.*`) forbids importing aspects and rulerships: read that as

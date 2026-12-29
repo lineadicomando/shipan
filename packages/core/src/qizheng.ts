@@ -8,6 +8,7 @@ import {
 } from './ephemeris.js';
 import { BRANCHES, type Branch } from './ganzhi.js';
 import { QIZHENG_PARAMETERS, requireImplemented } from './parameters.js';
+import { shixianBoundaries } from './shixian.js';
 import { SHOUSHI_CIRCLE, SHOUSHI_CI_ENTRY, SHOUSHI_XIUDU, datongBoundaries, shoushiBoundaries } from './shoushi.js';
 import type { Element } from './types.js';
 
@@ -25,7 +26,7 @@ import type { Element } from './types.js';
  * commitment to where the twenty-eight begin, and the tables that state that
  * disagree because they were measured in different centuries. So the
  * boundaries are not tabulated at all: a 宿 begins at its 距星, and
- * `data/sefstars.txt` holds the twenty-eight stars for sweph to place at the
+ * `data/sefstars.txt` holds the stars for sweph to place at the
  * instant asked for. The 曆 are declared values of `xiudu` beside it, each
  * laid from its own table with the epoch that table cites.
  *
@@ -53,15 +54,16 @@ export interface QizhengOptions {
    * mostly because they were measured centuries apart, and either shipped as
    * a constant would be right for one century and quietly wrong for the rest.
    *
-   * `shixian` and `shoushi` are the two tables. `shoushi` is implemented: it
-   * lays the frame by 《授時曆故》's own method from the 黃道宿次 of 至元辛巳
-   * (see `shoushi.ts`). `shixian` is declared and refused until its table
-   * arrives with an epoch that can be cited.
+   * `shoushi` lays the frame by 《授時曆故》's own method from the 黃道宿次 of
+   * 至元辛巳 (see `shoushi.ts`).
    *
    * `datong` is the same table as the Ming office used it: the widths held as
    * they were printed for 至元辛巳, and the solstice alone moving among them.
+   *
+   * `shixian` is the Qing office's: the 距星 as its catalogues of 1744 and of 1844
+   * print them, all moved by one amount a year (see `shixian.ts`).
    */
-  xiudu: 'juxing' | 'shixian' | 'shoushi' | 'datong';
+  xiudu: 'juxing' | 'shoushi' | 'datong' | 'shixian';
 
   /**
    * Whether 紫氣 enters, and by which count.
@@ -273,9 +275,9 @@ export const CI: readonly Ci[] = (
 /**
  * The 距星 of each 宿, by the nomenclature name Swiss Ephemeris knows it as.
  *
- * The list is 《儀象考成》's, which matters at exactly one place and matters
- * there completely: 觜 and 參 are λ Ori and ζ Ori, not the φ¹ Ori and δ Ori
- * of the older tables. Precession had driven the width of 觜 through zero, so
+ * The list is 《儀象考成》's, and parts from the older tables at three lodges. 奎
+ * opens at η And, not at ζ And, 1°50′ behind it. 觜 and 參 are λ Ori and
+ * ζ Ori, not φ¹ Ori and δ Ori. Precession had driven the width of 觜 through zero, so
  * the two came out in the wrong order and the needle of the twenty-eight took
  * its neighbour's width; the Qing office restored the transmitted order in
  * 1752 by moving the two distances. See `data/sefstars.txt`, which carries
@@ -285,10 +287,19 @@ export const DETERMINATIVE_STARS: Record<LodgeId, string> = {
   jiao: 'alVir', kang: 'kaVir', di: 'al-2Lib', fang: 'piSco',
   xin: 'siSco', wei3: 'mu-1Sco', ji: 'gaSgr', dou: 'phSgr',
   niu: 'beCap', nv: 'epAqr', xu: 'beAqr', wei1: 'alAqr',
-  shi: 'alPeg', bi13: 'gaPeg', kui: 'zeAnd', lou: 'beAri',
+  shi: 'alPeg', bi13: 'gaPeg', kui: 'etAnd', lou: 'beAri',
   wei4: '35Ari', mao: '17Tau', bi18: 'epTau', zi: 'laOri',
   shen: 'zeOri', jing: 'muGem', gui: 'thCnc', liu: 'deHya',
   xing: 'alHya', zhang: 'up-1Hya', yi: 'alCrt', zhen: 'gaCrv',
+};
+
+/**
+ * The same list with 奎 at ζ And, for what is measured against a work older than
+ * the Qing: the Sun of the 《景祐六壬神定經》, 1034, stands nearer this star. 六壬 reads it.
+ */
+export const OLDER_DETERMINATIVE_STARS: Record<LodgeId, string> = {
+  ...DETERMINATIVE_STARS,
+  kui: 'zeAnd',
 };
 
 export type HouseId =
@@ -644,6 +655,7 @@ function frameAt(
 ): readonly number[] {
   if (xiudu === 'shoushi') return shoushiBoundaries(julianDay);
   if (xiudu === 'datong') return datongBoundaries(julianDay);
+  if (xiudu === 'shixian') return shixianBoundaries(julianDay);
   return lodgeBoundaries(julianDay, context);
 }
 

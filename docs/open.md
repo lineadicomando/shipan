@@ -19,7 +19,6 @@ a work already held is not a witness.
 | `strengths: star` | which of two arrangements from the star it is — 《金鏡寶鑑》卷之四's, or the 《三元經》's that the 符應經, 紀大奎 and the 探索錄 carry — and whether it reaches past the nine stars |
 | `yuejiang: jieqi` | a text stating it as its own. None found, on the plate or in the extracts |
 | `zhouye: solar` | a text stating sunrise as its own. The 《大六壬心鏡》 states the stars' setting and rising, which is another value (below); 程樹勳 reports sunrise |
-| `xiudu: shixian` | the user's word, «wait» (below). 《欽定儀象考成續編》 dates its stars to 1844 and has to be transcribed; whether a catalogue of 1844 may carry the name is asked with it |
 | `minggong: ascendant` | a holder. A second method and not a second reading |
 | `ji: yueji` | the user's word, «wait» (below); read as a procedure |
 | `yearBoundary: chunjie` | a holder. The default has none either |
@@ -38,8 +37,6 @@ a work already held is not a witness.
 - **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26).
 - **六壬's `zhouye` by the stars: wait** (2026-12-24). The 《大六壬心鏡》 states the
   limit, 「每以星沒為旦，星出為暮」, and not how far under the horizon the Sun is.
-- **`xiudu: shixian` on the catalogue of 1844: wait** (2026-12-24, and again
-  2026-12-28 with the difference measured: 5′ to 8′ today).
 - **奇門's day board with a plate of stems: wait for a text** (2026-12-24)
   saying which 符頭 opens a 局 when one stands before the term and one after.
   The four worked days are each the head of an 上元 and settle no rule.

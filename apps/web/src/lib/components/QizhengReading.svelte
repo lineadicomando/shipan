@@ -131,7 +131,9 @@
   <p class="note">
     <Named text={t(carriesZiqi ? 'web.note.qizhengFour' : 'web.note.qizhengThree')} />
   </p>
-  <p class="note"><Named text={t('web.note.qizhengFrame')} /></p>
+  {#if board.options.xiudu === 'juxing'}
+    <p class="note"><Named text={t('web.note.qizhengFrame')} /></p>
+  {/if}
   <!-- Where the limits open, and why they stop where they stop, said under
        the table that shows them; or, under the other cut, why there are none. -->
   {#if board.limitStart !== null}

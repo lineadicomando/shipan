@@ -15,7 +15,7 @@ import {
   type LiurenOptions,
 } from '../src/liuren.js';
 import { resolveMoment } from '../src/pillars.js';
-import { DETERMINATIVE_STARS } from '../src/qizheng.js';
+import { OLDER_DETERMINATIVE_STARS } from '../src/qizheng.js';
 import { toJulianDay } from '../src/time.js';
 import { DEFAULT_OPTIONS } from '../src/types.js';
 import { SOLAR_TERMS, type SolarTermDefinition, type SolarTermId } from '../src/solar-terms.js';
@@ -392,7 +392,7 @@ describe('yuejiang: true, the general by the lodge the Sun is in', () => {
     let at = toJulianDay(1034, 12, 1, 0);
     printed.forEach(([lodge, du], index) => {
       at = sunCrossing((270 + 15 * index) % 360, at, context);
-      const { sun, stars } = rightAscensions([DETERMINATIVE_STARS[lodge]], at, context);
+      const { sun, stars } = rightAscensions([OLDER_DETERMINATIVE_STARS[lodge]], at, context);
       const past = ((((sun - (stars[0] as number) + 540) % 360) - 180) * 365.25) / 360;
       expect(Math.abs(past - du), `${lodge} ${du}`).toBeLessThan(4);
     });

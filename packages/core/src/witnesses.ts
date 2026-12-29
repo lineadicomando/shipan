@@ -96,6 +96,16 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '明史', pinyin: 'míngshǐ' },
   },
+  /** 《欽定儀象考成》, the Qing office's star catalogue for 1744. */
+  yixiangkaocheng: {
+    kind: 'transmitted',
+    name: { hanzi: '儀象考成', pinyin: 'yíxiàngkǎochéng' },
+  },
+  /** Its continuation, the catalogue for 1844. */
+  yixiangxubian: {
+    kind: 'transmitted',
+    name: { hanzi: '儀象考成續編', pinyin: 'yíxiàngkǎochéngxùbiān' },
+  },
   /** 《清史稿》, whose 時憲志 gives the constants 紫氣 was counted by from 1744. */
   qingshigao: {
     kind: 'transmitted',
