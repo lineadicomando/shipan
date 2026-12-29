@@ -38,7 +38,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 **0.83.0** is what https://shipan.it reads, tagged `v0.83.0`. It carries 0.81.0
 (phase 156, 太乙's board of an hour) and 0.82.0 (phase 157, 人元司令 on the 八字
 board), which have no tag of their own, and phase 158, four names of the 干論 read
-again. **0.84.0** (phase 160, two 返吟 boards of 六壬) is not deployed.
+again. 0.84.0 (phase 160, two 返吟 boards of 六壬) and 0.85.0 (phase 161, `fanyin`
+and `fuyin`) are not deployed.
 
 ## What to do next, in the user's order
 

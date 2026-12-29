@@ -402,6 +402,23 @@ export function registerComputeLiuren(server: McpServer, context: ToolContext): 
             'Under shehai depth and depthDay only: whether the palace a candidate stands on is counted. next ' +
               'starts one palace on (《六壬大全》卷五), seat counts it too (《六壬視斯》). Default next.',
           ),
+        fanyin: z
+          .enum(['shang', 'xing'])
+          .optional()
+          .describe(
+            'What the last transmission of a 返吟 fǎnyín board is, where a lesson controls: shang the branch ' +
+              'over the middle one, which is the first again (《六壬經緯》, 陳公獻), xing the branch the middle ' +
+              'one punishes, or its opposite where it punishes itself (《御定六壬直指》, 《六壬視斯》). It moves ' +
+              'eight days of the sixty, ten under shehai depth and depthDay. Default shang.',
+          ),
+        fuyin: z
+          .enum(['zhi', 'chong'])
+          .optional()
+          .describe(
+            'What the middle transmission of a 伏吟 fúyín board is on the six 乙 days: zhi the branch of the ' +
+              'day (《六壬大全》卷五), chong the opposite of the first, which gives 辰戌未 (《御定六壬直指》). ' +
+              'Default zhi.',
+          ),
         ...optionSchema,
         lang: langSchema,
       },
@@ -415,6 +432,8 @@ export function registerComputeLiuren(server: McpServer, context: ToolContext): 
         if (args.guiren) options.guiren = args.guiren;
         if (args.shehai) options.shehai = args.shehai;
         if (args.shehai_from) options.shehaiFrom = args.shehai_from;
+        if (args.fanyin) options.fanyin = args.fanyin;
+        if (args.fuyin) options.fuyin = args.fuyin;
 
         const board = liurenBoard(liurenRequest(moment, options, ephemerisOf(context)), options);
 
@@ -1076,6 +1095,8 @@ export function registerDrawLiuren(server: McpServer, context: ToolContext): voi
           .enum(['next', 'seat'])
           .optional()
           .describe('Under shehai depth and depthDay: whether the starting palace is counted.'),
+        fanyin: z.enum(['shang', 'xing']).optional().describe('The last transmission of a 返吟 board.'),
+        fuyin: z.enum(['zhi', 'chong']).optional().describe('The middle transmission of a 伏吟 board on a 乙 day.'),
         ...optionSchema,
         size: z.number().int().min(240).max(2048).optional().describe('Side in pixels. Default 900.'),
         lang: langSchema,
@@ -1090,6 +1111,8 @@ export function registerDrawLiuren(server: McpServer, context: ToolContext): voi
         if (args.guiren) options.guiren = args.guiren;
         if (args.shehai) options.shehai = args.shehai;
         if (args.shehai_from) options.shehaiFrom = args.shehai_from;
+        if (args.fanyin) options.fanyin = args.fanyin;
+        if (args.fuyin) options.fuyin = args.fuyin;
 
         const board = liurenBoard(liurenRequest(moment, options, ephemerisOf(context)), options);
 

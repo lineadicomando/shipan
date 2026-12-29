@@ -2229,6 +2229,8 @@ export const it: Record<MessageKey, string> = {
   'notes.parameter.zhouye': 'Dove si taglia il giorno, per i seggi diurno e notturno del nobile.',
   'notes.parameter.shehai': 'Che cosa viene prima nel 涉害 shèhài: dove un candidato sta, o che cosa incontra tornando a casa.',
   'notes.parameter.shehaiFrom': 'Con la profondità prima, se si conta il palazzo su cui il candidato sta.',
+  'notes.parameter.fanyin': 'Come si prende l’ultima trasmissione su un quadro rovesciato, 返吟 fǎnyín.',
+  'notes.parameter.fuyin': 'Come si prende la trasmissione di mezzo su un quadro fermo, 伏吟 fúyín, nei giorni 乙 yǐ.',
   'notes.parameter.xiudu': 'Dove cominciano le ventotto dimore 宿 xiù.',
   'notes.parameter.ziqi': 'Se 紫氣 zǐqì entri, e per quale trasmissione.',
   'notes.parameter.luohou':
@@ -2894,7 +2896,7 @@ export const it: Record<MessageKey, string> = {
   // tornando a casa. Ogni valore dice quale delle due prove viene prima,
   // perché la divergenza è tutta lì.
   'form.liuren.shehai': 'Quando più candidati guadano il danno (涉害 shèhài), la prima trasmissione la sceglie',
-  'form.liuren.shehai.palace': 
+  'form.liuren.shehai.palace':
     'il palazzo su cui ciascuno sta, e poi il lato del giorno: le lezioni del tronco in un giorno yang e quelle del ramo in un giorno yin',
   'form.liuren.shehai.depth': 'il numero di domìni che ciascuno incontra tornando a casa, e poi il palazzo su cui sta',
   'form.liuren.shehai.depthDay':
@@ -2903,6 +2905,17 @@ export const it: Record<MessageKey, string> = {
   'form.liuren.shehaiFrom': 'Quando si contano i domìni del 涉害 shèhài, il palazzo su cui il candidato sta',
   'form.liuren.shehaiFrom.next': 'resta fuori, e il conto parte dal palazzo successivo',
   'form.liuren.shehaiFrom.seat': 'si conta anch’esso',
+  // 返吟 e 伏吟 con il nome che la regola porta sul quadro: chi lo incontra lì
+  // ritrova la scelta che lo governa.
+  'form.liuren.fanyin': 'Su un quadro rovesciato (返吟 fǎnyín), l’ultima trasmissione è',
+  'form.liuren.fanyin.shang': 'il ramo che sta sopra quella di mezzo, cioè di nuovo la prima trasmissione',
+  'form.liuren.fanyin.xing':
+    'il ramo che quella di mezzo punisce (刑 xíng), oppure il ramo opposto quando quella di mezzo punisce sé stessa',
+  'form.liuren.fanyin.note': 'Cambia l’ultima trasmissione in otto o dieci giorni su sessanta, e solo su un quadro di 返吟 fǎnyín.',
+  'form.liuren.fuyin': 'Su un quadro fermo (伏吟 fúyín), nei giorni 乙 yǐ, la trasmissione di mezzo è',
+  'form.liuren.fuyin.zhi': 'il ramo del giorno',
+  'form.liuren.fuyin.chong': 'il ramo opposto alla prima trasmissione, e le tre sono allora 辰 chén, 戌 xū e 未 wèi',
+  'form.liuren.fuyin.note': 'Cambia la trasmissione di mezzo e l’ultima nei sei giorni 乙 yǐ, e solo su un quadro di 伏吟 fúyín.',
   // Resta «n/a» e non diventa «n/d», che è la sigla italiana.
   //
   // Non è una parola tradotta a metà: è un codice, come lo sono `CC BY 4.0` e

@@ -56,10 +56,9 @@ of [`docs/open.md`](open.md), and held to the code with it by
   《六壬類聚》 name beside the 旬遁 the engine lays: a second stem and no rival, on
   the user's word, and a text saying when the count runs on past 亥
   (`docs/sources.md` § "Which way the generals run, and the stem hidden under a
-  transmission"). **The 末傳 of a 返吟 by 刑**, eight days, and **the 伏吟 of the six
-  乙 days as 辰戌未**, both held by the 《御定六壬直指》 and the 《六壬視斯》: a value
-  waits on the user's word. **比 as kinship of phase**, the 畢法賦's rule 93
-  (`docs/sources.md` § "The 720 boards, read in two works").
+  transmission"). **The 伏吟 of 壬辰 and 壬午 as 亥巳申**, the 《六壬視斯》's
+  verse against its own gloss, and **of 辛卯 as 卯子卯**, one case of 陳公獻's. **比 as
+  kinship of phase**, the 畢法賦's rule 93 (`docs/sources.md` § "The 720 boards, read in two works").
 - **七政四餘.** The 身 as the Moon or as the degree facing the 命; the 大限 under
   `gong: ci` with `qixian: ri`, which no text counts across the 次; the 大限 past
   夫妻, where 《張果星宗》 gives 奴僕, 男女 and 田宅 four and a half years each in words and

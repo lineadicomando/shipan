@@ -106,6 +106,8 @@ describe('the divergences in force', () => {
       'liuren.yuejiang',
       'liuren.guiren',
       'liuren.shehai',
+      'liuren.fanyin',
+      'liuren.fuyin',
     ]);
   });
 

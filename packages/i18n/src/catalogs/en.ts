@@ -2486,6 +2486,8 @@ export const en = {
   'notes.parameter.zhouye': 'Where the day is cut, for the noble’s day and night seats.',
   'notes.parameter.shehai': 'Which comes first in 涉害 shèhài: where a candidate stands, or what it meets on its way home.',
   'notes.parameter.shehaiFrom': 'Under depth first, whether the palace a candidate stands on is counted.',
+  'notes.parameter.fanyin': 'How the last transmission is taken on a turned plate, 返吟 fǎnyín.',
+  'notes.parameter.fuyin': 'How the middle transmission is taken on a still plate, 伏吟 fúyín, on the days of 乙 yǐ.',
   'notes.parameter.xiudu': 'Where the twenty-eight lodges 宿 xiù begin.',
   'notes.parameter.ziqi': 'Whether 紫氣 zǐqì enters, and by which transmission.',
   'notes.parameter.luohou':
@@ -3287,7 +3289,7 @@ export const en = {
   // its way home. The label names the rule with its gloss, and each value says
   // which of the two tests comes first, since that is the whole divergence.
   'form.liuren.shehai': 'When several candidates wade the harm (涉害 shèhài), the first transmission is chosen by',
-  'form.liuren.shehai.palace': 
+  'form.liuren.shehai.palace':
     'the palace each one stands on, then the side of the day: the lessons of the stem on a yang day and those of the branch on a yin day',
   'form.liuren.shehai.depth': 'the controls each one meets on its way home, then the palace it stands on',
   'form.liuren.shehai.depthDay':
@@ -3296,6 +3298,17 @@ export const en = {
   'form.liuren.shehaiFrom': 'When the controls of 涉害 shèhài are counted, the palace a candidate stands on',
   'form.liuren.shehaiFrom.next': 'is left out, and the count starts one palace on',
   'form.liuren.shehaiFrom.seat': 'is counted as well',
+  // 返吟 and 伏吟 by the names the rules carry on the board, so that a reader
+  // who meets one there finds the choice that governs it.
+  'form.liuren.fanyin': 'On a turned plate (返吟 fǎnyín), the last transmission is',
+  'form.liuren.fanyin.shang': 'the branch over the middle one, which is the first transmission again',
+  'form.liuren.fanyin.xing':
+    'the branch the middle one punishes (刑 xíng), or the branch facing it when it punishes itself',
+  'form.liuren.fanyin.note': 'It changes the last transmission on eight or ten days of the sixty, and only on a 返吟 fǎnyín board.',
+  'form.liuren.fuyin': 'On a still plate (伏吟 fúyín), on the days of 乙 yǐ, the middle transmission is',
+  'form.liuren.fuyin.zhi': 'the branch of the day',
+  'form.liuren.fuyin.chong': 'the branch facing the first one, and the three are then 辰 chén, 戌 xū and 未 wèi',
+  'form.liuren.fuyin.note': 'It changes the middle and the last transmission on the six days of 乙 yǐ, and only on a 伏吟 fúyín board.',
   // The mark in a cell of a computed table where the board has nothing to put.
   //
   // **«n/a» and not a dash, because a dash beside hanzi is read as 一.** The

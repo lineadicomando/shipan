@@ -1332,6 +1332,57 @@ export const LIUREN_PARAMETERS: ParameterSet<LiurenOptions> = {
     ],
     default: 'next',
   },
+  fanyin: {
+    board: 'liuren',
+    label: 'form.liuren.fanyin',
+    values: [
+      {
+        id: 'shang',
+        says: 'form.liuren.fanyin.shang',
+        note: 'form.liuren.fanyin.note',
+        implemented: true,
+        // 《六壬經緯》卷二 draws all sixty; 陳公獻's 46T2, a 丙子 day, prints 午子午;
+        // 《六壬大全》's rule 90 has the first and the last meet; and the 精解's
+        // editor, under the other rule, says of this one 「可從」.
+        heldBy: ['liurendaquan', 'jingwei', 'zhinan', 'jingjie'],
+      },
+      {
+        id: 'xing',
+        says: 'form.liuren.fanyin.xing',
+        note: 'form.liuren.fanyin.note',
+        implemented: true,
+        // 《御定六壬直指》卷上 leaves 四 and 五; 《六壬視斯》, which 《大六壬精解》 p. 21
+        // transcribes and teaches.
+        heldBy: ['zhizhi', 'shisi', 'jingjie'],
+      },
+    ],
+    default: 'shang',
+  },
+  fuyin: {
+    board: 'liuren',
+    label: 'form.liuren.fuyin',
+    values: [
+      {
+        id: 'zhi',
+        says: 'form.liuren.fuyin.zhi',
+        note: 'form.liuren.fuyin.note',
+        implemented: true,
+        // 《六壬大全》卷五 and 《六壬經緯》卷一 list the six days; 陳公獻's 39B2 is one;
+        // the 精解's gloss, p. 18, states the rule.
+        heldBy: ['liurendaquan', 'jingwei', 'zhinan', 'jingjie'],
+      },
+      {
+        id: 'chong',
+        says: 'form.liuren.fuyin.chong',
+        note: 'form.liuren.fuyin.note',
+        implemented: true,
+        // 「六乙還從辰戌未」, 卷上, with its note. The 視斯's verse has the line and
+        // its gloss the other rule, so it holds neither.
+        heldBy: ['zhizhi'],
+      },
+    ],
+    default: 'zhi',
+  },
 };
 
 export const QIZHENG_PARAMETERS: ParameterSet<QizhengOptions> = {

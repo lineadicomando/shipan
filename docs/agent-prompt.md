@@ -530,7 +530,11 @@ Not uniformly, and the difference matters when you are asked to justify one.
   涉害 is a school the board names: `liuren.shehai` grades by the earth palace (`palace`, the default,
   陳公獻's and 《六壬經緯》's) or counts depth first (`depth`, 《六壬視斯》's and 《六壬大全》's),
   or counts depth and gives a tie to the day (`depthDay`, 《大六壬心鏡》's), and any
-  two open fewer than one 涉害 board in four otherwise.
+  two open fewer than one 涉害 board in four otherwise. Two more schools reach
+  one kind of board each: `liuren.fanyin` takes the last transmission of a 返吟
+  from the seat over the middle one (`shang`, the default) or by 刑 (`xing`), and
+  `liuren.fuyin` the middle one of a 伏吟 on a 乙 day from the day's branch
+  (`zhi`, the default) or by 冲 (`chong`).
 - **The 七政四餘 board** — a different kind of evidence from everything above
   it, and the difference is the point. The **positions** are the strongest
   numbers this project holds: Swiss Ephemeris, the same library the solar

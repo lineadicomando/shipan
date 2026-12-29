@@ -443,6 +443,46 @@ describe('yuejiang: true, the general by the lodge the Sun is in', () => {
   });
 });
 
+describe('the last transmission of 返吟 and the 乙 days of 伏吟, under each school', () => {
+  const S = '甲乙丙丁戊己庚辛壬癸';
+  const Z = '子丑寅卯辰巳午未申酉戌亥';
+  const days = Array.from({ length: 60 }, (_, i) => `${S[i % 10]}${Z[i % 12]}`);
+  // Under the default general of 大寒, 子: the hour 午 turns the plate half round, 子 leaves it.
+  const laid = (d: string, h: string, options?: Partial<LiurenOptions>) =>
+    board('dahan', d, h, options).transmissions.map((x) => x.branch.hanzi).join('');
+  const moved = (h: string, value: Partial<LiurenOptions>, school: Partial<LiurenOptions> = {}) =>
+    days.filter((d) => laid(d, h, { ...school, ...value }) !== laid(d, h, school));
+
+  it('takes the 末傳 of a 返吟 by 刑, and by 冲 where the 中傳 punishes itself', () => {
+    // 《御定六壬直指》卷上: 「中傳所刑者是末傳」, 「遇辰午酉亥則取相冲」.
+    expect(laid('丙子', '午')).toBe('午子午'); // 陳公獻's 46T2
+    expect(laid('丙子', '午', { fanyin: 'xing' })).toBe('午子卯');
+    expect(laid('癸未', '午', { fanyin: 'xing' })).toBe('未丑戌');
+    expect(laid('甲子', '午', { fanyin: 'xing' })).toBe('寅申寅');
+    expect(laid('癸卯', '午', { fanyin: 'xing' })).toBe('卯酉卯');
+    expect(moved('午', { fanyin: 'xing' }).sort()).toEqual(
+      ['丙子', '壬午', '戊子', '丙午', '壬子', '戊午', '癸未', '癸丑'].sort(),
+    );
+    // Depth opens 戊辰 and 戊戌 on 亥, whose 中傳 巳 punishes 申.
+    for (const shehai of ['depth', 'depthDay'] as const)
+      expect(moved('午', { fanyin: 'xing' }, { shehai })).toHaveLength(10);
+    // A board without a control is the 井欄 under either.
+    expect(laid('丁丑', '午', { fanyin: 'xing' })).toBe('亥未丑');
+  });
+
+  it('gives the 伏吟 of every 乙 day as 辰戌未 under chong, and no other day', () => {
+    expect(laid('乙酉', '子')).toBe('辰酉卯'); // 陳公獻's 39B2
+    const six = days.filter((d) => d.startsWith('乙'));
+    for (const d of six) expect(laid(d, '子', { fuyin: 'chong' })).toBe('辰戌未');
+    expect(moved('子', { fuyin: 'chong' })).toEqual(six);
+  });
+
+  it('moves no board but its own', () => {
+    for (const h of [...Z].filter((x) => x !== '子' && x !== '午'))
+      expect(moved(h, { fanyin: 'xing', fuyin: 'chong' })).toEqual([]);
+  });
+});
+
 /**
  * The whole space against a printed table. `cuiyan-720.txt` is the plate of
  * 《六壬粹言》 read cell by cell; `docs/sources.md` § "The 720 boards, read in two

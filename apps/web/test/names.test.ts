@@ -69,6 +69,7 @@ const READINGS: Readonly<Record<string, string>> = {
   用神: 'yòngshén',
   門迫: 'ménpò',
   宮迫: 'gōngpò',
+  刑: 'xíng',
   三奇得使: 'sānqídéshǐ',
   // The six heads of decade 三奇得使 pairs the marvels with. A board seats
   // the decade's instrument and never its 甲, so the engine carries no reading.

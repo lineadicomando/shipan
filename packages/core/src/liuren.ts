@@ -85,18 +85,17 @@ export interface LiurenOptions {
    * Which comes first in 涉害: where a candidate stands, or what it suffered.
    *
    * `palace` grades the candidates by the palace of the 地盤 they stand on —
-   * a 孟 (寅申巳亥) before a 仲 (子午卯酉), either before a 季 — and lets
-   * depth decide inside the grade. 陳公獻's 增注 to the 《指掌賦》 holds the
-   * grading, 「涉害取地盤孟仲季發用」, and counts nothing; depth inside the
-   * grade is this engine's. `depth` counts first and lets the palaces break
-   * a tie, 「以受克多者為用。如受克俱多，則以在地盤四孟上者為用」: 《六壬視斯》,
+   * a 孟 (寅申巳亥) before a 仲 (子午卯酉), either before a 季 — and counts
+   * nothing. 陳公獻's 增注 to the 《指掌賦》 holds it, 「涉害取地盤孟仲季發用」, and
+   * 《六壬經緯》卷一 with the tie-break in words. `depth` counts first and lets the
+   * palaces break a tie, 「以受克多者為用。如受克俱多，則以在地盤四孟上者為用」: 《六壬視斯》,
    * which 《大六壬精解》 transcribes, and 《六壬大全》卷五.
    *
    * `depthDay` counts first and asks no palace: a tie goes straight to the
    * day's side, 「涉害最深為用始。有時涉害比相似，剛看日上柔支起」, 《大六壬心鏡》
    * p. 41. The day's side is the last clause of the other two as well.
    *
-   * Any two of them open at most one 涉害 board in five otherwise, and nothing
+   * Any two of them open fewer than one 涉害 board in four otherwise, and nothing
    * else on the board moves.
    */
   shehai: 'palace' | 'depth' | 'depthDay';
@@ -111,6 +110,27 @@ export interface LiurenOptions {
    * decides, so this is asked only inside `depth` and `depthDay`.
    */
   shehaiFrom: 'next' | 'seat';
+
+  /**
+   * What the last transmission of a 返吟 is, where the board shows a control.
+   *
+   * `shang` takes the branch over the middle one, as on every other board, and
+   * on a plate turned half that is the first again: 《六壬經緯》卷二 and
+   * 《六壬粹言》 print it of all sixty days. `xing` takes what the middle one
+   * punishes, and its 冲 where it punishes itself: 「先冲後刑中共末…中若自刑復冲行」,
+   * 《御定六壬直指》卷上, and 「理取先冲而后刑」, 《六壬視斯》.
+   */
+  fanyin: 'shang' | 'xing';
+
+  /**
+   * What the middle transmission of a 伏吟 is on the six 乙 days.
+   *
+   * They open on 辰, which punishes itself. `zhi` crosses to the day's branch
+   * and takes what it punishes, as 《六壬大全》卷五 lists day by day. `chong`
+   * takes the opening's 冲 and what that punishes, 「六乙還從辰戌未」,
+   * 《御定六壬直指》卷上.
+   */
+  fuyin: 'zhi' | 'chong';
 }
 
 export const DEFAULT_LIUREN_OPTIONS: LiurenOptions = Object.freeze({
@@ -119,6 +139,8 @@ export const DEFAULT_LIUREN_OPTIONS: LiurenOptions = Object.freeze({
   zhouye: 'branch',
   shehai: 'palace',
   shehaiFrom: 'next',
+  fanyin: 'shang',
+  fuyin: 'zhi',
 });
 
 /**
@@ -490,7 +512,7 @@ export function liurenBoard(
   // computed: `GUIREN` is indexed by the value, so one nobody declared came
   // out as a missing row and a TypeError further down rather than as the
   // refusal it is.
-  requireImplemented(LIUREN_PARAMETERS, options, 'zhouye', 'guiren', 'shehai', 'shehaiFrom');
+  requireImplemented(LIUREN_PARAMETERS, options, 'zhouye', 'guiren', 'shehai', 'shehaiFrom', 'fanyin', 'fuyin');
 
   const yuejiang = yuejiangOf(request.term, options, request.seated);
   const { day, hour } = request;
@@ -877,11 +899,14 @@ function fuyin(context: Context): Drawn {
   // 午為末傳」, said of 丁卯, 己卯 and 辛卯, the days it arises on.
   const other = opening.index === lodging.index ? day.branch : lodging;
   const punished = punishment(opening);
-  const middle = punished.index === opening.index ? other : punished;
+  // The six 乙 days are the one place where a struck opening punishes itself, and
+  // `fuyin: chong` answers them by the 冲: 辰, 戌, 未.
+  const crossed = struck && context.options.fuyin === 'chong' ? facing(opening) : other;
+  const middle = punished.index === opening.index ? crossed : punished;
 
   const third = punishment(middle);
   const revisits = third.index === middle.index || third.index === opening.index;
-  const last = revisits ? (BRANCHES[(middle.index + 6) % 12] as Branch) : third;
+  const last = revisits ? facing(middle) : third;
 
   return { branches: [opening, middle, last], rule: 'fuyin', keti };
 }
@@ -893,6 +918,7 @@ function fuyin(context: Context): Drawn {
  * the board still shows a control the ordinary rule is applied to it and the
  * course is 無依 — 「返吟有尅亦為用」; where it shows none, the tradition puts
  * the 驛馬 in front and follows it with the branch's seat and the stem's.
+ * What the last transmission is under a control is a school, `fanyin`.
  *
  * `kinliuren` defines a `fanyin` and never dispatches to it; `liuren-ts-lib`
  * lays the rule, and so do two printed tables of the 720 boards.
@@ -908,13 +934,28 @@ function fuyin(context: Context): Drawn {
  */
 function fanyin(context: Context): Drawn {
   const byControl = zeike(context);
-  if (byControl) return { ...byControl, rule: 'fanyin', keti: 'wuyi' };
+  if (byControl) {
+    const [first, middle, over] = byControl.branches;
+    const punished = punishment(middle);
+    const last =
+      context.options.fanyin === 'shang'
+        ? over
+        : punished.index === middle.index
+          ? facing(middle)
+          : punished;
+    return { branches: [first, middle, last], rule: 'fanyin', keti: 'wuyi' };
+  }
   const { day, courses } = context;
   return {
     branches: [horseBranch(day.branch), courses[2].upper, courses[0].upper],
     rule: 'fanyin',
     keti: 'jinglan',
   };
+}
+
+/** The 冲 of a branch, six palaces off. */
+function facing(branch: Branch): Branch {
+  return BRANCHES[(branch.index + 6) % 12] as Branch;
 }
 
 function punishment(branch: Branch): Branch {

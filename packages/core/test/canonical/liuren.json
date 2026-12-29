@@ -388,7 +388,9 @@
       "guiren": "chou",
       "zhouye": "branch",
       "shehai": "palace",
-      "shehaiFrom": "next"
+      "shehaiFrom": "next",
+      "fanyin": "shang",
+      "fuyin": "zhi"
     },
     "keti": "zhiyi"
   },
@@ -781,7 +783,9 @@
       "guiren": "chou",
       "zhouye": "branch",
       "shehai": "palace",
-      "shehaiFrom": "next"
+      "shehaiFrom": "next",
+      "fanyin": "shang",
+      "fuyin": "zhi"
     },
     "keti": "zhongshen"
   },
@@ -1179,7 +1183,9 @@
       "guiren": "chou",
       "zhouye": "branch",
       "shehai": "palace",
-      "shehaiFrom": "next"
+      "shehaiFrom": "next",
+      "fanyin": "shang",
+      "fuyin": "zhi"
     },
     "keti": "zhiyi"
   }

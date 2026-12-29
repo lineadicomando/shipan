@@ -234,9 +234,11 @@ Where other witnesses part from it:
    transmission punishes itself, take the 冲 for the 末傳. A punishment
    returning to the *opening* is taken the same way, 卯子午 on 丁卯, 己卯 and
    辛卯: 大全卷五 and 經緯卷一 ★. One case of 陳公獻's (39B1) has 卯子卯. The 直指
-   and the 視斯 give every 乙 day 辰戌未.
+   gives every 乙 day 辰戌未: `fuyin: chong`, against `zhi`, the default. The
+   視斯's verse agrees with it and its gloss does not.
 9. **返吟 fǎnyín**: a control is answered by the ordinary rule, and the 直指 and
-   the 視斯 take the 末傳 by 刑 instead (register). Without one,
+   the 視斯 take the 末傳 by 刑 instead: `fanyin: xing`, against `shang`, the
+   default. Without one,
    井欄 jǐnglán: 丑 days open on 亥, 未 days on 巳, then 辰上, then 日上.
    - 大全卷一 ★ says six days.
    - 大全卷五 and 《金匱經》 (神定經) say **four**: 丁未 and 己未 「猶屬八專」.
@@ -494,7 +496,7 @@ generals by kind, unrelated.
 | `rule` (one of nine `LiurenRuleId`) | 3.6 |
 | `keti` (a `KetiId`: the 九宗門 shapes and their named sub-cases) | 4.8, the 九宗門 shapes only |
 | `generals[12]`, `half: day/night` | 3.7, 4.6–4.7 |
-| `options` {`yuejiang`, `guiren`, `zhouye`, `shehai`, `shehaiFrom`} | 3.2, 3.6 (3), 3.7 |
+| `options` {`yuejiang`, `guiren`, `zhouye`, `shehai`, `shehaiFrom`, `fanyin`, `fuyin`} | 3.2, 3.6 (3), 3.7 |
 
 **Refused, and why.**
 - `yuejiang: jieqi` and `zhouye: solar` each want a holder with a

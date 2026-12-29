@@ -106,6 +106,8 @@ describe('what a form offers', () => {
       'liuren.guiren',
       'liuren.shehai',
       'liuren.shehaiFrom',
+      'liuren.fanyin',
+      'liuren.fuyin',
     ]);
     expect(offered(undefined).map((row) => row.board)).toEqual(['pillars', 'pillars']);
   });

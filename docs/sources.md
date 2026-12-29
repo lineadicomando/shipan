@@ -7727,6 +7727,10 @@ data.
 |---|---|---|
 | `yuejiang: zhongqi` | 《六壬大全》, 《大六壬精解》 (1995), 《壬學瑣記》 (added 2026-12-24) | the first in its verse's table; the second states it as its own rule — 「太陽於每月中氣過宮，故月將亦逢中氣而換」 — and is the study through which 陳公獻's 增注 and 《六壬視斯》 reach this register, each named there with its edition |
 | `yuejiang: true` | 《景祐六壬神定經》 | 釋歷度第二十四's twelve stretches of 宿度 and 釋日度第二十五's case, read on the plate; added 2026-12-24 |
+| `fanyin: shang` | 《六壬大全》, 《六壬經緯》, 陳公獻's 《大六壬指南》, 《大六壬精解》 | the 畢法賦's rule 90; the sixty boards of 卷二; case 46T2; the editor's 「可從」, p. 21. Added 2026-12-29, as are the three rows below |
+| `fanyin: xing` | 《御定六壬直指》, 《六壬視斯》, 《大六壬精解》 | 卷上 leaves 四 and 五; the 視斯's verse and gloss, which the 精解 transcribes and teaches, p. 21 |
+| `fuyin: zhi` | 《六壬大全》, 《六壬經緯》, 陳公獻's 《大六壬指南》, 《大六壬精解》 | 卷五's list of the days; 卷一 leaf 六 and 七; case 39B2; the gloss at p. 18 |
+| `fuyin: chong` | 《御定六壬直指》 | the verse and its note, 卷上 |
 | `guiren: chou` | 《六壬大全》, 《大六壬精解》; 陳公獻's 《大六壬指南》 | the verse with the branches interlined, and the same verse glossed stem by stem; 陳公獻 states no verse, and his 125 cases seat the noble by this one on every day-hour case that can tell (§ "陳公獻's cases, read for the noble and the day's cut") |
 | `zhouye: branch` | 《大六壬精解》; 陳公獻's 《大六壬指南》 | p. 26, with a worked example. 《六壬大全》 and 《大六壬課經集》 use the distinction and define neither half. 陳公獻 states no cut, and his cases follow this one by day without exception and two nights in three |
 | `shehai: palace` | 陳公獻's 《大六壬指南》, 《六壬經緯》 | the 增注 to the 《指掌賦》, 「涉害取地盤孟仲季發用」, read on the plate 2026-10-30; and 卷一 三傳, leaf 五, the same grade with its tie-break in words, read 2026-12-29. Neither counts anything |
@@ -7795,8 +7799,8 @@ which is a rule with an author and not the one this value names.
 
 **Recorded, with no parameter.**
 
-- **The 末傳 of a 返吟 and of a 伏吟**, which two works take otherwise: §
-  "The 720 boards, read in two works".
+- **The 末傳 of a 伏吟 as 陳公獻's case 39B1 has it**, 卯子卯: § "The 720 boards,
+  read in two works".
 
 ### Where day parts from night, and 涉害 by depth alone: 《大六壬心鏡》 and 《壬學瑣記》
 
@@ -8076,19 +8080,31 @@ by depth, its boards of 庚辰日午時辰將 and 庚午日寅時子將 print �
 grade gives. Over the 1 380 boards of the space `palace` parts from `depth` on 228
 under `next` and 300 under `seat`, and from `depthDay` on 240 and 300.
 
-**The 末傳 of a 返吟 is taken two ways.** The 大全, the 經緯 and the 粹言 take the
-seat over the 中傳, which is the opening again, and so does the engine. The
-《御定六壬直指》卷上, leaves 四 and 五, takes what the 中傳 punishes, 「先冲後刑中共末…
-中傳所刑者是末傳。中若自刑復冲行」, and so does the 《六壬視斯》 in 《大六壬精解》 p. 21,
-「返吟有克克初生，理取先冲而后刑。次傳如在自刑上，須求破法是原因」. The 精解's editor
-notes the other, 「一說返吟有克，以克取初傳，初上為中傳，中上為末傳…可從」. It is a
-divergence with two holders to one side and three to the other. It moves the 末傳
-on eight days: 丙子, 壬午, 戊子, 丙午, 壬子 and 戊午 from 午 to 卯, 癸未 and 癸丑 from 未
-to 戌. Recorded, with no parameter.
+**The 末傳 of a 返吟 is taken two ways, and it is `fanyin`**, a parameter on the
+user's word of 2026-12-29. `shang`, the default, takes the seat over the 中傳, which
+is the opening again. The 經緯 and the 粹言 print it of all sixty days, 陳公獻's case
+46T2 of a 丙子 day, 午子午, and the 畢法賦's rule 90 in the 大全 has the first and the
+last meet, 「初傳與末傳、初中末往來交互」. `xing` takes what the 中傳 punishes. The
+《御定六壬直指》卷上, leaves 四 and 五: 「先冲後刑中共末」, 「中傳所刑者是末傳」, 「中若自刑復
+冲行」. The 《六壬視斯》 in 《大六壬精解》 p. 21: 「返吟有克克初生，理取先冲而后刑。次傳如在
+自刑上，須求破法是原因」, and in prose, 「初冲為中，中刑為末。如中自刑，末亦取冲」. The two
+verses open on one line and may have one ancestor; each work states the rule in a
+prose of its own. The 精解's editor notes the other, 「一說返吟有克，以克取初傳，初上為中
+傳，中上為末傳…可從」, so that work holds both. No worked board of either work falls on
+a day that tells. `xing` moves the 末傳 on eight days: 丙子, 壬午, 戊子, 丙午, 壬子 and
+戊午 from 午 to 卯, 癸未 and 癸丑 from 未 to 戌. Under `depth` and `depthDay` 戊辰 and 戊戌
+make ten.
 
-**So is the 伏吟 of the six 乙 days**, in the same two works: 「六乙還從辰戌未」, the
-opening's 冲 and then its 刑, where the 大全, the 經緯 and the 粹言 take the branch
-and what it punishes. The 直指 notes the second as another practice.
+**The 伏吟 of the six 乙 days is another question, and it is `fuyin`**, built the
+same day. They open on 辰, which punishes itself. `zhi`, the default, crosses to the
+day's branch and takes what it punishes: the 大全 卷五 and the 經緯 卷一 list the six
+days, the 粹言 prints them, and 陳公獻's case 39B2, 乙酉, has 辰酉卯. `chong` takes the
+opening's 冲 and then its 刑, 「六乙還從辰戌未」, the 直指's verse and its note, which
+gives the other as a practice beside it, 「又有中傳取支，末傳取刑者」. **It has one
+holder.** The 視斯's verse has the same line, 「六乙便尋辰戌未」, and its gloss the
+other rule, 「如初自刑，則取支上神為中，中刑為末」, so it is not counted. The same verse
+gives 壬辰 and 壬午 as 亥巳申 against the 精解's own worked 壬辰, 亥辰戌: that is
+recorded and has no value.
 
 **The 冲 where a 伏吟 comes back to its opening** is stated by the 大全 卷五 and the
 經緯 卷一 and printed by the 粹言: 卯子午 on 丁卯, 己卯 and 辛卯. All sixty days of the
