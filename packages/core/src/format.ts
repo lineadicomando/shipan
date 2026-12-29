@@ -22,7 +22,6 @@ import { WITNESSES, type Witness, type WitnessId } from './witnesses.js';
 import type { ChartOptions } from './types.js';
 import {
   MOTIONS,
-  aboutDegrees,
   type Placement as QizhengPlacement,
   type QizhengBoard,
 } from './qizheng.js';
@@ -1388,18 +1387,15 @@ function taiyiPattern(pattern: TaiyiPattern, t: Translator): string[] {
 }
 
 /**
- * One of the eleven on a row. 紫氣's degrees are whole and carry their margin,
- * where the other ten are read off the sky to two decimals.
+ * One of the eleven on a row.
  */
 function placementRow(placement: QizhengPlacement, t: Translator): string[] {
   const name = named(placement.body, `label.qizheng.${placement.body.id}` as MessageKey, t);
   const motion = named(MOTIONS[placement.motion], `label.motion.${placement.motion}` as MessageKey, t);
-  const said = (value: number): string =>
-    placement.resolution === 'margin' ? aboutDegrees(value, placement.margin) : degrees(value);
   return [
     name,
-    `${glyph(placement.lodge)} ${said(placement.lodgeDegree)}`,
-    `${glyph(placement.palace)} ${said(placement.palaceDegree)}`,
+    `${glyph(placement.lodge)} ${degrees(placement.lodgeDegree)}`,
+    `${glyph(placement.palace)} ${degrees(placement.palaceDegree)}`,
     motion,
   ];
 }

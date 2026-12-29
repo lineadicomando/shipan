@@ -424,9 +424,8 @@ describe('the prompt for a board of 命', () => {
     // the prompt says what it is worth rather than letting a model read it
     // beside the measured three as though it were one of them.
     expect(instructions).toContain('紫氣');
-    expect(instructions).toContain('Never quote its degree without the margin');
-    // And the board under the instructions prints the margin they speak of.
-    expect(instructions).toMatch(/紫氣.*\d+±\d+°.*\d+±\d+°/);
+    expect(instructions).toContain('placed by the rule of a state calendar');
+    expect(instructions).toMatch(/紫氣.*\d+\.\d\d°.*\d+\.\d\d°/);
   });
 
   /**

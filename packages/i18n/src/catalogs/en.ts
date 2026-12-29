@@ -770,9 +770,8 @@ export const en = {
   // 七政四餘 — the seven governors and the four remainders. The five planets
   // are the five phases and are named for them; the Sun and the Moon stand
   // outside that count. The four are 隱曜, computed positions rather than
-  // bodies: three are read off the sky and 紫氣 is carried by rule, with a
-  // margin beside its degree. See docs/sources.md § 四餘, which weighs both
-  // halves of that placement.
+  // bodies: three are read off the sky and 紫氣 is carried by the rule
+  // of a calendar. See docs/sources.md § "紫氣 as two calendars counted it".
   'label.qizheng.taiyang': 'the sun',
   'label.qizheng.taiyin': 'the moon',
   'label.qizheng.shuixing': 'Mercury',
@@ -2496,7 +2495,8 @@ export const en = {
   'notes.parameter.fanyin': 'How the last transmission is taken on a turned plate, 返吟 fǎnyín.',
   'notes.parameter.fuyin': 'How the middle transmission is taken on a still plate, 伏吟 fúyín, on the days of 乙 yǐ.',
   'notes.parameter.xiudu': 'Where the twenty-eight lodges 宿 xiù begin.',
-  'notes.parameter.ziqi': 'Whether 紫氣 zǐqì enters, and by which transmission.',
+  'notes.parameter.ziqi':
+    'Whether 紫氣 zǐqì enters, and by which calendar’s count.',
   'notes.parameter.luohou':
     'Which node bears the name 羅睺 luóhóu, the other taking 計都 jìdū.',
   'notes.parameter.minggong': 'How the palace of the self is found.',
@@ -2599,7 +2599,7 @@ export const en = {
   'notes.refusals.ziqi.title': '紫氣 zǐqì, the fourth remainder',
   'notes.refusals.ziqi.asks': 'readers expecting four 餘 yú on a 七政四餘 qīzhèng sìyú board.',
   'notes.refusals.ziqi.body':
-    'Three of the four are placed by ephemeris, and the fourth is placed by a transmitted rule. The engine gives 紫氣 zǐqì a lodge and a degree, and it always writes a margin beside the degree. The margin is three degrees for the chart of 1886 that 紫氣 is carried from, and it grows by 1.4 degrees for every century between that chart and the date you ask about. Near a boundary, the margin can put 紫氣 in the next lodge or in the next palace. The rate and the chart each come from a single text, where the other three remainders rest on the sky. The engine stops at a degree with its margin, and you can also lay the board without the fourth.',
+    'Three of the four remainders are placed by ephemeris. The fourth, 紫氣 zǐqì, is placed by the rule of a state calendar, because nothing in the sky answers to it. The engine gives it a lodge and a degree by either of two counts. The first is the count that the Qing calendar began in 1744, and it is the default. The second is the count of the Ming calendar. Each count reproduces the almanacs that its own calendar office printed. The two counts stand about twelve degrees apart today, so 紫氣 can fall in a different lodge or palace under each. Which count is right is a question the sky leaves open. You can also lay the board without the fourth.',
   'notes.refusals.feixing.title': 'The 十八飛星 shíbāfēixīng placements',
   'notes.refusals.feixing.asks': 'anyone holding both books of 紫微斗數 zǐwēi dǒushù.',
   'notes.refusals.feixing.body':
@@ -3033,7 +3033,7 @@ export const en = {
   'prompt.qizheng.remainders':
     'The 四餘 sìyú are four and three are printed. 紫氣 zǐqì is absent: a rule for it survives, but there is nothing in the sky to check that rule against, so it is left out rather than guessed at. Do not supply it. All three that are printed are mean elements and are 隱曜 yǐnyào, shadow bodies — a mean motion is what every text naming them was describing.',
   'prompt.qizheng.ziqi':
-    'The 四餘 sìyú are four and four are printed. 紫氣 zǐqì is the fourth, and its degrees carry a margin, printed as ±: it is carried by rule from a single board of 1886. Never quote its degree without the margin, and rest nothing on the exact degree. Where the margin reaches a boundary, say that its lodge 宿 xiù or its palace may be the next one. All four are 隱曜 yǐnyào, shadow bodies; the three at the nodes and the apogee are mean elements.',
+    'The 四餘 sìyú are four and four are printed. 紫氣 zǐqì is the fourth, and it is placed by the rule of a state calendar and not by an ephemeris: nothing in the sky answers to it. The declaration of schools says which calendar’s count placed it. The two counts stand several degrees apart, so rest nothing on its exact degree, and name the count where you lean on its lodge 宿 xiù or its palace. All four are 隱曜 yǐnyào, shadow bodies; the three at the nodes and the apogee are mean elements.',
   // Which node carries which name follows `luohou`: a prompt stating the
   // default above a board laid on the other value tells a model the reverse
   // of what it is reading.
@@ -3395,7 +3395,12 @@ export const en = {
     'The stars, the transformations and the decades follow 《紫微斗數全書》 zǐwēidǒushùquánshū 卷二 juàn èr, except where one of the schools named under the pillars says otherwise. This is the fourteen-star transmission, and not the eighteen-star 十八飛星 shíbāfēixīng line that 《全集》 quánjí carries.',
   'form.qizheng.ziqi': 'Whether 紫氣 zǐqì enters',
   'form.qizheng.ziqi.off': 'three remainders: ephemeris only',
-  'form.qizheng.ziqi.yinianyisu': 'four remainders: one lodge a year 一年一宿 yīniányīxiù',
+  'form.qizheng.ziqi.yinianyisu':
+    'four remainders: 紫氣 zǐqì as the Qing calendar 時憲曆 shíxiànlì counts it from 1744',
+  'form.qizheng.ziqi.datong':
+    'four remainders: 紫氣 zǐqì as the Ming calendar 大統曆 dàtǒnglì counts it',
+  'form.qizheng.ziqi.note':
+    '紫氣 zǐqì is a computed point, and nothing in the sky answers to it, so its place comes from the rule of a calendar. Both rules take twenty-eight years to a circuit, which is one lodge a year 一年一宿 yīniányīxiù. The Ming rule moves with the stars. The Qing calendar left 紫氣 out in 1670 and brought it back in 1744 with a new starting point, and its rule moves with the seasons. The two rules stood about three degrees apart in 1531, and they stand about twelve degrees apart today.',
   'form.qizheng.xiudu': 'The twenty-eight lodges begin',
   'form.qizheng.xiudu.juxing':
     'at their determinative stars 距星 jùxīng, each placed in the sky at this instant',
@@ -3424,9 +3429,9 @@ export const en = {
   // Printed under every board, because a reader counting four names and
   // finding three is owed the reason on the page rather than in a document.
   'cli.value.fourRemainders':
-    'four, the fourth being 紫氣 zǐqì, which is placed by rule: its rate is one work\u2019s and its position is carried from a single board of 1886, so its degree has a margin beside it, and near a boundary its lodge or its palace may be the next one',
+    'four, the fourth being 紫氣 zǐqì, which is placed by the rule of a state calendar and not by an ephemeris',
   'cli.value.threeRemainders':
-    'three, not four: 紫氣 zǐqì can be placed and is left out here, its rate resting on one work and its position on a single board of 1886, where these three are computed from an ephemeris',
+    'three, not four: 紫氣 zǐqì can be placed by the rule of a state calendar and is left out here, where these three are computed from an ephemeris',
   // Said once under a board whose frame nothing published can be held
   // against. See `docs/history/` phase 16.
   // The years are said once, under the table, so a column of ages needs no
@@ -3486,9 +3491,9 @@ export const en = {
   // the same things after a label on a terminal, and read as fragments on a
   // page, where no label stands before them.
   'web.note.qizhengFour':
-    'This board carries all four remainders. The fourth, 紫氣 zǐqì, is placed by a transmitted rule: its rate comes from a single work, and its position from a single chart, worked for a birth of 1886. Its degrees are therefore whole, with their margin written after the sign ±. Near a boundary, the margin can put 紫氣 in the next lodge or in the next palace.',
+    'This board carries all four remainders. The fourth, 紫氣 zǐqì, is placed by the rule of a state calendar, because nothing in the sky answers to it. The other three are computed from an ephemeris.',
   'web.note.qizhengThree':
-    'This board carries three of the four remainders, each computed from an ephemeris. The fourth, 紫氣 zǐqì, can be placed and is left off by the option chosen for this board: its rate comes from a single work, and its position from a single chart, worked for a birth of 1886.',
+    'This board carries three of the four remainders, each computed from an ephemeris. The fourth, 紫氣 zǐqì, can be placed by the rule of a state calendar and is left off by the option chosen for this board.',
   'web.note.qizhengFrame':
     'The lodges 宿 xiù begin at their determinative stars, placed at the instant of this board. Their degrees are measured from those stars, and from no published table of 宿度 xiùdù and no fixed epoch.',
   'web.note.taiyiPalaces':

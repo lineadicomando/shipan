@@ -355,7 +355,7 @@ describe('GET /api/qizheng', () => {
     const { body } = await call(qizheng, MOMENT);
     const answer = body as {
       qizheng: {
-        remainders: { body: { hanzi: string }; resolution: string; margin?: number }[];
+        remainders: { body: { hanzi: string }; resolution: string }[];
       };
     };
 
@@ -365,11 +365,16 @@ describe('GET /api/qizheng', () => {
       '月孛',
       '紫氣',
     ]);
-    // Over the wire as it is in the type: the margin travels with the degree.
-    const ziqi = answer.qizheng.remainders[3];
-    expect(ziqi?.resolution).toBe('margin');
-    expect(ziqi?.margin).toBeGreaterThan(3);
-    expect(answer.qizheng.remainders[0]?.margin).toBeUndefined();
+    expect(answer.qizheng.remainders[3]?.resolution).toBe('degree');
+  });
+
+  it('lays 紫氣 by the Ming count when the address says so', async () => {
+    const place = async (query: string) =>
+      ((await call(qizheng, query)).body as { qizheng: { remainders: { longitude: number }[] } })
+        .qizheng.remainders[3]?.longitude as number;
+    const ahead = (await place(`${MOMENT}&qizheng.ziqi=datong`)) - (await place(MOMENT));
+    expect((ahead + 360) % 360).toBeGreaterThan(9);
+    expect((ahead + 360) % 360).toBeLessThan(13);
   });
 
   it('drops 紫氣 alone when the address switches it off', async () => {
@@ -425,7 +430,7 @@ describe('GET /api/qizheng', () => {
     expect(text).toContain('命宮');
     // The two things the page owes a reader who counts: what the fourth
     // remainder is worth, and where the lodges begin.
-    expect(text).toMatch(/紫氣.*\d+±\d+°/);
+    expect(text).toMatch(/紫氣.*\d+\.\d\d°/);
     expect(text).toMatch(/determinative stars/i);
   });
 });

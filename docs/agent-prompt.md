@@ -424,13 +424,10 @@ neither disputed.
 - **The 七政四餘 board carries four remainders, and the fourth is not measured
   like the other three.** 羅睺, 計都 and 月孛 are mean elements read off an
   ephemeris. 紫氣 is a table rather than a body — the tradition says so itself,
-  在天無象, it has no figure in the heavens — so nothing in the sky weighs its
-  constant, where the two remainders in the same table that can be weighed err
-  by 0.01 % and 0.11 %. It is carried by a transmitted rate from a single board
-  of 1886, and its degrees are therefore whole and **carry a margin**, printed as
-  `19±5°` and given as `margin`: never quote its degree without the margin and
-  rest nothing on the exact degree. Where the margin reaches a boundary, say that
-  its lodge or its palace may be the next one. Say, if you use it, what it rests on. A board laid with
+  在天無象, it has no figure in the heavens — so it is placed by the rule of a
+  state calendar: by default the count the Qing calendar began in 1744, and under
+  `ziqi: datong` the Ming calendar's, some twelve degrees further on today. Say, if
+  you use it, which count placed it, and rest nothing on the exact degree. A board laid with
   `ziqi: off` carries three and says so; on such a board the answer to where
   紫氣 is, is that this engine was not asked to place it, not that it is
   somewhere in particular.
@@ -632,7 +629,7 @@ prompt — it was in one once, and what a model did with it was recite it.
 | `compute_bazi` | the four pillars, read out. `gender` only affects the luck cycles, and `yin_stages` only a chart whose day master is a yin stem. One line names what governs the month on the day of the birth, 人元司令, by the book `siling` chooses: a place among the days counted from the 節, never the 用神 |
 | `compute_liuren` | the 大六壬 board — the other 式, laid on the same instant and answering the same shape of question. Lay it for the moment of the asking, never for a birth. `yuejiang: true` seats the general by the lodge the Sun stands in rather than at the 中氣, and for much of each month today that is the palace before the default's |
 | `compute_ziwei` | the 紫微斗數 board — the twelve seats counted from a birth, with 紫微 and the thirteen that hang off it, the auxiliaries, the 四化, the brightness grades, the two masters and the limits. **Nothing on it is in the sky**: do not read planets, aspects or transits into it |
-| `compute_qizheng` | the 七政四餘 board — the seven governors and the four remainders, each said twice over: the 宿 with its 入宿度 and the 宮 with its 宮度, with a margin on the degrees of 紫氣, which is placed by rule; under the 中氣 cut, the 命度 and the 大限 from 相貌 to 夫妻. A 命 art, so it is laid for a birth as readily as for a question, and it borrows nothing from the other two boards |
+| `compute_qizheng` | the 七政四餘 board — the seven governors and the four remainders, each said twice over: the 宿 with its 入宿度 and the 宮 with its 宮度, 紫氣 by the rule of a calendar; under the 中氣 cut, the 命度 and the 大限 from 相貌 to 夫妻. A 命 art, so it is laid for a birth as readily as for a question, and it borrows nothing from the other two boards |
 | `compute_taiyi` | the 太乙 board of a year — 歲計 — or, with `ji: riji`, of a day, or, with `ji: shiji`, of an hour. Takes a `year` for the first and a `date` for the second, and nothing else; the third takes an instant and a place. Never a birth. Never says who is 主 and who is 客, and its palace numbers are not a Qi Men chart's |
 | `draw_qimen_chart` | the picture, framed by the eight directions, with the configurations and their fortunes listed under the grid; for a board of the day, its gates and stars and the bearing of 喜神. After the calculation, never instead of it |
 | `draw_liuren` | the Liu Ren board as a picture: a ring of twelve, the lessons written right to left, the transmissions read downwards. After the calculation, never instead of it |

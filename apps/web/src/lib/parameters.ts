@@ -633,14 +633,16 @@ export const DIVERGENCES: readonly Divergence[] = [
   {
     id: 'ziqi',
     board: 'qizheng',
-    values: ['off', 'yinianyisu'],
-    implemented: ['off', 'yinianyisu'],
+    values: ['off', 'yinianyisu', 'datong'],
+    implemented: ['off', 'yinianyisu', 'datong'],
     fallback: 'yinianyisu',
     label: 'form.qizheng.ziqi',
     says: {
       off: 'form.qizheng.ziqi.off',
       yinianyisu: 'form.qizheng.ziqi.yinianyisu',
+      datong: 'form.qizheng.ziqi.datong',
     },
+    notes: { yinianyisu: 'form.qizheng.ziqi.note', datong: 'form.qizheng.ziqi.note' },
   },
   {
     id: 'luohou',

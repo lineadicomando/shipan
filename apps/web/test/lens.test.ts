@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { aboutDegrees, DEFAULT_OPTIONS, DEFAULT_TAIYI_OPTIONS, DEFAULT_ZIWEI_OPTIONS, qizhengBoard, DEFAULT_QIZHENG_OPTIONS, qizhengLens, computeZiwei, initEphemeris, resolveMoment, ziweiLens, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
+import { DEFAULT_OPTIONS, DEFAULT_TAIYI_OPTIONS, DEFAULT_ZIWEI_OPTIONS, qizhengBoard, DEFAULT_QIZHENG_OPTIONS, qizhengLens, computeZiwei, initEphemeris, resolveMoment, ziweiLens, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
-import { placedDegrees } from '../src/lib/figures';
 import { WHOLE, activePhases, emptySeats, focusOn, offered, offeredToSeat, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, pressedOpen, wayOf, pressed, pressedSeat, readLens, boardOf, spotOfKey, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
 import { baziWords, qimenWords, relationKey, sayRelation, qizhengWords, taiyiWords, ziweiWords } from '../src/lib/lens-words';
 
@@ -889,12 +888,11 @@ describe('what a 七政四餘 palace holds, said beside the board', () => {
     }
   });
 
-  it('says the degrees of 紫氣 with their margin, and of nothing else', () => {
+  it('says the degrees of 紫氣 as it says the others', () => {
     for (const one of read.flatMap((seat) => seat?.names ?? [])) {
       expect(one.notes).toHaveLength(3);
-      expect(/\d±\d+°/.test(JSON.stringify(one.notes)), one.id).toBe(one.id === 'ziqi');
+      expect(/\d\.\d\d°/.test(JSON.stringify(one.notes)), one.id).toBe(true);
     }
-    expect(placedDegrees({ resolution: 'margin', margin: 4.21 }, 19.96)).toBe(aboutDegrees(19.96, 4.21));
   });
 
   it('says over a row the lodge the drawing writes without its word', () => {

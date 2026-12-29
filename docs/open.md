@@ -70,15 +70,12 @@ A line here is a named section or question of a held file, never a sweep of a
 book. `docs/sources.md` says what is read, `docs/provenance.tsv` what is held,
 `texts/README.md` what each file is.
 
-- **The commentary beside the forty wheels of the 鄭氏星案** (集成 第469冊, djvu pp.
-  57–72; the wheels in `texts/qizheng/zhengshi-xingan/`): it gives ages and years, which
-  would confirm or move the dates 1312–1376, deduced from the pillars and the bodies.
+Nothing stands here since 2026-12-29.
 
 The leads of each art are in `leads/<art>.md` of the `shushu` skill.
 
 **Wanted and not held**:
 - the 《元史·曆志》;
-- a dated 七政 almanac with 紫氣 in it, Ming or after 1740 (`docs/open-recorded.md`, 七政四餘);
 - the Ming manuscript 《三垣列舍入宿去極集》 in the 《天文匯鈔》, 北京圖書館, which
   潘鼐 reports opens on the 授時曆經's 黃道十二次宿度: a third copy of the table
   `gong: ci` stands on, which would settle cells and move no rung;

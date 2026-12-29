@@ -13,16 +13,17 @@ import { BRANCHES, type Branch } from '../src/ganzhi.js';
 import { qizhengLabels } from '../src/labels.js';
 import {
   CI,
+  ciEntries,
   DEFAULT_QIZHENG_OPTIONS,
+  LIMIT_YEARS,
   lodgeBoundaries,
   qizhengBoard,
   standingOf,
-  aboutDegrees,
   ziqiLongitude,
-  ziqiMargin,
   type QizhengOptions,
 } from '../src/qizheng.js';
 import { SHOUSHI_CIRCLE, shoushiBoundaries } from '../src/shoushi.js';
+import { lunarDate } from '../src/lunar.js';
 import { resolveTime } from '../src/time.js';
 
 let context: EphemerisContext;
@@ -313,78 +314,153 @@ describe('the four remainders', () => {
   });
 });
 
+/** One 度 in degrees of longitude, by the year of the Sun the two calendars divide. */
+const TO_DEGREES = 360 / 365.2425;
+
 /**
- * 紫氣, which is the one body here placed by a rule instead of by the sky.
- *
- * These are the checks that need no reference at all: an implementation that
- * fails one is wrong whatever the sources say. The one that carries the whole
- * argument for the 大數 is the last — the transmitted layer that says
- * twenty-nine is gradeable against the two remainders that have a referent,
- * and it fails by three palaces on both.
+ * 紫氣, which is the one body here placed by a rule instead of by the sky, so what
+ * it is held to is what the two calendar offices printed.
  */
-describe('紫氣, placed by rule and with a margin', () => {
+describe('紫氣, by the count of two calendars', () => {
   /** 1886-11-06 寅時 at Peking, the board 《星度指南》 第七篇 works. */
   const ANCHOR = 2410216.3438;
-  const laid = (julianDay: number) =>
-    qizhengBoard(
-      { julianDay, hour: branch('寅') },
-      { ...DEFAULT_QIZHENG_OPTIONS, ziqi: 'yinianyisu' },
-      context,
-    );
+  const COUNTS = ['yinianyisu', 'datong'] as const;
+  const signed = (angle: number): number => ((((angle + 180) % 360) + 360) % 360) - 180;
+  const laid = (julianDay: number, options: Partial<QizhengOptions> = {}) =>
+    board(julianDay, '寅', options);
+  const lines = readFileSync(new URL('./siyu-almanacs.txt', import.meta.url), 'utf8').split('\n');
+  const lodge = (hanzi: string): number => LODGES.findIndex((one) => one.hanzi === hanzi);
 
-  const ziqi = (julianDay: number) =>
-    laid(julianDay).remainders.find((one) => one.body.id === 'ziqi');
+  /** Midnight at Peking of every lunar day of a year, by month and day. */
+  const kept = new Map<number, Map<string, number>>();
+  const daysOf = (year: number): Map<string, number> => {
+    const known = kept.get(year);
+    if (known !== undefined) return known;
+    const days = new Map<string, number>();
+    kept.set(year, days);
+    const opens = Math.round(1721058 + 365.2425 * year) + 0.5 - 8 / 24;
+    for (let midnight = opens; midnight < opens + 420; midnight++) {
+      // Asked once a month: the days between follow the first by counting.
+      const date = lunarDate(midnight + 0.5, context);
+      const next = lunarDate(midnight + 29.5, context);
+      const long = next.day === 30 ? 30 : 29;
+      if (date.day !== 1) continue;
+      for (let day = 1; date.year === year && day <= long; day++) {
+        days.set(`${date.leap ? 'L' : ''}${date.month} ${day}`, midnight + day - 1);
+      }
+      midnight += long - 1;
+    }
+    return days;
+  };
 
-  it('gives a lodge and a degree, and never without a margin', () => {
-    const one = ziqi(at('2026-08-15', '12:00'));
-    if (one?.resolution !== 'margin') throw new Error('紫氣 came without a margin');
-    expect(one.longitude).toBeCloseTo(ziqiLongitude(at('2026-08-15', '12:00')), 9);
-    expect(one.margin).toBeGreaterThan(4.9);
-    expect(one.margin).toBeLessThan(5);
-    const others = [...laid(ANCHOR).governors, ...laid(ANCHOR).remainders.slice(0, 3)];
-    for (const other of others) expect(other.resolution).toBe('degree');
-  });
-
-  it('takes its margin from the board of 1886 and the distance from it, either way', () => {
-    expect(ziqiMargin(ANCHOR)).toBe(3);
-    expect(ziqiMargin(ANCHOR + 36525) - 3).toBeCloseTo(1.397, 2);
-    expect(ziqiMargin(ANCHOR - 36525)).toBe(ziqiMargin(ANCHOR + 36525));
-  });
-
-  it('writes whole degrees and rounds the margin up', () => {
-    expect(aboutDegrees(19.96, 4.21)).toBe('19±5°');
+  it('places it to a degree under either count, the default being the Qing one', () => {
+    const now = at('2026-08-15', '12:00');
+    const place = (options: Partial<QizhengOptions>) =>
+      laid(now, options).remainders.find((one) => one.body.id === 'ziqi');
+    expect(place({})?.longitude).toBeCloseTo(ziqiLongitude(now, 'yinianyisu'), 9);
+    expect(place({ ziqi: 'datong' })?.longitude).toBeCloseTo(ziqiLongitude(now, 'datong'), 9);
+    expect(place({})?.resolution).toBe('degree');
+    const apart = signed(ziqiLongitude(now, 'datong') - ziqiLongitude(now));
+    expect(apart).toBeGreaterThan(12);
+    expect(apart).toBeLessThan(13);
   });
 
   it('runs forward and never stations, which is what 無伏見遲留 says', () => {
-    expect(ziqi(at('2026-08-15', '12:00'))?.motion).toBe('shun');
-    expect(ziqiLongitude(ANCHOR + 1) - ziqiLongitude(ANCHOR)).toBeCloseTo(360 / 10228, 12);
-  });
-
-  it('returns to the same degree after one 大數 of 10228 days', () => {
-    for (const offset of [0, 1234.5, 90000]) {
-      expect(ziqiLongitude(ANCHOR + offset + 10228)).toBeCloseTo(
-        ziqiLongitude(ANCHOR + offset),
-        9,
-      );
+    for (const count of COUNTS) {
+      expect(laid(ANCHOR, { ziqi: count }).remainders[3]?.motion).toBe('shun');
+      // The Ming count can wait at the end of a lodge that is narrower now than in its
+      // table, some days and never a month, and it never goes back.
+      const least = (stride: number): number => {
+        let found = Infinity;
+        for (let day = 0; day < 10300; day += stride) {
+          const ahead = ziqiLongitude(ANCHOR + day + stride, count);
+          found = Math.min(found, signed(ahead - ziqiLongitude(ANCHOR + day, count)));
+        }
+        return found;
+      };
+      expect(least(7), count).toBeGreaterThanOrEqual(0);
+      expect(least(30), count).toBeGreaterThan(0.5);
     }
   });
 
-  it('takes 28.00 years of 365.25 days to a circuit, which is 一年一宿', () => {
-    // The 度 the rule is stated in is ¹⁄₃₆₅.₂₅ of the circle, not ¹⁄₃₆₀, and
-    // the whole 一年一宿 reading depends on reading it that way: one lodge a
-    // year is 365.25 ⁄ 28 days a 度, and that is the 大數 divided by 28.
-    expect(10228 / 365.25).toBeCloseTo(28.0, 2);
-    expect(10228 / 28).toBeCloseTo(365.25, 0);
+  it('closes the Qing circuit on the equinox and the Ming one on the stars', () => {
+    const circuit = 10227.2;
+    const over = (count: (typeof COUNTS)[number]): number =>
+      signed(ziqiLongitude(ANCHOR + 5 * circuit, count) - ziqiLongitude(ANCHOR, count));
+    expect(Math.abs(over('yinianyisu'))).toBeLessThan(0.01);
+    // 140 years of 授時's own 歲差, a hundredth and a half of a 度 a year.
+    expect(over('datong')).toBeGreaterThan(1.8);
+    expect(over('datong')).toBeLessThan(2.6);
   });
 
-  /**
-   * The 1886 regression, which is the whole of what the anchor is worth.
-   *
-   * 《星度指南》 puts 羅 and 孛 in 亥, 計 and 炁 in 巳. Three of those four are
-   * computed from an ephemeris and were already true; the fourth is what this
-   * parameter added.
-   */
-  it('reproduces 《星度指南》\u2019s 1886 board on all four remainders', () => {
+  it('gives back the almanac of 1531 to the day under `datong`, and not under the default', () => {
+    const days = daysOf(1531);
+    // The print's leap month is the sixth and the engine's the fifth: the same thirteen moons.
+    const own = (month: string): string => (month === '6' ? 'L5' : month === 'L6' ? '6' : month);
+    const rows = lines.filter((line) => line.startsWith('1531 ziqi')).map((line) => line.split(' '));
+    expect(rows).toHaveLength(14);
+    for (const [, , month, day, name, du] of rows) {
+      const midnight = days.get(`${own(month)} ${day}`) as number;
+      const boundaries = shoushiBoundaries(midnight);
+      const target = boundaries[lodge(name)] + Number(du) * TO_DEGREES;
+      const past = (instant: number, count: (typeof COUNTS)[number]): number =>
+        signed(ziqiLongitude(instant, count) - target);
+      // The 度 is entered between one midnight and the next: a day is 0.035°.
+      expect(past(midnight, 'datong'), `${month} ${day}`).toBeLessThan(0.002);
+      expect(past(midnight + 1, 'datong'), `${month} ${day}`).toBeGreaterThan(-0.002);
+      expect(past(midnight, 'yinianyisu'), `${month} ${day}`).toBeLessThan(-3);
+    }
+  });
+
+  it('gives back the almanacs of 1833, 1887 and 1911 to a ninth of a degree by default', () => {
+    let read = 0;
+    for (const year of [1833, 1887, 1911]) {
+      const days = daysOf(year);
+      for (const line of lines.filter((one) => one.startsWith(`${year} `))) {
+        const [head, places] = line.split('|').map((part) => part.trim());
+        places.split(' ').forEach((place, tenth) => {
+          if (place.includes('?')) return;
+          const midnight = days.get(`${head.split(' ')[1]} ${1 + tenth * 10}`) as number;
+          const [degrees, minutes] = place.slice(1).split('.').map(Number);
+          const printed = lodgeBoundaries(midnight, context)[lodge(place[0])] + degrees + minutes / 60;
+          expect(Math.abs(signed(printed - ziqiLongitude(midnight))), `${line} ${tenth}`).toBeLessThan(0.115);
+          read += 1;
+        });
+      }
+    }
+    expect(read).toBe(62);
+  });
+
+  it('finds 羅睺 at the descending node in all four almanacs', () => {
+    const apart: number[] = [];
+    for (const year of [1833, 1887, 1911]) {
+      const days = daysOf(year);
+      for (const line of lines.filter((one) => one.startsWith(`${year} `))) {
+        const [head, , node] = line.split('|').map((part) => part.trim());
+        const midnight = days.get(`${head.split(' ')[1]} 1`) as number;
+        const [degrees, minutes] = node.slice(1).split('.').map(Number);
+        const printed = lodgeBoundaries(midnight, context)[lodge(node[0])] + degrees + minutes / 60;
+        apart.push(Math.abs(signed(printed - (laid(midnight).remainders[0]?.longitude as number))));
+      }
+    }
+    // The Qing print takes the true node, which swings a degree and three quarters off the mean.
+    expect(apart).toHaveLength(21);
+    expect(Math.max(...apart)).toBeLessThan(1.8);
+
+    const days = daysOf(1531);
+    const own = (month: string): string => (month === '6' ? 'L5' : month === 'L6' ? '6' : month);
+    const ming = lines.filter((line) => line.startsWith('1531 luohou')).map((line) => line.split(' '));
+    expect(ming).toHaveLength(22);
+    for (const [, , month, day, name, du] of ming) {
+      const midnight = days.get(`${own(month)} ${day}`) as number;
+      const printed = shoushiBoundaries(midnight)[lodge(name)] + (Number(du) + 0.5) * TO_DEGREES;
+      const node = laid(midnight + 0.5).remainders[0]?.longitude as number;
+      expect(Math.abs(signed(printed - node)), `${month} ${day}`).toBeLessThan(1.2);
+    }
+  });
+
+  /** 《星度指南》 puts 羅 and 孛 in 亥, 計 and 炁 in 巳, for a birth of 1886. */
+  it('reproduces the palaces of 《星度指南》\u2019s 1886 board, some four degrees past its 炁', () => {
     const found = new Map(
       laid(ANCHOR).remainders.map((one) => [one.body.id, one.palace.hanzi]),
     );
@@ -394,11 +470,13 @@ describe('紫氣, placed by rule and with a margin', () => {
     expect(found.get('ziqi')).toBe('巳');
     // The prose of the same case meets 炁 at 井 十七之十六, twenty degrees into 未 and
     // so into 巳, and 計 at 星八, where the plate has it.
-    const jing = lodgeBoundaries(ANCHOR, context)[LODGES.findIndex((one) => one.hanzi === '井')] as number;
-    expect(Math.abs(ziqiLongitude(ANCHOR) - (jing + 16.5 + 60))).toBeLessThan(1);
+    const jing = lodgeBoundaries(ANCHOR, context)[lodge('井')] as number;
+    const past = signed(ziqiLongitude(ANCHOR) - (jing + 16.5 + 60));
+    expect(past).toBeGreaterThan(3.5);
+    expect(past).toBeLessThan(5.5);
     const jidu = laid(ANCHOR).remainders.find((one) => one.body.id === 'jidu');
-    expect(jidu?.resolution === 'degree' && jidu.lodge.hanzi).toBe('星');
-    expect(jidu?.resolution === 'degree' && Math.ceil(jidu.lodgeDegree)).toBe(8);
+    expect(jidu?.lodge.hanzi).toBe('星');
+    expect(Math.ceil(jidu?.lodgeDegree as number)).toBe(8);
   });
 
   /**
@@ -408,10 +486,8 @@ describe('紫氣, placed by rule and with a margin', () => {
    * 《張果星宗》 gives 紫氣 a 大數 of 10228 in its 算法 and twenty-nine years in
    * its 總論 two columns away, and the same round layer gives 月孛 nine years
    * for 8.85 and the nodes eighteen for 18.6. Propagated from 1886 to 2026 it
-   * misses by most of a quadrant on both. Nothing weighs 紫氣's own constant —
-   * that is the residue the default `off` stands on — but taking the fourth
-   * body's rate from the layer that fails on the other three would be the
-   * inconsistency. See `docs/sources.md` § 四餘.
+   * misses by most of a quadrant on both. Both calendars take twenty-eight.
+   * See `docs/sources.md` § 四餘.
    */
   it('grades the two layers on the bodies that have a referent', () => {
     const then = ANCHOR;
@@ -756,7 +832,7 @@ describe('the forty wheels of the 鄭氏星案', () => {
     }
   });
 
-  it('moves 紫氣 once round in twenty-eight years, and off the line of the 1886 board', () => {
+  it('stands 紫氣 on the count of the 大統曆, two centuries before its own print', () => {
     const drawn = wheels.flatMap((wheel) =>
       wheel.placed
         .filter((placed) => placed.name === '炁' && blind(placed))
@@ -765,13 +841,14 @@ describe('the forty wheels of the 鄭氏星案', () => {
           return { id: wheel.id, julianDay, at: longitudeOf(julianDay, placed.lodge, placed.du) };
         }),
     );
-    const ahead = drawn.map((one) => ({ ...one, by: signed(one.at - ziqiLongitude(one.julianDay)) }));
-    const middle = median(ahead.map((one) => one.by));
-    expect(middle).toBeGreaterThan(4);
-    expect(middle).toBeLessThan(5);
-    // Five centuries and more from the anchor, and inside the margin given there.
-    for (const { julianDay } of drawn) expect(ziqiMargin(julianDay)).toBeGreaterThan(middle);
-    expect(ahead.filter((one) => Math.abs(one.by - middle) > 1.5).map((one) => one.id)).toEqual(
+    const off = (count: 'datong' | 'yinianyisu') =>
+      drawn.map((one) => ({ id: one.id, by: signed(one.at - ziqiLongitude(one.julianDay, count)) }));
+    // A wheel writes the 度 passed, so half a 度 behind is where an exact one stands.
+    const ming = off('datong');
+    const middle = median(ming.map((one) => one.by));
+    expect(middle).toBeGreaterThan(-0.9);
+    expect(middle).toBeLessThan(-0.4);
+    expect(ming.filter((one) => Math.abs(one.by - middle) > 1.5).map((one) => one.id)).toEqual(
       ZIQI_APART,
     );
 
@@ -784,14 +861,111 @@ describe('the forty wheels of the 鄭氏星案', () => {
     };
     expect(strays(10228)).toBeLessThan(0.6);
     expect(strays(29 * 365.25)).toBeGreaterThan(3);
-
-    // Carried to 1886 as the engine carries it, round the equinox, the line stands
-    // some four degrees past the 170° the 《星度指南》 gives, and in its palace.
-    // Carried round the stars, as the 大數 of the nodes was, it would leave the palace.
-    const in1886 = ziqiLongitude(at('1886-11-06', '04:00')) + middle;
-    expect(in1886).toBeGreaterThan(173);
-    expect(in1886).toBeLessThan(176);
   });
+
+  /** The companion fixture: the ages printed in the ring, and the age at the writing. */
+  const rings = new Map(
+    readFileSync(new URL('./xingan-40-limits.txt', import.meta.url), 'utf8')
+      .split('\n')
+      .filter((line) => /^\d/.test(line))
+      .map((line) => {
+        const [id, ages, span] = line.split('|').map((part) => part.trim());
+        const read = ages.split(' ').map((age) => (/^\d+$/.test(age) ? Number(age) : null));
+        const [from, to] = span.split(' ').map((age) => (age === '-' ? null : Number(age)));
+        return [id, { read, from, to }] as const;
+      }),
+  );
+  /** Years from the opening of 相貌 to the opening of each house after it. */
+  const SINCE = [0, ...LIMIT_YEARS.map((_, n) =>
+    LIMIT_YEARS.slice(0, n + 1).reduce((sum, one) => sum + one.years, 0),
+  )];
+  /** The age 相貌 opens at, as most of the ring's undoubted ages have it. */
+  const opening = (id: string): number | null => {
+    const back = (rings.get(id)?.read ?? []).flatMap((age, n) => (age === null ? [] : [age - SINCE[n]]));
+    const votes = (value: number): number => back.filter((one) => one === value).length;
+    return back.length === 0 ? null : back.reduce((a, b) => (votes(b) > votes(a) ? b : a));
+  };
+
+  it('prints the years of the 大限 the engine lays, but for five slips', () => {
+    const slips = wheels.flatMap(({ id }) =>
+      (rings.get(id)?.read ?? []).flatMap((age, n) =>
+        age === null || age === (opening(id) as number) + SINCE[n] ? [] : [`${id} ${n} ${age}`],
+      ),
+    );
+    expect(slips).toEqual(['61b 4 63', '62c 3 50', '62c 5 69', '65c 0 18', '70c 5 56']);
+    // 57a's one legible age is in doubt.
+    expect(wheels.filter(({ id }) => opening(id) === null).map(({ id }) => id)).toEqual(['57a']);
+  });
+
+  it('opens 相貌 as `qixian: du` counts it from the 命度 the wheel prints', () => {
+    const starts = shoushiBoundaries(2210000);
+    const entries = ciEntries(starts);
+    const turn = (angle: number): number => ((angle % 360) + 360) % 360;
+    /** The ages open to a 命度 written as a whole 度: the degree's two ends. */
+    const counted = (ming: string): number[] =>
+      [0, 0.999].map((part) => {
+        const du = parseInt(ming.slice(1), 10) + part;
+        const at = starts[LODGE.indexOf(ming[0])] + du * DU;
+        for (let palace = 0; palace < 12; palace++) {
+          const width = turn(entries[(palace + 11) % 12] - entries[palace]);
+          const into = turn(at - entries[palace]);
+          if (into < width) return 10 + Math.max(1, Math.ceil((into / width) * 10));
+        }
+        throw new Error(ming);
+      });
+    const judged = wheels.filter(({ id }) => opening(id) !== null);
+    const apart = judged.filter(({ id, ming }) => !counted(ming).includes(opening(id) as number));
+    expect(judged).toHaveLength(39);
+    expect(apart.map(({ id }) => id)).toEqual(['69c']);
+    // 「命宮十五」, sixteen for everybody, is not what they were laid by.
+    expect(judged.filter(({ id }) => opening(id) === 16)).toHaveLength(2);
+  });
+
+  it('opens 相貌 within a year of the engine on every wheel, and at its age on twenty-nine', () => {
+    const off = wheels.flatMap((wheel) => {
+      const printed = opening(wheel.id);
+      const start = lay(wheel, instant(wheel), { qixian: 'du' }).limitStart as number;
+      return printed === null ? [] : [{ id: wheel.id, by: printed - start }];
+    });
+    expect(off.filter((one) => one.by === 0)).toHaveLength(29);
+    expect(off.filter((one) => Math.abs(one.by) > 1)).toEqual([]);
+  });
+
+  it('was written in 1376, by the age every person has in the text', () => {
+    for (const { id, year } of wheels) {
+      const { from, to } = rings.get(id) as { from: number | null; to: number | null };
+      if (from !== null) expect(1376 - year + 1, id).toBeGreaterThanOrEqual(from);
+      if (to !== null) expect(1376 - year + 1, id).toBeLessThanOrEqual(to);
+    }
+    // 57b and 60b name it, 丙辰, and are of 丙子 and 丙戌.
+    expect((1376 + 56) % 60).toBe(sexagenary('丙辰'));
+  });
+
+  it('finds the transits 61b foretells in 1377, and in no other year from 1320 to 1440', () => {
+    // 「七月念一日後，木到亢金；念八九，火入井」.
+    const lodge = (julianDay: number, body: string): string =>
+      (board(julianDay, '午', FRAME).governors.find((one) => one.body.hanzi === body) as {
+        lodge: { hanzi: string };
+      }).lodge.hanzi;
+    const enters = (body: string, into: string, from: number): number[] => {
+      const days = Array.from({ length: 95 }, (_, n) => from + n);
+      // A lodge entered is still held five days later, so the days are walked only then.
+      if (!days.some((day, n) => n % 5 === 4 && lodge(day, body) === into)) return [];
+      return days.filter((day) => lodge(day, body) === into && lodge(day - 1, body) !== into);
+    };
+    const met: { year: number; jupiter: number; mars: number }[] = [];
+    for (let year = 1320; year <= 1440; year++) {
+      const from = Math.round(1721058 + 365.25 * year) + 196;
+      for (const jupiter of enters('木星', '亢', from)) {
+        for (const mars of enters('火星', '井', from)) {
+          if (Math.abs(mars - jupiter) < 30) met.push({ year, jupiter, mars });
+        }
+      }
+    }
+    expect(met.map((one) => one.year)).toEqual([1377]);
+    const lunar = [met[0].jupiter, met[0].mars].map((day) => lunarDate(day, context));
+    expect(lunar.map(({ month, day }) => [month, day])).toEqual([[7, 20], [7, 26]]);
+  }, 30_000);
 
   it('parts from the sky by more than five 度 at these readings and no others', () => {
     const apart = wheels

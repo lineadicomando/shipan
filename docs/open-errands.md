@@ -14,6 +14,8 @@ code with it.
 - 定限度法's 「以量天尺九難」 in the 集成's 《張果星宗》, likely 尤難, which a second
   copy would settle; and the thirteen at which 《星學大成》卷三 起大限's case opens,
   where the rule gives fourteen.
+- The 庚戌 glossed beside 62a's 「今歲流年」 in the 鄭氏星案 (`docs/sources.md` § "The text
+  beside the forty wheels: 1376, and the limits as they were laid").
 - In the 符應經, 玉女守門 as two tables in two copies; in the 集成's
   度數所在過宮圖, 井's 分 and 畢's 秒, at the limit of the scan.
 - In the 《統宗》: the digit left blank in 卷二's 朔盈差, zero or three, which a

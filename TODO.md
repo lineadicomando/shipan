@@ -37,16 +37,20 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 **0.89.0** is what https://shipan.it reads, tagged `v0.89.0`: phases 168 and 169, 紫氣
 carried from the 170° of the 1886 board and given a lodge and a degree with a margin.
+**0.90.0** is on `main` and not released: phase 170, the text beside the wheels of the
+鄭氏星案, which is of 1376 and confirms their years; and phase 171, 紫氣 by the count of two
+calendars, each borne out by its own almanacs, the margin gone.
 
 ## What to do next, in the user's order
 
 **The next direction is not chosen.** Ask, and put these forward:
 
-- the commentary of the 鄭氏星案, held and the readiest (`docs/open.md` § "The shelf");
-- a dated almanac for 紫氣, which has to be found (`docs/open-recorded.md`).
+- the daily planets of the four state almanacs, on the shelf and unread, which would weigh
+  `xiudu: shoushi` in 1531 and say what a 時憲 frame was (`leads/qizheng.md` of the `shushu` skill);
+- 八字 and the 曆注 held to their printed texts, as the other five were.
 
 **The boards were held to their printed texts**, 奇門, 六壬, 太乙, 紫微斗數 and 七政四餘, in
-phases 158 to 169; 八字 and the 曆注 had no such pass. The review by levels closed on
+phases 158 to 171; 八字 and the 曆注 had no such pass. The review by levels closed on
 2026-12-25. The lens's leads (`docs/open-errands.md` § "The lens elsewhere") wait on a text.
 
 ## 1. Parameters that are declared and refused

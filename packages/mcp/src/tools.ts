@@ -476,10 +476,9 @@ export function registerComputeQizheng(server: McpServer, context: ToolContext):
         'for a question — but it is its own board and borrows nothing from theirs. ' +
         'Three things to state when reporting it. **The fourth remainder is not measured like ' +
         'the other three**: 羅睺, 計都 and 月孛 come from the ephemeris, and 紫氣 is carried by ' +
-        'a transmitted rule from a single board of 1886, so its degrees are whole and carry a ' +
-        '**margin**, printed as 19±5° and given as `margin`. Never quote its degree without the ' +
-        'margin, and where the margin reaches a boundary say that its lodge or its palace may ' +
-        'be the next one; say what it rests on. Pass `ziqi: "off"` to lay the board without it, and it will say ' +
+        'the rule of a state calendar, because nothing in the sky answers to it. The default is ' +
+        'the count the Qing calendar began in 1744; `ziqi: "datong"` is the Ming calendar’s, ' +
+        'some twelve degrees ahead of it today. Say which count placed it. Pass `ziqi: "off"` to lay the board without it, and it will say ' +
         'it carries three. ' +
         '**By default 羅睺 is the descending node here, not the ascending one** — the ' +
         'astrologers’ law, which is the reverse of the Indian convention and of the 時憲曆’s; ' +
@@ -537,13 +536,14 @@ export function registerComputeQizheng(server: McpServer, context: ToolContext):
               'which is the astrologers’ law rather than the calendar office’s.',
           ),
         ziqi: z
-          .enum(['off', 'yinianyisu'])
+          .enum(['off', 'yinianyisu', 'datong'])
           .optional()
           .describe(
-            'Whether 紫氣 enters as a fourth remainder, by the 一年一宿 transmission — one ' +
-              'circuit in twenty-eight years, carried from a board worked in 1886. Default ' +
-              'yinianyisu. Its degree carries a margin of a few degrees, and it is the only ' +
-              'body here that is not computed from an ephemeris.',
+            'Whether 紫氣 enters as a fourth remainder, and by which calendar’s count. Both take ' +
+              'twenty-eight years to a circuit. Default yinianyisu, the count the Qing calendar ' +
+              'began in 1744; datong is the Ming calendar’s, carried with the stars, and the one ' +
+              'for a chart of before 1670. It is the only body here that is not computed from ' +
+              'an ephemeris.',
           ),
         ...optionSchema,
         lang: langSchema,

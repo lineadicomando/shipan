@@ -309,8 +309,6 @@ describe('the redeclared 七政四餘 board', () => {
       expect(one.body.pinyin).toMatch(/\S/);
       expect(one.lodge.pinyin).toMatch(/\S/);
       expect(typeof one.lodgeDegree).toBe('number');
-      // 紫氣 is the one body placed by rule, and the one with a margin.
-      expect(typeof one.margin).toBe(one.body.id === 'ziqi' ? 'number' : 'undefined');
       expect(typeof one.palace.index).toBe('number');
       expect(typeof one.motion).toBe('string');
     }

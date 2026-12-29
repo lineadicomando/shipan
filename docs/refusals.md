@@ -255,28 +255,19 @@ This engine computes no 用神 and no 格局.
 
 *Asked by:* readers expecting four 餘 on a 七政四餘 board.
 
-Three of the four are placed by ephemeris and the fourth is placed by rule,
-under `ziqi: yinianyisu`, which is the default. What is refused is **a degree
-without its margin**.
+Three of the four are placed by ephemeris and the fourth by the rule of a state
+calendar, because it has no figure in the heavens, 在天無象. What is refused is **a
+preference between the two counts drawn from the sky**: there is nothing there to ask.
 
-The rate is 《張果星宗》's 大數 10228, one circuit in twenty-eight years, a figure
-that work's own 總論 contradicts two columns later, 「凡二十九年行一周」, and its
-cases keep. The dated position is 《星度指南》's board of 1886, whose plate and prose
-give about 170°. The margin is `ziqiMargin` in `packages/core/src/qizheng.ts`: three
-degrees for that board, and 1.4° more for every century from it, because no text says
-whether a circuit closes on the equinox or on the stars
-(`docs/sources.md` § "紫氣 in 1886, to a degree, and what a circuit closes on"). It is
-5° in 2026, and near a boundary it reaches the next lodge or the next palace.
+`ziqi: yinianyisu`, the default, is the count the 時憲曆 kept from 1744, and
+`ziqi: datong` the 大統曆's. Each gives back the almanacs of its own office
+(`docs/sources.md` § "紫氣 as two calendars counted it"). They stand twelve degrees apart
+in 2026, so the board names the count in force, and the line under it says that a rule
+placed the fourth. `ziqi: off` lays the board without it, and the board then says it
+carries three.
 
-**So a `巳 12.40°` beside a measured 入宿度 is still not printed.** 紫氣 arrives as a
-`MarginPlacement`, and every surface writes `19±5°`: whole degrees, the margin
-rounded up. The margin covers the anchor and the way of carrying it. It does not
-cover the 大數, which nothing in the sky can weigh, and the line under the board says
-that the rate is one work's and the position one board's. `ziqi: off` lays the board
-without the fourth, and the board then says it carries three.
-
-Until 2026-12-29 the refusal was wider: a palace and no degree, while the board of
-1886 was held readable to a palace only.
+Until 2026-12-29 the refusal was wider: a palace and no degree, and then a degree with a
+margin, while the only dated place held was one board of 1886.
 
 ## The 十八飛星 placements
 

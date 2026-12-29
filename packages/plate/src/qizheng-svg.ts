@@ -259,10 +259,10 @@ function numbered(groups: Said[][]): Said[][] {
  * Governors first and remainders under them, which is the order the
  * tradition counts them in and also the order of certainty: the seven are
  * bodies somebody can point at, and the four are 隱曜, computed positions
- * that were never seen. 紫氣 is the fourth and is placed by rule rather than
- * from an ephemeris, so its degree is whole and carries its margin, `19±5°`;
- * where a board was laid without it there are three rows, and the note
- * under the ring says which case it is rather than leaving a reader counting.
+ * that were never seen. 紫氣 is the fourth and is placed by a calendar's rule
+ * rather than from an ephemeris; where a board was laid without it there are
+ * three rows, and the note under the ring says which case it is rather than
+ * leaving a reader counting.
  *
  * A row says the body, its gloss, the 宿 it fell in with the degrees past
  * that 宿's determinative star, and which way it runs. The 宮度 is not here:
@@ -328,13 +328,8 @@ function listing(
       // twelfth of the sky. The word for the lodge is in the band, against
       // the numeral in front of it: there is no room for it here, and this is
       // the register on this board a reader is least able to say.
-      //
-      // 紫氣's degree is written with its margin, and in whole degrees.
       const lodgeAt = left + columnWidth * LODGE;
-      const lodgeDegree =
-        one.margin === undefined
-          ? `${one.lodgeDegree.toFixed(2)}°`
-          : `${Math.floor(one.lodgeDegree)}±${Math.ceil(one.margin)}°`;
+      const lodgeDegree = `${one.lodgeDegree.toFixed(2)}°`;
       const lodgeKey = key.get(one.lodge.hanzi);
       row.push(
         tagged(

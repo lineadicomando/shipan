@@ -8,7 +8,7 @@ import {
 } from './ephemeris.js';
 import { BRANCHES, type Branch } from './ganzhi.js';
 import { QIZHENG_PARAMETERS, requireImplemented } from './parameters.js';
-import { SHOUSHI_CIRCLE, SHOUSHI_CI_ENTRY, shoushiBoundaries } from './shoushi.js';
+import { SHOUSHI_CIRCLE, SHOUSHI_CI_ENTRY, SHOUSHI_XIUDU, shoushiBoundaries } from './shoushi.js';
 import type { Element } from './types.js';
 
 /**
@@ -61,23 +61,24 @@ export interface QizhengOptions {
   xiudu: 'juxing' | 'shixian' | 'shoushi';
 
   /**
-   * Whether 紫氣 enters, and by which transmission.
+   * Whether 紫氣 enters, and by which count.
    *
-   * `yinianyisu` is the default: one circuit in twenty-eight years from
-   * 《張果星宗》's 大數 10228, carried from 《星度指南》's 1886 board, and placed to
-   * a lodge and a degree **with a margin beside them**. See `ZIQI_DASHU`,
-   * `ZIQI_ANCHOR` and `ziqiMargin` for what each is worth. `off` leaves it out,
+   * Two state calendars placed it, each by a rule given whole, and each rule
+   * lays that calendar's own printed almanacs back.
+   *
+   * `yinianyisu`, the default, is the 時憲曆's: the count the Qing began again at
+   * the winter solstice of 1743, carried round the equinox. `datong` is the
+   * 大統曆's, the Ming calendar's, counted in 度 of the lodges and so carried with
+   * the stars. They part by three degrees in 1531 and by some twelve in 2026.
+   * Both take twenty-eight years to a circuit, 一年一宿. `off` leaves 紫氣 out,
    * and the board then says it carries 三餘.
    *
-   * **Why the default carries it.** The art is 七政四餘 and the fourth 餘 is
-   * the one absence a reader can see, so a board printing three by default
-   * answered to a name it did not carry. What the placement is worth travels
-   * with it instead of being handled by omission: it arrives as a
-   * `MarginPlacement`, every surface prints its margin, and the line under the
-   * board says its rate rests on one work and its position on one plate. See
-   * `docs/sources.md` § 四餘 for the rungs.
+   * **Why the default carries it.** The art is 七政四餘, and a board printing
+   * three by default answered to a name it did not carry. It is placed by rule
+   * and not read off the sky, and the line under the board says so. See
+   * `docs/sources.md` § "紫氣 as two calendars counted it".
    */
-  ziqi: 'off' | 'yinianyisu';
+  ziqi: 'off' | 'yinianyisu' | 'datong';
 
   /**
    * Which node bears the name 羅睺, the other taking 計都.
@@ -210,7 +211,7 @@ const REMAINDERS: Record<RemainderId, QizhengBody> = {
  * part of the vocabulary the surfaces have to carry — a catalog has to be able
  * to say it, a reader under `ziqi: 'off'` has to be able to find out why it is
  * missing — while `ziqi` decides whether anything is placed under it, and
- * under `yinianyisu`, the default, it is placed as a palace.
+ * under the other two it is placed to a degree, like the rest.
  */
 export const QIZHENG_BODIES: readonly QizhengBody[] = [
   ...GOVERNORS.map(({ body, ...named }) => named),
@@ -415,39 +416,12 @@ interface Placed {
   motion: MotionId;
 }
 
-/** One of the eleven, placed to a degree because the sky was asked. */
-export interface DegreePlacement extends Standing, Placed {
+/**
+ * One of the eleven, placed to a degree: ten because the sky was asked, and 紫氣
+ * because a calendar's rule was. `ziqi` in the options says which.
+ */
+export interface Placement extends Standing, Placed {
   resolution: 'degree';
-}
-
-/**
- * One of the eleven, placed to a degree that carries a margin.
- *
- * 紫氣 alone, which is carried by rule from one board of 1886. Near a boundary
- * the margin reaches the next lodge or the next palace, so the fields of
- * `Standing` are the middle of a stretch and not a measured point.
- */
-export interface MarginPlacement extends Standing, Placed {
-  resolution: 'margin';
-  /** Degrees to either side. See `ziqiMargin`. */
-  margin: number;
-}
-
-/**
- * One of the eleven, placed.
- *
- * **A surface that prints a degree asks which kind it has**, and prints the
- * margin where there is one: `aboutDegrees` writes both together. The compiler
- * does not ask for it, so a test on each surface does.
- */
-export type Placement = DegreePlacement | MarginPlacement;
-
-/**
- * A degree with its margin, `19±5°`: whole degrees passed, and the margin
- * rounded up. Two decimals would claim what the margin denies.
- */
-export function aboutDegrees(value: number, margin: number): string {
-  return `${Math.floor(value)}±${Math.ceil(margin)}°`;
 }
 
 export interface QizhengBoard {
@@ -506,90 +480,83 @@ export function lodgeBoundaries(
 }
 
 /**
- * 紫氣's 大數 — one circuit in 10228 days, which is 28.00 years of 365.25 days.
+ * 紫氣 as the 時憲曆 counts it, `ziqi: yinianyisu`.
  *
- * 《張果星宗》's 紫氣筭法 炁星篇, read on the plate at 古今圖書集成 藝術典 卷580:
- * 「置積日減一千二百八十八。以一萬二百二十八大數除之 … 平行：一日行三分五十七
- * 秒」. The scheme closes on itself — 10228 × 10 ⁄ 280 = 365.29 度, a circle, and
- * ¹⁄₂₈ 度 a day is the 三分五十七秒 printed — and it is 一年一宿 stated
- * arithmetically, which is where this parameter's value takes its name.
+ * 《清史稿》 卷五十, 紫氣用數: 「紫氣日行一百二十六秒，小餘七二〇七七七」, 「紫氣應
+ * 七宮十七度五十分十四秒五十三微」, at 子正 of the day after the winter solstice that
+ * opens 乾隆九年, which is 1743-12-23 at Peking. The 宮 are counted from the
+ * solstice: the lunar apogee and the node of the same leaves, read so, stand
+ * within a tenth of a degree of the sky.
  *
- * **The same work says twenty-nine two columns further on**, in a 總論 that
- * belongs with the round-number 星曜行度 table where 月孛 is «nine» for 8.85
- * and the nodes «eighteen» for 18.6. That layer is gradeable, because two of
- * the four remainders have a referent: propagated from 1886 to 2026 its 月孛
- * misses by 98° and its nodes by 87°, against 6.1° and 0.2° for the 大數 of
- * the same bodies. The computational layer is taken for all four, which is
- * what this engine already does for the three it places from an ephemeris.
- * A layer is not a lineage, so the twenty-nine is a divergence recorded in
- * `docs/sources.md` § 四餘 and not a second value of `ziqi`.
+ * The state almanacs of 1833, 1887 and 1911 print it every ten days, and this
+ * gives them back to 0.11°.
  */
-const ZIQI_DASHU = 10228;
-
-/** 360° ⁄ 10228 d = 0.0352 °/d, prograde. 紫氣 never stations and never turns. */
-const ZIQI_SPEED = 360 / ZIQI_DASHU;
+const SHIXIAN_ZIQI = {
+  /** 子正 of 1743-12-23 at 120°E. */
+  julianDay: 2358033.166667,
+  longitude: 270 + 7 * 30 + 17 + 50 / 60 + (14 + 53 / 60) / 3600,
+  speed: 126.720777 / 3600,
+} as const;
 
 /**
- * The dated position the rate is carried from, and what it is worth.
+ * 紫氣 as the 大統曆 counts it, `ziqi: datong`.
  *
- * A linear rule is fixed by a rate and any one dated position; the 積日 origin
- * the printed procedure asks for is what the *procedure* needs and not what
- * the placement needs, and inverting the two checkable rules for it does not
- * recover it — see `docs/sources.md` § 四餘 for the moduli argument.
+ * 《明史》 卷三十六, 步四餘: 周日 10227.1792 days, 度率 twenty-eight days to a 度, and
+ * 至後策 8194.9623 days already run at the solstice that opens 洪武十七年, counted
+ * from the first 度 of 箕. The solstice is that work's 氣應, 55.0375, in the winter
+ * of 1383. The place is a 度 of the lodges and not a longitude, so the count
+ * closes on the stars.
  *
- * 曹仁麟's 《星度指南》 (1941) 第七篇 works a chart for 光緒丙戌年十月十一日寅時
- * — 1886-11-06, whose four pillars and lunar date this engine reproduces — and
- * puts 炁 in 巳宮, which is [150°, 180°). **The board certifies itself on the
- * three remainders that can be checked**: it puts 羅 and 孛 in 亥 and 計 in 巳
- * where this engine computes 亥 3.55°, 亥 9.16° and 巳 3.55°.
- *
- * `longitude` is read twice on that board, good to two or three degrees: the
- * plate has 炁 at 張 and ten-odd, and the prose, walking the limits, meets it at
- * 井 十七之十六, twenty degrees into 未 and so into 巳. It was the middle of the
- * palace, 165°, until 2026-12-29. The hour is worth 0.003° at this rate.
- *
- * **The rate is carried round the equinox.** The 大數 of the nodes in the same
- * table closes on the stars, which would add 1.4° a century, two degrees by
- * 2026. The forty wheels of the 鄭氏星案, five centuries earlier, do not lie on
- * the line either way, so this anchor is for dates near its own.
+ * The state almanac of 1531 prints 紫氣 on fourteen days of the year, and this
+ * gives each of the fourteen back to the day.
  */
-const ZIQI_ANCHOR = { julianDay: 2410216.3438, longitude: 170 };
+const DATONG_ZIQI = {
+  /** 氣應, from the midnight at 120°E that opens the solstice's day. */
+  julianDay: 2226545.204167,
+  /** 至後策, days run since 箕 was entered. */
+  run: 8194.9623,
+  /** 周日, days to a circuit. */
+  circuit: 10227.1792,
+  /** 度率, days to a 度. */
+  daysToDu: 28,
+} as const;
 
-/**
- * 紫氣's mean longitude at an instant, good to `ziqiMargin` and no finer.
- *
- * Exported because the tests walk it — a circuit of 10228 days must return the
- * same degree — and for no other reason: a
- * caller wanting a position takes the board, where the type says what the
- * number is worth.
- */
-export function ziqiLongitude(julianDayUT: number): number {
-  return mod360(
-    ZIQI_ANCHOR.longitude + (360 * (julianDayUT - ZIQI_ANCHOR.julianDay)) / ZIQI_DASHU,
-  );
+/** 歲周, the days of the 大統曆's year and the 度 the Sun goes in it. */
+const DATONG_YEAR = 365.2425;
+
+/** 紫氣's longitude at an instant under one of the two counts. */
+export function ziqiLongitude(
+  julianDayUT: number,
+  count: 'yinianyisu' | 'datong' = 'yinianyisu',
+): number {
+  if (count === 'yinianyisu') {
+    const { julianDay, longitude, speed } = SHIXIAN_ZIQI;
+    return mod360(longitude + speed * (julianDayUT - julianDay));
+  }
+  const { julianDay, run, circuit, daysToDu } = DATONG_ZIQI;
+  const days = julianDayUT - julianDay + run;
+  let du = (days - Math.floor(days / circuit) * circuit) / daysToDu;
+  const from = LODGES.findIndex((lodge) => lodge.id === 'ji');
+  const boundaries = shoushiBoundaries(julianDayUT);
+  for (let step = 0; ; step += 1) {
+    const index = (from + step) % 28;
+    const width = SHOUSHI_XIUDU[(LODGES[index] as Lodge).id];
+    // The calendar's own table says when a lodge ends; its 度 is laid from where
+    // the lodge opens that year, and never past where the next one does.
+    if (du < width || step === 27) {
+      const opens = boundaries[index] as number;
+      const stretch = mod360((boundaries[(index + 1) % 28] as number) - opens);
+      return mod360(opens + Math.min((du * 360) / DATONG_YEAR, stretch));
+    }
+    du -= width;
+  }
 }
 
-/** What the 1886 board is worth as an anchor: how far its other bodies stand from the sky. */
-const ZIQI_READING = 3;
-
-/** Degrees a day by which the equinox and the stars part: 1.4° a century. */
-const PRECESSION = 360 / (25772 * 365.25);
-
-/**
- * How far 紫氣 may stand from the degree given, to either side, in degrees.
- *
- * Two things add. The anchor was read off a board whose other bodies stand
- * within about three degrees of the sky. And no text says whether a circuit of
- * 10228 days closes on the equinox, as this engine carries it, or on the stars,
- * as the nodes' 大數 does, which parts by 1.4° for every century from 1886. So
- * it is 3° at the anchor and 5° in 2026.
- *
- * **It covers the anchor and the way of carrying it, and not the 大數 itself**,
- * which nothing in the sky can weigh.
- */
-export function ziqiMargin(julianDayUT: number): number {
-  return ZIQI_READING + PRECESSION * Math.abs(julianDayUT - ZIQI_ANCHOR.julianDay);
-}
+/** Degrees a day. 紫氣 never stations and never turns. */
+const ZIQI_SPEED = {
+  yinianyisu: SHIXIAN_ZIQI.speed,
+  datong: 360 / DATONG_ZIQI.circuit,
+} as const;
 
 /** The longitude a palace opens at under the 中氣 cut. */
 function palaceOpening(palace: Branch): number {
@@ -687,7 +654,7 @@ export function qizhengBoard(
   const boundaries =
     options.xiudu === 'shoushi' ? shoushiBoundaries(julianDay) : lodgeBoundaries(julianDay, context);
   const entries = options.gong === 'ci' ? ciEntries(boundaries) : undefined;
-  const place = (body: QizhengBody, longitude: number, speed: number): DegreePlacement => ({
+  const place = (body: QizhengBody, longitude: number, speed: number): Placement => ({
     ...standingOf(longitude, boundaries, entries),
     body,
     speed,
@@ -715,21 +682,19 @@ export function qizhengBoard(
     place(REMAINDERS.yuebei, apogee.longitude, apogee.speed),
   ];
 
-  // 紫氣 enters last, and with its margin. The count the surfaces print —
-  // 三餘 or 四餘 — follows this array rather than a constant, so a board laid
-  // with it switched off says three and means it.
-  if (options.ziqi === 'yinianyisu') {
-    remainders.push({
-      ...place(REMAINDERS.ziqi, ziqiLongitude(julianDay), ZIQI_SPEED),
-      resolution: 'margin',
-      margin: ziqiMargin(julianDay),
-    });
+  // 紫氣 enters last. The count the surfaces print — 三餘 or 四餘 — follows
+  // this array rather than a constant, so a board laid with it switched off
+  // says three and means it.
+  if (options.ziqi !== 'off') {
+    remainders.push(
+      place(REMAINDERS.ziqi, ziqiLongitude(julianDay, options.ziqi), ZIQI_SPEED[options.ziqi]),
+    );
   }
 
   // 立命: the hour of the birth is laid on the palace the Sun stands in, and
   // the palaces are counted forward from there to 卯. What 卯 lands on is the
   // 命宮 — a palace, and no degree, which is the whole of what the rule gives.
-  const sun = governors[0] as DegreePlacement;
+  const sun = governors[0] as Placement;
   const steps = mod12(BRANCHES[3]!.index - hour.index);
   const minggongPalace = BRANCHES[mod12(sun.palace.index + steps)] as Branch;
 

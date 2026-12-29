@@ -373,7 +373,7 @@ describe('qizheng', () => {
     expect(out).toContain('計都');
     expect(out).toContain('月孛');
     expect(out).toContain('the purple vapour');
-    expect(out).toMatch(/紫氣.*\d+±\d+°.*\d+±\d+°/);
+    expect(out).toMatch(/紫氣.*\d+\.\d\d°.*\d+\.\d\d°/);
   });
 
   it('drops 紫氣 alone when told to, and says the board carries three', async () => {

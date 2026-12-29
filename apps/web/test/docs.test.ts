@@ -646,7 +646,7 @@ describe('the register weighs what a board hands out', () => {
     },
     qizheng: {
       governors: ['the places of the seven governors'],
-      remainders: ['四餘 — 羅睺, 計都, 月孛', '紫氣 — the fourth 餘, placed to a degree with a margin'],
+      remainders: ['四餘 — 羅睺, 計都, 月孛', '紫氣 by the count of the 時憲曆, 126.720777″ a day from 1743-12-23'],
       minggong: ['命宮 by 立命 加時'],
       houses: ['the twelve 人事宮', 'the 大限: the years from 相貌 to 夫妻, and the age they open at by degrees'],
       mingdu: ["命度, the degree of the 命宮 on the Sun's row of the 量天尺"],

@@ -21,18 +21,12 @@ other sections these go by. For development; a consultation needs none of it.
   交宮宿度. That is the 新法's, not the 時憲's own 1645 table, and is a
   candidate value if a line holds it. Not held. 《欽定儀象考成續編》 ★ dates its
   star tables to 1844 and gives each 距星 by ecliptic palace (卷四–十五).
-- **A second 紫氣 anchor.** (a) Held since 2026-12-29: the forty wheels of the
-  鄭氏星案 (集成 卷584–585, 第469冊, djvu pp. 57–72), 1312–1376, in
-  `packages/core/test/xingan-40.txt` and `docs/sources.md` § "The forty wheels of
-  the 鄭氏星案": 大數 10228. They do not meet the 1886 board, whose 炁 is at about 170° and
-  where the engine is anchored
-  (register, the section after). Open: who began the count again between them, the
-  Qing 七政 almanac after 1740 being the place to look. The
-  commentary beside each wheel is not read; it gives ages and 流年, which could
-  confirm the years. (b) Ming 七政曆 printed
-  紫炁 躔度 until 康熙九年 (清史稿; 丹鉛總錄): any surviving 大統 七政躔度
-  for a dated year would give official 炁 positions — not held. (c)
-  星平會海's case charts (翁正春 etc.) — not held.
+- **紫氣's count: closed 2026-12-29** by the almanacs of 1531, 1833, 1887 and 1911
+  (register § "紫氣 as two calendars counted it"). Left over: why the office of 1744 took
+  the figure it took; what 曹仁麟 computed his 1886 炁 from; the daily planets of the
+  four almanacs, unread, which would weigh `xiudu: shoushi` and give a 時憲 frame.
+  An almanac between 1644 and 1669 would say how 紫炁 was counted then (Commons has
+  康熙九年, the first without it). 星平會海's case charts (翁正春 etc.) — not held.
 - **28 or 29 inside 星學大成.** 卷一 says 二十九; 卷十九's 論 says 二十八.
   Read 卷一 leaf with 定十一曜周天行度之數 on the plate (★ vol. 809).
 - **`luohou: ascending` holder.** 清史稿 卷45 時憲志 and 卷272 (☆ named in

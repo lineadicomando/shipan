@@ -10571,10 +10571,10 @@ output then says 三餘. Both halves of the placement are rung 5 — one plate f
 the anchor, one work for the rate, see the rungs below — and this project's rule
 for a rung-5 quantity is that its rung is written down, not that the quantity is
 withheld: 年命 and the 年神 bearings ship at the same grade.
-What keeps that honest here is the resolution. 紫氣 travelled as a palace and
-as nothing finer until 2026-12-29; since then it travels as a degree with a margin,
-which § "紫氣 in 1886, to a degree, and what a circuit closes on" derives. The line under every board says its rate rests on one work and its
-position on one plate, where the other three are read off the sky.
+**That grade was passed on 2026-12-29**, when the counts of two calendars and four of
+their almanacs were read: § "紫氣 as two calendars counted it". 紫氣 travelled as a palace
+until then and travels as a degree since. The line under every board says that it is placed by a
+calendar's rule, where the other three are read off the sky.
 
 For what it is worth against a future check: 曹仁麟's 《星度指南》 (preface
 民國三十年, 1941) 第七篇 works a chart for 光緒丙戌年十月十一日寅時 —
@@ -10624,7 +10624,8 @@ asked, the fortieth being the trial the method was found on. The transcription i
 with a wheel's year, month and day pillars was laid, and the best stands at least
 five 度 of mean distance clear of the second, twenty being what chance gives. The
 forty fall between 1312 and 1376. That is a deduction of this project's and not a
-statement of the book's.
+statement of the book's, and **the text beside the wheels bears it out**: the next
+section.
 
 | the wheels against the engine, median of the undoubted blind readings, in 度 | 日 | 月 | 水 | 金 | 火 | 木 | 土 | 羅 | 計 | 孛 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10670,7 +10671,150 @@ wheels were read, and are four and a half from the one it has.
 
 Last checked 2026-12-29.
 
+### The text beside the forty wheels: 1376, and the limits as they were laid
+
+Read on the plate on 2026-12-29: the prose beside every wheel (集成 卷584–585, 第469冊,
+djvu pp. 57–72), and the ages printed in each wheel's ring of the houses. Both were
+written down before the engine was asked, in `packages/core/test/xingan-40-limits.txt`,
+and the figures below are the test's. The prose was read knowing the year found for each
+wheel.
+
+**The persons are read at one date, and it is 1376.** The text speaks to people alive: what
+is past, 「今歲」 and what is to come, each by the age. Two name the year. 57b, of 丙子, has
+「今歲丙辰流年」, and 60b, of 丙戌, glosses its 流年 as 丙辰年. That is 1376 if they are of 1336
+and 1346. 58a, of 甲子, is fifty-three 「去冬今春」; 59c, of 戊寅, looks back on a 丑 and a 卯
+year and is about to be forty. **With the years the bodies gave, every person whose text bounds
+an age, thirty-nine of forty, has in 1376 an age it allows**; 62c's bounds none, and the two of
+1376 are children, with every age to come. Had one
+of the years been sixty out, its person would be sixty years older or unborn.
+
+**And one text foretells the sky.** 61b: 「七月念一日後，木到亢金；念八九，火入井」. In the
+授時 frame Jupiter enters 亢 on the twentieth of the seventh month of 1377 and Mars enters 井
+on the twenty-sixth. From 1320 to 1440 no other year has the two within a month of each
+other at that season. So that text is about 1377, the year after the others', and it ties
+the whole set to the sky without a wheel being asked.
+
+**The preface has another date.** 陸位 writes 「至元時，浙溫之安固鄭希誠氏」. The later of the
+two reigns of that name ended in 1340, and 1376 is 洪武九年. The text and the preface are
+both the book's; the text is dated by what it says, and the preface is an editor's.
+
+**The ring prints the 大限, and they are laid as `qixian: du` lays them under `gong: ci`.**
+Beside 相貌, 福德, 官祿, 遷移, 疾厄 and 妻妾 stands the age each opens at.
+
+- **The years are 10, 11, 15, 8 and 7**, and 11 for 妻妾 on the wheels that give 奴僕 an
+  age. Of all the undoubted ages five are out of step with their own ring: 61b's 疾厄,
+  62c's 遷移 and 妻妾, 65c's 相貌 and 70c's 妻妾.
+- **相貌 opens between eleven and twenty by the 命度.** Counted from the degree the wheel
+  itself prints, ten and a year for every three thirtieths of the palace, it is the age
+  printed on thirty-eight wheels of the thirty-nine that can be judged. 69c has thirteen
+  for fourteen, and 57a's one legible age is in doubt.
+- **The engine's own board gives that age on twenty-nine and is a year off on ten**, a
+  wheel's 命度 being up to three 度 from the engine's.
+- **Nobody opens at sixteen by rule.** 「命宮十五」, `qixian: ming`, would open all forty
+  there, and two do.
+
+**What it is worth.** The rule and the cases are in one work, so no rung moves: under
+`gong: ci` it stays at 4, a text that checks itself, on forty cases where it had one
+table. No value changes hands: the 《張果星宗》 was already the holder of `du`.
+
+**The prose crosses the lodges by no even walk.** It also says at what age a limit passes
+into a palace or a lodge, fifty-six times that could be read with an age. 57b, whose ring
+opens 官祿 in 巳 at thirty-three and 遷移 in 午 at forty-eight, has 「四十六出翼入張」,
+「四十八入午」 and 「五十六離午」. Into a palace, twenty-one times, it agrees with the ring to
+within a year on eighteen. Into a lodge, thirty-five times, it was set against 定行限度法's
+walk, a palace's years shared equally over it: seven are at the age, twenty-two late and six
+early, and twenty-two are within a year. The widest is 58a, in 斗 at forty-seven where the
+walk has forty-three. **So the prose neither bears that walk out nor names another**, and
+the engine, which lays the palaces' ages and no lodge's, has nothing to change. The list was
+made before the walk was computed; one number in it, 66a's, was misread and corrected after.
+
+62a's gloss beside 「今歲流年」 reads 庚戌, which is 1370 as a year and is also the pillar of
+its hour, and is not explained. Its other glosses are of 1349: 壬戌, 癸亥 and 甲子 at
+thirty-four, five and six, and 辛巳 at fifty-three.
+
+Last checked 2026-12-29.
+
+### 紫氣 as two calendars counted it
+
+Written 2026-12-29, when four state almanacs arrived, and it answers what the next
+section left open: where the count began again, and what a circuit closes on. **There
+were two counts, one of each dynasty, and each lays its own almanacs back.**
+
+**The Ming count is the 大統曆's.** 《明史》 卷三十六, 步四餘, gives 紫氣 a 周日 of
+10227.1792 days, a 度率 of twenty-eight days to a 度, and a 至後策 of 8194.9623 days run
+at the solstice that opens 洪武十七年, counted from the first 度 of 箕. It gives 月孛, 羅睺 and
+計都 the same three figures each. The text was read in a transcription, at
+[Wikisource](https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷36), and a
+transcription is a finding aid. What bears it out is a print.
+
+**The print is of 1531.** 《大明嘉靖十年歲次辛卯七政躔度》, in the National Library of China,
+[on Commons](https://commons.wikimedia.org/wiki/Category:大明嘉靖十年歲次辛卯七政躔度),
+closes on 辛卯歲四餘躔度: for each month, the day on which each of the four enters each 度.
+It was transcribed before the text above was opened. Laid from those constants
+and the 黃道宿次 of the 《授時曆故》, with nothing from the sky, the hundred and one entries
+that can be asked fall on the printed day, **101 of 101**: 紫氣 14, 月孛 44, 羅睺 22,
+計都 21. The three crossings of a 宮 that were asked fall on their days too, within an hour of the 刻
+printed. One day of 計都 is rubbed and was not used.
+
+**The wheels of the 鄭氏星案 stand on the same count.** Twenty-eight of the forty have
+炁 undoubted, from 1312 to 1376. The rule puts it, in the middle case, 0.7 度 past the
+whole 度 the wheel writes, and half a 度 is what writing whole ones costs. So the count
+ran unbroken from the fourteenth century to 1531, and on the stars.
+
+**The Qing count began in 1744.** 《清史稿》
+[卷五十](https://zh.wikisource.org/wiki/清史稿/卷50), 紫氣用數: 「紫氣日行一百二十六秒，小餘
+七二〇七七七」, 「紫氣應七宮十七度五十分十四秒五十三微」, at 子正 of the day after the winter
+solstice that opens 乾隆九年, which is 1743-12-23. The memorial it reports says 「援古法增入
+紫氣，約二十八年十閏而氣行一周天」. The 宮 are counted from the solstice, and the same leaves
+show it: their lunar apogee and node of 1723, read so, stand 0.1° from the sky. It is
+a longitude, so the circuit closes on the equinox. **On that day the Ming count
+stands seven degrees further on.** Why the office took the figure it took is not said.
+
+**Three prints bear that one out**, the 七政經緯躔度時憲書 of
+[1833](https://commons.wikimedia.org/wiki/File:NLC892-411999011532-17590_大清道光十三年七政經緯躔度時憲書.pdf),
+[1887](https://commons.wikimedia.org/wiki/File:NDL2539408_大清光緒十三年歳次丁亥七政經緯宿度五星伏見目録.pdf) and
+[1911](https://commons.wikimedia.org/wiki/File:Harvard_drs_53541093_大淸宣統三年歲次辛亥七政経緯躔度時憲書.pdf).
+Each gives 紫氣 in 宿, degrees and minutes at 子正 of the 1st, 11th and 21st of every
+month. Sixty-two places were read, all of 1887 but one doubtful figure, and the first four months of the
+others. Set against the 距星 as this engine places them, the constant of 1744 gives all
+of them to **0.11°**.
+
+| 紫氣 | the Ming count | the Qing count |
+|---|---|---|
+| 1344 | 38.4° | 37.4° |
+| 1531 | 284.7° | 281.3° |
+| 1743 | 145.0° | 137.8° |
+| 2026 | 189.0° | 176.5° |
+
+**What it does to the engine**, on the user's word, 2026-12-29. `ziqi: yinianyisu`, the
+default, is the Qing count, and `ziqi: datong` is the Ming one. The anchor at the 170° of
+the 1886 board is dropped, and so is the margin, which measured that anchor and the
+doubt about the closure. The default moves by 4.8° in 2026. A chart of before 1670 is
+laid as its own time laid it under `datong`; the default there is the Qing count
+carried back.
+
+**What is left of the 1886 board.** The almanac of the year after has 炁 at 翼 5°14′ in
+its first month, and the count gives 174.7° for the birth: in 巳, as the board has it,
+and in 翼, where the board has 張. 曹仁麟 stands four or five degrees behind the state,
+and the book does not say what he computed from.
+
+**羅睺 is at the descending node in all four**, which is `luohou: descending`. The Ming
+print has it within half a degree of the mean node; the Qing ones take the true node.
+
+**What a rule gives is the rule's place.** Nothing in the sky answers to 紫氣, so what is
+weighed here is that a calendar's count is laid as that calendar laid it, and not
+that either count is right.
+
+The transcriptions are `packages/core/test/siyu-almanacs.txt`, and the figures are the
+test's.
+
+Last checked 2026-12-29.
+
 ### 紫氣 in 1886, to a degree, and what a circuit closes on
+
+**Revised the same day by the section before.** The engine is no longer anchored on this
+board and its 紫氣 carries no margin. What follows is the argument as it stood.
+
 
 Written 2026-12-29, when the wheels' line was to be carried to the present and it had
 to be asked how.
@@ -10838,7 +10982,8 @@ text lays, and the first frame a line holds is `xiudu: shoushi`.
 | Value | Held by | What the attribution rests on |
 |---|---|---|
 | `xiudu: shoushi` | 《授時曆故》, 黃宗羲; 《張果星宗》 | 卷二 carries the 黃道宿次 at 至元辛巳, twenty-seven lodges of twenty-eight on this print, the quadrants closing on their own sums. The second by its cases, the forty wheels of the 鄭氏星案, since 2026-12-29 |
-| `ziqi: yinianyisu` | 《張果星宗》, 《星度指南》 | the rate from the first's 算法, which its own 總論 contradicts by a year; the anchor from the second's one dated board, good to a palace |
+| `ziqi: yinianyisu` | 《清史稿》 | 卷五十, 紫氣用數: the rate and the dated place from which the 時憲曆 counted from 1744. The almanacs of 1833, 1887 and 1911 print it, since 2026-12-29 |
+| `ziqi: datong` | 《明史》, 《張果星宗》 | 卷三十六, 步四餘, which the almanac of 1531 prints to the day. The second by its cases, the wheels of the 鄭氏星案, since 2026-12-29 |
 | `luohou: descending` | 《星度指南》, 《張果星宗》 | the same board, 羅 in 亥 and 計 in 巳. The section calls it «the art's convention» and names no other text for it. The forty wheels of the 《張果星宗》 draw it too, on every one that prints 羅睺, since 2026-12-29 |
 | `minggong: yuejiang` | 《星學大成》, 《張果星宗》 | 起立命 in the first and 安命度法 in the second, each with a case on the Sun's palace. 《三命通會》 was named here until 2026-12-24 and lays the hour on the month's palace |
 | `qixian: du` | 《張果星宗》, 《御定五星精義》, 《星學大成》 | 定限度法, 起大限法 and 起大限, each counting three degrees to a year from the 命度 with ten added |
@@ -14274,7 +14419,7 @@ reopened, never quietly rewritten.
 | 二十八宿值日's 宜忌 | 《協紀辨方書》卷三十六 辨訛 rejects the lodge-day selection outright as an import: 來自西域, 並不可從. The count may still travel; the doctrine attached to it may not, and the epoch takes its warrant elsewhere |
 | the 宜忌 of the twelve officers | the largest thing in the 協紀 and the clearest refusal here: 宜 and 忌 are advice — ordering days, dating an act — which is `purposes.ts`'s line in a second place |
 | the verse's clause order in 涉害 | **No longer refused: a parameter since 2026-10-30**, `shehai: palace` or `depth`, each held by a named work — see § "The order of 涉害 and what it counts, read on the plate". What follows is the reason as it stood, left as it was written. 「孟深仲淺季當休」 read as evaluation order scores 98.19 % where the grouping this engine uses scores 99.58 %. Both references take the deeper 季; the divergence is recorded rather than resolved by preference |
-| 紫氣's degree without its margin | **A degree is no longer refused: given since 2026-12-29**, with a margin of three degrees and 1.4 more a century from 1886, § "紫氣 in 1886, to a degree, and what a circuit closes on". What stays refused is that degree printed without the margin. What follows is the reason as it stood, left as it was written. the body itself is placed, by default, under `ziqi: yinianyisu`; what nothing supplies is a position finer than a palace. **Each half of that placement is one witness.** 《張果星宗》 and the 三辰通載 section the register used to count beside it are one work, read on the plate 2026-09-01, and that work's 總論 gives twenty-nine years where its 算法 gives twenty-eight; the anchor is 《星度指南》's single 1886 chart, good to a palace. Nothing weighs 紫氣's own constant, its two checkable siblings in the same table erring by 0.01 % and 0.11 %. Both halves are rung 5, which is a grade written down rather than a body withheld — the refusal is the degree alone, and the type carries it: 紫氣 arrives as a `PalacePlacement`. See the 四餘 section |
+| 紫氣's degree | **No longer refused: given since 2026-12-29**, by the count of either of two calendars, § "紫氣 as two calendars counted it". What follows is the reason as it stood, left as it was written. the body itself is placed, by default, under `ziqi: yinianyisu`; what nothing supplies is a position finer than a palace. **Each half of that placement is one witness.** 《張果星宗》 and the 三辰通載 section the register used to count beside it are one work, read on the plate 2026-09-01, and that work's 總論 gives twenty-nine years where its 算法 gives twenty-eight; the anchor is 《星度指南》's single 1886 chart, good to a palace. Nothing weighs 紫氣's own constant, its two checkable siblings in the same table erring by 0.01 % and 0.11 %. Both halves are rung 5, which is a grade written down rather than a body withheld — the refusal is the degree alone, and the type carries it: 紫氣 arrives as a `PalacePlacement`. See the 四餘 section |
 | 七政四餘 `xiudu` `shixian` · `shoushi` | **`shoushi` is no longer refused: computed**, on 《授時曆故》's table and its own method — § "The frame, which is twenty-eight stars and not a table". `shixian` still is. What follows is the reason as it stood for both. The boundaries are taken from the 距星 themselves, so no epoch is chosen. The two 曆 tables are declared and refused until one arrives with an epoch that can be cited, and 《曆法通志》's complete eight-曆 table does not. **《授時曆故》 does**: 至元辛巳, said by the work, with the whole 黃道宿次 in its 卷二 and the text's own rule for carrying it — 「依赤道及冬至歲差所在算定 … 各得當時宿度」. So `shoushi` is refused now for a different reason, and a narrower one: **the table checks itself** — the four quadrant sums close against their entries, and against each other on 365.2575, the 曆's own 周天分 — so what is left is transcribing the remaining cells at a resolution that settles them, and giving the option an epoch as well as a table, because the source makes its numbers a function of a moment. `shixian` has an epoch in print since 2026-12-24, 1844, in a catalogue not yet transcribed. See the frame section |
 | 七政四餘 `minggong` `ascendant` | 立命 by 加時 is what the texts state and gives a palace. The rising degree is a second method, not a sharper reading of the first. `OPTION_NOT_IMPLEMENTED` |
 | 七政四餘 `gong` `ci` | **No longer refused: computed since 2026-11-06**, on the second copy of the 授時 宿度過宮 wheel, the 《張果星宗》's 度數所在過宮圖, and on the user's word. Each palace opens at the table's lodge and degree, counted in whichever frame `xiudu` lays. See § "《星學大成》卷三 起大限's figures, and the 張果星宗's tables of the limits and the 量天尺". What follows is the reason as it stood, left as it was written: the table is on the shelf since 2026-10-08, 《星學大成》卷一's 宿度過宮之圖 in the 授時 frame, with three of its twelve cells miscopied and bounded by the table's own symmetry. Refused still, for those three and for the work's 起例 being unread |

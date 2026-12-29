@@ -24,7 +24,7 @@ import type {
   ZiweiBoard,
 } from '@shipan/core';
 import type { MessageKey, Translator } from '@shipan/i18n';
-import { age, placedDegrees } from './figures';
+import { age, degrees } from './figures';
 import { glyph } from './glyph';
 import { spotOfKey, type ShownLink } from './lens';
 import { PALACES, TRIGRAMS } from './vocabulary';
@@ -268,8 +268,8 @@ export function qizhengWords(board: QizhengBoard | undefined, t: Translator): Le
           word: word(`label.qizheng.${one.body.id}`),
           glyph: glyph(one.body),
           notes: [
-            { word: word(`label.lodge.${one.lodge.id}`), glyph: `${glyph(one.lodge)} ${placedDegrees(one, one.lodgeDegree)}` },
-            { word: t('lens.seat.inPalace', { degrees: placedDegrees(one, one.palaceDegree) }) },
+            { word: word(`label.lodge.${one.lodge.id}`), glyph: `${glyph(one.lodge)} ${degrees(one.lodgeDegree)}` },
+            { word: t('lens.seat.inPalace', { degrees: degrees(one.palaceDegree) }) },
             { word: word(`label.motion.${one.motion}`), glyph: one.motion === 'ni' ? '逆 nì' : '順 shùn' },
           ],
         }));

@@ -65,10 +65,9 @@ export const WITNESSES = {
     name: { hanzi: '太乙金鏡式經', pinyin: 'tàiyǐjīnjìngshìjīng' },
   },
   /**
-   * 《張果星宗》, in the 古今圖書集成: its 算法 gives 紫氣 its rate, its 安命度法
-   * lays the 命宮 on the Sun's palace, its 度數所在過宮圖 cuts the palaces in 宿度,
-   * and the forty wheels of its 鄭氏星案 draw the 授時 frame and 羅睺 at the
-   * descending node.
+   * 《張果星宗》, in the 古今圖書集成: its 安命度法 lays the 命宮 on the Sun's palace, its 度數所在過宮圖 cuts the palaces in 宿度,
+   * and the forty wheels of its 鄭氏星案 draw the 授時 frame, 羅睺 at the
+   * descending node and 紫氣 on the 大統 count.
    */
   xingzong: {
     kind: 'transmitted',
@@ -82,7 +81,7 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '御定五星精義', pinyin: 'yùdìngwǔxīngjīngyì' },
   },
-  /** 《星度指南》, whose one dated board anchors 紫氣 and shows which node is 羅睺. */
+  /** 《星度指南》, whose one dated board shows which node is 羅睺. */
   xingduzhinan: {
     kind: 'transmitted',
     name: { hanzi: '星度指南', pinyin: 'xīngdùzhǐnán' },
@@ -91,6 +90,16 @@ export const WITNESSES = {
   shoushiligu: {
     kind: 'transmitted',
     name: { hanzi: '授時曆故', pinyin: 'shòushílìgù' },
+  },
+  /** 《明史》, whose 曆志 gives the 大統曆's procedure for the four remainders. */
+  mingshi: {
+    kind: 'transmitted',
+    name: { hanzi: '明史', pinyin: 'míngshǐ' },
+  },
+  /** 《清史稿》, whose 時憲志 gives the constants 紫氣 was counted by from 1744. */
+  qingshigao: {
+    kind: 'transmitted',
+    name: { hanzi: '清史稿', pinyin: 'qīngshǐgǎo' },
   },
   /** 太乙's 《統宗》, a second work and not a second copy of the 金鏡. */
   taiyitongzong: {

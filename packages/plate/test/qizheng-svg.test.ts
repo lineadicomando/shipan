@@ -49,8 +49,7 @@ const BOARD: PlateQizheng = {
     placed('羅睺', 'luohou', 'huo', ['星', 'xing', 'xīng'], 2.55, ['巳', 5], 'ni'),
     placed('計都', 'jidu', 'tu', ['虛', 'xu', 'xū'], 6.42, ['亥', 11], 'ni'),
     placed('月孛', 'yuebei', 'shui', ['尾', 'wei3', 'wěi'], 10.05, ['寅', 2], 'shun'),
-    // The one body placed by rule, whose degree the row writes with a margin.
-    { ...placed('紫氣', 'ziqi', 'mu', ['翼', 'yi', 'yì'], 4.96, ['巳', 5], 'shun'), margin: 4.2 },
+    placed('紫氣', 'ziqi', 'mu', ['翼', 'yi', 'yì'], 4.96, ['巳', 5], 'shun'),
   ],
   minggong: { palace: { hanzi: '卯', index: 3 }, ci: { hanzi: '大火', id: 'dahuo', pinyin: 'dàhuǒ' } },
   houses: (
@@ -97,7 +96,7 @@ const LABELS = {
   lodge: { liu: 'the willow', wei3: 'the tail', gui: 'the ghost', yi: 'the wings' },
   motion: { shun: 'direct', ni: 'retrograde' },
   minggong: 'palace of the life',
-  remainders: 'four, the fourth with a margin beside its degree',
+  remainders: 'four, the fourth by a calendar’s rule',
   frame: 'the lodges begin at their determinative stars',
 };
 
@@ -263,13 +262,12 @@ describe('the listing over the ring', () => {
     expect(svg()).toContain('direct');
   });
 
-  it('writes the degree of 紫氣 whole and with its margin', () => {
+  it('writes the degree of 紫氣 as it writes the others', () => {
     const drawn = svg();
 
     expect(drawn).toContain('the purple vapour');
-    expect(drawn).toContain('翼 4±5°');
-    expect(drawn).not.toContain('4.96');
-    expect(drawn.match(/±/g)).toHaveLength(1);
+    expect(drawn).toContain('翼 4.96°');
+    expect(drawn).not.toContain('±');
   });
 
   it('seats it on the ring like any other body', () => {
@@ -283,7 +281,7 @@ describe('the listing over the ring', () => {
 
 describe('what it says under the board', () => {
   it('says how many remainders the board carries, on the sheet', () => {
-    expect(svg()).toContain('four, the fourth with a margin');
+    expect(svg()).toContain('four, the fourth by a calendar');
   });
 
   it('says the frame is the stars and not a table', () => {
@@ -293,7 +291,7 @@ describe('what it says under the board', () => {
   it('leaves both out when it was given neither', () => {
     const bare = renderQizhengSvg(BOARD);
 
-    expect(bare).not.toContain('four, the fourth with a margin');
+    expect(bare).not.toContain('four, the fourth by a calendar');
     expect(bare).not.toContain('determinative stars');
     expect(bare).toContain('<svg');
   });

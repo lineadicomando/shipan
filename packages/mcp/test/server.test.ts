@@ -96,7 +96,7 @@ describe('what the server offers', () => {
     // asked for, so what the description owes a model is the count *and* what
     // the fourth one is worth when it is there.
     expect(byName.get('compute_qizheng')).toMatch(/not measured like\s+the other three/i);
-    expect(byName.get('compute_qizheng')).toMatch(/Never quote its degree without the\s+margin/);
+    expect(byName.get('compute_qizheng')).toMatch(/Say which count placed it/);
     expect(byName.get('compute_qizheng')).toMatch(/descending node here/i);
     expect(byName.get('compute_qizheng')).toMatch(/no epoch\s+enters|no epoch enters/i);
 

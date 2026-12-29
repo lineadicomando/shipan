@@ -75,8 +75,8 @@ History, attributed:
   宿度圖); 卷568 二 變曜 and the 天干化曜星例 table; 卷569 三 行限度法 and
   **欽天監校正授時過宮度圖**; 卷570–577 doctrine (通元賦, 觀星要訣, 宮度主論,
   身度主論, 星盤或問); 卷578–581 三辰通載 and the eleven 算法; 卷582 洞微百六
-  限; 卷583 倒限, 流年, 命身/命度/身度/限度; **卷584ff. 鄭氏星案**, worked
-  boards with commentary. Read on the plate so far: the three 卷目錄 and the
+  限; 卷583 倒限, 流年, 命身/命度/身度/限度; **卷584–585 鄭氏星案**, forty
+  births with their limits and a commentary written in 1376, all read. Read on the plate so far: the three 卷目錄 and the
   算法 leaves (register § 四餘).
 - ★ 《三辰通載》: inside both of the above (星學大成 卷十四–二十二; 張果星宗
   十二–十五). 張果星宗 introduces it as a book with 「各卷經義，乃入門淺近之書，
@@ -146,8 +146,11 @@ Seven governors from the ephemeris. Remainders:
   一周天」**, where 「一年一宿，二十八年一周天」 is said of **土星**; *web
   transcription*). Rationale: 「炁生於閏，二十八年十閏而炁行一周天」 (楊慎;
   章潢 圖書編 卷21; 邢雲路 古今律曆考 卷28); 新法算書 卷31 objects that ten
-  intercalations take under twenty-seven years. Engine: `qizheng.ziqi:
-  yinianyisu` (a degree with a margin) | `off`.
+  intercalations take under twenty-seven years. **Two state counts**, each borne
+  out by its almanacs (register § "紫氣 as two calendars counted it"): 明史 卷36 and the
+  print of 1531; 清史稿 卷50 and the prints of 1833, 1887, 1911. Engine:
+  `qizheng.ziqi: yinianyisu` (Qing, from 1744) | `datong` (Ming; for a chart of
+  before 1670) | `off`.
 - Mean vs true: the texts transmit mean motions (天星擇日's daily rates;
   三辰通載 平行). Not modelled — the engine is mean by design.
 
@@ -438,8 +441,8 @@ the engine laid only the geometry (`docs/refusals.md`).
 What `qizhengBoard` returns (`packages/core/src/qizheng.ts`):
 - `governors`, `remainders`: each with `longitude`, `lodge` + `lodgeDegree`
   (入宿度), `palace` (branch) + `ci` + `palaceDegree` (宮度), `speed`,
-  `motion` (順/逆). 紫氣 is a `MarginPlacement`: the same
-  fields and a `margin`, 5° in 2026, so its lodge may be the next one.
+  `motion` (順/逆). 紫氣 is placed by a
+  calendar's rule, `ziqi`, and the two counts are twelve degrees apart in 2026.
 - `minggong`: a palace and no degree (`minggong: yuejiang`); `mingdu`, the degree
   of § 3.11 in it; `limitStart`, the age the limits open at, null where the
   school counts none.
@@ -457,7 +460,7 @@ quantities to compute and sign as 星學大成/張果星宗's;
 `limitStart` and `HouseSeat.limit`, as § 3.11 says.
 
 Refused, and why (`TODO.md` § 1): `xiudu: shixian` (a table with a citable
-epoch), `minggong: ascendant` (a holder). 紫氣's degree without its margin: `docs/refusals.md`
+epoch), `minggong: ascendant` (a holder). Which count of 紫氣 is right: `docs/refusals.md`
 § "紫氣". 留 (no threshold), 化曜, 十神, 度主 and the 生剋恩難 layer as
 doctrine: `docs/sources.md` § "What is not here" (七政四餘). The prompt
 (`prompt.qizheng.*`) forbids importing aspects and rulerships: read that as

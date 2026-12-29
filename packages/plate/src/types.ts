@@ -440,11 +440,6 @@ export interface PlatePlacement {
   /** The 宿 it fell in, and how far past that 宿's 距星 it stands. */
   lodge: { hanzi: string; id: string; pinyin?: string | undefined };
   lodgeDegree: number;
-  /**
-   * Degrees to either side, for 紫氣 alone, which is placed by rule. The row
-   * writes it beside the degree. See `MarginPlacement` in core.
-   */
-  margin?: number | undefined;
   /** The palace of the ring. `index` seats it; the drawing writes its own branch. */
   palace: { hanzi: string; index: number };
   /** 順 or 逆, as an identifier the caller has a word for. */

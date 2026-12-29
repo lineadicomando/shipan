@@ -417,7 +417,7 @@ almanac takes none of these at all. Both are below.
 | 六壬 | `fuyin` | what the middle transmission of a 伏吟 fúyín is on the six 乙 yǐ days: `zhi` (the day's branch, as the 大全卷五 lists them), `chong` (the 冲 of the first, 辰戌未, as the 直指 has it) | `zhi` |
 | 曆注 | `shensha` | `xieji` (what 《協紀辨方書》 xiéjìbiànfāngshū ratifies in its 卷三 to 卷七, cut to the day and the direction, and to the twelve hours where a board is a day's), later a named lineage | `xieji` |
 | 七政四餘 | `xiudu` | where the 宿 begin: `juxing` (at the 距星 jùxīng, placed at the instant), or a 曆's frame — `shixian` (時憲曆 shíxiànlì), `shoushi` (授時曆 shòushílì, carried from 1281 by that 曆's own method) | `juxing` |
-| 七政四餘 | `ziqi` | whether 紫氣 enters as a fourth 餘: `yinianyisu` (一年一宿 yīniányīxiù), which places it to a lodge and a degree **with a margin beside them**, or `off` | `yinianyisu` |
+| 七政四餘 | `ziqi` | whether 紫氣 enters as a fourth 餘, and by which calendar's count: `yinianyisu` (一年一宿 yīniányīxiù), the 時憲曆's from 1744; `datong` (大統曆 dàtǒnglì), the Ming calendar's, carried with the stars; or `off` | `yinianyisu` |
 | 七政四餘 | `luohou` | which node is 羅睺: `descending` (the 星命 law), `ascending` (湯若望 and the 時憲曆, as the 協紀's memorials report it) | `descending` |
 | 七政四餘 | `minggong` | `yuejiang` (立命 by 加時, the hour laid on the palace of the 月將 yuèjiàng), `ascendant` (the true rising degree) | `yuejiang` |
 | 七政四餘 | `gong` | where the twelve 宮 are cut: `zhongqi` (太陽過宮 at the 中氣 zhōngqì, thirty degrees each), `ci` (the 次 cì, each opened at the lodge and degree of the 授時 宿度過宮 table that 《星學大成》 and 《張果星宗》 print, counted in whichever frame `xiudu` lays) | `zhongqi` |

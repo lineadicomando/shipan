@@ -443,7 +443,7 @@
         "resolution": "degree"
       },
       {
-        "longitude": 135.76786585843638,
+        "longitude": 140.54520983293332,
         "lodge": {
           "id": "liu",
           "hanzi": "柳",
@@ -453,7 +453,7 @@
             "pinyin": "tǔ"
           }
         },
-        "lodgeDegree": 5.90354135160743,
+        "lodgeDegree": 10.680885326104374,
         "palace": {
           "index": 6,
           "id": "wu",
@@ -475,17 +475,16 @@
             "yang": true
           }
         },
-        "palaceDegree": 15.76786585843638,
+        "palaceDegree": 20.545209832933324,
         "body": {
           "id": "ziqi",
           "hanzi": "紫氣",
           "pinyin": "zǐqì",
           "element": "mu"
         },
-        "speed": 0.03519749706687524,
+        "speed": 0.03520021583333333,
         "motion": "shun",
-        "resolution": "margin",
-        "margin": 4.136286023607439
+        "resolution": "degree"
       }
     ],
     "minggong": {
@@ -1371,7 +1370,7 @@
         "resolution": "degree"
       },
       {
-        "longitude": 169.02583418067798,
+        "longitude": 173.86136219293985,
         "lodge": {
           "id": "zhang",
           "hanzi": "張",
@@ -1381,7 +1380,7 @@
             "pinyin": "yuè"
           }
         },
-        "lodgeDegree": 12.963905263247085,
+        "lodgeDegree": 17.79943327550896,
         "palace": {
           "index": 5,
           "id": "si",
@@ -1403,17 +1402,16 @@
             "yang": false
           }
         },
-        "palaceDegree": 19.025834180677975,
+        "palaceDegree": 23.86136219293985,
         "body": {
           "id": "ziqi",
           "hanzi": "紫氣",
           "pinyin": "zǐqì",
           "element": "mu"
         },
-        "speed": 0.03519749706687524,
+        "speed": 0.03520021583333333,
         "motion": "shun",
-        "resolution": "margin",
-        "margin": 4.954743474365791
+        "resolution": "degree"
       }
     ],
     "minggong": {

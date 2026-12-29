@@ -1,0 +1,134 @@
+# The four remainders in four state almanacs, read from the plates on 2026-12-29 before
+# the engine was asked. The argument: docs/sources.md § "紫氣 as two calendars counted it".
+#
+# 1531, 大明嘉靖十年歲次辛卯七政躔度, 辛卯歲四餘躔度. One entry a line: body, month, day,
+# lodge, the 度 entered that day (0 is 初). 羅睺 and 計都 go backwards, so theirs is the 度
+# they come down into. L is a leap month: the print's is the sixth, by mean terms, where the
+# engine's true terms make it the fifth. The moons are the same thirteen. Left out: the
+# state on the first of the year, three crossings of a 宮, and one day of 計都 that is rubbed.
+1531 ziqi 1 18 斗 11
+1531 ziqi 2 16 斗 12
+1531 ziqi 3 14 斗 13
+1531 ziqi 4 13 斗 14
+1531 ziqi 5 12 斗 15
+1531 ziqi 6 10 斗 16
+1531 ziqi L6 9 斗 17
+1531 ziqi 7 8 斗 18
+1531 ziqi 8 6 斗 19
+1531 ziqi 9 5 斗 20
+1531 ziqi 10 3 斗 21
+1531 ziqi 11 1 斗 22
+1531 ziqi 11 29 斗 23
+1531 ziqi 12 13 牛 0
+1531 yuebei 1 5 箕 1
+1531 yuebei 1 14 箕 2
+1531 yuebei 1 23 箕 3
+1531 yuebei 2 2 箕 4
+1531 yuebei 2 11 箕 5
+1531 yuebei 2 20 箕 6
+1531 yuebei 2 28 箕 7
+1531 yuebei 3 7 箕 8
+1531 yuebei 3 16 箕 9
+1531 yuebei 3 21 斗 0
+1531 yuebei 4 1 斗 1
+1531 yuebei 4 10 斗 2
+1531 yuebei 4 19 斗 3
+1531 yuebei 4 28 斗 4
+1531 yuebei 5 8 斗 5
+1531 yuebei 5 16 斗 6
+1531 yuebei 5 25 斗 7
+1531 yuebei 6 4 斗 8
+1531 yuebei 6 13 斗 9
+1531 yuebei 6 22 斗 10
+1531 yuebei L6 2 斗 11
+1531 yuebei L6 11 斗 12
+1531 yuebei L6 19 斗 13
+1531 yuebei L6 28 斗 14
+1531 yuebei 7 8 斗 15
+1531 yuebei 7 17 斗 16
+1531 yuebei 7 26 斗 17
+1531 yuebei 8 5 斗 18
+1531 yuebei 8 14 斗 19
+1531 yuebei 8 22 斗 20
+1531 yuebei 9 2 斗 21
+1531 yuebei 9 11 斗 22
+1531 yuebei 9 20 斗 23
+1531 yuebei 9 24 牛 0
+1531 yuebei 10 3 牛 1
+1531 yuebei 10 12 牛 2
+1531 yuebei 10 21 牛 3
+1531 yuebei 10 29 牛 4
+1531 yuebei 11 8 牛 5
+1531 yuebei 11 17 牛 6
+1531 yuebei 11 25 女 0
+1531 yuebei 12 5 女 1
+1531 yuebei 12 14 女 2
+1531 yuebei 12 23 女 3
+1531 luohou 1 3 奎 7
+1531 luohou 1 22 奎 6
+1531 luohou 2 11 奎 5
+1531 luohou 2 29 奎 4
+1531 luohou 3 18 奎 3
+1531 luohou 4 7 奎 2
+1531 luohou 4 26 奎 1
+1531 luohou 5 16 奎 0
+1531 luohou 6 4 壁 9
+1531 luohou 6 11 壁 8
+1531 luohou 6 29 壁 7
+1531 luohou L6 19 壁 6
+1531 luohou 7 8 壁 5
+1531 luohou 7 27 壁 4
+1531 luohou 8 16 壁 3
+1531 luohou 9 5 壁 2
+1531 luohou 9 24 壁 1
+1531 luohou 10 12 壁 0
+1531 luohou 11 1 室 18
+1531 luohou 11 7 室 17
+1531 luohou 11 26 室 16
+1531 luohou 12 15 室 15
+1531 jidu 1 29 軫 14
+1531 jidu 2 17 軫 13
+1531 jidu 3 6 軫 12
+1531 jidu 3 24 軫 11
+1531 jidu 4 14 軫 10
+1531 jidu 5 4 軫 9
+1531 jidu 5 22 軫 8
+1531 jidu 6 11 軫 7
+1531 jidu 6 29 軫 6
+1531 jidu L6 19 軫 5
+1531 jidu 7 9 軫 4
+1531 jidu 7 27 軫 3
+1531 jidu 8 16 軫 2
+1531 jidu 9 5 軫 1
+1531 jidu 9 24 軫 0
+1531 jidu 10 13 翼 20
+1531 jidu 10 14 翼 19
+1531 jidu 11 3 翼 18
+1531 jidu 11 21 翼 17
+1531 jidu 12 11 翼 16
+1531 jidu 12 30 翼 15
+#
+# 1833 (道光十三年), 1887 (光緒十三年), 1911 (宣統三年), 七政經緯躔度時憲書: 紫氣 at 子正 of
+# the 1st, 11th and 21st of each month, then 羅睺 on the 1st, in degrees and minutes.
+# The first four months of 1833 and 1911, and the whole of 1887. A ? is a doubtful figure.
+1833 1 | 角2.38 角2.59 角3.20 | 斗15.44
+1833 2 | 角3.39 角4.00 角4.22 | 斗13.43
+1833 3 | 角4.43 角5.04 角5.25 | 斗10.35
+1833 4 | 角5.44 角6.05 角6.26 | 斗8.10
+1887 1 | 翼5.14 翼5.35 翼5.57 | 虛6.08
+1887 2 | 翼6.18 翼6.39 翼7.00 | 虛5.57
+1887 3 | 翼7.21 翼7.42 翼8.03 | 虛5.27
+1887 4 | 翼8.22 翼8.43 翼9.04 | 虛3.33
+1887 L4 | 翼9.26 翼9.47 翼10.08 | 虛0.30
+1887 5 | 翼10.27 翼10.48 翼11.09 | 女9.42
+1887 6 | 翼11.30 翼11.51 翼12.12 | 女8.37
+1887 7 | 翼12.31 翼12.52 翼13.14 | 女8.32
+1887 8 | 翼13.33 翼13.54 翼14.15 | 女8.06
+1887 9 | 翼14.36 翼14.57 翼15.18 | 女6.10
+1887 10 | 翼15.37 翼15.50? 翼16.20 | 女3.05
+1887 11 | 翼16.41 軫0.02 軫0.23 | 女0.23
+1887 12 | 軫0.44 軫1.05 軫1.26 | 牛7.01
+1911 1 | 鬼1.40 鬼2.01 鬼2.22 | 氐1.07
+1911 2 | 鬼2.43 鬼3.04 鬼3.26 | 亢8.33
+1911 3 | 鬼3.45 鬼4.06 鬼4.27 | 亢6.49
+1911 4 | 柳0.14 柳0.35 柳0.56 | 亢6.28
