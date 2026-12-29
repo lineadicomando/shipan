@@ -260,7 +260,7 @@ export const REFUSALS: readonly WrittenEntry[] = [
   refusal('taiyiReadings', '2026-08-22'),
   refusal('hostGuest', '2026-08-22'),
   refusal('dayMaster', '2026-08-22'),
-  refusal('ziqi', '2026-09-01'),
+  refusal('ziqi', '2026-12-29'),
   refusal('feixing', '2026-08-22'),
   refusal('placeFromName', '2026-08-22'),
   refusal('latitude', '2026-12-25'),

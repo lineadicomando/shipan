@@ -236,6 +236,7 @@ export {
   HOUSES,
   MOTIONS,
   QIZHENG_BODIES,
+  aboutDegrees,
   lodgeBoundaries,
   qizhengBoard,
   standingOf,

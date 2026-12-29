@@ -49,13 +49,8 @@ const BOARD: PlateQizheng = {
     placed('羅睺', 'luohou', 'huo', ['星', 'xing', 'xīng'], 2.55, ['巳', 5], 'ni'),
     placed('計都', 'jidu', 'tu', ['虛', 'xu', 'xū'], 6.42, ['亥', 11], 'ni'),
     placed('月孛', 'yuebei', 'shui', ['尾', 'wei3', 'wěi'], 10.05, ['寅', 2], 'shun'),
-    // The one body with no lodge and no degree, which is the case the row
-    // layout has to survive: 紫氣 is placed by rule and carries a palace.
-    {
-      body: { hanzi: '紫氣', id: 'ziqi', element: 'mu', pinyin: 'zǐqì' },
-      palace: { hanzi: '巳', index: 5 },
-      motion: 'shun',
-    },
+    // The one body placed by rule, whose degree the row writes with a margin.
+    { ...placed('紫氣', 'ziqi', 'mu', ['翼', 'yi', 'yì'], 4.96, ['巳', 5], 'shun'), margin: 4.2 },
   ],
   minggong: { palace: { hanzi: '卯', index: 3 }, ci: { hanzi: '大火', id: 'dahuo', pinyin: 'dàhuǒ' } },
   houses: (
@@ -102,7 +97,7 @@ const LABELS = {
   lodge: { liu: 'the willow', wei3: 'the tail', gui: 'the ghost', yi: 'the wings' },
   motion: { shun: 'direct', ni: 'retrograde' },
   minggong: 'palace of the life',
-  remainders: 'four, the fourth placed to a palace and to no degree',
+  remainders: 'four, the fourth with a margin beside its degree',
   frame: 'the lodges begin at their determinative stars',
 };
 
@@ -228,12 +223,12 @@ describe('the marks', () => {
     expect(drawn.match(/data-layer="remainder" data-id="ziqi"/g)).toHaveLength(2);
   });
 
-  it('marks a row of the listing by its body, and the lodge only where there is one', () => {
+  it('marks a row of the listing by its body, with the lodge it is in', () => {
     const drawn = svg();
     for (const body of ['taiyang', 'tuxing', 'luohou', 'ziqi']) {
       expect(drawn).toContain(`<g data-unit="row" data-seat="${body}">`);
     }
-    expect(drawn.match(/data-layer="lodge"/g)).toHaveLength(10);
+    expect(drawn.match(/data-layer="lodge"/g)).toHaveLength(11);
     expect(drawn.match(/data-layer="motion"/g)).toHaveLength(11);
     expect(drawn).toContain('<g data-layer="motion" data-id="ni">');
   });
@@ -268,18 +263,16 @@ describe('the listing over the ring', () => {
     expect(svg()).toContain('direct');
   });
 
-  it('leaves the lodge slot empty for the body that has none', () => {
+  it('writes the degree of 紫氣 whole and with its margin', () => {
     const drawn = svg();
 
-    // 紫氣 gets its name, its gloss and its direction like any other row, and
-    // the two slots its rule does not reach are simply not drawn. What must
-    // never appear is a degree behind it.
-    expect(drawn).toContain('紫氣');
     expect(drawn).toContain('the purple vapour');
-    expect(drawn).not.toMatch(/紫氣<\/text>[\s\S]{0,400}?\d+\.\d\d°/);
+    expect(drawn).toContain('翼 4±5°');
+    expect(drawn).not.toContain('4.96');
+    expect(drawn.match(/±/g)).toHaveLength(1);
   });
 
-  it('seats it on the ring all the same, since a palace is what it has', () => {
+  it('seats it on the ring like any other body', () => {
     const drawn = svg({ size: 800 });
 
     // Once in the listing, once on the ring — the same two the measured
@@ -290,7 +283,7 @@ describe('the listing over the ring', () => {
 
 describe('what it says under the board', () => {
   it('says how many remainders the board carries, on the sheet', () => {
-    expect(svg()).toContain('four, the fourth placed to a palace');
+    expect(svg()).toContain('four, the fourth with a margin');
   });
 
   it('says the frame is the stars and not a table', () => {
@@ -300,7 +293,7 @@ describe('what it says under the board', () => {
   it('leaves both out when it was given neither', () => {
     const bare = renderQizhengSvg(BOARD);
 
-    expect(bare).not.toContain('four, the fourth placed to a palace');
+    expect(bare).not.toContain('four, the fourth with a margin');
     expect(bare).not.toContain('determinative stars');
     expect(bare).toContain('<svg');
   });

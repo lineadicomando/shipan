@@ -231,7 +231,7 @@ function saidOnBoard(board: PlateQizheng, labels: PlateQizhengLabels): Said[][] 
   const placed = [...board.governors, ...board.remainders];
   return [
     said(placed.map((one) => one.body), labels.body ?? {}),
-    said(placed.flatMap((one) => (one.lodge === undefined ? [] : [one.lodge])), labels.lodge ?? {}),
+    said(placed.map((one) => one.lodge), labels.lodge ?? {}),
     said(board.houses.map((seat) => seat.ci), labels.ci ?? {}),
     said(board.houses.map((seat) => seat.house), labels.house ?? {}),
   ].filter((group) => group.length > 0);
@@ -260,8 +260,8 @@ function numbered(groups: Said[][]): Said[][] {
  * tradition counts them in and also the order of certainty: the seven are
  * bodies somebody can point at, and the four are 隱曜, computed positions
  * that were never seen. 紫氣 is the fourth and is placed by rule rather than
- * from an ephemeris, so its row carries a palace and leaves the lodge slot
- * empty; where a board was laid without it there are three rows, and the note
+ * from an ephemeris, so its degree is whole and carries its margin, `19±5°`;
+ * where a board was laid without it there are three rows, and the note
  * under the ring says which case it is rather than leaving a reader counting.
  *
  * A row says the body, its gloss, the 宿 it fell in with the degrees past
@@ -329,32 +329,32 @@ function listing(
       // the numeral in front of it: there is no room for it here, and this is
       // the register on this board a reader is least able to say.
       //
-      // 紫氣 has neither and the slot stays empty: the row still says the body,
-      // the palace under it on the ring and which way it runs, which is the
-      // whole of what its rule gives.
+      // 紫氣's degree is written with its margin, and in whole degrees.
       const lodgeAt = left + columnWidth * LODGE;
-      if (one.lodge !== undefined && one.lodgeDegree !== undefined) {
-        const lodgeKey = key.get(one.lodge.hanzi);
-        row.push(
-          tagged(
-            'lodge',
-            one.lodge,
-            [
-              lodgeKey !== undefined ? ringed(lodgeKey, lodgeAt, y, box.key, small) : '',
-              text(
-                lodgeAt + indent,
-                y,
-                `${one.lodge.hanzi} ${one.lodgeDegree.toFixed(2)}°`,
-                small,
-                undefined,
-                'start',
-              ),
-            ]
-              .filter(Boolean)
-              .join('\n'),
-          ),
-        );
-      }
+      const lodgeDegree =
+        one.margin === undefined
+          ? `${one.lodgeDegree.toFixed(2)}°`
+          : `${Math.floor(one.lodgeDegree)}±${Math.ceil(one.margin)}°`;
+      const lodgeKey = key.get(one.lodge.hanzi);
+      row.push(
+        tagged(
+          'lodge',
+          one.lodge,
+          [
+            lodgeKey !== undefined ? ringed(lodgeKey, lodgeAt, y, box.key, small) : '',
+            text(
+              lodgeAt + indent,
+              y,
+              `${one.lodge.hanzi} ${lodgeDegree}`,
+              small,
+              undefined,
+              'start',
+            ),
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        ),
+      );
 
       // The room is cut for the longer of the two words rather than for the
       // commoner one: `retrograde` shrunk to fit beside a full-sized `direct`
@@ -678,11 +678,9 @@ const BRANCH_IDS = ['zi', 'chou', 'yin', 'mao', 'chen', 'si', 'wu', 'wei', 'shen
 const GROUND = ['shui', 'tu', 'mu', 'mu', 'tu', 'huo', 'huo', 'tu', 'jin', 'jin', 'tu', 'shui'] as const;
 
 function ariaLabel(board: PlateQizheng): string {
-  // The Sun, which is a governor and so always carries a lodge. The guard is
-  // for the type rather than for the board: only 紫氣 comes without one.
   const sun = board.governors[0];
   const where =
-    sun?.lodge !== undefined && sun.lodgeDegree !== undefined
+    sun !== undefined
       ? `太陽${sun.lodge.hanzi}${sun.lodgeDegree.toFixed(1)}度`
       : '';
   return `七政四餘 ${where} · 命宮${board.minggong.palace.hanzi}${board.minggong.ci.hanzi}`;

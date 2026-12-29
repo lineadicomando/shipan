@@ -256,37 +256,27 @@ This engine computes no 用神 and no 格局.
 *Asked by:* readers expecting four 餘 on a 七政四餘 board.
 
 Three of the four are placed by ephemeris and the fourth is placed by rule,
-under `ziqi: yinianyisu`, which is the default. What is refused is narrower than
-the body and it is the thing a reader would most like to have: **a degree for
-it**.
+under `ziqi: yinianyisu`, which is the default. What is refused is **a degree
+without its margin**.
 
-The rule gives a palace. Its rate is 《張果星宗》's 大數 10228, one circuit in
-twenty-eight years — a figure that work's own 總論 contradicts two columns
-later, 「凡二十九年行一周」 — and its dated position is 《星度指南》's 1886 board,
-read as 炁 in 巳宮 and no finer until 2026-12-29. A 宿 is a stretch of some thirteen degrees
-inside a palace of thirty, so a board known to the palace is not known to the
-lodge, and a `巳 12.40°` printed beside a measured 入宿度 would be this engine
-inventing the one number nobody handed it. The type says so rather than the
-documentation: 紫氣 arrives as a `PalacePlacement`, and a surface that reaches
-for its degree does not compile.
+The rate is 《張果星宗》's 大數 10228, one circuit in twenty-eight years, a figure
+that work's own 總論 contradicts two columns later, 「凡二十九年行一周」, and its
+cases keep. The dated position is 《星度指南》's board of 1886, whose plate and prose
+give about 170°. The margin is `ziqiMargin` in `packages/core/src/qizheng.ts`: three
+degrees for that board, and 1.4° more for every century from it, because no text says
+whether a circuit closes on the equinox or on the stars
+(`docs/sources.md` § "紫氣 in 1886, to a degree, and what a circuit closes on"). It is
+5° in 2026, and near a boundary it reaches the next lodge or the next palace.
 
-**And what is weak about it is published rather than withheld.** Each half of
-the placement rests on a single text, which is rung 5 twice over — the grade
-年命 and the 年神 bearings already ship at. This project's
-rule for such a quantity is that its rung is written down, not that the quantity
-is dropped: the art is 七政四餘, and a board printing three by default answered
-to a name it did not carry. So the fourth is on the board, at the resolution its
-rule gives, with the line under the board saying what it stands on. `ziqi: off`
-lays it without, and the board then says it carries three.
+**So a `巳 12.40°` beside a measured 入宿度 is still not printed.** 紫氣 arrives as a
+`MarginPlacement`, and every surface writes `19±5°`: whole degrees, the margin
+rounded up. The margin covers the anchor and the way of carrying it. It does not
+cover the 大數, which nothing in the sky can weigh, and the line under the board says
+that the rate is one work's and the position one board's. `ziqi: off` lays the board
+without the fourth, and the board then says it carries three.
 
-What would strengthen it was named here as a second dated chart with 炁 on it, a
-century or more from 1886, and forty arrived on 2026-12-29: the wheels of the
-鄭氏星案, of 1312 to 1376 (`docs/sources.md` § "The forty wheels of the 鄭氏星案").
-They decide twenty-eight against twenty-nine and print a lodge and a degree. The
-1886 board, read again the same day, gives a degree too, about 170° (§ "紫氣 in 1886, to
-a degree, and what a circuit closes on"), and the engine is anchored on it. The
-wheels do not lie on its line. A degree is the next step, on the user's word, with
-its margin beside it.
+Until 2026-12-29 the refusal was wider: a palace and no degree, while the board of
+1886 was held readable to a palace only.
 
 ## The 十八飛星 placements
 

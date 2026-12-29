@@ -24,7 +24,7 @@ import type {
   ZiweiBoard,
 } from '@shipan/core';
 import type { MessageKey, Translator } from '@shipan/i18n';
-import { age, degrees } from './figures';
+import { age, placedDegrees } from './figures';
 import { glyph } from './glyph';
 import { spotOfKey, type ShownLink } from './lens';
 import { PALACES, TRIGRAMS } from './vocabulary';
@@ -242,7 +242,7 @@ export function qizhengWords(board: QizhengBoard | undefined, t: Translator): Le
     // A row names a body, and the lodge that body is in.
     if (layer === 'lodge') {
       const row = [...board.governors, ...board.remainders].find((one) => one.body.id === seat);
-      return row?.resolution === 'degree' ? { thing: row.lodge, prefix: 'lodge' } : undefined;
+      return row && { thing: row.lodge, prefix: 'lodge' };
     }
     const house = board.houses.find((one) => one.palace.id === seat);
     if (!house) return undefined;
@@ -268,13 +268,8 @@ export function qizhengWords(board: QizhengBoard | undefined, t: Translator): Le
           word: word(`label.qizheng.${one.body.id}`),
           glyph: glyph(one.body),
           notes: [
-            // 紫氣 is placed to a palace and to no degree, and none is made up for it.
-            ...(one.resolution === 'palace'
-              ? []
-              : [
-                  { word: word(`label.lodge.${one.lodge.id}`), glyph: `${glyph(one.lodge)} ${degrees(one.lodgeDegree)}` },
-                  { word: t('lens.seat.inPalace', { degrees: degrees(one.palaceDegree) }) },
-                ]),
+            { word: word(`label.lodge.${one.lodge.id}`), glyph: `${glyph(one.lodge)} ${placedDegrees(one, one.lodgeDegree)}` },
+            { word: t('lens.seat.inPalace', { degrees: placedDegrees(one, one.palaceDegree) }) },
             { word: word(`label.motion.${one.motion}`), glyph: one.motion === 'ni' ? '逆 nì' : '順 shùn' },
           ],
         }));

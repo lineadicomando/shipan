@@ -17,7 +17,9 @@ import {
   lodgeBoundaries,
   qizhengBoard,
   standingOf,
+  aboutDegrees,
   ziqiLongitude,
+  ziqiMargin,
   type QizhengOptions,
 } from '../src/qizheng.js';
 import { SHOUSHI_CIRCLE, shoushiBoundaries } from '../src/shoushi.js';
@@ -320,7 +322,7 @@ describe('the four remainders', () => {
  * twenty-nine is gradeable against the two remainders that have a referent,
  * and it fails by three palaces on both.
  */
-describe('紫氣, placed by rule and to a palace', () => {
+describe('紫氣, placed by rule and with a margin', () => {
   /** 1886-11-06 寅時 at Peking, the board 《星度指南》 第七篇 works. */
   const ANCHOR = 2410216.3438;
   const laid = (julianDay: number) =>
@@ -333,14 +335,24 @@ describe('紫氣, placed by rule and to a palace', () => {
   const ziqi = (julianDay: number) =>
     laid(julianDay).remainders.find((one) => one.body.id === 'ziqi');
 
-  it('gives a palace and refuses to give a degree', () => {
+  it('gives a lodge and a degree, and never without a margin', () => {
     const one = ziqi(at('2026-08-15', '12:00'));
-    expect(one?.resolution).toBe('palace');
-    // The four a degree would buy, none of which the rule states.
-    expect(one).not.toHaveProperty('longitude');
-    expect(one).not.toHaveProperty('lodge');
-    expect(one).not.toHaveProperty('lodgeDegree');
-    expect(one).not.toHaveProperty('palaceDegree');
+    if (one?.resolution !== 'margin') throw new Error('紫氣 came without a margin');
+    expect(one.longitude).toBeCloseTo(ziqiLongitude(at('2026-08-15', '12:00')), 9);
+    expect(one.margin).toBeGreaterThan(4.9);
+    expect(one.margin).toBeLessThan(5);
+    const others = [...laid(ANCHOR).governors, ...laid(ANCHOR).remainders.slice(0, 3)];
+    for (const other of others) expect(other.resolution).toBe('degree');
+  });
+
+  it('takes its margin from the board of 1886 and the distance from it, either way', () => {
+    expect(ziqiMargin(ANCHOR)).toBe(3);
+    expect(ziqiMargin(ANCHOR + 36525) - 3).toBeCloseTo(1.397, 2);
+    expect(ziqiMargin(ANCHOR - 36525)).toBe(ziqiMargin(ANCHOR + 36525));
+  });
+
+  it('writes whole degrees and rounds the margin up', () => {
+    expect(aboutDegrees(19.96, 4.21)).toBe('19±5°');
   });
 
   it('runs forward and never stations, which is what 無伏見遲留 says', () => {
@@ -370,7 +382,7 @@ describe('紫氣, placed by rule and to a palace', () => {
    *
    * 《星度指南》 puts 羅 and 孛 in 亥, 計 and 炁 in 巳. Three of those four are
    * computed from an ephemeris and were already true; the fourth is what this
-   * parameter added, and it is a palace.
+   * parameter added.
    */
   it('reproduces 《星度指南》\u2019s 1886 board on all four remainders', () => {
     const found = new Map(
@@ -757,6 +769,8 @@ describe('the forty wheels of the 鄭氏星案', () => {
     const middle = median(ahead.map((one) => one.by));
     expect(middle).toBeGreaterThan(4);
     expect(middle).toBeLessThan(5);
+    // Five centuries and more from the anchor, and inside the margin given there.
+    for (const { julianDay } of drawn) expect(ziqiMargin(julianDay)).toBeGreaterThan(middle);
     expect(ahead.filter((one) => Math.abs(one.by - middle) > 1.5).map((one) => one.id)).toEqual(
       ZIQI_APART,
     );

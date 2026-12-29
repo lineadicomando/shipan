@@ -201,6 +201,7 @@ phase.
 | 166 | [the forty wheels](166-the-forty-wheels.md) | done — 0.86.1: the 鄭氏星案 dated and laid against the 七政四餘 board, and a second dated position for 紫氣 |
 | 167 | [a holder by its cases](167-a-holder-by-its-cases.md) | done — 0.87.0: the 《張果星宗》 named for `xiudu: shoushi` and `luohou: descending`, and 炁 read to a degree on the board of 1886 |
 | 168 | [the anchor of 1886, read](168-the-anchor-of-1886.md) | done — 0.88.0: 紫氣 carried from 170°, as the board of 1886 has it |
+| 169 | [a degree with its margin](169-a-degree-with-its-margin.md) | done — 0.89.0: the lodge and the degree of 紫氣, printed as `19±5°` on every surface |
 
 ## The rest of the record
 

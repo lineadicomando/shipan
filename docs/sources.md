@@ -10571,9 +10571,9 @@ output then says 三餘. Both halves of the placement are rung 5 — one plate f
 the anchor, one work for the rate, see the rungs below — and this project's rule
 for a rung-5 quantity is that its rung is written down, not that the quantity is
 withheld: 年命 and the 年神 bearings ship at the same grade.
-What keeps that honest here is the resolution. 紫氣 travels as a palace and can
-travel as nothing finer — the type refuses a degree rather than the prose asking
-for one — and the line under every board says its rate rests on one work and its
+What keeps that honest here is the resolution. 紫氣 travelled as a palace and
+as nothing finer until 2026-12-29; since then it travels as a degree with a margin,
+which § "紫氣 in 1886, to a degree, and what a circuit closes on" derives. The line under every board says its rate rests on one work and its
 position on one plate, where the other three are read off the sky.
 
 For what it is worth against a future check: 曹仁麟's 《星度指南》 (preface
@@ -10717,6 +10717,18 @@ and the choice between equinox and stars is worth two degrees. From the wheels i
 twenty-four, and the choice is worth nine and a half. So the engine takes the board,
 and a chart of the fourteenth century is not laid as the 鄭氏星案 lays it: its 紫氣 stands
 four and a half degrees behind theirs.
+
+**The degree is given since 2026-12-29, with a margin** (`ziqiMargin`), on the user's
+word. It is the sum of the two things above: three degrees, which is how far the 1886
+board's other bodies stand from the sky, 月孛 being the widest at 3.2° and the Moon left
+out; and 1.4° for every century from 1886, which is what the equinox and the stars are
+worth. That makes 3° at the anchor, 5° in 2026 and about eleven in 1340, where the
+wheels stand four and a half degrees off, inside it. **What it does not cover is the
+大數**: an error in it like that of 月孛's, 0.11 %, would add two degrees by 2026,
+and nothing weighs it. A lodge is some thirteen degrees wide, so a margin of five
+leaves the lodge open more often than not, and the board says that its lodge or its
+palace may be the next one. Under `gong: ci` the palace is now cut from the degree,
+like every other body's, where it used to be counted from a palace.
 
 Last checked 2026-12-29.
 
@@ -14262,7 +14274,7 @@ reopened, never quietly rewritten.
 | 二十八宿值日's 宜忌 | 《協紀辨方書》卷三十六 辨訛 rejects the lodge-day selection outright as an import: 來自西域, 並不可從. The count may still travel; the doctrine attached to it may not, and the epoch takes its warrant elsewhere |
 | the 宜忌 of the twelve officers | the largest thing in the 協紀 and the clearest refusal here: 宜 and 忌 are advice — ordering days, dating an act — which is `purposes.ts`'s line in a second place |
 | the verse's clause order in 涉害 | **No longer refused: a parameter since 2026-10-30**, `shehai: palace` or `depth`, each held by a named work — see § "The order of 涉害 and what it counts, read on the plate". What follows is the reason as it stood, left as it was written. 「孟深仲淺季當休」 read as evaluation order scores 98.19 % where the grouping this engine uses scores 99.58 %. Both references take the deeper 季; the divergence is recorded rather than resolved by preference |
-| 紫氣's degree | the body itself is placed, by default, under `ziqi: yinianyisu`; what nothing supplies is a position finer than a palace. **Each half of that placement is one witness.** 《張果星宗》 and the 三辰通載 section the register used to count beside it are one work, read on the plate 2026-09-01, and that work's 總論 gives twenty-nine years where its 算法 gives twenty-eight; the anchor is 《星度指南》's single 1886 chart, good to a palace. Nothing weighs 紫氣's own constant, its two checkable siblings in the same table erring by 0.01 % and 0.11 %. Both halves are rung 5, which is a grade written down rather than a body withheld — the refusal is the degree alone, and the type carries it: 紫氣 arrives as a `PalacePlacement`. See the 四餘 section |
+| 紫氣's degree without its margin | **A degree is no longer refused: given since 2026-12-29**, with a margin of three degrees and 1.4 more a century from 1886, § "紫氣 in 1886, to a degree, and what a circuit closes on". What stays refused is that degree printed without the margin. What follows is the reason as it stood, left as it was written. the body itself is placed, by default, under `ziqi: yinianyisu`; what nothing supplies is a position finer than a palace. **Each half of that placement is one witness.** 《張果星宗》 and the 三辰通載 section the register used to count beside it are one work, read on the plate 2026-09-01, and that work's 總論 gives twenty-nine years where its 算法 gives twenty-eight; the anchor is 《星度指南》's single 1886 chart, good to a palace. Nothing weighs 紫氣's own constant, its two checkable siblings in the same table erring by 0.01 % and 0.11 %. Both halves are rung 5, which is a grade written down rather than a body withheld — the refusal is the degree alone, and the type carries it: 紫氣 arrives as a `PalacePlacement`. See the 四餘 section |
 | 七政四餘 `xiudu` `shixian` · `shoushi` | **`shoushi` is no longer refused: computed**, on 《授時曆故》's table and its own method — § "The frame, which is twenty-eight stars and not a table". `shixian` still is. What follows is the reason as it stood for both. The boundaries are taken from the 距星 themselves, so no epoch is chosen. The two 曆 tables are declared and refused until one arrives with an epoch that can be cited, and 《曆法通志》's complete eight-曆 table does not. **《授時曆故》 does**: 至元辛巳, said by the work, with the whole 黃道宿次 in its 卷二 and the text's own rule for carrying it — 「依赤道及冬至歲差所在算定 … 各得當時宿度」. So `shoushi` is refused now for a different reason, and a narrower one: **the table checks itself** — the four quadrant sums close against their entries, and against each other on 365.2575, the 曆's own 周天分 — so what is left is transcribing the remaining cells at a resolution that settles them, and giving the option an epoch as well as a table, because the source makes its numbers a function of a moment. `shixian` has an epoch in print since 2026-12-24, 1844, in a catalogue not yet transcribed. See the frame section |
 | 七政四餘 `minggong` `ascendant` | 立命 by 加時 is what the texts state and gives a palace. The rising degree is a second method, not a sharper reading of the first. `OPTION_NOT_IMPLEMENTED` |
 | 七政四餘 `gong` `ci` | **No longer refused: computed since 2026-11-06**, on the second copy of the 授時 宿度過宮 wheel, the 《張果星宗》's 度數所在過宮圖, and on the user's word. Each palace opens at the table's lodge and degree, counted in whichever frame `xiudu` lays. See § "《星學大成》卷三 起大限's figures, and the 張果星宗's tables of the limits and the 量天尺". What follows is the reason as it stood, left as it was written: the table is on the shelf since 2026-10-08, 《星學大成》卷一's 宿度過宮之圖 in the 授時 frame, with three of its twelve cells miscopied and bounded by the table's own symmetry. Refused still, for those three and for the work's 起例 being unread |

@@ -96,7 +96,6 @@ describe('a board laid with gong: ci', () => {
         xiudu === 'shoushi' ? shoushiBoundaries(julianDay) : lodgeBoundaries(julianDay, context);
       const entries = ciEntries(boundaries);
       for (const one of [...board.governors, ...board.remainders]) {
-        if (one.resolution !== 'degree') continue;
         const entry = entries[one.palace.index] as number;
         expect((((one.longitude - entry) % 360) + 360) % 360).toBeCloseTo(one.palaceDegree, 9);
         expect(one.palaceDegree).toBeLessThan(34);
@@ -116,9 +115,10 @@ describe('a board laid with gong: ci', () => {
     expect(ci.minggong.palace.index).toBe(
       (ci.governors[0]!.palace.index + 3 - branch('午').index + 12) % 12,
     );
-    // 紫氣 is a palace counted from a palace, and the cut does not move it.
-    const ziqi = (board: typeof ci) => board.remainders.find((one) => one.body.id === 'ziqi');
-    expect(ziqi(ci)?.palace.index).toBe(ziqi(zhongqi)?.palace.index);
+    zhongqi.remainders.forEach((one, index) => {
+      expect(ci.remainders[index]?.longitude).toBe(one.longitude);
+      expect(ci.remainders[index]?.lodge.id).toBe(one.lodge.id);
+    });
     expect(ci.options.gong).toBe('ci');
   });
 });

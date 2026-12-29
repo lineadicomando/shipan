@@ -770,8 +770,8 @@ export const en = {
   // 七政四餘 — the seven governors and the four remainders. The five planets
   // are the five phases and are named for them; the Sun and the Moon stand
   // outside that count. The four are 隱曜, computed positions rather than
-  // bodies: three are read off the sky and 紫氣 is carried by rule, to a
-  // palace and to no degree. See docs/sources.md § 四餘, which weighs both
+  // bodies: three are read off the sky and 紫氣 is carried by rule, with a
+  // margin beside its degree. See docs/sources.md § 四餘, which weighs both
   // halves of that placement.
   'label.qizheng.taiyang': 'the sun',
   'label.qizheng.taiyin': 'the moon',
@@ -2599,7 +2599,7 @@ export const en = {
   'notes.refusals.ziqi.title': '紫氣 zǐqì, the fourth remainder',
   'notes.refusals.ziqi.asks': 'readers expecting four 餘 yú on a 七政四餘 qīzhèng sìyú board.',
   'notes.refusals.ziqi.body':
-    'Three of the four are placed by ephemeris and the fourth is placed by a transmitted rule. What stays refused is a degree for it: the rule gives a palace, and a lodge is a stretch of some thirteen degrees inside a palace of thirty. Each half of that placement — the rate, and the one dated board of 1886 it is carried from — rests on a single text, where the other three rest on the sky. The board says so under itself, and you can lay it without the fourth.',
+    'Three of the four are placed by ephemeris, and the fourth is placed by a transmitted rule. The engine gives 紫氣 zǐqì a lodge and a degree, and it always writes a margin beside the degree. The margin is three degrees for the chart of 1886 that 紫氣 is carried from, and it grows by 1.4 degrees for every century between that chart and the date you ask about. Near a boundary, the margin can put 紫氣 in the next lodge or in the next palace. The rate and the chart each come from a single text, where the other three remainders rest on the sky. The engine stops at a degree with its margin, and you can also lay the board without the fourth.',
   'notes.refusals.feixing.title': 'The 十八飛星 shíbāfēixīng placements',
   'notes.refusals.feixing.asks': 'anyone holding both books of 紫微斗數 zǐwēi dǒushù.',
   'notes.refusals.feixing.body':
@@ -3033,7 +3033,7 @@ export const en = {
   'prompt.qizheng.remainders':
     'The 四餘 sìyú are four and three are printed. 紫氣 zǐqì is absent: a rule for it survives, but there is nothing in the sky to check that rule against, so it is left out rather than guessed at. Do not supply it. All three that are printed are mean elements and are 隱曜 yǐnyào, shadow bodies — a mean motion is what every text naming them was describing.',
   'prompt.qizheng.ziqi':
-    'The 四餘 sìyú are four and four are printed. 紫氣 zǐqì is the fourth and stands in a palace with no degree, which is the whole of what its rule states. Read it there: quote no degree for it and name no lodge 宿 xiù, a lodge being a stretch of some thirteen degrees inside a palace of thirty. All four are 隱曜 yǐnyào, shadow bodies; the three at the nodes and the apogee are mean elements, and 紫氣 is carried by rule from a single board of 1886.',
+    'The 四餘 sìyú are four and four are printed. 紫氣 zǐqì is the fourth, and its degrees carry a margin, printed as ±: it is carried by rule from a single board of 1886. Never quote its degree without the margin, and rest nothing on the exact degree. Where the margin reaches a boundary, say that its lodge 宿 xiù or its palace may be the next one. All four are 隱曜 yǐnyào, shadow bodies; the three at the nodes and the apogee are mean elements.',
   // Which node carries which name follows `luohou`: a prompt stating the
   // default above a board laid on the other value tells a model the reverse
   // of what it is reading.
@@ -3424,7 +3424,7 @@ export const en = {
   // Printed under every board, because a reader counting four names and
   // finding three is owed the reason on the page rather than in a document.
   'cli.value.fourRemainders':
-    'four, the fourth being 紫氣 zǐqì, which is placed to a palace and to no degree: its rate is one work\u2019s and its position is carried from a single board of 1886, so the palace it stands in is the whole of what can be said',
+    'four, the fourth being 紫氣 zǐqì, which is placed by rule: its rate is one work\u2019s and its position is carried from a single board of 1886, so its degree has a margin beside it, and near a boundary its lodge or its palace may be the next one',
   'cli.value.threeRemainders':
     'three, not four: 紫氣 zǐqì can be placed and is left out here, its rate resting on one work and its position on a single board of 1886, where these three are computed from an ephemeris',
   // Said once under a board whose frame nothing published can be held
@@ -3486,9 +3486,9 @@ export const en = {
   // the same things after a label on a terminal, and read as fragments on a
   // page, where no label stands before them.
   'web.note.qizhengFour':
-    'This board carries all four remainders. The fourth, 紫氣 zǐqì, is placed in a palace but at no degree: its rate comes from a single work, and its position from a single board printed in 1886. The palace is therefore the whole of its position here.',
+    'This board carries all four remainders. The fourth, 紫氣 zǐqì, is placed by a transmitted rule: its rate comes from a single work, and its position from a single chart, worked for a birth of 1886. Its degrees are therefore whole, with their margin written after the sign ±. Near a boundary, the margin can put 紫氣 in the next lodge or in the next palace.',
   'web.note.qizhengThree':
-    'This board carries three of the four remainders, each computed from an ephemeris. The fourth, 紫氣 zǐqì, can be placed and is left off by the option chosen for this board: its rate comes from a single work, and its position from a single board printed in 1886.',
+    'This board carries three of the four remainders, each computed from an ephemeris. The fourth, 紫氣 zǐqì, can be placed and is left off by the option chosen for this board: its rate comes from a single work, and its position from a single chart, worked for a birth of 1886.',
   'web.note.qizhengFrame':
     'The lodges 宿 xiù begin at their determinative stars, placed at the instant of this board. Their degrees are measured from those stars, and from no published table of 宿度 xiùdù and no fixed epoch.',
   'web.note.taiyiPalaces':

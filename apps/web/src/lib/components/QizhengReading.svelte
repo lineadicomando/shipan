@@ -3,7 +3,7 @@
   import type { MessageKey, Translator } from '@shipan/i18n';
   import type { Moment, QizhengBoard } from '@shipan/core';
   import CalendarAndAlmanac from './CalendarAndAlmanac.svelte';
-  import { age, degrees } from '$lib/figures';
+  import { age, degrees, placedDegrees } from '$lib/figures';
   import { glyph } from '$lib/glyph';
 
   /**
@@ -68,18 +68,9 @@
               {t(`label.qizheng.${one.body.id}` as MessageKey)}
               <span class="glyph">{glyph(one.body)}</span>
             </th>
-            <!--
-              紫氣 is placed to a palace and to no degree, so its two degree
-              cells stay empty rather than carrying a figure the engine would
-              have had to invent. The line under the table says so.
-            -->
-            {#if one.resolution === 'palace'}
-              <td></td>
-              <td>{glyph(one.ci)}</td>
-            {:else}
-              <td>{glyph(one.lodge)} <span class="deg">{degrees(one.lodgeDegree)}</span></td>
-              <td>{glyph(one.ci)} <span class="deg">{degrees(one.palaceDegree)}</span></td>
-            {/if}
+            <!-- 紫氣 is placed by rule, and its degrees carry their margin. -->
+            <td>{glyph(one.lodge)} <span class="deg">{placedDegrees(one, one.lodgeDegree)}</span></td>
+            <td>{glyph(one.ci)} <span class="deg">{placedDegrees(one, one.palaceDegree)}</span></td>
             <td class="way">
               {t(`label.motion.${one.motion}` as MessageKey)}
               <span class="glyph">{one.motion === 'ni' ? '逆 nì' : '順 shùn'}</span>

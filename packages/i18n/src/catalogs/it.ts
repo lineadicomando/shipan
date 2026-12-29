@@ -745,8 +745,8 @@ export const it: Record<MessageKey, string> = {
   // 七政四餘 — the seven governors and the four remainders. The five planets
   // are the five phases and are named for them; the Sun and the Moon stand
   // outside that count. The four are 隱曜, computed positions rather than
-  // bodies: three are read off the sky and 紫氣 is carried by rule, to a
-  // palace and to no degree. See docs/sources.md § 四餘.
+  // bodies: three are read off the sky and 紫氣 is carried by rule, with a
+  // margin beside its degree. See docs/sources.md § 四餘.
   'label.qizheng.taiyang': 'il sole',
   'label.qizheng.taiyin': 'la luna',
   'label.qizheng.shuixing': 'Mercurio',
@@ -2345,7 +2345,7 @@ export const it: Record<MessageKey, string> = {
   'notes.refusals.ziqi.title': '紫氣 zǐqì, il quarto complemento',
   'notes.refusals.ziqi.asks': 'chi si aspetta quattro 餘 yú su una tavola di 七政四餘 qīzhèng sìyú.',
   'notes.refusals.ziqi.body':
-    'Tre dei quattro sono collocati dalle effemeridi e il quarto è collocato da una regola trasmessa. Quel che resta rifiutato è un grado per esso: la regola dà un palazzo, e una dimora è un tratto di una tredicina di gradi dentro un palazzo di trenta. Ciascuna metà di quella collocazione (la velocità, e l’unica carta datata del 1886 da cui è portata) poggia su un testo solo, dove gli altri tre poggiano sul cielo. La tavola lo dice sotto di sé, e puoi stenderla senza il quarto.',
+    'Tre dei quattro complementi sono collocati dalle effemeridi, e il quarto è collocato da una regola trasmessa. Il motore dà a 紫氣 zǐqì una dimora e un grado, e accanto al grado scrive sempre un margine. Il margine è di tre gradi per la carta del 1886 da cui 紫氣 è portato, e cresce di 1,4 gradi per ogni secolo che separa quella carta dalla data richiesta. Vicino a un confine, il margine può portare 紫氣 nella dimora accanto o nel palazzo accanto. La velocità e la carta vengono ciascuna da un testo solo, mentre gli altri tre complementi si basano sul cielo. Il motore si ferma a un grado accompagnato dal suo margine, e puoi anche stendere la tavola senza il quarto.',
   'notes.refusals.feixing.title': 'Le collocazioni delle 十八飛星 shíbāfēixīng',
   'notes.refusals.feixing.asks': 'chi ha in mano entrambi i libri del 紫微斗數 zǐwēi dǒushù.',
   'notes.refusals.feixing.body':
@@ -2717,7 +2717,7 @@ export const it: Record<MessageKey, string> = {
   'prompt.qizheng.remainders':
     'I 四餘 sìyú sono quattro e tre sono stampati. 紫氣 zǐqì è assente: una regola per esso sopravvive, ma non c’è nulla in cielo contro cui verificarla, quindi è lasciato fuori anziché indovinato. Non fornirlo. Tutti e tre quelli stampati sono elementi medi e sono 隱曜 yǐnyào, corpi in ombra: un moto medio è ciò che descriveva ogni testo che li nomina.',
   'prompt.qizheng.ziqi':
-    'I 四餘 sìyú sono quattro e quattro sono stampati. 紫氣 zǐqì è il quarto e sta in un palazzo senza grado, che è tutto ciò che la sua regola enuncia. Leggilo lì: non citarne un grado e non nominarne la dimora 宿 xiù, ché una dimora è un tratto di una tredicina di gradi dentro un palazzo di trenta. Tutti e quattro sono 隱曜 yǐnyào, corpi in ombra; i tre ai nodi e all’apogeo sono elementi medi, e il 紫氣 è portato da una regola a partire da un’unica carta del 1886.',
+    'I 四餘 sìyú sono quattro e quattro sono stampati. 紫氣 zǐqì è il quarto, e i suoi gradi portano un margine, stampato come ±: una regola lo porta fin qui da un’unica carta del 1886. Non citarne mai il grado senza il margine, e non fondare nulla sul grado esatto. Dove il margine raggiunge un confine, di’ che la sua dimora 宿 xiù o il suo palazzo possono essere quelli accanto. Tutti e quattro sono 隱曜 yǐnyào, corpi in ombra; i tre ai nodi e all’apogeo sono elementi medi.',
   'prompt.qizheng.nodes.descending':
     '羅睺 luóhóu sta al nodo discendente, 計都 jìdū all’ascendente e 月孛 yuèbèi all’apogeo lunare: la legge che gli 星命家 xīngmìngjiā hanno mantenuto, e il contrario di ciò che imposterebbe chiunque ragioni da Rahu e Ketu.',
   'prompt.qizheng.nodes.ascending':
@@ -3022,7 +3022,7 @@ export const it: Record<MessageKey, string> = {
   // Stampato sotto ogni tavola, perché a chi conta quattro nomi e ne trova
   // tre la ragione è dovuta sulla pagina, non in un documento.
   'cli.value.fourRemainders':
-    'quattro, e il quarto è 紫氣 zǐqì, collocato in un palazzo e in nessun grado: la sua velocità è di un\u2019opera sola e la sua posizione è portata da un\u2019unica carta del 1886, quindi il palazzo in cui sta è tutto ciò che si può dire',
+    'quattro, e il quarto è 紫氣 zǐqì, collocato da una regola: la sua velocità è di un\u2019opera sola e la sua posizione è portata da un\u2019unica carta del 1886, quindi il suo grado ha accanto un margine, e vicino a un confine la dimora o il palazzo possono essere quelli accanto',
   'cli.value.threeRemainders':
     'tre, non quattro: 紫氣 zǐqì si può collocare ed è lasciato fuori qui, con la velocità che poggia su un’opera sola e la posizione su un’unica carta del 1886, dove questi tre sono calcolati da un’effemeride',
   // Detto una volta sotto una tavola il cui quadro non ha nulla di pubblicato
@@ -3083,9 +3083,9 @@ export const it: Record<MessageKey, string> = {
   'web.calendar.heading': 'Il calendario',
   // The notes a page sets under a board's tables: see `en.ts`.
   'web.note.qizhengFour':
-    'Questa tavola porta tutti e quattro i complementi. Il quarto, 紫氣 zǐqì, è collocato in un palazzo ma in nessun grado: la sua velocità viene da un’opera sola e la sua posizione da un’unica carta stampata nel 1886. Per questo la tavola ne indica soltanto il palazzo.',
+    'Questa tavola porta tutti e quattro i complementi. Il quarto, 紫氣 zǐqì, è collocato da una regola trasmessa: la sua velocità viene da un’opera sola e la sua posizione da un’unica carta, calcolata per una nascita del 1886. Per questo i suoi gradi sono interi e portano il margine dopo il segno ±. Vicino a un confine, il margine può portare 紫氣 nella dimora accanto o nel palazzo accanto.',
   'web.note.qizhengThree':
-    'Questa tavola porta tre dei quattro complementi, tutti calcolati da un’effemeride. Il quarto, 紫氣 zǐqì, si può collocare ed è escluso dall’opzione scelta per questa tavola: la sua velocità viene da un’opera sola e la sua posizione da un’unica carta stampata nel 1886.',
+    'Questa tavola porta tre dei quattro complementi, tutti calcolati da un’effemeride. Il quarto, 紫氣 zǐqì, si può collocare ed è escluso dall’opzione scelta per questa tavola: la sua velocità viene da un’opera sola e la sua posizione da un’unica carta, calcolata per una nascita del 1886.',
   'web.note.qizhengFrame':
     'Le dimore 宿 xiù cominciano dalle loro stelle di riferimento, collocate all’istante di questa tavola. I loro gradi si misurano da quelle stelle, senza ricorrere a un’epoca fissa né a una tavola pubblicata di 宿度 xiùdù.',
   'web.note.taiyiPalaces':

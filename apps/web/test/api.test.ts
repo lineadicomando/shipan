@@ -351,11 +351,11 @@ describe('GET /api/qizheng', () => {
     expect(answer.qizheng.minggong.palace.hanzi).toBeTruthy();
   });
 
-  it('carries four remainders, the fourth to a palace and to no degree', async () => {
+  it('carries four remainders, the fourth with a margin', async () => {
     const { body } = await call(qizheng, MOMENT);
     const answer = body as {
       qizheng: {
-        remainders: { body: { hanzi: string }; resolution: string; longitude?: number }[];
+        remainders: { body: { hanzi: string }; resolution: string; margin?: number }[];
       };
     };
 
@@ -365,11 +365,11 @@ describe('GET /api/qizheng', () => {
       '月孛',
       '紫氣',
     ]);
-    // Over the wire as it is in the type: the discriminant travels, and there
-    // is no degree behind it for a client to read.
+    // Over the wire as it is in the type: the margin travels with the degree.
     const ziqi = answer.qizheng.remainders[3];
-    expect(ziqi?.resolution).toBe('palace');
-    expect(ziqi?.longitude).toBeUndefined();
+    expect(ziqi?.resolution).toBe('margin');
+    expect(ziqi?.margin).toBeGreaterThan(3);
+    expect(answer.qizheng.remainders[0]?.margin).toBeUndefined();
   });
 
   it('drops 紫氣 alone when the address switches it off', async () => {
@@ -425,7 +425,7 @@ describe('GET /api/qizheng', () => {
     expect(text).toContain('命宮');
     // The two things the page owes a reader who counts: what the fourth
     // remainder is worth, and where the lodges begin.
-    expect(text).toMatch(/to a palace and to no degree/i);
+    expect(text).toMatch(/紫氣.*\d+±\d+°/);
     expect(text).toMatch(/determinative stars/i);
   });
 });

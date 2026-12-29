@@ -437,17 +437,14 @@ export interface PlateQizheng {
 
 export interface PlatePlacement {
   body: { hanzi: string; id: string; element?: string | undefined; pinyin?: string | undefined };
+  /** The 宿 it fell in, and how far past that 宿's 距星 it stands. */
+  lodge: { hanzi: string; id: string; pinyin?: string | undefined };
+  lodgeDegree: number;
   /**
-   * The 宿 it fell in, and how far past that 宿's 距星 it stands.
-   *
-   * **Absent together, and only for 紫氣**, whose rule gives a palace and no
-   * degree: a lodge is a stretch of about thirteen degrees inside a palace of
-   * thirty, so a body known to the palace is not known to the lodge. The row
-   * leaves both slots empty and the note under the ring says why. See
-   * `PalacePlacement` in core.
+   * Degrees to either side, for 紫氣 alone, which is placed by rule. The row
+   * writes it beside the degree. See `MarginPlacement` in core.
    */
-  lodge?: { hanzi: string; id: string; pinyin?: string | undefined } | undefined;
-  lodgeDegree?: number | undefined;
+  margin?: number | undefined;
   /** The palace of the ring. `index` seats it; the drawing writes its own branch. */
   palace: { hanzi: string; index: number };
   /** 順 or 逆, as an identifier the caller has a word for. */

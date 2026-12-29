@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_OPTIONS, DEFAULT_TAIYI_OPTIONS, DEFAULT_ZIWEI_OPTIONS, qizhengBoard, DEFAULT_QIZHENG_OPTIONS, qizhengLens, computeZiwei, initEphemeris, resolveMoment, ziweiLens, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
+import { aboutDegrees, DEFAULT_OPTIONS, DEFAULT_TAIYI_OPTIONS, DEFAULT_ZIWEI_OPTIONS, qizhengBoard, DEFAULT_QIZHENG_OPTIONS, qizhengLens, computeZiwei, initEphemeris, resolveMoment, ziweiLens, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
+import { placedDegrees } from '../src/lib/figures';
 import { WHOLE, activePhases, emptySeats, focusOn, offered, offeredToSeat, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, pressedOpen, wayOf, pressed, pressedSeat, readLens, boardOf, spotOfKey, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
 import { baziWords, qimenWords, relationKey, sayRelation, qizhengWords, taiyiWords, ziweiWords } from '../src/lib/lens-words';
 
@@ -888,18 +889,19 @@ describe('what a 七政四餘 palace holds, said beside the board', () => {
     }
   });
 
-  it('says no degree of 紫氣, which is placed to a palace alone', () => {
-    const ziqi = read.flatMap((seat) => seat?.names ?? []).find((one) => one.id === 'ziqi');
-    expect(ziqi?.notes).toHaveLength(1);
+  it('says the degrees of 紫氣 with their margin, and of nothing else', () => {
+    for (const one of read.flatMap((seat) => seat?.names ?? [])) {
+      expect(one.notes).toHaveLength(3);
+      expect(/\d±\d+°/.test(JSON.stringify(one.notes)), one.id).toBe(one.id === 'ziqi');
+    }
+    expect(placedDegrees({ resolution: 'margin', margin: 4.21 }, 19.96)).toBe(aboutDegrees(19.96, 4.21));
   });
 
-  it('says over a row the lodge the drawing writes without its word, and nothing for 紫氣', () => {
+  it('says over a row the lodge the drawing writes without its word', () => {
     for (const one of placed) {
-      const tip = words.tipAt?.(one.body.id, 'lodge', one.resolution === 'degree' ? one.lodge.id : undefined);
-      if (one.resolution === 'degree') {
-        expect(tip).toContain(`${one.lodge.hanzi} ${one.lodge.pinyin}`);
-        expect(tip).not.toContain('label.lodge');
-      } else expect(tip).toBeUndefined();
+      const tip = words.tipAt?.(one.body.id, 'lodge', one.lodge.id);
+      expect(tip).toContain(`${one.lodge.hanzi} ${one.lodge.pinyin}`);
+      expect(tip).not.toContain('label.lodge');
     }
   });
 

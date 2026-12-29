@@ -146,7 +146,7 @@ Seven governors from the ephemeris. Remainders:
   transcription*). Rationale: 「炁生於閏，二十八年十閏而炁行一周天」 (楊慎;
   章潢 圖書編 卷21; 邢雲路 古今律曆考 卷28); 新法算書 卷31 objects that ten
   intercalations take under twenty-seven years. Engine: `qizheng.ziqi:
-  yinianyisu` (palace only) | `off`.
+  yinianyisu` (a degree with a margin) | `off`.
 - Mean vs true: the texts transmit mean motions (天星擇日's daily rates;
   三辰通載 平行). Not modelled — the engine is mean by design.
 
@@ -437,7 +437,8 @@ the engine laid only the geometry (`docs/refusals.md`).
 What `qizhengBoard` returns (`packages/core/src/qizheng.ts`):
 - `governors`, `remainders`: each with `longitude`, `lodge` + `lodgeDegree`
   (入宿度), `palace` (branch) + `ci` + `palaceDegree` (宮度), `speed`,
-  `motion` (順/逆). 紫氣 is a `PalacePlacement`: palace only.
+  `motion` (順/逆). 紫氣 is a `MarginPlacement`: the same
+  fields and a `margin`, 5° in 2026, so its lodge may be the next one.
 - `minggong`: a palace and no degree (`minggong: yuejiang`).
 - `houses`: the twelve 人事宮 on their palaces.
 - `options`; the surfaces add the pillars and the block of schools.
@@ -453,7 +454,7 @@ quantities to compute and sign as 星學大成/張果星宗's;
 `limitStart` and `HouseSeat.limit` under `gong: zhongqi`, as § 3.11 says.
 
 Refused, and why (`TODO.md` § 1): `xiudu: shixian` (a table with a citable
-epoch), `minggong: ascendant` (a holder). 紫氣 to a degree: `docs/refusals.md`
+epoch), `minggong: ascendant` (a holder). 紫氣's degree without its margin: `docs/refusals.md`
 § "紫氣". 留 (no threshold), 化曜, 十神, 度主 and the 生剋恩難 layer as
 doctrine: `docs/sources.md` § "What is not here" (七政四餘). The prompt
 (`prompt.qizheng.*`) forbids importing aspects and rulerships: read that as
@@ -480,7 +481,8 @@ Western ones — the art's own 宮主 and 照 are fair to use, attributed.
 - **A second 紫氣 anchor.** (a) Held since 2026-12-29: the forty wheels of the
   鄭氏星案 (集成 卷584–585, 第469冊, djvu pp. 57–72), 1312–1376, in
   `packages/core/test/xingan-40.txt` and `docs/sources.md` § "The forty wheels of
-  the 鄭氏星案": 大數 10228. They do not meet the 1886 board, whose 炁 is at about 170°
+  the 鄭氏星案": 大數 10228. They do not meet the 1886 board, whose 炁 is at about 170° and
+  where the engine is anchored
   (register, the section after). Open: who began the count again between them, the
   Qing 七政 almanac after 1740 being the place to look. The
   commentary beside each wheel is not read; it gives ages and 流年, which could
