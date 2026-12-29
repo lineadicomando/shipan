@@ -5,17 +5,6 @@ other sections these go by. For development; a consultation needs none of it.
 
 ## 7. Open questions and candidate TODOs
 
-- **小運 = 行年 in 《三命通會》 卷二 論小運** (「此小運又名行年」; 「古人以男起丙寅順行，女起壬申逆行」).
-  - Why: it would be a second witness, from another art, to the openings
-    `nianming` derives from the 演義.
-  - The 醉醒子 example (birth at 甲子, then 乙丑 at one 歲) bears on
-    `count: sui`.
-  - Settle on SKQS vol. 810 ★ (plate), the leaf after 論大運.
-- **A 旬-dependent 行年/小運 opening** (甲申旬 丙戌/壬辰, …), quoted by
-  中国古代算命术 p. 66.
-  - It is a divergence `nianming` does not model.
-  - Settle on the original it quotes (unnamed). Locate it in 《三命通會》 ★
-    or the 淵海 ★ first.
 - **土 born at 寅 against 申** in the twelve stages: no holder read for a value.
 - **`dayBoundary: zishi` and `yearBoundary: lichun` are still unattributed.**
   - The corpus's 推年法 (中国古代算命术 p. 59, `CAL-03`, `W02243`) states 立春
@@ -55,10 +44,9 @@ other sections these go by. For development; a consultation needs none of it.
   reading doctrine the prompt does not carry, and it contradicts the five-plus-
   five teaching the corpus's BZ-04 records from 中国古代算命术. Not a rung
   change; a missing line.
-- **`count: sui` has one holder (the 演義).** 《三命通會》 論小運 appears to
-  state the same openings for 小運 and calls 小運 行年. If the plate confirms
-  it, a transmitted second text exists, from 祿命 and not from 遁甲. Because
-  it is another art, it would be another holding and not a collation.
+- **小運 = 行年: closed 2026-12-29** on the plate (810-98). The openings are the 演義's and
+  no age is said, so it holds no value of `count` (register, § 年命). Its table by the 旬 is
+  the one 中国古代算命术 p. 66 quotes.
 
 ## 9. Bibliography
 

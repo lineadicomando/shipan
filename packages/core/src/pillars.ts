@@ -87,6 +87,14 @@ export interface Moment {
    * the instant a season ends — and no other chart pays for the search.
    */
   readonly jieEnd: SolarTerm;
+  /**
+   * The double hour an instant falls in, numbered along the days without a break.
+   *
+   * On the clock the pillars are read from, solar or civil, with 子 opening at
+   * 23:00: so the birth's own number is the hour its pillar prints, and the
+   * difference of two is the count of 時辰 between them. Not serialised.
+   */
+  readonly doubleHour: (julianDayUT: number) => number;
   /** The options this was computed with. A saved result must reproduce. */
   options: ChartOptions;
   warnings: ChartWarning[];
@@ -124,11 +132,16 @@ export function resolveMoment(
 
   // Which clock the pillars are read from. The instant is the same either
   // way; what changes is the hour it is called, and the date it falls on.
-  const effectiveHour = options.trueSolarTime
-    ? solar.hour
-    : clock.hour + clock.minute / 60 + clock.second / 3600;
-  const effectiveDay =
-    localDayNumber(time.julianDayUT, input.timezone) + (options.trueSolarTime ? solar.dayShift : 0);
+  const read = (julianDayUT: number, sun: TrueSolarTime | null): { hour: number; day: number } => {
+    const day = localDayNumber(julianDayUT, input.timezone);
+    if (sun) return { hour: sun.hour, day: day + sun.dayShift };
+    const at = fromJulianDay(julianDayUT, input.timezone);
+    return { hour: at.hour + at.minute / 60 + at.second / 3600, day };
+  };
+  const { hour: effectiveHour, day: effectiveDay } = read(
+    time.julianDayUT,
+    options.trueSolarTime ? solar : null,
+  );
 
   // The hour of the Rat opens at 23:00, and from that moment the hour stem is
   // read from the day it opens — every school agrees on that much. What they
@@ -210,6 +223,15 @@ export function resolveMoment(
     }),
   );
   Object.defineProperty(moment, 'zhirun', { get: zhirun, enumerable: false });
+
+  const doubleHour = (jd: number): number => {
+    const sun = options.trueSolarTime
+      ? trueSolarTime(jd, place.longitude, fromJulianDay(jd, input.timezone).offset)
+      : null;
+    const { hour, day } = read(jd, sun);
+    return day * 12 + Math.floor((hour + 1) / 2);
+  };
+  Object.defineProperty(moment, 'doubleHour', { value: doubleHour, enumerable: false });
 
   const runyue = deferred(() =>
     runyueAssignment({

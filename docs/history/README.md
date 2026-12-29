@@ -204,6 +204,7 @@ phase.
 | 169 | [a degree with its margin](169-a-degree-with-its-margin.md) | done — 0.89.0: the lodge and the degree of 紫氣, printed as `19±5°` on every surface |
 | 170 | [the text beside the wheels](170-the-text-beside-the-wheels.md) | done — in 0.90.0: the 鄭氏星案 written in 1376, which bears its years out, and the ages of the 大限 its rings print, laid as `qixian: du` |
 | 171 | [紫氣 as two calendars counted it](171-ziqi-as-two-calendars-counted-it.md) | done — 0.90.0: four state almanacs, of 1531, 1833, 1887 and 1911, give 紫氣 by two counts; the default takes the Qing one, `ziqi: datong` arrives, and the margin goes |
+| 172 | [the 八字 held to its texts](172-the-bazi-held-to-its-texts.md) | done — 0.91.0: 246 printed charts and six dated births laid again; the 大運 open by the double hour the hour pillar prints; 《滴天髓闡微》 a second holder of `siling: yuanhai` |
 
 ## The rest of the record
 

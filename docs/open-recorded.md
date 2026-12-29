@@ -78,7 +78,9 @@ of [`docs/open.md`](open.md), and held to the code with it by
   states no order of days and does not close, and 醉醒子's seventy-two days a phase,
   which leaves unsaid what earth 未 and 丑 have. The 大運 of 《淵海子平》, rounded to whole
   years, is a third count of `luckGranularity` with no value (`docs/sources.md` §
-  "The stems a branch hides, and the days a stem governs").
+  "The stems a branch hides, and the days a stem governs"). The 小運, whose three
+  openings 《三命通會》卷二 gives (§ "年命 — the birth inside a chart of a moment"),
+  is not computed on this board.
 - **紫微斗數.** The stars 卷二 does not place, 解神 off the month among them; 王亭之's
   table at 戊, 庚 and 壬, named by a manual here and printed in none read; the
   six volumes sold as his are not his.

@@ -221,7 +221,7 @@ Each step names the witness for each reading and the engine parameter, or says
    - **人元司令 is another table**: the days of a month each stem governs, with
      戊 in 亥, 丙 in 午, 甲 in 卯, 壬 in 子. The 淵海 prints it apart, as
      月律分野之圖; 《三命通會》 卷二 論人元司事 has two more, and 醉醒子 against them
-     all. The one in the 真詮評註 is 徐樂吾's appendix, not 沈孝瞻's. Computed as `siling`, by the song or by the 三命通會's first
+     all. The 原注 in the 滴天髓闡微 has the 淵海's days for 寅. The one in the 真詮評註 is 徐樂吾's appendix, not 沈孝瞻's. Computed as `siling`, by the song or by the 三命通會's first
      table; it is no 用神.
    - **The ranks.** In 辰, 戌, 丑, 未 the 餘氣 is the stem of the season that
      closes (乙 in 辰), by 《子平真詮》 卷一 and the 三命通會 (★ plates), and it
@@ -276,6 +276,9 @@ Each step names the witness for each reading and the engine parameter, or says
       to whole years. `luckGranularity: minute` is unattributed. A third
       practice, «more than 12 hours counts as a day» (web, zhihu/kknews), is
       **not modelled**.
+    - **The clock.** The 時 are those the hour pillar is read in, true solar when that
+      is in force, 子 from 23:00, for the 節 as for the birth: no text read says it of the
+      節 (register, § "The hour the 大運 are counted from").
     - **The 運.** The cycles step from the month pillar in the run's direction.
     - **Stem and branch inside a decade.** Four readings, none modelled (the
       engine reports the decade whole):
@@ -289,9 +292,9 @@ Each step names the witness for each reading and the engine parameter, or says
     - **The reported age.** It is in years from birth. Many practitioners
       report a 虛歲 (§ 5).
 13. **小運 xiǎoyùn**. Not computed. Three methods (中国古代算命术 p. 66;
-    《三命通會》 卷二 論小運, shelf typesetting):
+    《三命通會》 卷二 論小運, ★ plate, 810-98):
     - 「古人以男起丙寅順行，女起壬申逆行」;
-    - an opening by the 旬 of birth (甲子旬 丙寅/壬申, 甲申旬 丙戌/壬辰,
+    - an opening by the 旬 of birth, which the 三命通會 rejects (甲子旬 丙寅/壬申, 甲申旬 丙戌/壬辰,
       甲午旬 丙申/壬寅, 甲辰旬 丙午/壬子, 甲寅旬 丙辰/壬戌);
     - 醉醒子's: from the hour pillar, one pair a year, with the direction by
       year polarity and sex.

@@ -6,6 +6,10 @@ code with it.
 
 ## Left open by the readings
 
+- On which clock the 節 is read when the 大運 are counted by the double hour, and
+  a birth between 23:00 and midnight worked in any text: the engine takes the hour
+  pillar's clock for both ends (`docs/sources.md` § "The hour the 大運 are counted
+  from").
 - Where a 日家 count running at a solstice ends, finished at its 癸亥 or dropped
   on the solstice day as `dayDun: solstice` drops it: the 金函玉鏡's 卷二十 p. 413
   states the anchor and not the boundary, and no other held text is named for it.

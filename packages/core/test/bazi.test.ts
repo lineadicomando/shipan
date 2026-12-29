@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { computeBazi, type Bazi, type BaziOptions } from '../src/bazi/index.js';
 import { MAX_ANNUAL_YEARS, annualPillars } from '../src/bazi/luck.js';
@@ -150,6 +151,29 @@ describe('the ten gods', () => {
   });
 });
 
+describe('the tables of 《淵海子平》卷一', () => {
+  // 天干五陽通變 and 天干五陰通變, printed p. 7: the ten stems from the day master on.
+  // The names are the print's; 印綬, 倒食 and 敗財 are its other names for three gods.
+  const SAID: Record<string, string> = { 偏官: '七殺', 印綬: '正印', 倒食: '偏印', 敗財: '劫財' };
+  it.each([
+    [0, '比肩 劫財 食神 傷官 偏財 正財 偏官 正官 倒食 印綬'],
+    [1, '比肩 傷官 食神 正財 偏財 正官 偏官 印綬 倒食 敗財'],
+  ])('names the ten gods from a stem of polarity %i', (polarity, names) => {
+    for (const master of STEMS.filter((_, index) => index % 2 === polarity)) {
+      const laid = STEMS.map((_, i) => tenGod(master, STEMS[(master.index + i) % 10]!).hanzi);
+      expect(laid).toEqual(names.split(' ').map((name) => SAID[name] ?? name));
+    }
+  });
+
+  it('gives the thirty 納音 of 論六十花甲子納音, printed pp. 4-5', () => {
+    const table =
+      '海中金 爐中火 大林木 路傍土 劍鋒金 山頭火 澗下水 城頭土 白鑞金 楊柳木 泉中水 屋上土 霹靂火 松柏木 長流水 ' +
+      '沙中金 山下火 平地木 壁上土 金箔金 覆燈火 天河水 大驛土 釵釧金 桑柘木 大溪水 沙中土 天上火 石榴木 大海水';
+    const said = table.replace('路傍', '路旁').replace('白鑞', '白蠟').split(' ');
+    expect(Array.from({ length: 30 }, (_, i) => nayin(ganzhiOf(2 * i)).hanzi)).toEqual(said);
+  });
+});
+
 describe('nayin', () => {
   it('gives one image to each pair of pairs', () => {
     expect(nayin(ganzhiOf(0)).hanzi).toBe('海中金');
@@ -278,7 +302,47 @@ describe('the luck cycles', () => {
     expect(bazi.pillars[1]?.ganzhi.hanzi).toBe('乙丑');
     expect(bazi.luck?.forward).toBe(true);
     expect(bazi.luck?.cycles[0]?.ganzhi.hanzi).toBe('丙寅');
-    expect(bazi.luck?.start).toEqual({ years: 0, months: 9, days: 20 });
+    expect(bazi.luck?.start).toEqual({ years: 0, months: 10, days: 0 });
+  });
+
+  it('counts from the double hour the pillar prints', () => {
+    // One 子 hour on either side of midnight, and the 時 before it.
+    const start = (date: string, time: string) => chart(date, time, { gender: 'male' });
+    const tens = (bazi: Bazi) => {
+      const { years, months, days } = bazi.luck!.start;
+      return years * 36 + months * 3 + days / 10;
+    };
+    const [hai, late, early] = [
+      start('2026-03-10', '22:30'),
+      start('2026-03-10', '23:30'),
+      start('2026-03-11', '00:30'),
+    ];
+    expect([hai, late, early].map((b) => b.pillars[3]!.ganzhi.branch.hanzi).join('')).toBe('亥子子');
+    expect(tens(late)).toBe(tens(hai) - 1);
+    expect(tens(late)).toBe(tens(early));
+  });
+
+  it('counts on the clock the pillars are read from', () => {
+    // 13:20 in Beijing on 12 February is 午 by the sun and 未 by the clock.
+    const lay = (trueSolarTime: boolean) => {
+      const moment = resolveMoment(
+        { date: '2026-02-12', time: '13:20', timezone: 'Asia/Shanghai' },
+        { ...BEIJING, longitude: 110 },
+        { ...CLOCK, trueSolarTime },
+        context,
+      );
+      return { moment, luck: computeBazi(moment, { gender: 'female' }, context).luck! };
+    };
+    const [sun, clock] = [lay(true), lay(false)];
+    expect(sun.moment.hourBranch.hanzi).toBe('午');
+    expect(clock.moment.hourBranch.hanzi).toBe('未');
+    for (const { moment, luck } of [sun, clock]) {
+      const { years, months, days } = luck.start;
+      expect(years * 36 + months * 3 + days / 10).toBe(
+        moment.doubleHour(moment.julianDayUT) - moment.doubleHour(moment.jie.julianDayUT),
+      );
+      expect(((moment.doubleHour(moment.julianDayUT) % 12) + 12) % 12).toBe(moment.hourBranch.index);
+    }
   });
 
   it('opens each decade on the date the one before it opened', () => {
@@ -377,6 +441,103 @@ describe('the 大運 of 《命理新論》 第十三章', () => {
       ).luck!;
     expect(run('lichun')).toMatchObject({ forward: true, cycles: { 0: { ganzhi: { hanzi: '乙丑' } } } });
     expect(run('dongzhi')).toMatchObject({ forward: false, cycles: { 0: { ganzhi: { hanzi: '癸亥' } } } });
+  });
+});
+
+describe('the births two books date', () => {
+  // 任鐵樵's own, in the 《滴天髓闡微》 (pdf p. 218), 「乾隆三十八年四月十八日辰時」; the
+  // others in 徐樂吾's commentary on the 《子平真詮》, a modern typesetting.
+  it.each([
+    ['任鐵樵', '1773-06-07', '08:00', '癸巳 戊午 丙午 壬辰', '丁巳'],
+    ['胡漢民', '1879-12-19', '18:00', '己卯 丙子 丙子 丁酉', '乙亥'],
+    ['胡漢民, the other date', '1879-12-09', '16:00', '己卯 丙子 丙寅 丙申', '乙亥'],
+    ['王曉籟', '1887-01-17', '16:00', '丙戌 辛丑 壬午 戊申', '壬寅'],
+    ['趙鐵橋', '1887-06-01', '08:00', '丁亥 乙巳 丁酉 甲辰', '甲辰'],
+    ['康有為', '1858-03-20', '00:30', '戊午 乙卯 壬子 庚子', '丙辰'],
+  ])('lays %s as printed', (_, date, time, pillars, first) => {
+    const bazi = chart(date, time, { gender: 'male' });
+    expect(column(bazi, (pillar) => pillar.ganzhi.hanzi)).toBe(pillars);
+    expect(bazi.luck!.cycles[0]!.ganzhi.hanzi).toBe(first);
+  });
+});
+
+describe('the charts of 《滴天髓闡微》', () => {
+  const SIXTY = Array.from({ length: 60 }, (_, index) => ganzhiOf(index).hanzi);
+  const charts = readFileSync(new URL('./chanwei-246.txt', import.meta.url), 'utf8')
+    .split('\n')
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => {
+      const [page, pillars, luck] = line.split(' | ') as [string, string, string];
+      const [first, last, count] = luck.split(' ') as [string, string, string];
+      return { page: Number(page), pillars, first, last, count: Number(count) };
+    });
+  /** The birth, at a date between 1624 and 1850 whose pillars are those printed. */
+  const birth = (pillars: string) => {
+    const [y, m, d, h] = pillars.split(' ').map((hanzi) => SIXTY.indexOf(hanzi)) as [number, number, number, number];
+    const epoch = Date.UTC(1949, 9, 1); // a 甲子 day
+    for (let year = 1624 + y; year < 1850; year += 60) {
+      const opens = Date.UTC(year, 1, 1) + ((m + 10) % 12) * 30.44 * 86400e3;
+      const from = Math.round((opens - epoch) / 86400e3);
+      const wait = (((d - from) % 60) + 60) % 60;
+      if (wait > 40) continue;
+      const moment = resolveMoment(
+        {
+          date: new Date(epoch + (from + wait) * 86400e3).toISOString().slice(0, 10),
+          time: `${String((h % 12) * 2).padStart(2, '0')}:00`,
+          timezone: '+08:00',
+        },
+        BEIJING,
+        CLOCK,
+        context,
+      );
+      const { year: a, month, day, hour } = moment.pillars;
+      if ([a, month, day, hour].map(({ hanzi }) => hanzi).join(' ') === pillars) return moment;
+    }
+    return null;
+  };
+
+  it('finds a date for every chart but the one no year can give', () => {
+    const whole = charts.filter(({ pillars }) => !pillars.includes('-'));
+    expect([charts.length, whole.length]).toEqual([246, 240]);
+    // 己酉 is no month of a 戊 year, whose 酉 is 辛酉.
+    expect(whole.filter(({ pillars }) => !birth(pillars)).map(({ pillars }) => pillars)).toEqual([
+      '戊辰 己酉 乙亥 甲申',
+    ]);
+  });
+
+  it('runs the 大運 as printed, a woman’s in the chapter on women', () => {
+    const women: number[] = [];
+    for (const { page, pillars, first, last, count } of charts) {
+      const moment = pillars.includes('-') ? null : birth(pillars);
+      if (!moment) continue;
+      const runs = (gender: 'male' | 'female') => {
+        const cycles = computeBazi(moment, { gender, cycles: count }, context).luck!.cycles;
+        return cycles[0]!.ganzhi.hanzi === first && cycles.at(-1)!.ganzhi.hanzi === last;
+      };
+      const [man, woman] = [runs('male'), runs('female')];
+      expect(man !== woman, `${page} ${pillars}`).toBe(true);
+      if (woman) women.push(page);
+    }
+    // The chart of p. 178 has a note, 「此造運用逆行，大抵是右命」: probably a woman's.
+    expect(women[0]).toBe(178);
+    expect(women.slice(1)).toEqual(
+      charts.map(({ page }) => page).filter((page) => page >= 336 && page <= 351),
+    );
+  });
+
+  it('has the stem its own two charts name on the day, both of 1754', () => {
+    // pdf p. 180: 「生于立春十五日後，正當甲木司令」; 「生于立春後六日，正戊土司令」.
+    const governor = (date: string, time: string, siling: SilingTable) =>
+      chart(date, time, { siling });
+    const [sixteenth, sixth] = [
+      governor('1754-02-19', '08:00', 'yuanhai'),
+      governor('1754-02-09', '16:00', 'yuanhai'),
+    ];
+    expect(column(sixteenth, (p) => p.ganzhi.hanzi)).toBe('甲戌 丙寅 戊寅 丙辰');
+    expect(column(sixth, (p) => p.ganzhi.hanzi)).toBe('甲戌 丙寅 戊辰 庚申');
+    expect([sixteenth.siling.day, sixteenth.siling.governor.hanzi]).toEqual([16, '甲']);
+    expect([sixth.siling.day, sixth.siling.governor.hanzi]).toEqual([6, '戊']);
+    expect(governor('1754-02-09', '16:00', 'sanming').siling.governor.hanzi).toBe('丙');
   });
 });
 

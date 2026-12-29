@@ -58,7 +58,8 @@ export interface LuckCycles {
  *
  * - `shichen` counts whole days and whole double hours, and drops what is
  *   left. It is the classical reading, from a time reckoned in double hours
- *   and not in minutes, and it yields starting days in multiples of ten.
+ *   and not in minutes, and it yields starting days in multiples of ten. The
+ *   double hours are those of the clock the hour pillar is read from.
  * - `minute` carries the division down to the minute.
  *
  * They disagree by up to ten days on when the first cycle opens. Neither is a
@@ -103,7 +104,7 @@ export function luckCycles(
   const { years, months, days } =
     granularity === 'minute'
       ? byMinute(to - from)
-      : byShichen(from, to, moment.input.timezone);
+      : byShichen(moment.doubleHour(to) - moment.doubleHour(from));
 
   const opens = fromJulianDay(moment.julianDayUT, moment.input.timezone).plus({
     years,
@@ -146,33 +147,21 @@ function byMinute(elapsedDays: number): Elapsed {
 /**
  * The `shichen` reading: whole days and whole double hours, nothing finer.
  *
- * Days are counted between calendar dates and double hours between positions
- * in the day, so a borrow is needed when the second position falls earlier
- * than the first — the same carry any date arithmetic needs.
- *
- * The double hour of the Rat straddles midnight, and here its late half is
- * counted as the last position of its own day rather than the first of the
- * next; otherwise the borrow and the day count would disagree.
+ * The count is of the double hours the hour pillar is read in, from the birth's
+ * own to the 節's: 「獨知其生時，即以生時扣算」, 《三命通會》卷二. So a chart whose
+ * hour is 子 is counted from 子, at 23:30 as at 00:30, and one laid by true solar
+ * time is counted by it. → `docs/sources.md` § "The hour the 大運 are counted from".
  */
-function byShichen(fromJD: number, toJD: number, timezone: string): Elapsed {
-  const start = fromJulianDay(fromJD, timezone);
-  const end = fromJulianDay(toJD, timezone);
-
-  const position = (hour: number): number => (hour === 23 ? 11 : Math.floor((hour + 1) / 2));
-
-  let hours = position(end.hour) - position(start.hour);
-  let days = Math.round(end.startOf('day').diff(start.startOf('day'), 'days').days);
-  if (hours < 0) {
-    hours += 12;
-    days -= 1;
-  }
-
-  const monthsFromHours = Math.floor((hours * 10) / 30);
-  let months = days * 4 + monthsFromHours;
-  const years = Math.floor(months / 12);
-  months -= years * 12;
-
-  return { years, months, days: hours * 10 - monthsFromHours * 30 };
+function byShichen(elapsed: number): Elapsed {
+  const days = Math.floor(elapsed / 12);
+  const tens = elapsed % 12;
+  const monthsFromHours = Math.floor(tens / 3);
+  const months = days * 4 + monthsFromHours;
+  return {
+    years: Math.floor(months / 12),
+    months: months % 12,
+    days: (tens - monthsFromHours * 3) * 10,
+  };
 }
 
 /** The first jie strictly after an instant. */

@@ -4941,7 +4941,7 @@ Days are dates of the chart's own calendar and the date of the 節 is the first,
 as the headnotes count, 「初一至初十」. In both the last governor holds what is
 left; under `sanming`, whose text numbers it, that is this engine's extension.
 寅 and 申 open there on 艮土 and 坤土, earth named by a trigram, and the board says
-that and gives no stem. Each is rung 5, one work apiece. 徐樂吾's appendix, whose
+that and gives no stem. Each is rung 5: no second work read gives the twelve months of either. 徐樂吾's appendix, whose
 source he could not date, has the song's days in every month, 午 closing on
 丁 十一日, which is what the 「餘」 gives; he is a reader of the line and no second
 witness. The board names who governs and stops: the 三命通會 calls it 月令用神, and
@@ -4987,6 +4987,69 @@ both tables of the 三命通會 give 戊 more.
 
 **What stands on what.** The sets are rung 1, on `lunar-javascript`, whose table is
 the engine's down to the order, and have the song for a text. The 餘氣 is rung 2.
+
+**Two months of the song have a second text**, read on the plate 2026-12-29. The
+《滴天髓闡微》 (1947, pdf 178–182) prints under the verse on 月令 an 原注 that counts
+寅: 「立春後七日前皆值戊土用事，八日後十四日前者丙火用事，十五日後甲木用事」, seven, seven
+and what is left. 任鐵樵 counts by it on two charts, 甲戌 丙寅 戊寅 丙辰, 「生于立春十五日後，
+正當甲木司令」, and 甲戌 丙寅 戊辰 庚申, 「生于立春後六日，正戊土司令」. Of the 甲戌
+years from 1634 to 1814 only 1754 seats both on the days he says, where they are the sixteenth day and the sixth of the
+engine's count, and under `siling: sanming` the sixth would be 丙's. Of 子 he says
+「大雪十日前壬水用事」, the song's ten. The other ten months he does not count in the
+pages read, so the row keeps its rung; on the user's word the work is declared a
+holder of `siling: yuanhai`.
+
+The same leaves divide the 子 hour as the month is divided: 「子時前三刻三分壬水用事者，
+乃亥中餘氣，即所謂夜子時也」, the first three 刻 and three 分 to 壬 and the rest to 癸. It
+gives 夜子 a length and does not say to which day it belongs, so it holds no value of
+`dayBoundary`.
+
+### The board held to its printed texts, and two hundred and forty-six charts
+
+Read 2026-12-29. **The tables of 《淵海子平》卷一** (故宮珍本叢刊 422) were set beside the
+engine's: the thirty 納音 of pp. 4–5, the same images, with 傍 for 旁 and 鑞 for 蠟; and
+天干五陽通變 and 天干五陰通變 of p. 7, the ten gods from a yang day stem and from a yin
+one. The print calls 偏印 倒食, 正印 印綬, 七殺 偏官, and under a yin stem 劫財 敗財: other names
+of the same relations.
+
+**《滴天髓闡微》 prints its charts whole**, four pillars and the run of the 大運, six
+decades to most and eight to a woman. Every chart of pdf pp. 90–280, all those of the
+chapter on women, 女命章 (pp. 336–351), and the six after it were transcribed: 246, of
+which 240 have their four pillars on one page. For 239 the engine finds a birth between
+1624 and 1850 with those pillars. The one left, 戊辰 己酉 乙亥 甲申 (p. 261), is a
+misprint or a slip: a 戊 year has no 己酉 month.
+
+The runs are the engine's on all 239, and **the direction parts by sex as the rule
+says**: 209 run as a man's, and the 29 of the chapter on women all run as a woman's. The
+last, 戊戌 乙丑 丙辰 己丑 (p. 178), stands among the men and runs as a woman's, and a note under
+it says so: 「此造運用逆行，大抵是右命」. The book states no birth date for these, so they
+test the steps and not the calendar.
+
+**Six dated births test the calendar.** 任鐵樵 gives his own, 「乾隆三十八年四月十八日辰時」 (p.
+218), 癸巳 戊午 丙午 壬辰, on 7 June 1773; 徐樂吾's commentary on the 《子平真詮》, read in a
+modern typesetting, gives five with a lunar date and an hour, of 1858 to 1887, one in an
+intercalary month and one of 胡漢民 under two reported dates. All six come out as printed.
+
+### The hour the 大運 are counted from
+
+`luckGranularity: shichen` counts double hours from the birth to the 節, and until
+2026-12-29 the engine read them off the civil clock, with 23:00 to midnight counted as
+亥. So a board could print a 子 hour and count from 亥, and under `trueSolarTime: true`
+print 午 and count from 未. **It now counts the hours on the clock the hour pillar is read
+from**, 子 opening at 23:00, for the birth and for the 節 alike.
+
+The text for it is 《三命通會》卷二 論大運, 「若學者不知其生刻，獨知其生時，即以生時扣算」: what
+is counted from is the birth's own 時. 《命理新論》 finds that 時 by true solar time (第九章)
+and counts from it (第十三章). **Neither says on which clock the 節 is read**, and no text read
+works a birth at 23:00: one clock for both ends is this engine's reading, on the user's
+word.
+
+What it moves was measured over 8,000 runs a row, both sexes, births spread from 1950 on:
+the day the first decade opens moves on a quarter of those in Beijing and on 38 % of
+those in Milan by true solar time, and on 8 % by the civil clock, by ten days and at
+most by twenty. The pillars, the direction and the decades do not move. **The check
+against `lunar-javascript` was made of the older count**, so the row stands on the two
+texts and is rung 2; the four births of 《命理新論》 come out as before.
 
 ### The twelve stages of a yin stem, and who denies them
 
@@ -5831,6 +5894,16 @@ tradition transmits alongside it (一歲丙寅, 十一歲丙子; 一歲壬申, �
 The mooring is the palace of the branch, which is the board's own table. The
 納音 is weighed against that palace because 「須以納音而論歲月用支」 says to,
 and `nayin.ts` already held the thirty images.
+
+**The openings have a second text, in another art**, read on the plate 2026-12-29:
+《三命通會》卷二 論小運 (四庫 vol. 810, printed p. 98), 「所以男起丙寅順行，女起壬申逆行，一定而不可易也」,
+and 「此小運又名行年」. It names the woman's 丙申 at its first mention, a slip its own
+reasoning on 申 and 庚子 corrects. It does not say at which age the count stands on its
+opening, so it holds neither value of `count`, and it speaks of a life and not of a
+board of 遁甲. It reports two others: a table by the decade of the birth (甲申旬 丙戌 and
+壬辰, 甲午旬 丙申 and 壬寅, 甲辰旬 丙午 and 壬子, 甲寅旬 丙辰 and 壬戌), which it rejects as 「非聖人
+原立起年運之義」, and 醉醒子's, from the hour pillar, one pair a year, the direction by the
+polarity of the year.
 
 **What was left out, and why.** 「生命隨局順逆為主……數至泊宮」 admits at least
 two readings — the pair moored at the palace of its branch, or counted through

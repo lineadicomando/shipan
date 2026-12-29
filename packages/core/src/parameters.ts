@@ -2018,8 +2018,9 @@ export const BAZI_PARAMETERS: ParameterSet<Pick<BaziOptions, 'luckGranularity' |
         says: 'form.bazi.siling.yuanhai',
         note: 'form.bazi.siling.note',
         implemented: true,
-        // 又論節氣歌, month by month: 「寅宮戊丙各七朝，十六甲木方堪器」.
-        heldBy: ['yuanhai'],
+        // 又論節氣歌, month by month: 「寅宮戊丙各七朝，十六甲木方堪器」. The 原注 the
+        // 闡微 prints has the days of 寅, and 任鐵樵 the first ten of 子.
+        heldBy: ['yuanhai', 'chanwei'],
       },
       {
         id: 'sanming',

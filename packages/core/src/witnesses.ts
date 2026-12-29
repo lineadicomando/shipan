@@ -362,7 +362,7 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '子平真詮', pinyin: 'zǐpíngzhēnquán' },
   },
-  /** 任鐵樵's commentary on the 《滴天髓》, which gives a yin stem no birth of its own. */
+  /** 任鐵樵's commentary on the 《滴天髓》, which gives a yin stem no birth of its own and counts the days of 寅. */
   chanwei: {
     kind: 'transmitted',
     name: { hanzi: '滴天髓闡微', pinyin: 'dītiānsuǐchǎnwēi' },

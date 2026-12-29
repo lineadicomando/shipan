@@ -140,6 +140,8 @@ const FASCICLE: Record<string, () => Record<string, unknown>> = {
     return {
       'the canonical birth': computeBazi(birth, {}, context),
       '2026-01-20, before 立春': computeBazi(boundary, {}, context),
+      // With a gender, for the 大運: without one a board carries none.
+      'the canonical birth, a man': computeBazi(birth, { gender: 'male' }, context),
     };
   },
   qizheng: () => {
