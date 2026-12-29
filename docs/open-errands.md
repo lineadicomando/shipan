@@ -47,6 +47,4 @@ Every board has one. Leads, none decided:
 
 ## Catalog strings owed a look by the user
 
-In both catalogs, written 2026-12-29 with `xiudu: datong`: `form.qizheng.xiudu.datong`,
-`form.qizheng.xiudu.note` as it now reads, `prompt.qizheng.frame.datong`,
-`cli.value.qizhengFrame.shoushi` and `cli.value.qizhengFrame.datong`. Every other was approved.
+None: every string to date was approved by the user, the last on 2026-12-30.

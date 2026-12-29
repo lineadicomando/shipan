@@ -33,11 +33,10 @@ the direction from § "What to do next". Read a section of a file, not the file.
   the `shushu` skill, the open-question files and this one for sentences the
   session outlived.
 
-## Where it stands, 2026-12-29
+## Where it stands, 2026-12-30
 
-**0.92.0** is what https://shipan.it reads, tagged `v0.92.0`: phase 175, the 曆注 held to
-their printed texts, and the god of 未 renamed 寶光. **0.93.0**, phase 176, is committed and
-not released: `xiudu: datong`, the lodges on which the state almanac of 1531 lays its Sun.
+**0.93.0** is what https://shipan.it reads, tagged `v0.93.0`: phase 176, `xiudu: datong`, the lodges
+on which the state almanac of 1531 lays its Sun.
 
 ## What to do next, in the user's order
 
