@@ -1,6 +1,6 @@
 import { placeFields, readPlaceInput, type PlaceInput } from './moment.js';
 import { chosenFields, CONSULTED, readChosen, type Chosen } from './parameters.js';
-import { PALACES } from './vocabulary.js';
+import { almanacBarsOf, PALACES } from './vocabulary.js';
 
 /**
  * A scan, as it travels in the address.
@@ -52,6 +52,8 @@ export interface CriteriaInput {
   born: string;
   /** Only the palace 喜神 stands in: a board of the day's, and nothing else's. */
   xishen: boolean;
+  /** What the almanac holds against a time or a bearing, left out of the answer. */
+  clearOf: string[];
 }
 
 export const EMPTY_CRITERIA: CriteriaInput = {
@@ -63,6 +65,7 @@ export const EMPTY_CRITERIA: CriteriaInput = {
   without: [],
   born: '',
   xishen: false,
+  clearOf: [],
 };
 
 /**
@@ -178,6 +181,7 @@ export function readInterval(url: URL): {
       without: list('without'),
       born: params.get('born') ?? '',
       xishen: params.get('xishen') === 'true',
+      clearOf: list('clearOf'),
     },
     locationId: params.get('locationId'),
   };
@@ -194,6 +198,7 @@ function criteriaFields(criteria: CriteriaInput): Record<string, string | undefi
     without: criteria.without.join(','),
     born: criteria.born,
     xishen: criteria.xishen ? 'true' : undefined,
+    clearOf: criteria.clearOf.join(','),
   };
 }
 
@@ -281,14 +286,17 @@ export function defaultInterval(): { from: string; to: string } {
 /**
  * The criteria that survive a change of board.
  *
- * A direction and a gate are asked of both. The rest name something one of the
- * two has not, and one left standing would be refused by the server under a
- * form that no longer shows it. `tianfu` is a star of each, and another star.
+ * A direction, a gate and what the almanac leaves out are asked of both, bar
+ * the hours of 截路空亡, which a scan of days does not search. The rest name
+ * something one of the two has not, and one left standing would be refused by
+ * the server under a form that no longer shows it. `tianfu` is a star of each,
+ * and another star.
  */
 export function criteriaOn(system: string, criteria: CriteriaInput): CriteriaInput {
   return {
     ...EMPTY_CRITERIA,
     towards: criteria.towards,
+    clearOf: criteria.clearOf.filter((id) => almanacBarsOf(system).includes(id)),
     // The ninth gate stands on a board of the hour alone.
     gate: system === 'rijia' && criteria.gate === 'zhong' ? '' : criteria.gate,
   };

@@ -56,6 +56,7 @@ const LOOKING: CriteriaInput = {
   without: ['menpo'],
   born: '1990-06-01',
   xishen: false,
+  clearOf: ['suipo', 'jielu'],
 };
 
 describe('the criteria as address fields', () => {
@@ -290,6 +291,14 @@ describe('a change of board on the scan', () => {
     expect(criteriaOn('rijia', asked)).toEqual({ ...EMPTY_CRITERIA, gate: 'kaimen', towards: ['se'] });
     expect(criteriaOn('rijia', { ...asked, gate: 'zhong' }).gate).toBe('');
     expect(criteriaOn('shijia', { ...EMPTY_CRITERIA, xishen: true }).xishen).toBe(false);
+  });
+
+  it('keeps what the almanac leaves out, bar the hours a scan of days does not search', () => {
+    const asked = { ...EMPTY_CRITERIA, clearOf: ['suipo', 'yuepo', 'jielu'] };
+    expect(criteriaOn('rijia', asked).clearOf).toEqual(['suipo', 'yuepo']);
+    expect(criteriaOn('shijia', asked).clearOf).toEqual(['suipo', 'yuepo', 'jielu']);
+    const { criteria } = readInterval(new URL('http://localhost/it/moments?clearOf=suipo,yuepo'));
+    expect(criteria.clearOf).toEqual(['suipo', 'yuepo']);
   });
 
   it('carries the board and 喜神 through the address', () => {

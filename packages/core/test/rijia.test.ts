@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BRANCHES, STEMS, ganzhiOf } from '../src/ganzhi.js';
-import { dayHoursOf, xishenOf } from '../src/almanac.js';
+import { dayHoursOf, HOUR_MARK_LIST, xishenOf } from '../src/almanac.js';
 import {
   DAY_STARS,
   computeDayChart,
@@ -405,6 +405,7 @@ const GOD_OF: Record<string, string> = {
   白虎: '白虎', 玉堂: '玉堂', 天牢: '天牢', 玄武: '玄武', 司命: '司命', 勾陈: '勾陳',
 };
 const MARK_OF: Record<string, string> = { 贵人: 'guiren', 截空: 'jielu', 五不遇: 'wubuyu' };
+const FLAGGED = new Set(Object.values(MARK_OF));
 
 const HOUR_ROWS = readFileSync(new URL('./rijia/hours.tsv', import.meta.url), 'utf8')
   .split('\n')
@@ -421,11 +422,11 @@ const HOUR_ROWS = readFileSync(new URL('./rijia/hours.tsv', import.meta.url), 'u
     };
   });
 
-/** What the table flags, which leaves 喜神 to its own column. */
+/** What the table flags, which leaves 喜神 to its own column and the rest unsaid. */
 const laidHours = (day: number) =>
   dayHoursOf(ganzhiOf(day), 'wuhu').map((hour) => ({
     god: hour.god.hanzi,
-    marks: hour.marks.map((mark) => mark.id).filter((id) => id !== 'xishen').sort(),
+    marks: hour.marks.map((mark) => mark.id).filter((id) => FLAGGED.has(id)).sort(),
   }));
 
 /**
@@ -544,6 +545,17 @@ describe('the twelve hours of a day', () => {
   it('carries the hours on the board of the day', () => {
     const hours = dayHoursOf(ganzhiOf(0), 'wuhu');
     expect(hours.map((hour) => hour.ganzhi.hanzi).slice(0, 3)).toEqual(['甲子', '乙丑', '丙寅']);
-    expect(hours[6]?.marks.map((mark) => mark.id)).toEqual(['wubuyu']);
+    expect(hours[6]?.marks.map((mark) => mark.id)).toEqual(['ripo', 'wubuyu']);
+  });
+
+  it('gives a fortune to a mark where its entry does, and to no other', () => {
+    const said = Object.fromEntries(HOUR_MARK_LIST.map(({ hanzi, valence }) => [hanzi, valence?.hanzi]));
+    expect(said).toEqual({
+      // 「定為吉時」; 「建合則吉，而破刑害則凶也」; 「則為凶時」.
+      日祿: '吉', 日建: '吉', 日合: '吉', 日破: '凶', 日刑: '凶', 日害: '凶', 五不遇時: '凶',
+      // 「未可盡以為凶」, and 「何截之有」.
+      旬中空亡: undefined, 截路空亡: undefined,
+      天乙貴人: undefined, 天官貴人: undefined, 福星貴人: undefined, 喜神: undefined,
+    });
   });
 });

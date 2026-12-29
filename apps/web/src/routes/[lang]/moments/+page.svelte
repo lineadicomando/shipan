@@ -26,6 +26,7 @@
     PALACES,
     PALACE_OF,
     PATTERN_IDS,
+    almanacBarsOf,
     layableUnder,
     PURPOSES,
     SPIRIT_IDS,
@@ -394,6 +395,7 @@
     ...data.criteria.towards.map((id: string) => gloss('palace', PALACE_OF[id] as string)),
     ...data.criteria.without.map((id: string) => `− ${gloss('pattern', id)}`),
     data.criteria.xishen && t('cli.field.xishen'),
+    ...data.criteria.clearOf.map((id: string) => `− ${t(`form.clearOf.${id}` as MessageKey)}`),
     // The word, then the name it renders with its reading, as every other
     // name on this surface is written: a bare glyph is, to the reader this is
     // built for, a shape with no sound.
@@ -401,6 +403,26 @@
       `${t('label.nianming.benming')} 本命 běnmìng · ${data.criteria.born}`,
   ].filter(Boolean));
 </script>
+
+<!-- What the almanac holds against a time or a bearing: none is ticked for
+     anybody, and each is said in the bar over the answer it shortened. -->
+{#snippet almanacBars()}
+  <p class="group">{t('form.clearOf')}</p>
+  <div class="checks">
+    {#each almanacBarsOf(byTheDay ? 'rijia' : 'shijia') as id}
+      <label class="check">
+        <input
+          type="checkbox"
+          checked={looking.clearOf.includes(id)}
+          onchange={(event) =>
+            (looking.clearOf = toggle(looking.clearOf, id, event.currentTarget.checked))}
+        />
+        <span><Named text={t(`form.clearOf.${id}` as MessageKey)} /></span>
+      </label>
+    {/each}
+  </div>
+  <p class="note">{t('form.clearOfNote')}</p>
+{/snippet}
 
 <PageHead {t} />
 
@@ -549,6 +571,7 @@
           <input type="checkbox" bind:checked={looking.xishen} />
           <span><Named text={t('form.xishen')} /></span>
         </label>
+        {@render almanacBars()}
       {:else}
       <p class="group">{t('form.without')}</p>
       <div class="checks">
@@ -565,6 +588,8 @@
           </label>
         {/each}
       </div>
+
+      {@render almanacBars()}
 
       <!-- 本命 as a criterion, under the ones about the board: it says which
            palaces are this person's, and the ones above say what makes a

@@ -103,12 +103,15 @@ export {
 } from './purposes.js';
 
 export {
+  ALMANAC_BAR_IDS,
   MAX_SCAN_DAYS,
+  almanacBarsOf,
   matchDays,
   matchRuns,
   requireReadCriteria,
   scanCharts,
   scanDays,
+  type AlmanacBarId,
   type DayScanCriteria,
   type DayScanMatch,
   type DayScanRun,
@@ -356,6 +359,7 @@ export {
   formatQimenChart,
   formatQizheng,
   formatZiwei,
+  formatClearOf,
   formatDayScan,
   formatScan,
   formatSolarTerms,

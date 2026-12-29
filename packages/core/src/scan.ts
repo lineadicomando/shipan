@@ -12,8 +12,11 @@ import {
 import { computeDayChart, type DayChart, type DayStarId } from './dunjia/rijia.js';
 import { ChartError } from './errors.js';
 import type { EphemerisContext } from './ephemeris.js';
+import { almanacAt, roadCutOff, type Almanac } from './almanac.js';
+import { palaceOfBranch } from './dunjia/palaces.js';
 import { decadeInstrument } from './dunjia/plates.js';
 import type { Ganzhi, StemId } from './ganzhi.js';
+import { calendarDayNumber } from './lunar.js';
 import { resolveMoment, type Moment } from './pillars.js';
 import { fromJulianDay, resolveTime, type LocalMoment } from './time.js';
 import type { ChartOptions, Place } from './types.js';
@@ -40,6 +43,17 @@ export interface ScanRun<C = QimenChart> {
   end: string;
   /** The chart, cast for the instant the run opens. */
   chart: C;
+  /**
+   * The pages of the almanac the run stands under.
+   *
+   * Two where a date turns inside it, the hour of 子 being the usual one: a
+   * page belongs to a date reckoned on 120°E, and nothing holds a run to one.
+   * A run of days has one, the page of the instant that names it (`at`).
+   *
+   * Worked out when asked for and not enumerable: only `clearOf` reads it, and
+   * a page is far larger than the answer it would travel in.
+   */
+  readonly pages: readonly Almanac[];
 }
 
 /** A stretch of time over which one board of the day holds. */
@@ -71,6 +85,9 @@ const DAY_PROBE_HOURS = 6;
 
 /** How closely a boundary is then pinned down, in days. */
 const TOLERANCE = 1 / 1440;
+
+/** The Julian day of 1970-01-01, midnight UT. */
+const UNIX_EPOCH = 2_440_587.5;
 
 /**
  * Walks an interval and reports the charts standing over it.
@@ -104,11 +121,15 @@ export function scanCharts(
   options: ChartOptions,
   context: EphemerisContext,
 ): ScanRun[] {
+  const page = pagesOf(options, context);
   return walk(from, to, place, options, context, {
     cast: computeQimenChart,
     same: sameChart,
     hours: PROBE_HOURS,
-  });
+  }).map((run) =>
+    // The last minute and not the bound, which is the next run's first.
+    withPages(run, () => [page(dayOf(run.start)), page(dayOf(run.end) - TOLERANCE)]),
+  );
 }
 
 /**
@@ -129,15 +150,44 @@ export function scanDays(
   options: ChartOptions,
   context: EphemerisContext,
 ): DayScanRun[] {
+  const page = pagesOf(options, context);
   return walk(from, to, place, options, context, {
     cast: computeDayChart,
     same: sameDay,
     hours: DAY_PROBE_HOURS,
-  }).map((run) => ({ ...run, at: insideOf(run, from.timezone) }));
+  }).map((run) => {
+    const at = insideOf(run, from.timezone);
+    return withPages({ ...run, at }, () => [page(dayOf(at))]);
+  });
 }
 
+/** A run as the walk finds it, before the almanac is laid beside it. */
+type Bare<R> = Omit<R, 'pages'>;
+
+function withPages<R extends object>(run: R, read: () => Almanac[]): R & { pages: readonly Almanac[] } {
+  let pages: readonly Almanac[] | undefined;
+  return Object.defineProperty(run, 'pages', {
+    get: () => (pages ??= [...new Set(read())]),
+    enumerable: false,
+  }) as R & { pages: readonly Almanac[] };
+}
+
+/** The page of an instant, laid once a date: an interval asks for each a dozen times. */
+function pagesOf(options: ChartOptions, context: EphemerisContext): (julianDay: number) => Almanac {
+  const laid = new Map<number, Almanac>();
+  return (julianDay) => {
+    const date = calendarDayNumber(julianDay);
+    const page = laid.get(date) ?? almanacAt(julianDay, options, context);
+    laid.set(date, page);
+    return page;
+  };
+}
+
+/** The Julian day of a bound as a run states it. */
+const dayOf = (iso: string): number => DateTime.fromISO(iso).toMillis() / 86_400_000 + UNIX_EPOCH;
+
 /** Noon where the run holds one, and its middle where it does not. */
-function insideOf(run: ScanRun<DayChart>, timezone: string): string {
+function insideOf(run: Bare<ScanRun<DayChart>>, timezone: string): string {
   const start = DateTime.fromISO(run.start, { zone: timezone });
   const end = DateTime.fromISO(run.end, { zone: timezone });
   const noon = [start, end]
@@ -162,7 +212,7 @@ function walk<C>(
   options: ChartOptions,
   context: EphemerisContext,
   { cast: lay, same, hours }: Walked<C>,
-): ScanRun<C>[] {
+): Bare<ScanRun<C>>[] {
   const opens = resolveTime(from).time.julianDayUT;
   const closes = resolveTime(to).time.julianDayUT;
 
@@ -191,7 +241,7 @@ function walk<C>(
   const probes = Math.ceil((closes - opens) / step);
 
   let previous = { julianDay: opens, chart: cast(opens) };
-  const runs: ScanRun<C>[] = [{ start: say(opens), end: say(closes), chart: previous.chart }];
+  const runs: Bare<ScanRun<C>>[] = [{ start: say(opens), end: say(closes), chart: previous.chart }];
 
   for (let i = 1; i <= probes; i++) {
     const julianDay = Math.min(opens + i * step, closes);
@@ -207,7 +257,7 @@ function walk<C>(
       const boundary = firstChange(held.julianDay, julianDay, held.chart, cast, same);
       if (boundary >= closes) break;
       const opened = cast(boundary);
-      (runs.at(-1) as ScanRun<C>).end = say(boundary);
+      (runs.at(-1) as Bare<ScanRun<C>>).end = say(boundary);
       runs.push({ start: say(boundary), end: say(closes), chart: opened });
       held = { julianDay: boundary, chart: opened };
     }
@@ -308,6 +358,49 @@ function sameDay(a: DayChart, b: DayChart): boolean {
 }
 
 /**
+ * What the almanac holds against a time or a bearing, and a scan can be told
+ * to leave out.
+ *
+ * - `suipo`, 歲破: the bearing facing the year. It stands on a branch and a
+ *   palace is wider than one, so the palace that holds the branch is left out
+ *   whole.
+ * - `yuepo`, 月破: the day facing its month, which is the officer 破.
+ * - `jielu`, 截路空亡: the hour whose stem is 壬 or 癸.
+ *
+ * **Asked for by name and by nobody else.** Each takes answers away and orders
+ * none of what is left, and none is in force unless it was asked for: an hour
+ * that is clear of all three has not been called a good one.
+ */
+export type AlmanacBarId = 'suipo' | 'yuepo' | 'jielu';
+
+export const ALMANAC_BAR_IDS: readonly AlmanacBarId[] = ['suipo', 'yuepo', 'jielu'];
+
+/** The bars one family of board can be asked for. The hours of a day are not searched. */
+export function almanacBarsOf(system: ChartOptions['system']): readonly AlmanacBarId[] {
+  return system === 'rijia' ? ['suipo', 'yuepo'] : ALMANAC_BAR_IDS;
+}
+
+/**
+ * Whether the almanac leaves the run standing, by the bars that are of a time.
+ *
+ * A run under two pages is held to both, so what comes back is clear from its
+ * first minute to its last.
+ */
+function dayClear(run: Pick<ScanRun<unknown>, 'pages'>, clearOf: readonly AlmanacBarId[] = []): boolean {
+  return !(clearOf.includes('yuepo') && run.pages.some((page) => page.officer.id === 'po'));
+}
+
+/** The palaces 歲破 stands in over a run: one, and two only across 立春. */
+function yearBroken(run: Pick<ScanRun<unknown>, 'pages'>, clearOf: readonly AlmanacBarId[] = []): number[] {
+  if (!clearOf.includes('suipo')) return [];
+  return run.pages.flatMap((page) =>
+    page.yearGods.flatMap(({ id, seat }) =>
+      id === 'suipo' && seat.kind === 'branch' ? [palaceOfBranch(seat.branch)] : [],
+    ),
+  );
+}
+
+/**
  * What a caller is looking for among the palaces of a scan.
  *
  * Every field states a **structural** condition — a gate standing somewhere,
@@ -354,6 +447,8 @@ export interface ScanCriteria {
   requires?: readonly PatternId[];
   /** Configurations that rule the palace, or the chart, out. */
   excludes?: readonly PatternId[];
+  /** What the almanac holds against the hour or the bearing. See `AlmanacBarId`. */
+  clearOf?: readonly AlmanacBarId[];
 }
 
 /** A run, and the palaces of it that answered. */
@@ -379,6 +474,10 @@ export function matchRuns(runs: readonly ScanRun[], criteria: ScanCriteria): Sca
   const matches: ScanMatch[] = [];
 
   for (const run of runs) {
+    if (!dayClear(run, criteria.clearOf)) continue;
+    if (criteria.clearOf?.includes('jielu') && roadCutOff(run.chart.moment.pillars.hour)) continue;
+    const broken = yearBroken(run, criteria.clearOf);
+
     // Configurations belonging to no palace — 伏吟 and 反吟 are of the whole
     // board — are settled once, for the chart, before any palace is looked at.
     const overall = new Set(
@@ -386,7 +485,9 @@ export function matchRuns(runs: readonly ScanRun[], criteria: ScanCriteria): Sca
     );
     if (criteria.excludes?.some((id) => overall.has(id))) continue;
 
-    const palaces = run.chart.palaces.filter((cell) => answers(cell, run.chart, criteria, overall));
+    const palaces = run.chart.palaces.filter(
+      (cell) => !broken.includes(cell.palace.number) && answers(cell, run.chart, criteria, overall),
+    );
     if (palaces.length > 0) matches.push({ run, palaces });
   }
 
@@ -460,6 +561,8 @@ export interface DayScanCriteria {
   directions?: readonly Direction[];
   /** The palace is the one 喜神 stands in on that day. */
   xishen?: boolean;
+  /** What the almanac holds against the day or the bearing: never an hour of it. */
+  clearOf?: readonly Exclude<AlmanacBarId, 'jielu'>[];
 }
 
 /** A run of days, and the palaces of it that answered. */
@@ -475,7 +578,10 @@ export function matchDays(
   criteria: DayScanCriteria,
 ): DayScanMatch[] {
   return runs.flatMap((run) => {
+    if (!dayClear(run, criteria.clearOf)) return [];
+    const broken = yearBroken(run, criteria.clearOf);
     const palaces = run.chart.palaces.filter(({ palace, gate, star }) => {
+      if (broken.includes(palace.number)) return false;
       if (criteria.gate && gate?.id !== criteria.gate) return false;
       if (criteria.star && star.id !== criteria.star) return false;
       if (criteria.xishen && palace.number !== run.chart.xishen.palace.number) return false;
@@ -495,6 +601,8 @@ const CRITERION_FAMILY = {
   requires: 'shijia',
   excludes: 'shijia',
   benming: 'shijia',
+  /** The one bar of the three that is an hour's: see `almanacBarsOf`. */
+  jielu: 'shijia',
   xishen: 'rijia',
 } as const;
 

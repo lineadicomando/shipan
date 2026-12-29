@@ -54,6 +54,7 @@ import {
   formatQizheng,
   formatNianming,
   formatZiwei,
+  formatClearOf,
   formatDayScan,
   formatScan,
   formatSolarTerms,
@@ -88,11 +89,13 @@ import {
 } from './prompt.js';
 import { PURPOSES, purposeCriteria, type PurposeId } from './purposes.js';
 import {
+  ALMANAC_BAR_IDS,
   matchDays,
   matchRuns,
   requireReadCriteria,
   scanCharts,
   scanDays,
+  type AlmanacBarId,
   type DayScanCriteria,
   type FamilyCriterion,
   type ScanCriteria,
@@ -185,6 +188,7 @@ interface Options {
   declared: Record<string, string>;
   until?: string;
   xishen?: boolean;
+  clearOf?: string;
   gate?: string;
   star?: string;
   spirit?: string;
@@ -387,6 +391,11 @@ Narrowing a scan
   --towards n,ne,e,se,s,sw,w,nw      one or more; the centre faces none
   --min-strength wang|xiang|xiu|qiu|si   the weakest state admitted
   --without id,id        configurations that rule a palace out, e.g. kongwang
+  --clear-of suipo,yuepo,jielu   what the almanac holds against a time or a
+                         bearing: 歲破, the palace facing the year; 月破, the
+                         day facing its month; 截路空亡, the hour whose stem is
+                         壬 or 癸, which only the scan by the hour is asked.
+                         It takes answers away and orders none
   --born YYYY-MM-DD      only the palaces the 本命 stands on — the year pillar
                          of that birth, on either plate. The other criteria
                          say what makes a palace worth standing in; this one
@@ -605,6 +614,7 @@ async function execute(command: Command, options: Options, locale: Locale): Prom
       }
       return [
         t('cli.heading.scan', { from: input.date, to: options.until }),
+        formatClearOf(asked.clearOf, t),
         '',
         formatDayScan(found, t, chartOptions),
         warningsOf(moment, t),
@@ -629,6 +639,7 @@ async function execute(command: Command, options: Options, locale: Locale): Prom
       // What an errand expanded into, said out loud. A shorthand that worked
       // silently would leave the reader unable to check it or to vary it.
       expansionOf(options, t),
+      formatClearOf(criteria.clearOf, t),
       '',
       formatScan(matches, t, chartOptions),
       warningsOf(moment, t),
@@ -1058,6 +1069,11 @@ const CHECKED = (() => {
   return { one, many };
 })();
 
+/** What the almanac is asked to leave out, checked as every identifier is. */
+function barsAsked(options: Options): AlmanacBarId[] | undefined {
+  return CHECKED.many<AlmanacBarId>(options.clearOf, ALMANAC_BAR_IDS, '--clear-of');
+}
+
 /** The flags of a scan only one family of board is asked about. */
 function refuseUnreadCriteria(options: Options, { system }: ChartOptions): void {
   const flags: Record<FamilyCriterion, [string, unknown]> = {
@@ -1068,6 +1084,7 @@ function refuseUnreadCriteria(options: Options, { system }: ChartOptions): void 
     requires: ['--with', undefined],
     excludes: ['--without', options.without],
     benming: ['--born', options.born],
+    jielu: ['--clear-of jielu', barsAsked(options)?.includes('jielu') || undefined],
     xishen: ['--xishen', options.xishen],
   };
   requireReadCriteria(
@@ -1087,12 +1104,14 @@ function resolveDayCriteria(options: Options): DayScanCriteria {
   // identifier, and the other sixteen names are of one board each.
   const gate = one<GateId>(options.gate, GATES, '--gate');
   const star = one<DayStarId>(options.star, DAY_STARS, '--star');
+  const clearOf = barsAsked(options);
   const directions = many<Direction>(options.towards, DIRECTIONS, '--towards');
   return {
     ...(gate ? { gate } : {}),
     ...(star ? { star } : {}),
     ...(directions?.length ? { directions } : {}),
     ...(options.xishen ? { xishen: true } : {}),
+    ...(clearOf?.length ? { clearOf: clearOf as DayScanCriteria['clearOf'] } : {}),
   };
 }
 
@@ -1133,6 +1152,8 @@ function resolveCriteria(options: Options): ScanCriteria {
   if (directions?.length) criteria.directions = directions;
   if (minStrength) criteria.minStrength = minStrength;
   if (excludes?.length) criteria.excludes = excludes;
+  const clearOf = barsAsked(options);
+  if (clearOf?.length) criteria.clearOf = clearOf;
 
   return criteria;
 }
@@ -1164,6 +1185,7 @@ const FLAGS: Record<string, keyof Options> = {
   '--towards': 'towards',
   '--min-strength': 'minStrength',
   '--without': 'without',
+  '--clear-of': 'clearOf',
   '--for': 'for',
   '--ask': 'ask',
   '--about': 'about',

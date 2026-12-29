@@ -47,6 +47,10 @@ import { namesApart } from '../src/lib/names';
  */
 const READINGS: Readonly<Record<string, string>> = {
   節: 'jié',
+  // What the scan can leave out: the one a god no list exports, the other the
+  // almanac's word for the day its officer 破 holds.
+  歲破: 'suìpò',
+  月破: 'yuèpò',
   人元司令: 'rényuán sīlìng',
   式盤: 'shìpán',
   式: 'shì',

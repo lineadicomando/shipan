@@ -161,7 +161,17 @@ describe('the 立成 of 協紀 卷九, on the plate', () => {
       xishen: '寅戌申午辰寅戌申午辰',
       wubuyu: '午,巳,辰,卯,寅,丑亥,子戌,酉,申,未',
       jielu: '申酉,午未,辰巳,寅卯,子丑戌亥,申酉,午未,辰巳,寅卯,子丑戌亥',
+      rilu: '寅卯巳午巳午申酉亥子',
+      tianguan: '酉,申,子,亥,卯,寅,午,巳,未丑,辰戌',
+      fuxing: '寅,丑亥,子戌,酉,申,未,午,巳,辰,卯',
     };
+    // 「時神從日支起者」, from 子, and 「時神隨日六旬者」, a cell to a decade.
+    const byBranch: Record<string, string> = {
+      rijian: '子丑寅卯辰巳午未申酉戌亥', rihe: '丑子亥戌酉申未午巳辰卯寅',
+      ripo: '午未申酉戌亥子丑寅卯辰巳', rihai: '未午巳辰卯寅丑子亥戌酉申',
+      rixing: '卯戌巳子辰申午丑寅酉未亥',
+    };
+    const xunkong = ['戌亥', '申酉', '午未', '辰巳', '寅卯', '子丑'];
     for (const day of SIXTY) {
       const { stem } = day;
       for (const hour of dayHoursOf(day, 'wuhu')) {
@@ -172,6 +182,13 @@ describe('the 立成 of 協紀 卷九, on the plate', () => {
             cells(column)[stem.index]?.includes(at),
           );
         }
+        const has = (id: string): boolean => hour.marks.some((mark) => mark.id === id);
+        for (const [id, column] of Object.entries(byBranch)) {
+          expect(has(id), `${id} ${day.hanzi} ${at}`).toBe(column[day.branch.index] === at);
+        }
+        expect(has('xunkong'), `旬空 ${day.hanzi} ${at}`).toBe(
+          xunkong[Math.floor(day.index / 10)]?.includes(at),
+        );
       }
     }
   });

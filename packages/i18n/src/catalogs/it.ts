@@ -1037,6 +1037,15 @@ export const it: Record<MessageKey, string> = {
   'label.hourmark.jielu': 'la strada tagliata',
   'label.hourmark.wubuyu': 'l’ora che non incontra',
   'label.hourmark.xishen': 'lo spirito della gioia',
+  'label.hourmark.tianguan': 'il Nobile dell’ufficio',
+  'label.hourmark.fuxing': 'il Nobile della stella della benedizione',
+  'label.hourmark.rilu': 'l’emolumento del giorno',
+  'label.hourmark.rijian': 'l’ora che ripete il giorno',
+  'label.hourmark.ripo': 'l’ora opposta al giorno',
+  'label.hourmark.rihe': 'l’ora unita al giorno',
+  'label.hourmark.rihai': 'l’ora che danneggia il giorno',
+  'label.hourmark.rixing': 'l’ora punita dal giorno',
+  'label.hourmark.xunkong': 'il vuoto della decade del giorno',
 
   'label.yeargod.taisui': 'la stella dell’anno',
   'label.yeargod.suipo': 'il rompitore dell’anno',
@@ -1945,6 +1954,12 @@ export const it: Record<MessageKey, string> = {
   'form.towards': 'Verso',
   'form.minStrength': 'Forza minima',
   'form.without': 'Escludendo',
+  'form.clearOf': 'Togliendo, secondo l’almanacco',
+  'form.clearOf.suipo': 'la direzione del rompitore dell’anno 歲破 suìpò',
+  'form.clearOf.yuepo': 'i giorni del rompitore del mese 月破 yuèpò',
+  'form.clearOf.jielu': 'le ore della strada tagliata 截路空亡 jiélùkōngwáng',
+  'form.clearOfNote':
+    'Ogni casella che spunti toglie risposte dall’elenco, e quelle che restano mantengono l’ordine del tempo. Il rompitore dell’anno occupa un dodicesimo dell’orizzonte, e viene tolto l’intero palazzo che lo contiene. La data è quella dell’almanacco, che cambia alla mezzanotte della Cina.',
   // 本命 — il pilastro dell'anno di una nascita, che restringe i palazzi ai
   // due su cui sta. Un criterio come gli altri: dice quali palazzi sono di
   // quella persona, mai quale ora sia buona.
@@ -3085,6 +3100,7 @@ export const it: Record<MessageKey, string> = {
   'cli.value.taiyiEvidence':
     'verificata sulle tavole e sulle carte svolte del 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng stesso e su undici posizioni datate che una storia dinastica registra; l’unico programma aperto che stende questa tavola, kintaiyi, concorda su quasi tutte le celle di quelle tavole, ma in gran parte le ricopia invece di calcolarle',
 
+  'cli.value.clearOf': 'Tolto, secondo l’almanacco: {bars}',
   'cli.heading.scan': 'Carte dal {from} al {to}',
   'cli.heading.criteria': 'Richiesto',
   'cli.heading.warnings': 'Avvertenze',

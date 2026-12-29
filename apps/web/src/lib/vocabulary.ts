@@ -73,6 +73,12 @@ export const SPIRIT_IDS = [
   'taichang',
 ] as const;
 
+/** What a scan may be told to leave out by the almanac, by the board it walks. */
+export const ALMANAC_BAR_IDS = ['suipo', 'yuepo', 'jielu'] as const;
+
+export const almanacBarsOf = (system: string): readonly string[] =>
+  system === 'rijia' ? ALMANAC_BAR_IDS.filter((id) => id !== 'jielu') : ALMANAC_BAR_IDS;
+
 export const PATTERN_IDS = [
   'kongwang',
   'rumu',

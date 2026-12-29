@@ -9006,11 +9006,10 @@ impression.
 
 **卷七 義例五**, after the 十二神: 天乙貴人, 天官貴人, 福星貴人, 喜神, 八祿,
 日建 · 日破 · 日合 · 日害 · 日刑, 四大吉時 and 四煞沒時, 貴登天門時, 五不遇時,
-九醜, 旬中空亡, 截路空亡. **Most of that is an hour and not a day**, which the
-parameter's own words already exclude — 四大吉時 chooses a 時 from the 月將,
-貴登天門時 and 五不遇時 and 截路空亡 are hours read off the day's stem. The four
-that are not hours are gods of the day's *stem* carrying a bearing, and they
-are excluded by nothing except that nobody has entered them.
+九醜, 旬中空亡, 截路空亡. **All of that is of an hour and not of a day**, so the
+page of a date does not carry it. The board of a day does, for every entry the
+day's pillar settles alone; the three that ask for the 月將 besides are left out:
+§ "The twelve hours of a day, which 卷七 states".
 
 **卷八 義例六** is twenty-four bearings and no days at all: 歲祿, 飛天祿,
 飛天馬, 飛宮貴人, 通天竅, 走馬六壬, 四利三元, 蓋山黃道, 三元九星, 八節三奇,
@@ -9106,6 +9105,48 @@ less than it could and enough: `guiren: chou` and `guiren: wei` part over
 which of a stem's two branches is the 陽貴 and never over which two they are,
 so an hour standing on either is flagged and the mark says neither 陽 nor 陰.
 Whether a 陽貴 counts in an hour of the night is a step of a reading.
+
+**天官貴人, 福星貴人, 日祿, the five relations of the day's branch and 旬中空亡**,
+leaves 十九 to 二十四 and 四十五 to 四十六, read on the 四庫 plate 2026-12-30 and
+added the same day on the user's word:
+
+> 神煞起例日隨干官星曰天官貴人　按酉中有辛甲之官也故甲日酉申中有庚乙之官也故乙日申…不取五鼠遁者伏藏者為貴為官顯露者為尅為伐也
+
+> 神煞起例日干生時干曰福星貴人…皆本日日干之食神
+
+> 按神煞起例有八祿時本日之祿位也定為吉時詳年神例
+
+> 以本日地支為主而以時參之或為日之建或為日之破或為日之合或為日之害或為日之刑建合則吉而破刑害則凶也
+
+> 歷例曰旬中空亡者甲子旬戌亥時甲戌旬申酉時甲申旬午未時甲午旬辰巳時甲辰旬寅卯時甲寅旬子丑時
+
+- **天官貴人 is a table and the rest are rules.** Its 按 takes the 官 hidden in
+  the hour's branch and refuses the one on the hour's stem by name, so 甲 has 酉
+  and not 辛未. 壬 and 癸 have two hours each, 丑未 and 辰戌, the 官 being an
+  earth two branches hold.
+- **The 刑 is the one the day punishes**, 「以本日地支為主」: a 寅 day marks 巳 and a
+  巳 day 申. On 辰, 午, 酉 and 亥 the day punishes itself, and its own hour is 建
+  and 刑 at once, 吉 and 凶, which the book prints and does not reconcile.
+- **The valence is the entry's.** 日祿, 日建 and 日合 are 吉, 日破, 日害 and 日刑 are
+  凶. 旬中空亡 carries none: 「空亡固不利矣然猶有火空則發金空則鳴之義…未可盡以為
+  凶」. The two nobles carry none either, their entries giving a name and a rule.
+- **The book tabulates all of them again** in the 立成 of 卷九, on the 內府 print
+  (`ce05`, sheets 36 and 39): 「時神從日干起者」, 「時神從日支起者」 and 「時神隨日六旬
+  者」. Every cell is the engine's, over sixty days, in
+  `packages/core/test/almanac-plate.test.ts`.
+- **寶鏡圖 prints four of the five relations, 福星 and the 旬空 here and there**, under
+  the names 時建, 時破, 時刑 and 時害. Of the 93 it prints, 89 stand where the rule
+  puts them, 時建 and 時破 on 32 of 32. The four that do not are 戊辰's 乙卯 for 刑,
+  甲子's 甲子 for 福星, 己丑's 己巳 and 癸丑's 癸丑 for the void. It leaves out more
+  than it prints and is later than the 協紀, so the rung does not move.
+
+**Three entries need the 月將 and are not carried**: 四大吉時, 貴登天門時 and 九醜.
+The last names ten days and then asks where 大吉 stands: 「若丑不臨支則皆不然自不得
+為九醜也」, 「七百二十日內有一百二十時為九醜」, leaves 四十三 and 四十四. Which day the
+月將 turns on is `liuren.yuejiang`'s question, and of 貴登天門 the book says it is
+the best of hours, which is `docs/refusals.md` § "Ordering two hours". 日馬 stands
+in the 立成 beside the five relations, 寅亥申巳 thrice from 子, with no entry in
+卷七: recorded, and not carried.
 
 **The 庚 of the noble is read another way in circulation, and it is recorded
 without a value.** 「庚辛逢馬虎」 seats 庚 with 辛 on 寅 and 午, where the three

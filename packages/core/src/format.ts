@@ -25,7 +25,7 @@ import {
   type Placement as QizhengPlacement,
   type QizhengBoard,
 } from './qizheng.js';
-import type { DayScanMatch, ScanMatch } from './scan.js';
+import type { AlmanacBarId, DayScanMatch, ScanMatch } from './scan.js';
 import type { ZiweiBoard, ZiweiPalace } from './ziwei/index.js';
 import {
   taiyiPalace,
@@ -1746,6 +1746,18 @@ export function formatScan(
   }
 
   return [...said, ...table(rows)].join('\n');
+}
+
+/**
+ * What a scan was told to leave out, said over its answer.
+ *
+ * A list shorter than the interval holds has to say what shortened it, or a day
+ * that is missing reads as a day on which nothing stood.
+ */
+export function formatClearOf(clearOf: readonly AlmanacBarId[] | undefined, t: Translator): string {
+  if (!clearOf?.length) return '';
+  const bars = clearOf.map((id) => t(`form.clearOf.${id}`)).join(' · ');
+  return `  ${t('cli.value.clearOf', { bars })}`;
 }
 
 /**

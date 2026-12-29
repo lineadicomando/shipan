@@ -1,7 +1,9 @@
 import { sunCrossing, type EphemerisContext } from './ephemeris.js';
 import { nayin } from './bazi/nayin.js';
+import { faces, harms, joins, PUNISHES } from './branch-relations.js';
 import {
   dayGanzhi,
+  decade,
   hourGanzhi,
   monthGanzhi,
   yearGanzhi,
@@ -247,9 +249,12 @@ export function dayGodOf(monthBranch: Branch, dayBranch: Branch): DayGod {
 
 export const DAY_GOD_LIST: readonly DayGod[] = DAY_GODS;
 
-export type HourMarkId = 'guiren' | 'jielu' | 'wubuyu' | 'xishen';
+export type HourMarkId =
+  | 'guiren' | 'tianguan' | 'fuxing' | 'xishen' | 'rilu'
+  | 'rijian' | 'ripo' | 'rihe' | 'rihai' | 'rixing'
+  | 'wubuyu' | 'xunkong' | 'jielu';
 
-/** What an hour is flagged with, read off the day's stem. */
+/** What an hour is flagged with, read off the day's pillar and nothing else. */
 export interface HourMark {
   id: HourMarkId;
   hanzi: string;
@@ -257,18 +262,30 @@ export interface HourMark {
   /**
    * Carried where the entry says it and nowhere else.
    *
-   * 五不遇時 is the one of the four whose entry weighs it in its own rule,
-   * 「則為凶時」. 截路空亡 has none because the 協紀's own 按 argues the name
-   * down — 「若以行路遇水為截，則方之舟之可矣，何截之有」.
+   * 五不遇時 is weighed in its own rule, 「則為凶時」; the 祿 is 「定為吉時」; and
+   * of the five relations 「建合則吉，而破刑害則凶也」. 截路空亡 has none because
+   * the 協紀's own 按 argues the name down — 「若以行路遇水為截，則方之舟之可矣，
+   * 何截之有」 — and 旬中空亡 none because its 按 will not have it settled:
+   * 「未可盡以為凶」. The entries of the three nobles and of 喜神 weigh nothing.
    */
   valence?: Valence;
 }
 
+/** In the order 卷七 enters them, which is the order an hour's marks come in. */
 const HOUR_MARKS: Record<HourMarkId, HourMark> = {
   guiren: { id: 'guiren', hanzi: '天乙貴人', pinyin: 'tiānyǐguìrén' },
-  jielu: { id: 'jielu', hanzi: '截路空亡', pinyin: 'jiélùkōngwáng' },
-  wubuyu: { id: 'wubuyu', hanzi: '五不遇時', pinyin: 'wǔbùyùshí', valence: VALENCE.xiong },
+  tianguan: { id: 'tianguan', hanzi: '天官貴人', pinyin: 'tiānguānguìrén' },
+  fuxing: { id: 'fuxing', hanzi: '福星貴人', pinyin: 'fúxīngguìrén' },
   xishen: { id: 'xishen', hanzi: '喜神', pinyin: 'xǐshén' },
+  rilu: { id: 'rilu', hanzi: '日祿', pinyin: 'rìlù', valence: VALENCE.ji },
+  rijian: { id: 'rijian', hanzi: '日建', pinyin: 'rìjiàn', valence: VALENCE.ji },
+  ripo: { id: 'ripo', hanzi: '日破', pinyin: 'rìpò', valence: VALENCE.xiong },
+  rihe: { id: 'rihe', hanzi: '日合', pinyin: 'rìhé', valence: VALENCE.ji },
+  rihai: { id: 'rihai', hanzi: '日害', pinyin: 'rìhài', valence: VALENCE.xiong },
+  rixing: { id: 'rixing', hanzi: '日刑', pinyin: 'rìxíng', valence: VALENCE.xiong },
+  wubuyu: { id: 'wubuyu', hanzi: '五不遇時', pinyin: 'wǔbùyùshí', valence: VALENCE.xiong },
+  xunkong: { id: 'xunkong', hanzi: '旬中空亡', pinyin: 'xúnzhōngkōngwáng' },
+  jielu: { id: 'jielu', hanzi: '截路空亡', pinyin: 'jiélùkōngwáng' },
 };
 
 export const HOUR_MARK_LIST: readonly HourMark[] = Object.values(HOUR_MARKS);
@@ -324,6 +341,27 @@ export function xishenOf(dayStem: Stem): Xishen {
   };
 }
 
+/**
+ * The hours 天官貴人 takes, by the day's stem: the branch whose 藏干 is the
+ * stem's 官.
+ *
+ * 「日隨干官星曰天官貴人」, and the 按 of 卷七 walks the ten: 「酉中有辛，甲之官
+ * 也，故甲日酉」. **The stem inside the branch and not the hour's own** —
+ * 「不取五鼠遁者，伏藏者為貴為官，顯露者為剋為伐也」 — so this is a table and not
+ * a rule over `ganzhi`. The two earths are each held by two branches.
+ */
+const TIANGUAN_SEATS: readonly (readonly number[])[] = [
+  [9], [8], [0], [11], [3], [2], [6], [5], [1, 7], [4, 10],
+];
+
+/** The hour of the day's 祿, 八祿 by the head of 卷七 and 日祿 by the 立成. */
+const RILU_SEATS: readonly number[] = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+
+/**
+ * 截路空亡 of an hour already laid: 「遇壬癸也」, whichever board asks.
+ */
+export const roadCutOff = (hour: Ganzhi): boolean => hour.stem.index >= 8;
+
 /** One of the twelve hours of a day, with what the day's pillar puts on it. */
 export interface DayHour {
   /** The hour's pair, its stem by 五鼠遁 off the day's. */
@@ -342,6 +380,15 @@ export interface DayHour {
  * 遇壬癸也」, which is two hours on eight stems and four on 戊 and 癸: 「戊癸日
  * 子丑戌亥時」. 五不遇時 is `unmetHour`, the hour board's.
  *
+ * 福星貴人 is 「日干生時干」, the hour's stem that the day's begets with its own
+ * polarity, 「皆本日日干之食神」. The five relations take the day's branch as
+ * lord, 「以本日地支為主而以時參之」, so the 刑 is what the day punishes and not
+ * what punishes it. On 辰午酉亥 the day punishes itself and one hour is 建 and
+ * 刑 at once, as the 立成 of 卷九 prints it.
+ *
+ * What 卷七 enters and this leaves out needs the 月將 besides the day: 四大吉時,
+ * 貴登天門時 and 九醜. → `docs/sources.md`
+ *
  * Which hours 喜神 marks is `xishenHour`: its own one, or every hour of 丙 or 丁.
  *
  * The 子 hour is the one the day opens on, whichever way the day turns over.
@@ -349,16 +396,30 @@ export interface DayHour {
 export function dayHoursOf(day: Ganzhi, xishenHour: ChartOptions['xishenHour']): DayHour[] {
   const nobles = GUIREN_SEATS[day.stem.index] as readonly [number, number];
   const xishen = XISHEN[day.stem.index % 5] as { palace: number; hour: number };
+  const lord = day.branch.index;
+  const { empty } = decade(day);
   return BRANCHES.map((branch) => {
     const ganzhi = hourGanzhi(day.stem.index, branch.index);
-    const marks: HourMark[] = [];
-    if (nobles.includes(branch.index)) marks.push(HOUR_MARKS.guiren);
-    const joyful = xishenHour === 'wushu'
-      ? ganzhi.stem.id === 'bing' || ganzhi.stem.id === 'ding'
-      : branch.index === xishen.hour;
-    if (joyful) marks.push(HOUR_MARKS.xishen);
-    if (ganzhi.stem.index >= 8) marks.push(HOUR_MARKS.jielu);
-    if (unmetHour(day.stem, ganzhi)) marks.push(HOUR_MARKS.wubuyu);
+    const at = branch.index;
+    const stands: Record<HourMarkId, boolean> = {
+      guiren: nobles.includes(at),
+      tianguan: (TIANGUAN_SEATS[day.stem.index] as readonly number[]).includes(at),
+      // Two stems on, within the ten: the 食神 has the day's own polarity.
+      fuxing: ganzhi.stem.index === (day.stem.index + 2) % 10,
+      xishen: xishenHour === 'wushu'
+        ? ganzhi.stem.id === 'bing' || ganzhi.stem.id === 'ding'
+        : at === xishen.hour,
+      rilu: at === RILU_SEATS[day.stem.index],
+      rijian: at === lord,
+      ripo: faces(lord, at),
+      rihe: joins(lord, at),
+      rihai: harms(lord, at),
+      rixing: PUNISHES[lord] === at,
+      wubuyu: unmetHour(day.stem, ganzhi),
+      xunkong: empty.some((branch) => branch.index === at),
+      jielu: roadCutOff(ganzhi),
+    };
+    const marks = HOUR_MARK_LIST.filter((mark) => stands[mark.id]);
     return { ganzhi, god: dayGodOf(day.branch, branch), marks };
   });
 }

@@ -1067,12 +1067,23 @@ export const en = {
   'label.daygod.tianlao': 'the celestial prison',
   'label.daygod.xuanwu': 'the dark warrior',
 
-  // What an hour is flagged with off the day's stem, 《協紀辨方書》卷七. Names,
+  // What an hour is flagged with off the day's pillar, 《協紀辨方書》卷七. Names,
   // each beside its glyphs; what an almanac advises under one is not here.
   'label.hourmark.guiren': 'the Heavenly Noble',
   'label.hourmark.jielu': 'the road cut off',
   'label.hourmark.wubuyu': 'the hour that does not meet',
   'label.hourmark.xishen': 'the spirit of joy',
+  'label.hourmark.tianguan': 'the Noble of Office',
+  'label.hourmark.fuxing': 'the Noble of the Star of Blessing',
+  'label.hourmark.rilu': 'the day’s emolument',
+  // The five relations are said of the hour, because it is an hour's row they
+  // stand in, and the day is what each of them is to.
+  'label.hourmark.rijian': 'the hour that repeats the day',
+  'label.hourmark.ripo': 'the hour facing the day',
+  'label.hourmark.rihe': 'the hour joined to the day',
+  'label.hourmark.rihai': 'the hour that harms the day',
+  'label.hourmark.rixing': 'the hour the day punishes',
+  'label.hourmark.xunkong': 'the void of the day’s decade',
 
   'label.yeargod.taisui': 'the year star',
   'label.yeargod.suipo': 'the year breaker',
@@ -2090,6 +2101,14 @@ export const en = {
   'form.towards': 'Facing',
   'form.minStrength': 'At least as strong as',
   'form.without': 'Ruling out',
+  // What the almanac holds against a time or a bearing. Each takes answers
+  // away, and nothing here may read as though what is left had been approved.
+  'form.clearOf': 'Leaving out, by the almanac',
+  'form.clearOf.suipo': 'the direction of the year breaker 歲破 suìpò',
+  'form.clearOf.yuepo': 'the days of the month breaker 月破 yuèpò',
+  'form.clearOf.jielu': 'the hours of the road cut off 截路空亡 jiélùkōngwáng',
+  'form.clearOfNote':
+    'Each box you tick removes answers from the list, and the ones that remain keep the order of time. The year breaker stands on a twelfth of the horizon, and the whole palace that contains it is left out. The date is the almanac’s own, which turns at midnight in China.',
   // 本命 — the year pillar of a birth, narrowing the palaces to the two it
   // stands on. A criterion like the others: it says which palaces are this
   // person's, never which hour is good.
@@ -3485,6 +3504,7 @@ export const en = {
   'cli.value.taiyiEvidence':
     'checked against the tables and worked boards of 《太乙金鏡式經》 tàiyǐjīnjìngshìjīng itself, and against eleven dated positions a dynastic annal records; the one open program that lays this board, kintaiyi, agrees on nearly every cell of those tables, but it copies most of them instead of computing them',
 
+  'cli.value.clearOf': 'Left out, by the almanac: {bars}',
   'cli.heading.scan': 'Charts from {from} to {to}',
   'cli.heading.criteria': 'Asked for',
   'cli.heading.warnings': 'Warnings',

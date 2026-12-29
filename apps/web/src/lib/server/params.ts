@@ -2,6 +2,8 @@ import {
   GATES,
   DAY_STARS,
   requireReadCriteria,
+  ALMANAC_BAR_IDS,
+  type AlmanacBarId,
   type DayScanCriteria,
   type DayStarId,
   type FamilyCriterion,
@@ -875,9 +877,13 @@ function checked(params: URLSearchParams) {
   return { one, many, ids };
 }
 
+/** What the almanac is asked to leave out. */
+const barsAsked = (params: URLSearchParams): AlmanacBarId[] =>
+  checked(params).many<AlmanacBarId>('clearOf', ALMANAC_BAR_IDS);
+
 /** Refuses the criteria the board being walked has not, by the name on the wire. */
 export function refuseUnreadCriteria(params: URLSearchParams, { system }: ChartOptions): void {
-  const names: Record<Exclude<FamilyCriterion, 'purpose'>, string> = {
+  const names: Record<Exclude<FamilyCriterion, 'purpose' | 'jielu'>, string> = {
     spirit: 'spirit',
     stem: 'stem',
     minStrength: 'minStrength',
@@ -886,10 +892,11 @@ export function refuseUnreadCriteria(params: URLSearchParams, { system }: ChartO
     benming: 'born',
     xishen: 'xishen',
   };
-  requireReadCriteria(
-    system,
-    Object.fromEntries(Object.entries(names).filter(([, name]) => params.get(name))),
-  );
+  requireReadCriteria(system, {
+    ...Object.fromEntries(Object.entries(names).filter(([, name]) => params.get(name))),
+    // One field carries three, and one of the three is an hour's.
+    ...(barsAsked(params).includes('jielu') ? { jielu: 'clearOf=jielu' } : {}),
+  });
 }
 
 /** What a scan of boards of the day was asked for. See `readCriteria`. */
@@ -897,12 +904,14 @@ export function readDayCriteria(params: URLSearchParams): DayScanCriteria {
   const { one, many, ids } = checked(params);
   const gate = one<GateId>('gate', ids(GATES));
   const star = one<DayStarId>('star', ids(DAY_STARS));
+  const clearOf = barsAsked(params);
   const directions = many<Direction>('towards', DIRECTIONS);
   return {
     ...(gate ? { gate } : {}),
     ...(star ? { star } : {}),
     ...(directions.length ? { directions } : {}),
     ...(one('xishen', ['true', 'false']) === 'true' ? { xishen: true } : {}),
+    ...(clearOf.length ? { clearOf: clearOf as DayScanCriteria['clearOf'] } : {}),
   };
 }
 
@@ -955,6 +964,8 @@ export function readCriteria(params: URLSearchParams): ScanCriteria {
   if (directions.length) criteria.directions = directions;
   if (excludes.length) criteria.excludes = excludes;
   if (requires.length) criteria.requires = requires;
+  const clearOf = barsAsked(params);
+  if (clearOf.length) criteria.clearOf = clearOf;
 
   return criteria;
 }

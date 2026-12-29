@@ -28,6 +28,7 @@ import {
   formatQizheng,
   formatZiwei,
   computeZiwei,
+  formatClearOf,
   formatDayScan,
   formatScan,
   formatSolarTerms,
@@ -37,6 +38,7 @@ import {
   liurenRequest,
   liurenLabels,
   lunarDate,
+  ALMANAC_BAR_IDS,
   matchDays,
   matchRuns,
   requireReadCriteria,
@@ -56,6 +58,7 @@ import {
   type ZiweiOptions,
   type DayStarId,
   type GateId,
+  type DayScanCriteria,
   type ScanCriteria,
   ChartError,
   julianDayFromMillis,
@@ -1185,7 +1188,7 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
         'table on this server; if you supply a mapping from those, say it is yours. ' +
         'With system rijia it walks boards of the day and answers with dates: the days on which ' +
         'the gate or the star you name stands in the direction the person is taking. It reads ' +
-        'gate, towards, star with one of that board\'s nine, and xishen; spirit, stem, ' +
+        'gate, towards, star with one of that board\'s nine, xishen and clear_of; spirit, stem, ' +
         'min_strength, without and born are the hour board\'s and are refused beside it. Take the ' +
         'direction from the person, and never name one of the dates as the best. ' +
         'Call compute_qimen_chart for the whole board of any hour or day this returns.',
@@ -1241,6 +1244,12 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
           .describe(
             'Configurations that rule a palace out — or the whole hour, for fuyin and fanyin, which belong to the board.',
           ),
+        clear_of: z
+          .array(z.enum(ALMANAC_BAR_IDS as unknown as [string, ...string[]]))
+          .optional()
+          .describe(
+            'What the almanac holds against a time or a bearing, to be left out: suipo 歲破, the palace holding the branch that faces the year; yuepo 月破, the day whose branch faces its month; jielu 截路空亡, the hour whose stem is 壬 or 癸, refused under system rijia. Set it when the person asks for it, and say in your answer which were set. It takes answers away and orders none: what is left has not been called good.',
+          ),
         born: z
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -1282,6 +1291,7 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
                 ['minStrength', 'min_strength', args.min_strength],
                 ['excludes', 'without', args.without?.length ? args.without : undefined],
                 ['benming', 'born', args.born],
+                ['jielu', 'clear_of jielu', args.clear_of?.includes('jielu') || undefined],
                 ['xishen', 'xishen', args.xishen],
               ] as const
             ).flatMap(([id, name, value]) => (value === undefined ? [] : [[id, name]])),
@@ -1302,17 +1312,21 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
           ephemerisOf(context),
         ] as const;
 
+        const clearOf = args.clear_of as ScanCriteria['clearOf'];
+        const leftOut = clearOf?.length ? [formatClearOf(clearOf, t)] : [];
         if (system === 'rijia') {
           const days = matchDays(scanDays(...walked), {
             ...(args.gate ? { gate: args.gate as GateId } : {}),
             ...(args.star ? { star: args.star as DayStarId } : {}),
             ...(args.towards?.length ? { directions: args.towards } : {}),
             ...(args.xishen ? { xishen: true } : {}),
+            ...(clearOf?.length ? { clearOf: clearOf as DayScanCriteria['clearOf'] } : {}),
           });
           return ok(
             [
               `${t('cli.field.place')}: ${label}`,
               t('cli.heading.scan', { from: args.from, to: args.to }),
+              ...leftOut,
               '',
               formatDayScan(days, t, moment.options),
             ].join('\n'),
@@ -1329,6 +1343,7 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
         if (args.towards?.length) criteria.directions = args.towards;
         if (args.min_strength) criteria.minStrength = args.min_strength;
         if (args.without?.length) criteria.excludes = args.without as ScanCriteria['excludes'];
+        if (clearOf?.length) criteria.clearOf = clearOf;
         if (args.born) {
           // The same resolution the chart tool's 年命 uses: the birth's own
           // zone wins over the interval's place, and the birth is read on the
@@ -1344,6 +1359,7 @@ export function registerScanMoments(server: McpServer, context: ToolContext): vo
           [
             `${t('cli.field.place')}: ${label}`,
             t('cli.heading.scan', { from: args.from, to: args.to }),
+            ...leftOut,
             '',
             formatScan(matches, t, moment.options),
           ].join('\n'),

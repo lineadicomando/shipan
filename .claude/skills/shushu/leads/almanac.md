@@ -21,6 +21,7 @@ Each: what · why · what would settle it · on the shelf or not.
   *branch* controlling the day's stem, on a third of the days only: a
   practice seen, not a rule stated. The 立成 of the 協紀 卷九, on the plate since
   2026-12-29, prints four hours of 截路 on 戊 and 癸 and two of 五不遇 on 己 and 庚.
+  The user left it as it stands on 2026-12-30.
 - **《星歷考原》 卷二–六 are transcribed on zh.wikisource** *(web)*. They are not a
   witness, but they say exactly which leaf of a facsimile to look for, and they
   answer leads already open: 天乙's 陽/陰 (`liuren.guiren`, the one thing
@@ -47,12 +48,10 @@ Each: what · why · what would settle it · on the shelf or not.
   Unlike `lunar-javascript` it names its source. Worth running against
   兵禁 · 四絕 · 四離, which have no figure: the residuals of the first reference were
   settled on the plate 2026-12-29. Not on the shelf (`texts/README.md` § references).
-- **卷七's other hour entries**: 天官貴人, 福星貴人, 八祿, 日建/破/合/害/刑, 九醜,
-  旬中空亡 are rules of the day's stem or branch, stated in a clause, on the
-  plate ★. 四大吉時 and 貴登天門時 need the 月將 — which is `liuren.yuejiang`'s
-  question — and the latter a day/night rule; they are also the entries closest
-  to «ordering hours», so they need the user's word. Settle: no source wanted;
-  work and a decision.
+- **卷七's three entries by the 月將**: 四大吉時, 貴登天門時 and 九醜, left out on the
+  user's word of 2026-12-30: they wait on `liuren.yuejiang`'s question, and
+  貴登天門 is 「時之最善」. The rest of 卷七 is carried. 日馬 is in the 立成 of 卷九 beside
+  the five relations, 寅亥申巳 from 子, with no entry in 卷七: a decision.
 - **母倉 and the rest of 土王**: blocked on computing 土王用事, which itself
   parts (days before the 立 against solar longitude). Settle: the 協紀 卷一 本原
   ★ (華齡) for which rule it uses.
@@ -62,10 +61,6 @@ Each: what · why · what would settle it · on the shelf or not.
 - **紫白 三元九星** of year and month (考原 卷二 *(web)*, 協紀 卷八 ★): what a 通勝
   reader looks for first, and an almanac staple. Not computed; 卷八 is on the
   shelf.
-- **The scan cannot see the almanac.** A criterion excluding hours marked
-  截路空亡 or 五不遇時, or a bearing under 歲破, would be a filter and not an
-  ordering — the same shape as `excludes`. A design question for the user;
-  `docs/refusals.md` § "Ordering two hours" is the line to keep.
 - **《御定奇門大全》卷六十**, an almanac inside the 奇門 compilation ★: located,
   not read. A third witness for the 十二神 of hours and for 天赦.
 - **Works worth acquiring** ☆, none on the shelf: 《陰陽寶鑑剋擇通書》 (Yuan),

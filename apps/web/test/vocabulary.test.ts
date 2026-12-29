@@ -3,6 +3,8 @@ import {
   DAY_STARS,
   ALL_GATES,
   PALACES as ENGINE_PALACES,
+  ALMANAC_BAR_IDS,
+  almanacBarsOf,
   PATTERN_IDS,
   PURPOSES as ENGINE_PURPOSES,
   SPIRITS_YANG,
@@ -23,6 +25,8 @@ import {
   layableUnder,
   PALACES,
   PALACE_OF,
+  ALMANAC_BAR_IDS as FORM_BAR_IDS,
+  almanacBarsOf as formBarsOf,
   PATTERN_IDS as FORM_PATTERN_IDS,
   PURPOSES,
   SPIRIT_IDS,
@@ -62,6 +66,13 @@ describe('the identifiers a form offers', () => {
     expect(SPIRIT_IDS).toHaveLength(11);
     for (const spirit of [...SPIRITS_YANG, ...SPIRITS_YIN]) {
       expect(SPIRIT_IDS).toContain(spirit.id);
+    }
+  });
+
+  it('are what the almanac can be asked to leave out, on each board', () => {
+    expect([...FORM_BAR_IDS]).toEqual([...ALMANAC_BAR_IDS]);
+    for (const system of ['shijia', 'rijia'] as const) {
+      expect(formBarsOf(system)).toEqual(almanacBarsOf(system));
     }
   });
 

@@ -34,7 +34,9 @@ a work already held is not a witness.
   on 2026-12-28.
 - **囚 and 格 on the dated boards of 卷七: rung 5** (2026-10-14).
 - **The test of a count by its digits: not built** (2026-10-15).
-- **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26).
+- **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26, confirmed 2026-12-30).
+- **四大吉時, 貴登天門時 and 九醜 on the hours of a day: not carried** (2026-12-30). They
+  need the 月將, and the second is called the best of hours.
 - **六壬's `zhouye` by the stars: wait** (2026-12-24). The 《大六壬心鏡》 states the
   limit, 「每以星沒為旦，星出為暮」, and not how far under the horizon the Sun is.
 - **奇門's day board with a plate of stems: wait for a text** (2026-12-24)

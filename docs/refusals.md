@@ -353,14 +353,23 @@ stems or a weight of season, a spirit, a stem, a strength, a configuration and a
 birth, are refused by name (`requireReadCriteria`), and so is an errand, whose gate
 the caller names instead.
 
+**Either scan can leave out what the almanac holds against a time or a bearing**
+(`clearOf`): the palace 歲破 stands in, the days of 月破, and on the hour's scan the
+hours of 截路空亡. It is a filter the reader sets and never a default, it takes
+answers away and orders none, and every surface says over the answer which were
+set. What is left has not been called good. 歲破 is a branch, 30° of the horizon,
+and a palace 45°, so the palace goes whole. The page is the almanac's own, a date
+on 120°E, and an hour standing under two dates is held to both.
+
 The 年命 is the hour board's, and the day's refuses it by the family's name: it is a
 birth looked up on a plate of stems. What the day board would need of it is its own,
 and is not written.
 
 Of what its one table prints beside the gates and the stars, the board
 carries what an almanac states of the day: the god each of the twelve hours
-treads, 天乙貴人, 截路空亡, 五不遇時 and the bearing of 喜神, each a name beside
-an hour. What the table makes of them stays out: its column closes on
+treads, what 《協紀辨方書》卷七 marks an hour with off the day's pillar alone, and
+the bearing of 喜神, each a name beside an hour. The marks it reads off the 月將
+are left out, 貴登天門時 among them, which the book calls the best of hours. What the table makes of them stays out: its column closes on
 「大吉時為…」, which is hours ordered, its red and black grade the nine palaces,
 and its instructions combine a gate with a star into a 大吉方位 — § "Ordering
 two hours" is why none of that is here. A noble is flagged on both its

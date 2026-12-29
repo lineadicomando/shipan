@@ -716,6 +716,19 @@ describe('scan_moments', () => {
     expect(await failing('scan_moments', { ...days, spirit: 'zhifu' })).toContain('spirit');
     expect(await failing('scan_moments', { ...days, star: 'tianxin' })).toContain('tianxin');
     expect(await failing('scan_moments', { ...INTERVAL, xishen: true })).toContain('xishen');
+    expect(await failing('scan_moments', { ...days, clear_of: ['jielu'] })).toContain('jielu');
+  });
+
+  it('leaves out what the almanac holds against a bearing, and says so over the answer', async () => {
+    const said = 'Left out, by the almanac';
+    const days = { ...INTERVAL, from: '2027-02-14', to: '2027-02-20', system: 'rijia' as const };
+    // 2027 is 丁未, whose 歲破 is 丑, in the north-east.
+    const asked = { ...days, towards: ['ne'] };
+    expect(await call('scan_moments', asked)).not.toContain(said);
+    const text = await call('scan_moments', { ...asked, clear_of: ['suipo'] });
+    expect(text).toContain(said);
+    expect(text).toContain('歲破');
+    expect(text).toContain(translate('en', 'cli.value.nothingAnswered'));
   });
 
   it('refuses an interval the engine will not walk', async () => {

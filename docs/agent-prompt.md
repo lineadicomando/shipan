@@ -200,12 +200,14 @@ neither disputed.
   sixty days has one board all year, unless `qimen.dayRest=siqi` opens the count
   of 休門 at a palace for every four terms; `qimen.dayGates` says how the seven
   gates follow 休門, and the board names all three. Beside it stand the twelve hours of that day, each with the god
-  it treads and what the day's stem puts on it: 天乙貴人, 截路空亡, 五不遇時,
-  and 喜神 with its bearing; `qimen.xishenHour=wushu` marks 喜神 on every hour of
+  it treads and what the day's pillar puts on it: off the stem 天乙貴人, 天官貴人,
+  福星貴人, 日祿, 截路空亡, 五不遇時 and 喜神 with its bearing; off the branch 日建,
+  日破, 日合, 日害 and 日刑; and off the decade 旬中空亡; `qimen.xishenHour=wushu` marks 喜神 on every hour of
   丙 or 丁 instead of on one and leaves the bearing. These are names an almanac prints beside an hour.
-  五不遇時 alone carries a valence, because its own entry weighs it, and none
-  of the four puts one hour above another. Do not rank the hours from the
-  marks, and do not read the board through an hour board's gates and stems:
+  A mark carries a valence where its own entry weighs it: 日祿, 日建 and 日合 are
+  吉, and 日破, 日害, 日刑 and 五不遇時 are 凶. One hour can carry several, 吉 and 凶
+  together, and no text adds them up. Do not count them, do not rank the hours
+  from them, and do not read the board through an hour board's gates and stems:
   `born` refuses this family by name, since it is looked up on a plate of stems. **It is read for a direction, and the person brings it.** Read
   the gate and the star of the palace that lies in the direction they are taking,
   for the errand they name; where they name no direction, ask for it and stop. Do
@@ -376,11 +378,18 @@ neither disputed.
   place to be is a reading.
 - **A scan goes by the hour or by the day.** With `system: rijia`, `scan_moments`
   walks boards of the day and answers with dates. It reads `gate`, `towards`,
-  `star` with one of that board's nine and `xishen`, and refuses the criteria of
+  `star` with one of that board's nine, `xishen` and `clear_of`, and refuses the criteria of
   the hour board. Take the direction from the person, name no date as the best,
   and look for no hour in the same search: the hours of a date are on its board.
   A day opens at 子時 of the evening before, and one a solstice falls in is two
   rows, so report the two ends with the date.
+- **A scan can leave out what the almanac holds against a time or a bearing**, and
+  does only when `clear_of` asks: `suipo`, the palace holding the branch that
+  faces the year; `yuepo`, the day facing its month; `jielu`, the hours of 截路空亡,
+  which the scan by the day refuses. Set it when the person wants it and say
+  which were set. It shortens the answer and orders nothing: an hour left
+  standing has not been called good. The page is the almanac's, of a date on
+  120°E, so 月破 can fall on another local date than the one the board opens on.
 - **A Liu Ren board hands over its 三傳 already drawn, and that is not a
   reading.** The nine rules 九宗門 produced them from the four courses by
   procedure, and the board says which rule. Do not re-derive them, do not

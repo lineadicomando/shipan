@@ -29,6 +29,7 @@ import { GET as locations } from '../src/routes/api/locations/+server';
 import { GET as moments } from '../src/routes/api/moments/+server';
 import { INSTRUMENTS, type InstrumentId } from '../src/lib/instruments';
 import { DIVERGENCES, wire } from '../src/lib/parameters';
+import type { ScannedMoment } from '../src/lib/moment';
 import { SPIRIT_IDS } from '../src/lib/vocabulary';
 
 /**
@@ -1722,6 +1723,8 @@ describe('GET /api/moments by the day', () => {
     }
     const hour = await call(moments, `${DAYS.replace('&qimen.system=rijia', '')}&xishen=true`);
     expect(hour.body).toMatchObject({ code: 'OPTION_NOT_READ', params: { option: 'xishen' } });
+    const cut = await call(moments, `${DAYS}&clearOf=suipo,jielu`);
+    expect(cut.body).toMatchObject({ code: 'OPTION_NOT_READ', params: { option: 'clearOf=jielu', system: 'rijia' } });
     const star = await call(moments, `${DAYS}&star=tianxin`);
     expect(star.body).toMatchObject({ code: 'UNKNOWN_IDENTIFIER' });
     const year = await call(moments, DAYS.replace('rijia', 'nianjia'));
@@ -1732,6 +1735,21 @@ describe('GET /api/moments by the day', () => {
 describe('GET /api/moments', () => {
   const INTERVAL =
     'from=2026-09-01&to=2026-09-03&latitude=39.9075&longitude=116.3972&timezone=Asia/Shanghai&trueSolarTime=false&dayBoundary=midnight';
+
+  it('leaves out what the almanac holds against an hour or a bearing, and says it did', async () => {
+    const { status, body: answered } = await call(moments, `${INTERVAL}&clearOf=suipo,jielu`);
+    const body = answered as { criteria: unknown; scanned: number; moments: ScannedMoment[] };
+    expect(status).toBe(200);
+    expect(body.criteria).toEqual({ clearOf: ['suipo', 'jielu'] });
+    expect(body.moments.length).toBeLessThan(body.scanned);
+    for (const { hour, palaces } of body.moments) {
+      expect(['ren', 'gui']).not.toContain(hour.stem.id);
+      // 2026 is 丙午: 歲破 stands on 子, in the north.
+      expect(palaces.map((cell) => cell.palace.direction)).not.toContain('n');
+    }
+    const unknown = await call(moments, `${INTERVAL}&clearOf=taisui`);
+    expect(unknown.body).toMatchObject({ code: 'UNKNOWN_IDENTIFIER', params: { parameter: 'clearOf' } });
+  });
 
   it('narrows the palaces of an hour, not the hours themselves, when given a gate', async () => {
     const { status, body } = await call(moments, `${INTERVAL}&gate=kaimen`);

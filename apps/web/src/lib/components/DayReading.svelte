@@ -187,6 +187,8 @@
   /* The word leads; the name it renders sits under it, small. */
   th span:not(.glyph), td span:not(.glyph) { display: block; }
   .glyph { display: block; color: var(--faint); font-size: 0.8em; }
+  /* An hour can hold several marks, and each is a name over its reading. */
+  .hours .glyph + span:not(.glyph) { margin-block-start: 0.35rem; }
   @media print {
     .cast { inline-size: auto; break-inside: avoid; }
     .half { text-align: start; }

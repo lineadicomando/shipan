@@ -258,7 +258,9 @@ way is it*. The direction is half of the answer, not decoration. Each row
 links back to the whole board for its hour, and the hours worth comparing ride
 in the address as a shortlist, so they survive a re-run and can be sent to
 somebody as a link. The search goes by the hour or, on boards of the day, by the
-date.
+date. A reader can also ask it to leave out what the almanac holds against a
+time or a direction: the palace facing the year, the days facing their month,
+and the hours called the road cut off.
 
 **A board can be read through a lens.** Every section that draws a board
 has one. A reader can keep some kinds of name or some phases and let the rest

@@ -9,6 +9,7 @@ import { initEphemeris, type EphemerisContext } from '../src/ephemeris.js';
 import { resolveMoment } from '../src/pillars.js';
 import {
   MAX_SCAN_DAYS,
+  almanacBarsOf,
   matchDays,
   matchRuns,
   requireReadCriteria,
@@ -596,5 +597,103 @@ describe('scanDays', () => {
       { date: '2026-09-02', time: '00:00', timezone: 'Asia/Shanghai' },
       BEIJING, { ...CLOCK, system: 'nianjia' }, context,
     )).toThrowError(expect.objectContaining({ code: 'FAMILY_WANTED' }));
+  });
+});
+
+describe('what the almanac holds against a time or a bearing', () => {
+  const hours = (from: string, to: string, options: ChartOptions = CLOCK, place = BEIJING) =>
+    scanCharts(
+      { date: from, time: '00:00', timezone: place.timezone },
+      { date: to, time: '00:00', timezone: place.timezone },
+      place, options, context,
+    );
+  const board = { ...CLOCK, system: 'rijia' as const };
+  const boards = (from: string, to: string, place = BEIJING, options: ChartOptions = board) =>
+    scanDays(
+      { date: from, time: '00:00', timezone: place.timezone },
+      { date: to, time: '00:00', timezone: place.timezone },
+      place, options, context,
+    );
+
+  it('leaves nothing out unless it was asked to', () => {
+    const runs = hours('2026-09-01', '2026-09-04');
+    expect(matchRuns(runs, {})).toHaveLength(runs.length);
+    expect(matchRuns(runs, { clearOf: [] })).toEqual(matchRuns(runs, {}));
+  });
+
+  it('leaves out the palace facing the year, and that palace alone', () => {
+    // 2026 is 丙午, whose 歲破 is 子, in the north; 2027 is 丁未, and 丑 is in 艮.
+    const seats = (runs: readonly ScanRun[]) =>
+      new Set(matchRuns(runs, { clearOf: ['suipo'] }).flatMap(({ palaces }) => palaces.map((cell) => cell.palace.id)));
+    const north = seats(hours('2026-09-01', '2026-09-03'));
+    expect(north.size).toBe(8);
+    expect(north.has('kan')).toBe(false);
+    const northEast = seats(hours('2027-09-01', '2027-09-03'));
+    expect(northEast.size).toBe(8);
+    expect(northEast.has('gen')).toBe(false);
+    const day = matchDays(boards('2026-09-01', '2026-09-03'), { clearOf: ['suipo'] });
+    expect(day.every(({ palaces }) => palaces.length === 8 && palaces.every((cell) => cell.palace.id !== 'kan'))).toBe(true);
+  });
+
+  it('turns 歲破 with the date of 立春 and not with the new year', () => {
+    // 立春 of 2027 falls on 4 February.
+    const missing = (date: string, next: string): string[] => {
+      const [found] = matchDays(boards(date, next), { clearOf: ['suipo'] });
+      const left = new Set(found?.palaces.map((cell) => cell.palace.id));
+      return ['kan', 'gen'].filter((id) => !left.has(id as never));
+    };
+    expect(missing('2027-02-03', '2027-02-04')).toEqual(['kan']);
+    expect(missing('2027-02-04', '2027-02-05')).toEqual(['gen']);
+  });
+
+  it('leaves out the days the officer 破 holds, and every other stays', () => {
+    const runs = boards('2026-09-08', '2026-10-08');
+    const left = new Set(matchDays(runs, { clearOf: ['yuepo'] }).map(({ run }) => run.at));
+    const gone = runs.filter((run) => !left.has(run.at));
+    // The month of 酉 is faced by 卯, twice or three times in thirty days.
+    expect(gone.length).toBeGreaterThan(1);
+    expect(gone.every((run) => run.chart.moment.pillars.day.branch.id === 'mao')).toBe(true);
+    expect(runs.filter((run) => run.chart.moment.pillars.day.branch.id === 'mao')).toHaveLength(gone.length);
+  });
+
+  it('returns an hour clear from its first minute to its last', () => {
+    // With the day opening at 子時 the hour of 子 stands under two dates.
+    const late = { ...CLOCK, dayBoundary: 'zishi' as const };
+    const runs = hours('2026-09-08', '2026-10-08', late);
+    const across = runs.filter((run) => run.pages.length === 2);
+    expect(across.length).toBeGreaterThan(20);
+    expect(across.every((run) => run.chart.moment.pillars.hour.branch.id === 'zi')).toBe(true);
+    const left = matchRuns(runs, { clearOf: ['yuepo'] });
+    expect(left.every(({ run }) => run.pages.every((page) => page.officer.id !== 'po'))).toBe(true);
+    const broken = across.filter((run) => run.pages.some((page) => page.officer.id === 'po'));
+    expect(broken.length).toBeGreaterThan(2);
+    expect(left.some(({ run }) => broken.includes(run))).toBe(false);
+  });
+
+  it('leaves out the hours of 壬 and 癸, and no other', () => {
+    const runs = hours('2026-09-01', '2026-09-11');
+    const left = matchRuns(runs, { clearOf: ['jielu'] }).map(({ run }) => run);
+    const cut = runs.filter((run) => ['ren', 'gui'].includes(run.chart.moment.pillars.hour.stem.id));
+    expect(cut.length).toBeGreaterThan(20);
+    expect(left).toEqual(runs.filter((run) => !cut.includes(run)));
+  });
+
+  it('keeps the order of time', () => {
+    const left = matchRuns(hours('2026-09-01', '2026-09-20'), { clearOf: ['suipo', 'yuepo', 'jielu'] });
+    const starts = left.map(({ run }) => run.start);
+    expect(starts).toEqual([...starts].sort());
+  });
+
+  it('refuses the hours of a day to the scan that goes by the day', () => {
+    expect(almanacBarsOf('rijia')).toEqual(['suipo', 'yuepo']);
+    expect(() => requireReadCriteria('rijia', { jielu: 'clearOf=jielu' })).toThrowError(
+      expect.objectContaining({ code: 'OPTION_NOT_READ' }),
+    );
+    expect(() => requireReadCriteria('shijia', { jielu: 'clearOf=jielu' })).not.toThrow();
+  });
+
+  it('keeps the pages out of what is serialised', () => {
+    const [run] = hours('2026-09-01', '2026-09-02');
+    expect(Object.keys(run as ScanRun)).toEqual(['start', 'end', 'chart']);
   });
 });

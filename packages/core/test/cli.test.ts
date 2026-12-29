@@ -1009,4 +1009,18 @@ describe('shipan scan --system rijia', () => {
     expect(await run([...DAYS, '--star', 'tianxin'])).toBe(2);
     expect(err).toContain('tianxin');
   });
+
+  it('leaves out what --clear-of names, says so, and refuses an hour of the day', async () => {
+    // 2027 is 丁未: 歲破 stands on 丑, in the north-east.
+    expect(await run([...DAYS, '--towards', 'ne', '--clear-of', 'suipo'])).toBe(0);
+    expect(out).toContain('歲破');
+    expect(out).toContain('Left out, by the almanac');
+    expect(out.split('\n').some((line) => /^\s+2027-/.test(line))).toBe(false);
+    err = '';
+    expect(await run([...DAYS, '--clear-of', 'jielu'])).toBe(1);
+    expect(err).toContain('--clear-of jielu');
+    err = '';
+    expect(await run([...DAYS, '--clear-of', 'taisui'])).toBe(2);
+    expect(err).toContain('taisui');
+  });
 });

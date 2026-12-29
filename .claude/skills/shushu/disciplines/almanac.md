@@ -225,9 +225,13 @@ calendrical layer under every board" and § "The other boards").
       **The engine marks both** (`unmetHour`, `patterns.test.ts`). The 遁甲隱公歌註's
       reading by the branch as well (「時支尅日支名為損明」) is recorded and set
       aside by the 協紀's own 按. Not modelled.
-    - *Not carried from 卷七*: 天官貴人 (「日隨干官星」), 福星貴人 (「日干生時干」),
-      八祿, 日建 · 日破 · 日合 · 日害 · 日刑, 四大吉時 (the 四煞 sunk in the four
-      corners by the 月將), 貴登天門時 (the noble on 乾亥), 九醜, 旬中空亡.
+    - **天官貴人** (「日隨干官星」, the 官 hidden in the hour's branch and not the one
+      on its stem), **福星貴人** (「日干生時干」, the 食神), **日祿** (八祿, 吉),
+      **日建 · 日合** (吉), **日破 · 日害 · 日刑** (凶; the 刑 is what the day punishes)
+      and **旬中空亡** (「未可盡以為凶」, no valence): carried since 2026-12-30, held
+      cell by cell to the 立成 of 卷九.
+    - *Not carried from 卷七*, each needing the 月將: 四大吉時 (the 四煞 sunk in the
+      four corners), 貴登天門時 (the noble on 乾亥), 九醜 (丑 on the day's branch).
 11. **宜忌**: refused (`docs/sources.md` § 曆注, "What is not here", and the
     header of `packages/core/src/almanac.ts`). `docs/refusals.md` § "Advice" names it.
     The consultant supplies it, attributed (§ 4).
@@ -329,6 +333,7 @@ questions, and **the answer is an hour and a direction together**.
 - **The almanac beside it.** The tradition printed both: 寶鏡圖 puts the 十二神
   and 截路空亡 under every day board. A competent reading clears the almanac's
   vetoes (歲破 bearing, 月破 day, 截路 for travel) before praising a 奇門 palace.
+  A scan does it when asked: `clearOf=suipo,yuepo,jielu`.
 
 ### 4.5 Strength and timing
 

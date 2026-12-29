@@ -5572,6 +5572,16 @@
             "id": "guiren",
             "hanzi": "天乙貴人",
             "pinyin": "tiānyǐguìrén"
+          },
+          {
+            "id": "rihai",
+            "hanzi": "日害",
+            "pinyin": "rìhài",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            }
           }
         ]
       },
@@ -5685,6 +5695,26 @@
           }
         },
         "marks": [
+          {
+            "id": "tianguan",
+            "hanzi": "天官貴人",
+            "pinyin": "tiānguānguìrén"
+          },
+          {
+            "id": "fuxing",
+            "hanzi": "福星貴人",
+            "pinyin": "fúxīngguìrén"
+          },
+          {
+            "id": "rijian",
+            "hanzi": "日建",
+            "pinyin": "rìjiàn",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            }
+          },
           {
             "id": "jielu",
             "hanzi": "截路空亡",
@@ -5806,6 +5836,31 @@
             "id": "xishen",
             "hanzi": "喜神",
             "pinyin": "xǐshén"
+          },
+          {
+            "id": "rihe",
+            "hanzi": "日合",
+            "pinyin": "rìhé",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            }
+          },
+          {
+            "id": "rixing",
+            "hanzi": "日刑",
+            "pinyin": "rìxíng",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            }
+          },
+          {
+            "id": "xunkong",
+            "hanzi": "旬中空亡",
+            "pinyin": "xúnzhōngkōngwáng"
           }
         ]
       },
@@ -5844,6 +5899,16 @@
         },
         "marks": [
           {
+            "id": "rilu",
+            "hanzi": "日祿",
+            "pinyin": "rìlù",
+            "valence": {
+              "id": "ji",
+              "hanzi": "吉",
+              "pinyin": "jí"
+            }
+          },
+          {
             "id": "wubuyu",
             "hanzi": "五不遇時",
             "pinyin": "wǔbùyùshí",
@@ -5852,6 +5917,11 @@
               "hanzi": "凶",
               "pinyin": "xiōng"
             }
+          },
+          {
+            "id": "xunkong",
+            "hanzi": "旬中空亡",
+            "pinyin": "xúnzhōngkōngwáng"
           }
         ]
       },
@@ -5923,7 +5993,18 @@
             "pinyin": "jí"
           }
         },
-        "marks": []
+        "marks": [
+          {
+            "id": "ripo",
+            "hanzi": "日破",
+            "pinyin": "rìpò",
+            "valence": {
+              "id": "xiong",
+              "hanzi": "凶",
+              "pinyin": "xiōng"
+            }
+          }
+        ]
       }
     ],
     "xishen": {
