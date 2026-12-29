@@ -35,10 +35,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-29
 
-**0.87.0** is what https://shipan.it reads, tagged `v0.87.0`: phase 167, the 《張果星宗》
-as a holder by its cases. The repository is ahead of it: phase 168, 紫氣 carried from the
-170° of the 1886 board, 0.88.0, and phase 169, its lodge and degree with a margin,
-0.89.0.
+**0.89.0** is what https://shipan.it reads, tagged `v0.89.0`: phases 168 and 169, 紫氣
+carried from the 170° of the 1886 board and given a lodge and a degree with a margin.
 
 ## What to do next, in the user's order
 
