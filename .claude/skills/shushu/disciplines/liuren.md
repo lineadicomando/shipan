@@ -234,7 +234,7 @@ Where other witnesses part from it:
    transmission punishes itself, take the 冲 for the 末傳. A punishment
    returning to the *opening* is taken the same way, 卯子午 on 丁卯, 己卯 and
    辛卯: 大全卷五 and 經緯卷一 ★. One case of 陳公獻's (39B1) has 卯子卯. The 直指
-   gives every 乙 day 辰戌未: `fuyin: chong`, against `zhi`, the default. The
+   gives every 乙 day 辰戌未 (and the 析義 bound after it draws the default): `fuyin: chong`, against `zhi`, the default. The
    視斯's verse agrees with it and its gloss does not.
 9. **返吟 fǎnyín**: a control is answered by the ordinary rule, and the 直指 and
    the 視斯 take the 末傳 by 刑 instead: `fanyin: xing`, against `shang`, the

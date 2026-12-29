@@ -537,3 +537,36 @@ describe('the 720 boards of 《六壬粹言》', () => {
     }
   });
 });
+
+/**
+ * The whole space against a third plate. `docs/sources.md` § "The 720 boards of
+ * the 析義, and two rules of the 心鏡".
+ */
+describe('the 720 boards of 《御定六壬直指析義》', () => {
+  const Z = '子丑寅卯辰巳午未申酉戌亥';
+  const plate = readFileSync(new URL('./xiyi-720.txt', import.meta.url), 'utf8');
+  const parted = new Map<string, [string, string]>();
+  let read = 0;
+  for (const line of plate.split('\n').filter((l) => l && !l.startsWith('#'))) {
+    const [d, ...boards] = line.split(' ') as [string, ...string[]];
+    boards.forEach((printed, i) => {
+      if (printed === '???') return;
+      read += 1;
+      const laid = chuan('dahan', d, Z[i] as string);
+      if (laid !== printed) parted.set(`${d}/${i + 1}`, [printed, laid]);
+    });
+  }
+
+  it('open as the engine opens them on all but five', () => {
+    expect(read).toBe(718);
+    expect(Object.fromEntries(parted)).toEqual({
+      // Two slips: its own commentary says 寅卯辰, and its own lessons seat 申 on 子.
+      '丙子/12': ['寅辰卯', '寅卯辰'],
+      '丙辰/5': ['子辰申', '子申辰'],
+      // Three it means: its commentary reads the opening it prints.
+      '戊辰/7': ['亥巳亥', '巳亥巳'],
+      '丁亥/5': ['卯亥未', '未卯亥'],
+      '辛卯/3': ['亥酉未', '丑亥酉'],
+    });
+  });
+});

@@ -7727,9 +7727,9 @@ data.
 |---|---|---|
 | `yuejiang: zhongqi` | 《六壬大全》, 《大六壬精解》 (1995), 《壬學瑣記》 (added 2026-12-24) | the first in its verse's table; the second states it as its own rule — 「太陽於每月中氣過宮，故月將亦逢中氣而換」 — and is the study through which 陳公獻's 增注 and 《六壬視斯》 reach this register, each named there with its edition |
 | `yuejiang: true` | 《景祐六壬神定經》 | 釋歷度第二十四's twelve stretches of 宿度 and 釋日度第二十五's case, read on the plate; added 2026-12-24 |
-| `fanyin: shang` | 《六壬大全》, 《六壬經緯》, 陳公獻's 《大六壬指南》, 《大六壬精解》 | the 畢法賦's rule 90; the sixty boards of 卷二; case 46T2; the editor's 「可從」, p. 21. Added 2026-12-29, as are the three rows below |
+| `fanyin: shang` | 《六壬大全》, 《六壬經緯》, 陳公獻's 《大六壬指南》, 《大六壬精解》, 《大六壬心鏡》, 《御定六壬直指析義》 | the 畢法賦's rule 90; the sixty boards of 卷二; case 46T2; the editor's 「可從」, p. 21; 返吟第八, p. 47; the eight days that tell, drawn. Added 2026-12-29, as are the three rows below |
 | `fanyin: xing` | 《御定六壬直指》, 《六壬視斯》, 《大六壬精解》 | 卷上 leaves 四 and 五; the 視斯's verse and gloss, which the 精解 transcribes and teaches, p. 21 |
-| `fuyin: zhi` | 《六壬大全》, 《六壬經緯》, 陳公獻's 《大六壬指南》, 《大六壬精解》 | 卷五's list of the days; 卷一 leaf 六 and 七; case 39B2; the gloss at p. 18 |
+| `fuyin: zhi` | 《六壬大全》, 《六壬經緯》, 陳公獻's 《大六壬指南》, 《大六壬精解》, 《大六壬心鏡》, 《御定六壬直指析義》 | 卷五's list of the days; 卷一 leaf 六 and 七; case 39B2; the gloss at p. 18; 伏吟第七, p. 46, which works 乙丑; the six days, drawn |
 | `fuyin: chong` | 《御定六壬直指》 | the verse and its note, 卷上 |
 | `guiren: chou` | 《六壬大全》, 《大六壬精解》; 陳公獻's 《大六壬指南》 | the verse with the branches interlined, and the same verse glossed stem by stem; 陳公獻 states no verse, and his 125 cases seat the noble by this one on every day-hour case that can tell (§ "陳公獻's cases, read for the noble and the day's cut") |
 | `zhouye: branch` | 《大六壬精解》; 陳公獻's 《大六壬指南》 | p. 26, with a worked example. 《六壬大全》 and 《大六壬課經集》 use the distinction and define neither half. 陳公獻 states no cut, and his cases follow this one by day without exception and two nights in three |
@@ -8069,7 +8069,7 @@ candidates and let depth decide inside the grade. 陳公獻 counts nothing, and 
 子 goes to the stem's side, 子未寅, as printed. On the two 返吟 both candidates
 stand on that side, 亥 on 巳 and 巳 on 亥, and the hour seen first in the day is 巳.
 Reading 「日中先見之時」 as the order of the hours is this register's; what it
-gives is what four works print. The works that count depth say 「干上神」, the
+gives is what four works print, and the 析義 on 戊戌 alone (the section below). The works that count depth say 「干上神」, the
 seat over the stem, and print no table, so `depth` and `depthDay` still open 亥
 there. The 大全, which holds `depth`, parts from its own count on that board.
 
@@ -8103,13 +8103,14 @@ opening's 冲 and then its 刑, 「六乙還從辰戌未」, the 直指's verse 
 gives the other as a practice beside it, 「又有中傳取支，末傳取刑者」. **It has one
 holder.** The 視斯's verse has the same line, 「六乙便尋辰戌未」, and its gloss the
 other rule, 「如初自刑，則取支上神為中，中刑為末」, so it is not counted. The same verse
-gives 壬辰 and 壬午 as 亥巳申 against the 精解's own worked 壬辰, 亥辰戌: that is
-recorded and has no value.
+gives 壬辰 and 壬午 as 亥巳申 against the 精解's own worked 壬辰, 亥辰戌. The 大全
+卷五, the 經緯, the 粹言 and the 析義 have 亥辰戌 and 亥午子, so that line is one verse's
+reading and closed.
 
 **The 冲 where a 伏吟 comes back to its opening** is stated by the 大全 卷五 and the
 經緯 卷一 and printed by the 粹言: 卯子午 on 丁卯, 己卯 and 辛卯. All sixty days of the
 大全's list and of the 經緯's agree with the engine. 陳公獻's case 39B1, 辛卯, has
-卯子卯.
+卯子卯, which no other work read prints: a reading of one case, and closed.
 
 **A 比 that is not the polarity.** The 畢法賦's rule 93 opens 甲辰 under 戌 on 子 and
 甲戌 under 辰 on 子, because 「甲木與子水比和」: the candidate akin to the day in its
@@ -8120,6 +8121,57 @@ the engine does. It is the test the 大全 卷五's note under 比用 names on s
 noble by `chou` at every day hour that can tell, and by night mostly so. Five
 take the day seat at a night hour, one saying so, 癸酉日酉時, 「又為日貴」. It is
 the practice found in ten of 陳公獻's nights, and no text read states a rule for it.
+
+Last checked 2026-12-29.
+
+### The 720 boards of the 析義, and two rules of the 心鏡
+
+Read 2026-12-29 on the plate, after the user asked whether the shelf could settle
+what the section above left parted.
+
+**《御定六壬直指析義》 draws every board**, one to a 課, series pp. 65 to 424 of 第417冊:
+`liuren-zhizhi-xiyi-gugong.pdf`, series page + 4. The first 課 of a day is its 伏吟
+and each next one turns the plate a palace back. The transmissions of 718 were
+transcribed before the engine was asked, and the transcription is
+`packages/core/test/xiyi-720.txt`. The two missing, 丙寅's third and fourth, are on
+series p. 78, whose image is damaged in the file held. Twenty-six boards, the ones
+in question, had been looked at an hour before, so those were not read blind.
+
+**The engine agrees on 713 of the 718.** Of the other five two are slips the page
+itself corrects. 丙子's twelfth prints 寅辰卯 beside 「三傳寅卯辰」. 丙辰's fifth prints
+子辰申 where its own four lessons seat 申 over 子.
+
+**Three are meant**, since the commentary reads the opening printed:
+
+| board | the 析義 | the engine | what the page says |
+|---|---|---|---|
+| 辛卯, third | 亥酉未 | 丑亥酉 | 「亥乘遁丁發用」. It is what every count of depth opens |
+| 戊辰, seventh | 亥巳亥 | 巳亥巳 | the reading the four works of the section above part from. On 戊戌, the same figure, it prints 巳亥巳 as they do |
+| 丁亥, fifth | 卯亥未 | 未卯亥 | 「未與卯俱四剋，但未為孟上神而又先見，故此課亦有用未發用者」: it counts the two level, opens on 卯, and reports the engine's opening with its reason |
+
+**So it goes by the grade and is no holder of it.** Of the twenty-five boards in the
+718 that part the orders of 涉害 it prints `palace`'s opening on twenty-three, and
+seventeen of them no count of depth gives. On the other two it prints the count's, and
+on 丁亥 it counts aloud. It states no rule in the pages read, and `shehai` keeps its
+holders.
+
+**The transmissions of 返吟 and 伏吟 are the defaults' in it, all of them**: the eight
+days that tell `shang` from `xing`, and 辰丑戌, 辰亥巳, 辰酉卯, 辰未丑, 辰巳申 and 辰卯子 on
+the six 乙 days. It is bound after the 《御定六壬直指》 and named for it, whose 卷上 states
+`xing` and `chong`. So the work that explains the 直指 does not lay its boards by
+those two rules. Both stay attested by the verse and its note.
+
+**《大六壬心鏡》 states both defaults** (printed pp. 45–47). 返吟第八: 「次傳還與初神對，
+末將却來初上居。來去相冲初共末」, with 辛巳 worked, 巳亥巳; its note sets beside
+it a 經 that says 「先刑後冲以為末」 and does not speak of the two meeting. 伏吟第七: 「用神當自刑，次傳還與日
+辰并，次傳刑取將為末」, with 乙丑 worked, 辰丑戌, and 「次傳更復自刑者，從此冲取末」. It
+gives the 返吟 without a control to six days, 丁丑, 丁未, 己丑, 己未, 辛丑 and 辛未, as the
+大全 卷一 and the 經緯 do.
+
+**The 比 of phase has a name on it.** On 甲辰's fifth the 析義 prints 戌午寅 and says
+「邵南此卦取子水比日發用」: 邵南 opened this board on 子, akin to the day, which is the
+畢法賦's rule 93. On 甲戌's eleventh it prints 辰午申 and says nothing of it. It is a
+practice reported of one man on one board, and `biyong` stays the polarity.
 
 Last checked 2026-12-29.
 

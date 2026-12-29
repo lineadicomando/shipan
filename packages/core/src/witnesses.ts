@@ -393,6 +393,11 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '御定六壬直指', pinyin: 'yùdìngliùrénzhízhǐ' },
   },
+  /** The 析義 bound after it, which draws the 720 boards one by one and ends them by other rules. */
+  xiyi: {
+    kind: 'transmitted',
+    name: { hanzi: '御定六壬直指析義', pinyin: 'yùdìngliùrénzhízhǐxīyì' },
+  },
   /**
    * 葉悔亭's 《六壬視斯》, whose rule for the three transmissions 《大六壬精解》
    * transcribes whole, off the 民國元年 江東書局 印本.

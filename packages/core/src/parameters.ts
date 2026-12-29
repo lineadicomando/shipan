@@ -1343,8 +1343,9 @@ export const LIUREN_PARAMETERS: ParameterSet<LiurenOptions> = {
         implemented: true,
         // 《六壬經緯》卷二 draws all sixty; 陳公獻's 46T2, a 丙子 day, prints 午子午;
         // 《六壬大全》's rule 90 has the first and the last meet; and the 精解's
-        // editor, under the other rule, says of this one 「可從」.
-        heldBy: ['liurendaquan', 'jingwei', 'zhinan', 'jingjie'],
+        // editor, under the other rule, says of this one 「可從」. 《大六壬心鏡》 p. 47
+        // states it, 「來去相冲初共末」, and the 析義 draws it on the eight days that tell.
+        heldBy: ['liurendaquan', 'jingwei', 'zhinan', 'jingjie', 'xinjing', 'xiyi'],
       },
       {
         id: 'xing',
@@ -1368,8 +1369,9 @@ export const LIUREN_PARAMETERS: ParameterSet<LiurenOptions> = {
         note: 'form.liuren.fuyin.note',
         implemented: true,
         // 《六壬大全》卷五 and 《六壬經緯》卷一 list the six days; 陳公獻's 39B2 is one;
-        // the 精解's gloss, p. 18, states the rule.
-        heldBy: ['liurendaquan', 'jingwei', 'zhinan', 'jingjie'],
+        // the 精解's gloss, p. 18, states the rule; 《大六壬心鏡》 p. 46 works 乙丑 by it,
+        // and the 析義 draws all six.
+        heldBy: ['liurendaquan', 'jingwei', 'zhinan', 'jingjie', 'xinjing', 'xiyi'],
       },
       {
         id: 'chong',
