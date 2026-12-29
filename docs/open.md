@@ -70,11 +70,15 @@ A line here is a named section or question of a held file, never a sweep of a
 book. `docs/sources.md` says what is read, `docs/provenance.tsv` what is held,
 `texts/README.md` what each file is.
 
-No section is waiting to be read. The leads of each art are in its file of the
-`shushu` skill.
+- **The commentary beside the forty wheels of the 鄭氏星案** (集成 第469冊, djvu pp.
+  57–72; the wheels in `texts/qizheng/zhengshi-xingan/`): it gives ages and years, which
+  would confirm or move the dates 1312–1376, deduced from the pillars and the bodies.
+
+The leads of each art are in `leads/<art>.md` of the `shushu` skill.
 
 **Wanted and not held**:
 - the 《元史·曆志》;
+- a dated 七政 almanac with 紫氣 in it, Ming or after 1740 (`docs/open-recorded.md`, 七政四餘);
 - the Ming manuscript 《三垣列舍入宿去極集》 in the 《天文匯鈔》, 北京圖書館, which
   潘鼐 reports opens on the 授時曆經's 黃道十二次宿度: a third copy of the table
   `gong: ci` stands on, which would settle cells and move no rung;
@@ -87,8 +91,6 @@ No section is waiting to be read. The leads of each art are in its file of the
 On guoxueziyuan.com, judged worth having and not bought: 《宮藏奇門大全》,
 《遁甲奇門秘傳要旨》, 《明抄奇門陰遁書》 and 《李衛公奇門心法》, the last with a Tang
 attribution. None of that platform's files states a provenance.
-
-**Leads against the register** close each art file of the `shushu` skill.
 
 A sentence stating 擊 of the 始擊 against 主目 or the host's generals, which the
 notes of the 《統宗》卷三十一 apply and no text read says: `docs/sources.md`, that

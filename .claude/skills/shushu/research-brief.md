@@ -93,6 +93,8 @@ repository. Sections, in this order:
 6. **The engine and this art** — what the engine computes, what it refuses and
    why (pointing to `docs/refusals.md`), and how the board's output fields map
    to the doctrine of section 4.
+Sections 7 to 9 go in `leads/<art>.md`, the others in `disciplines/<art>.md`.
+
 7. **Open questions and candidate TODOs** — divergences your research found
    that the engine does not model; sources that would answer a refused value in
    `TODO.md` § 1; works worth acquiring. Each as one line: what, why, which

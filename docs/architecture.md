@@ -71,7 +71,9 @@ And a section's lens is laid for a check by its fragment alone, e.g.
 **Paper is checked by printing**, in both browsers, since they break sheets
 differently: `google-chrome --headless=new --no-pdf-header-footer
 --virtual-time-budget=8000 --print-to-pdf=out.pdf` against the server, and
-Firefox through whatever drives it. The consultation lays nothing until a press,
+Firefox through whatever drives it. A drawing alone is seen with `firefox --headless
+--no-remote --profile <empty dir> --screenshot out.png <address of the plate>`;
+Inkscape and ImageMagick read none of its CSS variables and print it black. The consultation lays nothing until a press,
 so there the form is filled and pressed first, over the DevTools protocol.
 
 ### Running the checks
@@ -89,8 +91,18 @@ and `web` allow twenty. **Keep
 `npm run typecheck` apart from any suite**: it rebuilds `i18n`, and a suite
 reading a half-written `dist` fails on missing Italian. With everything built,
 `npm run typecheck --workspaces --if-present` writes nothing and can run beside
-them. On twelve cores, 3 workers each to `core` and `web`, 2 to `mcp` and
-`plate` and 1 to `i18n` and `geo` end in half a minute.
+them. On twelve cores, after a build, this ends in about half a minute:
+
+```sh
+for p in packages/core:3 apps/web:3 packages/mcp:2 packages/plate:2 packages/i18n:1 packages/geo:1; do
+  (cd ${p%:*} && npx vitest run --maxWorkers=${p#*:} 2>&1 | grep -E 'Tests |FAIL|Error:' | sed "s|^|${p%:*} |") &
+done; wait
+```
+
+A suite that fails on a timeout alone is run again by itself. `node
+texts/docs-check.mjs`, local too, holds the documents and the skills to the code:
+paths, section names, and a value called refused that is laid. Its lines are leads
+to look at.
 
 ### What a value added to the engine has to reach
 

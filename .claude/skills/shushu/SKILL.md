@@ -20,13 +20,15 @@ these arts knows, organised so a model can load one art at a time.
 | choosing which art fits a question | `common/consulting.md` § 1 |
 | a calendar question: boundaries, terms, 干支, true solar time | `common/foundations.md` |
 | a term or a concept shared by the arts (五行, 九宮, 納音, 空亡…) | `common/foundations.md` |
-| a development decision: what to read, what it means, what to build or propose | `common/development.md`, then the art's file |
-| finding or weighing a text, an edition, a scholar | `common/foundations.md` § "The source landscape", then the art's file § 2 |
+| a development decision: what to read, what it means, what to build or propose | `common/development.md`, then `leads/<art>.md`, and the art's file one section at a time |
+| finding or weighing a text, an edition, a scholar | `common/foundations.md` § 4 "The source landscape", then the art's file § 2 and `leads/<art>.md` § 9 |
 
-The arts, one file each, every one in the same nine sections (what the art is,
-texts and lineages, how a board is laid, how it is read, pitfalls, the engine
-and this art, open questions and candidate TODOs, leads against the register,
-bibliography):
+The arts, every one in the same nine sections over two files: in
+`disciplines/`, 1 what the art is, 2 texts and lineages, 3 how a board is laid,
+4 how it is read, 5 pitfalls, 6 the engine and this art; in `leads/`, under the
+same name, 7 open questions and candidate TODOs, 8 leads against the register,
+9 bibliography. **Read by section** (`grep -n '^## '`, then the lines), a whole
+file only for a consultation:
 
 | art | file | engine board |
 |---|---|---|
@@ -54,8 +56,7 @@ Chinese-language sources, then English scholarship. **They are a finding aid,
 like every extract on this shelf, and never a witness**: a passage quoted from
 a web page is marked `(web transcription)` and is a lead for the shelf. When a
 file disagrees with `docs/sources.md`, the register is right until a plate
-says otherwise; each file lists such disagreements under «Leads against the
-register». A rule in these files is always somebody's, and the file says whose.
+says otherwise; `leads/<art>.md` § 8 lists such disagreements. A rule in these files is always somebody's, and the file says whose.
 
 ## The shelf is open to every job
 

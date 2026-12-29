@@ -160,11 +160,9 @@ without it the engine falls back to Moshier. Running the suites side by side:
   everything read off it at `.reading`, wall to wall, and no third. Slack in a
   table goes to one column.
 - **A board is bounded by the window's height, and what is used on it stands
-  beside it** at `--side`, under it on a narrow screen, never over it. Nothing
-  pressed there moves the board or anything under it, but for a palace's
-  contents, directly under the board on a narrow screen. What chooses the board
-  stays in the bar above. The key is set in type under a `bare` drawing; on
-  紫微斗數, 七政四餘 and 太乙 it and its numerals are the printed sheet's alone.
+  beside it** at `--side`, under it on a narrow screen, never over it, and moves
+  nothing when pressed. What chooses the board stays in the bar above. The
+  exception, and where the key and its numerals stand: § "The bench".
 - **What a lens relates is in `core`'s descriptor and in the register**, never
   worked out on a page (§ "What a new relation reaches").
 - **Paper is the fourth appearance**, not light: each component says whether it
@@ -175,10 +173,9 @@ without it the engine falls back to Moshier. Running the suites side by side:
   `PUBLIC_SOURCE_URL`).
 - **The repository is one version**, in every manifest; the tag repeats it and
   `PRERELEASE` is derived from the leading zero.
-- **Which term moves**: the second, where an address answers differently (the
-  canonical boards in `packages/core/test/canonical/` say so); the third, where
-  something ships that no address answered for; none, where nothing ships; the
-  first ends the alpha. The bump rides in the commit that earned it.
+- **Which term moves**: the second, where an address answers differently (a diff
+  in `packages/core/test/canonical/` says so); the third, where something else
+  ships; none, where nothing does. The bump rides in the commit that earned it.
 
 ### Handing a board over → [`docs/readings.md`](docs/readings.md)
 

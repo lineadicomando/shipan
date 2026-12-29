@@ -65,8 +65,11 @@ of [`docs/open.md`](open.md), and held to the code with it by
   in its calendar, and five and four for the first two in its table of ages,
   and 《御定五星精義》 five, four and four; the 小限, 月限 and 童限; the 飛限, whose list and
   diagram in 《星學大成》卷七 part over which palace of the triad comes first; the 竹羅三限
-  of the same 卷; the 距星 of 觜 and 參. Which node 羅睺 is: 《星學大成》 names 天首 and 天尾
-  and does not say.
+  of the same 卷; the 距星 of 觜 and 參. **Where 紫氣's
+  count began again** between the wheels of the 鄭氏星案 (1312–1376) and the board of
+  1886, which do not lie on one line, and whether its circuit closes on the equinox or
+  on the stars: waits on a dated 七政 almanac with 紫氣 in it, a Ming one or one
+  after 1740 (`docs/sources.md` § "紫氣 in 1886, to a degree, and what a circuit closes on").
 - **太乙.** Two of the three tests of 陰陽和不和: 太乙's palace against a count, where
   no count is named, and 王希明's lists, which a Ming manuscript gives clean and the 淘金歌 gives
   otherwise. The

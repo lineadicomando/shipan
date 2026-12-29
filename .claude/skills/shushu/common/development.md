@@ -47,7 +47,7 @@ to read and what not to open; every standing question is `docs/open.md`. Do not 
 4. **What it is owed when done**: the argument in `docs/sources.md`, dated;
    its row in `docs/sources.tsv` with the rung (`docs/notes.md` § "The ladder
    of evidence"); the file's row in `texts/README.md`; the lines it settles or
-   opens in `docs/open.md`, and `TODO.md`; the art's file here where it says
+   opens in `docs/open.md`, and `TODO.md`; the art's two files here where they say
    otherwise (sections 3, 6, 7, 8); a phase in `docs/history/` with its line in
    that README; one commit on `main`.
 
@@ -193,6 +193,6 @@ settle it, and whether that source is on the shelf**. Where it goes:
 | the next thing to do | `TODO.md` § "What to do next", in the user's order |
 
 Proposals a practitioner should look for: a doctrine the arts teach that the
-engine neither computes nor refuses (each discipline file's section 7 lists
+engine neither computes nor refuses (`leads/<art>.md` § 7 lists
 candidates); a worked example in a held text that the bench does not run; a
 value held by one witness whose second could be on the shelf already.

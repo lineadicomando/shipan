@@ -18,7 +18,7 @@ the direction from § "What to do next". Read a section of a file, not the file.
   on it, a rule it breaks included.
 - **A reading**: the file's row in `texts/README.md` (grep the filename), the
   work's section in `docs/sources.md` (grep its title), `docs/scans.md`, and
-  the `shushu` skill's `common/development.md`.
+  the `shushu` skill's `common/development.md` and `leads/<art>.md`.
 - **Before proposing** a value, a default or a refusal: `docs/open.md` § "Held
   on the user's word".
 - **Checks, version, release**: `docs/architecture.md` § "What the dev server is
@@ -29,7 +29,7 @@ the direction from § "What to do next". Read a section of a file, not the file.
   `docs/sources.tsv` (grep a row through `cut -c1-300`, edit in place),
   `docs/history/`, `texts/rules/`, `texts/crosswalk.tsv`,
   `texts/manifest.json`.
-- **Before ending**, sweep the register, the shelf's README, the art's file in
+- **Before ending**, sweep the register, the shelf's README, the art's two files in
   the `shushu` skill, the open-question files and this one for sentences the
   session outlived.
 
@@ -40,10 +40,14 @@ carried from the 170° of the 1886 board and given a lodge and a degree with a m
 
 ## What to do next, in the user's order
 
-**The next direction is not chosen.** Ask. What is left of the lens's leads
-(`docs/open-errands.md` § "The lens elsewhere") waits on a text. The review by
-levels was made on 2026-12-25. A second pass the same day read the rung of every
-row and closed all five levels.
+**The next direction is not chosen.** Ask, and put these forward:
+
+- the commentary of the 鄭氏星案, held and the readiest (`docs/open.md` § "The shelf");
+- a dated almanac for 紫氣, which has to be found (`docs/open-recorded.md`).
+
+**The boards were held to their printed texts**, 奇門, 六壬, 太乙, 紫微斗數 and 七政四餘, in
+phases 158 to 169; 八字 and the 曆注 had no such pass. The review by levels closed on
+2026-12-25. The lens's leads (`docs/open-errands.md` § "The lens elsewhere") wait on a text.
 
 ## 1. Parameters that are declared and refused
 
