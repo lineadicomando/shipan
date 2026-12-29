@@ -111,7 +111,7 @@
    * Which seat the reader is pointing at, by the branch it stands on.
    *
    * Pointing at a seat lights its row in the table, and pointing at a row lights
-   * the seat. A press opens the seat in the column beside the board and moves
+   * the seat. A press off the stars opens the seat in the column beside the board and moves
    * nothing: this art reads a seat *against* the others, the one opposite it and
    * the three it stands in aspect to, so what a seat holds is said where the
    * board is still in view (`LensSeat`).
@@ -282,15 +282,16 @@
          `docs/architecture.md` § "The bench". -->
     <div class="bench">
       <div class="board leaf">
-        <!-- A press opens the seat in the column, so a tap pins no tip here:
-             what it would say is said there. -->
+        <!-- A press on a name with a phase starts the lens, and a tap pins its
+             tip. Anywhere else it opens the seat in the column, which says
+             what a tip would. -->
         <div class="screen" bind:this={screen}>
           <InlineBoard
             src={plate}
             width={900}
             height={900}
             tip={held.tip}
-            pin={false}
+            pin={(spot) => !held.reads(spot)}
             lens={held.view}
             onhover={(spot) => (pointed = spot?.seat ?? null)}
             onpick={held.pick}

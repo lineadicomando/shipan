@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_OPTIONS, DEFAULT_TAIYI_OPTIONS, DEFAULT_ZIWEI_OPTIONS, qizhengBoard, DEFAULT_QIZHENG_OPTIONS, qizhengLens, computeZiwei, initEphemeris, resolveMoment, ziweiLens, taiyiBoard, taiyiLens, type Bazi, type Lens, type QimenChart, type QimenLens } from '@shipan/core';
 import { createTranslator } from '@shipan/i18n';
-import { WHOLE, activePhases, emptySeats, focusOn, offered, offeredToSeat, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, pressedOpen, wayOf, pressed, pressedSeat, readLens, boardOf, spotOfKey, towardOf, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
+import { WHOLE, activePhases, emptySeats, focusOn, offered, offeredToSeat, inPair, keyOf, oneAtATime, pairSeatOf, pairTable, pressedInPair, pressedOpen, wayOf, pressed, pressedSeat, readLens, boardOf, spotOfKey, towardOf, startsAt, viewOf, writeLens, type LensState, runs } from '../src/lib/lens';
 import { baziWords, qimenWords, relationKey, sayRelation, qizhengWords, taiyiWords, ziweiWords } from '../src/lib/lens-words';
 
 /**
@@ -858,6 +858,34 @@ describe('what a 紫微斗數 palace holds, said beside the board', () => {
 
   it('is offered by no board that does not say what a seat holds', () => {
     expect(qimenWords(undefined, createTranslator('it')).contents).toBeUndefined();
+  });
+});
+
+describe('a press on a name of a palace that can be read', () => {
+  const board = computeZiwei(
+    resolveMoment(
+      { date: '1978-06-02', time: '14:30', timezone: 'Europe/Rome' },
+      { latitude: 41.89, longitude: 12.48, timezone: 'Europe/Rome' },
+      DEFAULT_OPTIONS,
+      initEphemeris(),
+    ),
+    DEFAULT_ZIWEI_OPTIONS,
+  );
+  const lens = ziweiLens(board);
+
+  it('starts the lens from every star with one phase, and from no other name', () => {
+    for (const { branch, house, stars } of board.palaces) {
+      for (const { star } of stars) {
+        const layer = star.starClass === 'main' ? 'star' : 'minor';
+        expect(startsAt(lens, branch.id, layer, star.id, false), star.id).toBe(star.elements.length === 1);
+      }
+      expect(startsAt(lens, branch.id, 'house', house.id, true)).toBe(false);
+    }
+  });
+
+  it('starts from the ground only among names', () => {
+    expect(startsAt(lens, 'zi', 'ground', 'zi', false)).toBe(false);
+    expect(startsAt(lens, 'zi', 'ground', 'zi', true)).toBe(true);
   });
 });
 

@@ -206,6 +206,7 @@ phase.
 | 171 | [紫氣 as two calendars counted it](171-ziqi-as-two-calendars-counted-it.md) | done — 0.90.0: four state almanacs, of 1531, 1833, 1887 and 1911, give 紫氣 by two counts; the default takes the Qing one, `ziqi: datong` arrives, and the margin goes |
 | 172 | [the 八字 held to its texts](172-the-bazi-held-to-its-texts.md) | done — 0.91.0: 246 printed charts and six dated births laid again; the 大運 open by the double hour the hour pillar prints; 《滴天髓闡微》 a second holder of `siling: yuanhai` |
 | 173 | [the rest of the 闡微](173-the-rest-of-the-chanwei.md) | done — nothing shipped: pp. 90–520 read whole; its days of 巳 part from both tables of `siling` once, and the years it names barely test the opening of the 大運 |
+| 174 | [a star pressed once](174-a-star-pressed-once.md) | done — 0.91.1: on 紫微斗數 and 七政四餘 a press on a name with a phase starts the lens at once, and the rest of the palace opens it |
 
 ## The rest of the record
 

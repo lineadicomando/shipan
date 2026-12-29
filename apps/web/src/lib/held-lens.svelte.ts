@@ -44,6 +44,7 @@ import {
   pressedSeat,
   readLens,
   spotOfKey,
+  startsAt,
   viewOf,
   wayOf,
   writeLens,
@@ -277,12 +278,14 @@ export class HeldLens {
       this.putAway();
       return;
     }
-    // Where a seat can be read, that is what a press does until the reader
-    // chooses another way; inside the seat being read, a name is pressed to
-    // start from it, as inside a pair it is pressed to be compared.
-    if (this.reads(spot) && spot.seat && (this.way ?? 'seat') === 'seat') {
-      if (this.opened && this.state.open === spot.seat && spot.layer && spot.id) this.start(spot.seat, spot.layer, spot.id);
-      else this.open(spot.seat);
+    // Where a seat can be read, a name with a phase starts the lens and a
+    // press anywhere else in the seat reads it, until the reader chooses to
+    // compare two seats or to keep a phase.
+    if (this.#readable(spot) && spot.seat && this.way !== 'pair' && this.way !== 'phase') {
+      const among = this.way === 'focus' || (this.opened !== undefined && this.state.open === spot.seat);
+      if (spot.layer && spot.id && startsAt(lens, spot.seat, spot.layer, spot.id, among)) {
+        this.start(spot.seat, spot.layer, spot.id);
+      } else this.open(spot.seat);
       return;
     }
     // A seat a pair may be laid on: on 六壬 a palace of the ring, and not a
@@ -313,9 +316,20 @@ export class HeldLens {
     this.start(spot.seat, spot.layer, spot.id);
   };
 
-  /** Whether what stands at a spot is said in the column, so that a tap there pins no tip over it. */
-  reads = (spot: BoardSpot | undefined): boolean =>
+  /** Whether a spot is in a seat that can be read beside the board. */
+  #readable = (spot: BoardSpot | undefined): boolean =>
     this.opens && spot?.seat !== undefined && this.#options.words().contents?.(spot.seat) !== undefined;
+
+  /**
+   * Whether a press at a spot is answered in the column by the seat it is in,
+   * so that a tap there pins no tip. A name the lens starts from pins its own,
+   * which is where a finger reads what it is.
+   */
+  reads = (spot: BoardSpot | undefined): boolean => {
+    const lens = this.lens;
+    if (!this.#readable(spot)) return false;
+    return !(lens && spot?.layer && spot.id && startsAt(lens, spot.seat, spot.layer, spot.id, false));
+  };
 
   /** Whether a name can be started from: it has one phase on this board. */
   starts = (seat: string, layer: string, id: string): boolean => {

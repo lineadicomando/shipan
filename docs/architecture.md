@@ -428,9 +428,12 @@ presses a palace and reads all it holds. The rule it carries out is
 - **A palace is read beside the board** where its drawing cannot say all it holds:
   on 紫微斗數 and 七政四餘, whose words give `contents` (`LensWords`). The rows of a
   七政四餘 board are no palaces, and a press there starts from the body. It is framed and
-  nothing recedes, since a palace is read against the others. It is what a press
-  does there until another way is chosen. In the column a name with a phase
-  starts the lens, which gives the palace back when the name is let go, and
+  nothing recedes, since a palace is read against the others. A press on a star
+  or a body with one phase starts the lens at once (`startsAt`); on the rest of
+  the palace, a name without a single phase included, it opens the palace, also
+  while the lens is on a name. In the ways «two palaces» and «one phase» a press
+  does what the way says. In the column a name with a phase
+  starts the lens too, which gives the palace back when the name is let go, and
   «compare with another palace» makes it the first of a pair. In the extended
   mode it is joined by the relations with a seat at one end (`offeredToSeat`: 三方
   and 對宮 to other palaces on 紫微斗數, 歸垣 to the governor at home in it on

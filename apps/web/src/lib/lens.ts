@@ -48,6 +48,17 @@ export function focusOn(lens: Lens, seat: string | undefined, layer: string, id:
   return named.length > 1 && seat ? { layer, id, seat } : { layer, id };
 }
 
+/**
+ * Whether a press on a name of a seat that can be read starts the lens from
+ * it, rather than opening the seat. A name with one phase does. A name read
+ * against its own seat alone, the ground of a 紫微斗數 palace, does once the
+ * reader is among names (`among`): with nothing laid it opens the seat, since
+ * started from there it is related to nothing until a kind is chosen.
+ */
+export function startsAt(lens: Lens, seat: string | undefined, layer: string, id: string, among: boolean): boolean {
+  return (among || !lens.seatbound.includes(layer)) && focusOn(lens, seat, layer, id) !== undefined;
+}
+
 export interface LensState {
   /** The kinds of thing kept. Empty keeps every kind. */
   layers: readonly string[];

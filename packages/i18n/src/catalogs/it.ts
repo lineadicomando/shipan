@@ -552,7 +552,7 @@ export const it: Record<MessageKey, string> = {
   'lens.way.phase': 'una fase',
   'lens.way.filter': 'tipi e fasi',
   'lens.way.filter.said': 'Tieni tipi di nome e fasi, quanti ne vuoi: il resto della tavola sfuma.',
-  'lens.way.seat.said': 'Premi un palazzo sulla tavola per leggere tutto ciò che contiene.',
+  'lens.way.seat.said': 'Premi lo sfondo di un palazzo, o il suo nome, per leggere tutto ciò che contiene.',
   'lens.seat.pick': 'Premi un nome sottolineato per metterlo in relazione con il resto della tavola.',
   'lens.seat.empty': 'In questo palazzo non c’è nessuna stella.',
   'lens.seat.empty.qizheng': 'In questo palazzo non c’è nessun corpo celeste.',

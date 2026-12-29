@@ -572,7 +572,7 @@ export const en = {
   'lens.way.phase': 'one phase',
   'lens.way.filter': 'kinds and phases',
   'lens.way.filter.said': 'Keep kinds of name and phases, as many as you like, and the rest of the board fades.',
-  'lens.way.seat.said': 'Press a palace on the board to read everything it holds.',
+  'lens.way.seat.said': 'Press the background of a palace, or its name, to read everything it holds.',
   // What is said in the column of the palace being read. An underlined name
   // is one with a phase, which the lens can be laid from.
   'lens.seat.pick': 'Press an underlined name to relate it to the rest of the board.',
