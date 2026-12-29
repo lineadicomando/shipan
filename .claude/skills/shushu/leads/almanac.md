@@ -51,7 +51,8 @@ Each: what · why · what would settle it · on the shelf or not.
 - **卷七's three entries by the 月將**: 四大吉時, 貴登天門時 and 九醜, left out on the
   user's word of 2026-12-30: they wait on `liuren.yuejiang`'s question, and
   貴登天門 is 「時之最善」. The rest of 卷七 is carried. 日馬 is in the 立成 of 卷九 beside
-  the five relations, 寅亥申巳 from 子, with no entry in 卷七: a decision.
+  the five relations, 寅亥申巳 from 子, with no entry in 卷七: it waits
+  for a text stating its rule, on the user's word of 2026-12-30.
 - **母倉 and the rest of 土王**: blocked on computing 土王用事, which itself
   parts (days before the 立 against solar longitude). Settle: the 協紀 卷一 本原
   ★ (華齡) for which rule it uses.

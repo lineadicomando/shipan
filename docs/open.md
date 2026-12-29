@@ -37,6 +37,8 @@ a work already held is not a witness.
 - **截路空亡 on a 戊 or 癸 day: wait** (2026-10-26, confirmed 2026-12-30).
 - **四大吉時, 貴登天門時 and 九醜 on the hours of a day: not carried** (2026-12-30). They
   need the 月將, and the second is called the best of hours.
+- **日馬 on the hours of a day: wait for a text** (2026-12-30) stating its rule. The 立成
+  of 《協紀辨方書》 卷九 prints its column, 寅亥申巳 from 子, and 卷七 has no entry for it.
 - **六壬's `zhouye` by the stars: wait** (2026-12-24). The 《大六壬心鏡》 states the
   limit, 「每以星沒為旦，星出為暮」, and not how far under the horizon the Sun is.
 - **奇門's day board with a plate of stems: wait for a text** (2026-12-24)

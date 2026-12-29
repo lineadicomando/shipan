@@ -35,18 +35,16 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-30
 
-**0.94.0** is what https://shipan.it reads, tagged `v0.94.0`: phase 177, 奎 opened at η And on
-七政四餘's default board, and `xiudu: shixian`, the lodges of the Qing state almanacs.
-
-**0.95.0** is on `main`, phase 178: nine more marks on the hours of a day, and a scan that can
-leave out what the almanac holds against a time or a bearing (`clearOf`).
+**0.95.0** is what https://shipan.it reads, tagged `v0.95.0`: phase 178, nine more marks on the
+hours of a day, and a scan that can leave out what the almanac holds against a time or a
+bearing (`clearOf`).
 
 ## What to do next, in the user's order
 
 **The next direction is not chosen.** Ask, and put these forward:
 
 - the parts of the 曆注 that no board carries and whose texts are on the shelf: the 紫白 of
-  year and month, the twenty-four bearings of 卷八, 日馬 (`leads/almanac.md`).
+  year and month, and the twenty-four bearings of 卷八 (`leads/almanac.md`).
 
 **Every part is held to its printed texts**, 奇門, 六壬, 太乙, 紫微斗數, 七政四餘 and 八字 in
 phases 158 to 173 and the 曆注 in 175. The review by levels closed on
