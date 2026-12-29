@@ -35,10 +35,9 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-29
 
-**0.85.0** is what https://shipan.it reads, tagged `v0.85.0`. It carries 0.84.0
-(phase 160, two 返吟 boards of 六壬), which has no tag of its own, and phase 161,
-`liuren.fanyin` and `liuren.fuyin`. 0.85.1 (phase 162, the 720 boards of the 析義) and
-0.85.2 (phase 163, the 144 pages of the 遁局) are not deployed.
+**0.85.2** is what https://shipan.it reads, tagged `v0.85.2`: phase 163, the 144
+pages of the 《太乙遁局》 and the years of the 《太乙淘金歌》. It carries 0.85.1 (phase 162,
+the 720 boards of the 析義), which has no tag of its own.
 
 ## What to do next, in the user's order
 
