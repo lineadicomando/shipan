@@ -480,7 +480,9 @@ Western ones — the art's own 宮主 and 照 are fair to use, attributed.
 - **A second 紫氣 anchor.** (a) Held since 2026-12-29: the forty wheels of the
   鄭氏星案 (集成 卷584–585, 第469冊, djvu pp. 57–72), 1312–1376, in
   `packages/core/test/xingan-40.txt` and `docs/sources.md` § "The forty wheels of
-  the 鄭氏星案": 大數 10228, nine and a half degrees ahead of the engine. The
+  the 鄭氏星案": 大數 10228. They do not meet the 1886 board, whose 炁 is at about 170°
+  (register, the section after). Open: who began the count again between them, the
+  Qing 七政 almanac after 1740 being the place to look. The
   commentary beside each wheel is not read; it gives ages and 流年, which could
   confirm the years. (b) Ming 七政曆 printed
   紫炁 躔度 until 康熙九年 (清史稿; 丹鉛總錄): any surviving 大統 七政躔度

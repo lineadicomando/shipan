@@ -764,10 +764,12 @@ describe('the forty wheels of the 鄭氏星案', () => {
     expect(strays(10228)).toBeLessThan(0.6);
     expect(strays(29 * 365.25)).toBeGreaterThan(3);
 
-    // Carried to 1886 at that rate the wheels reach the palace the 《星度指南》 prints.
+    // Carried to 1886 as the engine carries it, round the equinox, the line stands
+    // some four degrees past the 170° the 《星度指南》 gives, and in its palace.
+    // Carried round the stars, as the 大數 of the nodes was, it would leave the palace.
     const in1886 = ziqiLongitude(at('1886-11-06', '04:00')) + middle;
-    expect(in1886).toBeGreaterThan(150);
-    expect(in1886).toBeLessThan(180);
+    expect(in1886).toBeGreaterThan(173);
+    expect(in1886).toBeLessThan(176);
   });
 
   it('parts from the sky by more than five 度 at these readings and no others', () => {

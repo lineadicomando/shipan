@@ -282,10 +282,12 @@ lays it without, and the board then says it carries three.
 What would strengthen it was named here as a second dated chart with 炁 on it, a
 century or more from 1886, and forty arrived on 2026-12-29: the wheels of the
 鄭氏星案, of 1312 to 1376 (`docs/sources.md` § "The forty wheels of the 鄭氏星案").
-They decide twenty-eight against twenty-nine, reach the palace of 1886 at that
-rate, and print a lodge and a degree. So the reason above holds for the anchor the
-engine uses and no longer for the shelf. Whether the anchor moves to theirs, and a
-degree with it, is the user's to say: `docs/open.md`.
+They decide twenty-eight against twenty-nine and print a lodge and a degree. The
+1886 board, read again the same day, gives a degree too, about 170° (§ "紫氣 in 1886, to
+a degree, and what a circuit closes on"). So the reason above holds for the anchor
+the engine uses and no longer for the shelf. The two do not lie on one line,
+and which of them the engine follows, and whether to a degree, is the user's to say:
+`docs/open.md`.
 
 ## The 十八飛星 placements
 

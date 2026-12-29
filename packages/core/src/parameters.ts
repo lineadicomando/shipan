@@ -1410,7 +1410,8 @@ export const QIZHENG_PARAMETERS: ParameterSet<QizhengOptions> = {
         says: 'form.qizheng.xiudu.shoushi',
         note: 'form.qizheng.xiudu.note',
         implemented: true,
-        heldBy: ['shoushiligu'],
+        // The second by its cases: the forty wheels of its 鄭氏星案 are drawn in it.
+        heldBy: ['shoushiligu', 'xingzong'],
       },
     ],
     default: 'juxing',
@@ -1439,7 +1440,7 @@ export const QIZHENG_PARAMETERS: ParameterSet<QizhengOptions> = {
         says: 'form.qizheng.luohou.descending',
         note: 'form.qizheng.luohou.note',
         implemented: true,
-        heldBy: ['xingduzhinan'],
+        heldBy: ['xingduzhinan', 'xingzong'],
       },
       {
         id: 'ascending',

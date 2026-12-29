@@ -66,8 +66,9 @@ export const WITNESSES = {
   },
   /**
    * 《張果星宗》, in the 古今圖書集成: its 算法 gives 紫氣 its rate, its 安命度法
-   * lays the 命宮 on the Sun's palace, and its 度數所在過宮圖 cuts the palaces in
-   * 宿度.
+   * lays the 命宮 on the Sun's palace, its 度數所在過宮圖 cuts the palaces in 宿度,
+   * and the forty wheels of its 鄭氏星案 draw the 授時 frame and 羅睺 at the
+   * descending node.
    */
   xingzong: {
     kind: 'transmitted',

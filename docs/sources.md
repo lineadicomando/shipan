@@ -10600,7 +10600,7 @@ Both at 5. **That is a fall**: this entry stood on «two witnesses, which is the
 count this file asks for», and the count was wrong. Nothing was overturned by a
 better source — the shelf grew and the reading of what was already on it
 corrected. **At 4 since 2026-12-29**, when the cases of the 《張果星宗》 were found to
-keep its 大數 and to reach the 1886 palace by it.
+keep its 大數.
 
 **And the 講義 is a third impression rather than a third witness.** 楊國正's
 七政四餘論命術講義 p. 42 prints the 紫炁總論 word for word, including 「在天無
@@ -10642,10 +10642,10 @@ statement of the book's.
   the 大數 of 10228, half a degree off it in the middle case; at twenty-nine years no
   line fits them. So the cases side with the 算法 of their own work against its 總論.
 - **The line runs nine and a half degrees ahead of this engine's.** The engine's is
-  anchored on the middle of a palace, ±15°, and this is inside it. Carried from the
-  fourteenth century to 1886 at 10228 days the wheels reach 巳, the palace the
-  《星度指南》 prints: two dated positions in two works, nineteen circuits apart.
-  Four wheels leave the line, 59a, 63a, 71a and 72b.
+  anchored on the middle of a palace, ±15°, and this is inside it. Four wheels leave
+  the line, 59a, 63a, 71a and 72b. **This item said that the line reaches the palace
+  of the 1886 board, and that is true of one way of carrying it**: § "紫氣 in 1886, to a
+  degree, and what a circuit closes on".
 
 **Forty-two readings are clear on the plate and more than five 度 from the sky**, of
 the two hundred and seventy-two undoubted, and the test lists them. Twelve are
@@ -10662,9 +10662,57 @@ is starred in the fixture and enters none of the figures.
 **What it is worth.** One work, and the same one that prints the 宿度過宮 wheel and
 the 大數: for `gong: ci` and for the rate of 紫氣 this is a text checked against
 its own cases. For the 命度 and for 羅睺, 計都 and 月孛 it is a second work
-beside the 《星度指南》. **What is not decided**: whether the engine's 紫氣 moves to
-this line, and whether it is then given a degree. Nine degrees is a change of
-palace for about a birth in three.
+beside the 《星度指南》. Forty cases unanimous on a question make a holder, so the
+《張果星宗》 is declared one of `xiudu: shoushi` and of `luohou: descending` since the
+same day, on the user's word. **What is not decided** is where the engine's 紫氣 is
+anchored and whether it is given a degree: the next section.
+
+Last checked 2026-12-29.
+
+### 紫氣 in 1886, to a degree, and what a circuit closes on
+
+Written 2026-12-29, when the wheels' line was to be carried to the present and it had
+to be asked how.
+
+**The 1886 board gives 炁 a degree, twice.** This register had its cells as not
+resolving. In the combined edition's own image, pdf p. 33 (book p. 107), extracted
+rather than rendered, 巳 reads 「（七殺）計星八」 and 「（正財）炁張十」 with a second figure
+that is not clear. The engine has 計都 at 星 7.85. And the prose, which walks the
+limits year by year, says at which degree of 井 each body is met 暗頂, level with it in
+its own palace: at forty-one, 「行井十七之十六…巳宮炁星又來暗頂」. 井 16.5 is twenty
+degrees into 未, so 炁 is twenty into 巳: **about 170°**, which is 張 16. The same
+reading of the other bodies, against the ephemeris:
+
+| | the limit | into its palace | the engine |
+|---|---|---|---|
+| 木星 | 井 19–18 | 22° | 22.2° |
+| 太陽 | 井 11–10 | 14° | 13.4° |
+| 羅睺 | 井 1–0 | 4° | 3.6° |
+| 水星 | 井 3–2 | 6° | 4.6° |
+| 月孛 | 井 3–2 | 6° | 9.2° |
+| 土星, 正頂 | 井 17–16 | 20° | 22.5° |
+| 太陰 | 井 21–20 | 24° of 子 | 6.5° of 亥 |
+
+So it is good to two or three degrees, the Moon excepted, which the book has a day
+early. The anchor in the engine is 165°, the middle of the palace.
+
+**A circuit of 10228 days closes on the stars, by the company it keeps.** The 總龜算法
+divides the Sun's days by 365.2550, a year of the stars. Its 6794 for 羅睺 is the
+node's round among the stars, 6793.43 days, and not its round of the equinox, 6798.32.
+The wheels lean the same way over their sixty-four years: read against the lodges
+the line has 0.8° a century left over, ±0.8, and against the equinox 2.2°, ±0.8. This
+engine carries 紫氣 round the equinox. The two part by 1.4° a century.
+
+**And neither carries the wheels to 1886.** Round the equinox their line stands at
+about 175° that day, round the stars at about 183°, and the board has 170°. The wheels
+and the board are each sound on their own date, and between them somebody
+began the count again or at another rate. No text read says who. The Qing almanac
+dropped 紫氣 in 1670 and was asked in 1740 to put it back, which is where one
+would look.
+
+**What follows for a date near ours.** From the board, 1886 to 2026 is five circuits,
+and the choice between equinox and stars is worth two degrees. From the wheels it is
+twenty-four, and the choice is worth nine and a half.
 
 Last checked 2026-12-29.
 
@@ -10773,9 +10821,9 @@ text lays, and the first frame a line holds is `xiudu: shoushi`.
 
 | Value | Held by | What the attribution rests on |
 |---|---|---|
-| `xiudu: shoushi` | 《授時曆故》, 黃宗羲 | 卷二 carries the 黃道宿次 at 至元辛巳, twenty-seven lodges of twenty-eight on this print, the quadrants closing on their own sums |
+| `xiudu: shoushi` | 《授時曆故》, 黃宗羲; 《張果星宗》 | 卷二 carries the 黃道宿次 at 至元辛巳, twenty-seven lodges of twenty-eight on this print, the quadrants closing on their own sums. The second by its cases, the forty wheels of the 鄭氏星案, since 2026-12-29 |
 | `ziqi: yinianyisu` | 《張果星宗》, 《星度指南》 | the rate from the first's 算法, which its own 總論 contradicts by a year; the anchor from the second's one dated board, good to a palace |
-| `luohou: descending` | 《星度指南》 | the same board, 羅 in 亥 and 計 in 巳. The section calls it «the art's convention» and names no other text for it. The forty wheels of the 《張果星宗》 draw it too, read 2026-12-29 and not declared a holder yet |
+| `luohou: descending` | 《星度指南》, 《張果星宗》 | the same board, 羅 in 亥 and 計 in 巳. The section calls it «the art's convention» and names no other text for it. The forty wheels of the 《張果星宗》 draw it too, on every one that prints 羅睺, since 2026-12-29 |
 | `minggong: yuejiang` | 《星學大成》, 《張果星宗》 | 起立命 in the first and 安命度法 in the second, each with a case on the Sun's palace. 《三命通會》 was named here until 2026-12-24 and lays the hour on the month's palace |
 | `qixian: du` | 《張果星宗》, 《御定五星精義》, 《星學大成》 | 定限度法, 起大限法 and 起大限, each counting three degrees to a year from the 命度 with ten added |
 | `qixian: ri` | 《星度指南》 | 起大限法 and the 丙戌 case, counting three days to a year from the 中氣 with ten added |

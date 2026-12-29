@@ -199,6 +199,7 @@ phase.
 | 164 | [the charts of the sixth juan](164-the-charts-of-the-sixth-juan.md) | done — 0.85.3: the 114 charts of the 南陽堂 《紫微斗數全書》 transcribed and laid, and what the 捷覽 states for the same seats |
 | 165 | [the ring by the polarity of the year](165-the-ring-by-the-polarity-of-the-year.md) | done — 0.86.0: `changsheng` declared for the ring of 長生, and the 捷覽 named for `sihua: zuofu` |
 | 166 | [the forty wheels](166-the-forty-wheels.md) | done — 0.86.1: the 鄭氏星案 dated and laid against the 七政四餘 board, and a second dated position for 紫氣 |
+| 167 | [a holder by its cases](167-a-holder-by-its-cases.md) | done — 0.87.0: the 《張果星宗》 named for `xiudu: shoushi` and `luohou: descending`, and 炁 read to a degree on the board of 1886 |
 
 ## The rest of the record
 
