@@ -35,12 +35,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-30
 
-**0.93.0** is what https://shipan.it reads, tagged `v0.93.0`: phase 176, `xiudu: datong`, the lodges
-on which the state almanac of 1531 lays its Sun.
-
-**0.94.0** is committed and not released, phase 177: 奎 opens at η And on 七政四餘's default board, and
-`xiudu: shixian` lays the lodges of the Qing state almanacs. Its strings wait on the user
-(`docs/open-errands.md` § "Catalog strings owed a look by the user"). Not tagged, not pushed, not deployed.
+**0.94.0** is what https://shipan.it reads, tagged `v0.94.0`: phase 177, 奎 opened at η And on
+七政四餘's default board, and `xiudu: shixian`, the lodges of the Qing state almanacs.
 
 ## What to do next, in the user's order
 
