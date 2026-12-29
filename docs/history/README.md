@@ -207,6 +207,7 @@ phase.
 | 172 | [the 八字 held to its texts](172-the-bazi-held-to-its-texts.md) | done — 0.91.0: 246 printed charts and six dated births laid again; the 大運 open by the double hour the hour pillar prints; 《滴天髓闡微》 a second holder of `siling: yuanhai` |
 | 173 | [the rest of the 闡微](173-the-rest-of-the-chanwei.md) | done — nothing shipped: pp. 90–520 read whole; its days of 巳 part from both tables of `siling` once, and the years it names barely test the opening of the 大運 |
 | 174 | [a star pressed once](174-a-star-pressed-once.md) | done — 0.91.1: on 紫微斗數 and 七政四餘 a press on a name with a phase starts the lens at once, and the rest of the palace opens it |
+| 175 | [the 曆注 held to their texts](175-the-almanac-held-to-its-texts.md) | done — 0.92.0: the tables of 《協紀辨方書》 卷九 agree with the engine in every cell, the residue against `lunar-javascript` is the program's, and the god of 未 is 寶光 |
 
 ## The rest of the record
 

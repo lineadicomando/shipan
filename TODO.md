@@ -38,16 +38,21 @@ the direction from § "What to do next". Read a section of a file, not the file.
 **0.91.1** is what https://shipan.it reads, tagged `v0.91.1`: phase 174, a star of 紫微斗數 or a
 body of 七政四餘 pressed once to start the lens.
 
+**0.92.0 is on `main`, neither tagged nor deployed**: phase 175, the 曆注 held to their
+printed texts, and the god of 未 renamed 寶光.
+
 ## What to do next, in the user's order
 
 **The next direction is not chosen.** Ask, and put these forward:
 
-- the 曆注 held to their printed texts, the one part that has had no such pass;
 - the daily planets of the four state almanacs, on the shelf and unread, which would weigh
-  `xiudu: shoushi` in 1531 and say what a 時憲 frame was (`leads/qizheng.md` of the `shushu` skill).
+  `xiudu: shoushi` in 1531 and say what a 時憲 frame was (`leads/qizheng.md` of the `shushu` skill);
+- the choices the 曆注 leave open, which are the user's more than a text's: 截路空亡 at two
+  hours or four, the hour entries of 卷七 not carried, a scan that reads the page
+  (`leads/almanac.md`).
 
-**The boards were held to their printed texts**, 奇門, 六壬, 太乙, 紫微斗數, 七政四餘 and 八字, in
-phases 158 to 173. The review by levels closed on
+**Every part is held to its printed texts**, 奇門, 六壬, 太乙, 紫微斗數, 七政四餘 and 八字 in
+phases 158 to 173 and the 曆注 in 175. The review by levels closed on
 2026-12-25. The lens's leads (`docs/open-errands.md` § "The lens elsewhere") wait on a text.
 
 ## 1. Parameters that are declared and refused

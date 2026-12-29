@@ -8505,6 +8505,41 @@ stating the rule the comparison could most easily have got wrong, which is a
 better position than either alone. `liuren-ts-lib` exports a `jianChu` of its
 own and is the second runnable witness when a second is wanted.
 
+### The page held to the plate: 卷九's tables and the month tables
+
+Read 2026-12-29 on the 內府 print, whole on the shelf since 2026-12-24. The
+engine's tables had been written from the entries of 卷三 to 卷七, most of them
+in a web transcription. The same book tabulates the same quantities again, a
+column to a god, in 卷九, 立成, and lays them out day by day in 卷二十 to 卷三十一,
+月表: sixty days to a month, each with its 吉神 and its 凶神.
+
+**Every column of 卷九 the engine has a god for agrees with it, in every cell**:
+the year gods over the ten stems or the twelve branches, the four virtues, the
+神煞 of the day, the officers, the twelve gods of the days and of the hours, and
+the four marks of the hours. 四絕 and 四離 are there as 「各前一日」. The columns
+are transcribed in `packages/core/test/almanac-plate.test.ts`, which holds the
+engine to them.
+
+**What `lunar-javascript` parted on was its own.** Its residue on the 四德 and
+the 神煞 had been measured in days and left unexplained. Counted as a month and
+a day pillar it is forty names on twenty-seven of the 720 days of the 月表, and
+each of those days was read: the plate prints what the engine lays and not what
+the program does, forty times of forty. 己丑 of the tenth month alone carries
+seven of them, a row that belongs to another day. One of the forty is a 四離 the
+program gives to the 己丑 of the eleventh month, which is no property of a pillar. **And the program is a copy of the 月表**, so it checks
+the transcription and is no second witness: its lists carry 觸水龍, 孤辰 and 小會
+with the 月表, print 寶光 with it, and leave out what it leaves out.
+
+**兵禁 is what it leaves out.** Thirty-seven days, those and ten more, were transcribed whole and
+every name the engine has was asked of them both ways: they part on 兵禁 alone,
+on the fifteen of those days that would carry it. The book gives it an entry and
+a ring in 卷六, a column in 卷九 and its 忌 in 卷十, 「忌安撫邊境選將訓兵出師」, and
+no day of the 月表 read prints it. Its fellows 兵福, 兵寶 and 兵吉 are missing from
+the same days where they are due. No sentence giving the reason was
+found, and none was looked for beyond the head of 卷二十. It stays, since 卷六 and
+卷九 are what `shensha: xieji` names; an almanac printed from the 月表 will not
+have it.
+
 ### 二十八宿值日 — the count, shipped without the doctrine
 
 Its whole content is one number, and one number is what `almanac.ts` holds:
@@ -8593,6 +8628,16 @@ the two to carry. And the 宜忌 in the same 神樞經 passage —
 「所值之日皆宜興衆務」, 「皆不可興土功營屋舍移徙逺行嫁娶出軍」 — is advice and
 stays where the officers' 宜忌 stayed.
 
+**The god of 未 is 寶光 here, on the user's word of 2026-12-29.** The list calls
+it 天德, which is also the virtue of the month, and an almanac's page prints both.
+The same 卷 closes on the difficulty (leaf 十一 of the 內府 print):
+
+> 又按三合旺氣曰天德，此黃道亦名天德，以無別為嫌。查天德黃道又名天對、明星，又名
+> 寶光。天對名不雅訓，故取名寶光，以別於天德云。
+
+The 月表 and the 立成 of the hours print 寶光; the 立成 of the months still prints
+天德. The engine had carried 天德, `tiande`, and since 0.92.0 carries `baoguang`.
+
 The 四庫 text writes 元武 throughout, avoiding the 玄 of the reigning emperor's
 name. The god is 玄武, as the 六壬 board already has it.
 
@@ -8635,7 +8680,10 @@ elsewhere, because this is the one block of the layer with **no runnable
 reference to speak of**. `lunar-javascript` returns a direction for 太歲 and
 for none of the others, and 太歲 is the one that needs no checking, being
 the year's branch by definition. So the evidence is tier 3: a text, quoted, and
-its own worked lists reproduced.
+its own worked lists reproduced. **The text states each of them twice**: 卷九
+tabulates all twenty-six over the stems or the branches, the four corners, 金神
+and 災煞 with the rest, and agrees in every cell. That is a text checking itself,
+and the row stands on rung 4 since 2026-12-29.
 
 What *is* checked against an implementation is the year the page belongs to.
 The almanac turns its year at 立春 and gives the whole of that date to the new
@@ -8690,8 +8738,8 @@ is an enumeration of one of the four, quoted from 《萬全廣濟》 in the 蠶�
 entry: 「亥子丑年未坤申，寅夘辰年戌乾亥，巳午未年丑艮寅，申酉戌年辰巽巳」, with
 the worked case 「假如亥子丑年……蠶室在坤」. The derivation reproduces it on all
 four quarters, and since the other three are fixed to 蠶室 by 對衝 and by
-前隅 · 後維, one row checks all of them. The footing is weaker than an
-enumeration and stronger than a derivation alone, and is recorded as that.
+前隅 · 後維, one row checks all of them. 卷九 then enumerates the four outright,
+read 2026-12-29, and gives the same.
 
 **Not every seat is a branch, and the kinds are not converted into one
 another.** 歲德 and 歲德合 are given as **stems**, keyed to the year's stem, so
@@ -8771,7 +8819,7 @@ on the first. The 天德 of the four 仲 months is a **corner trigram**, not a s
 there: 「所理之方」 is a bearing and 「所值之日」 is a day, and a trigram is only
 ever the first.
 
-**Against the reference, and the disagreement is left standing.**
+**Against the reference, whose slips are named.**
 
 | | | |
 |---|---|---|
@@ -8781,12 +8829,8 @@ ever the first.
 | 月德 | 3 624 / 3 650 | 99.29 % |
 
 `lunar-javascript`'s 吉神 list marks these on a handful of days the quoted tables
-do not, and by a rule that has not been identified. **The tables are shipped as
-quoted**: each is enumerated whole in the source, each is confirmed by its own
-五合 partner, and 天德合 agreeing on every one of 3 650 days is a strong check
-on the 天德 table it is derived from. The reference is one implementation and
-the register weighs it as one. The disagreement is recorded rather than tuned
-away, and it is unexplained rather than dismissed.
+do not. Each is a cell of the 月表 miscopied, and the plate prints the engine's:
+§ "The page held to the plate: 卷九's tables and the month tables".
 
 **An error this comparison caught**, worth recording because it is the kind the
 tests could not: the 天德 table was first entered with 癸 where the text has 庚
@@ -8831,9 +8875,10 @@ nothing at all. They are the first entries under the `shensha` parameter of
 is what ships.** 卷六 lists the twelve months and the twelfth reads 丑巳 — which
 is the eighth month's entry repeated verbatim — where 「各與其月建㑹成三合局」
 gives 巳酉. A month cannot appear in its own 三合, since the list is what forms
-a triad *with* it, so this is a copying slip rather than a divergence. The other
-eleven cells reproduce the rule exactly, and `lunar-javascript` agrees with the
-rule on every one of 3 650 days, which settles it from outside the text.
+a triad *with* it, so this is a copying slip rather than a divergence. **It is the
+print's and not the transcription's**, and the book corrects it itself: 卷六 leaf
+四 of the 內府 block prints 「十二月在丑巳」, and the ring drawn on the leaf before
+it and the column of 卷九 both print 巳酉. Read 2026-12-29.
 
 **臨日 is the reverse case: a derivation that reproduces an enumeration whole.**
 「陽建之月在三合前辰，隂建之月在三合後辰」, and the 按 names those the 定 day
@@ -8890,6 +8935,9 @@ sentence is 宜忌 — 「其日忌修造倉庫出入貨財」 — and does not 
 | 天吏 | 3 644 / 3 650 | 99.84 % |
 | 隂德 · 陽德 | ~3 625 / 3 650 | 99.3 % |
 | 地囊 | 3 650 / 3 650 | **100 %**, on the 按's list; the 歷例's gave 94.8 % |
+| 九空 · 五合 | 3 645 / 3 650 | 99.86 % |
+| 解神 | 3 637 / 3 650 | 99.64 % |
+| 五虛 | 3 635 / 3 650 | 99.59 % |
 
 **Three of the twenty-eight have no runnable reference, and they are not in one
 position.** `lunar-javascript` carries no 兵禁, no 四絕 and no 四離, so no
@@ -8897,21 +8945,11 @@ agreement figure exists for any of the three — the percentages the comparison
 first printed for them, 91.7 %, 98.9 % and 98.8 %, were this engine's own days
 measured against a constant no, and they are withheld.
 
-But the three do not rest on the same thing. **兵禁 rests on a table nothing
-checks.** 四絕 and 四離 rest on one clause each — 「四立前一辰也」, and the eve of
-each 分 and 至 — over solar terms this project computes to the second and has
-verified against published astronomy. That is tier 1 underneath a rule with no
-room in it to be wrong, and it is a stronger position than most of the entries
-above with a percentage beside them. The register distinguishes them rather than
-filing all three as unverified.
-
-**兵禁 has no figure, and that is the finding.** `lunar-javascript` carries no
-such name in either of its lists, so the 91.7 % this comparison first printed
-was **this engine's 303 days measured against a constant no** — not an
-agreement at all. Of the twenty-six 神煞 here it is the only one the reference
-does not carry; it rests on 「正月起寅，逆行六陽辰」 and on nothing that runs.
-An agreement percentage against a reference that lacks the entry is not an
-agreement percentage, and the number is withheld rather than quoted.
+But the three do not rest on the same thing. **兵禁 rests on the book alone**,
+which states it by rule in 卷六 and by table in 卷九, and leaves it out of the
+月表, which is why the program has no such name. 四絕 and 四離 rest on one clause
+each, 「四立前一辰也」 and the eve of each 分 and 至, over solar terms this project
+computes to the second and has verified against published astronomy.
 
 **地囊 caught two errors of this file's own.** The
 first implementation matched the day against a *run* of the month's two pillars
@@ -8946,16 +8984,10 @@ what it lays, since 2026-12-24 on the user's word.
 The commentary of 卷三–卷六 was swept through the OCR layer for 訛, 誤, 謬 and
 改正 the same day: 臨日 is the only other entry carried here that it corrects.
 The sweep locates and is no negative.
-| 九空 · 五合 | 3 645 / 3 650 | 99.86 % |
-| 解神 | 3 637 / 3 650 | 99.64 % |
-| 五虛 | 3 635 / 3 650 | 99.59 % |
 
-The residuals were tested against the obvious explanation and it is not the
-right one: **one of the thirty-three disagreements falls on a term day**, so the
-month grain is not what parts them. They are unexplained, the quoted tables are
-what ships, and 五離 agreeing on every day while 五合 — its own mirror — misses
-five is the sharpest hint that what differs is in the reference rather than in
-the rule.
+Every one of these residues is the program's, cell by cell on the plate of the
+月表: § "The page held to the plate: 卷九's tables and the month tables". The row
+stands on rung 4 since 2026-12-29, one text that states each table twice.
 
 **母倉 was read and is not here.** Its table is 「春亥子，夏寅卯，秋辰戌丑未，
 冬申酉，**土王後巳午**」, and the last clause needs the 土旺用事 stretches — the
@@ -10662,7 +10694,7 @@ refusal.
 output then says 三餘. Both halves of the placement are rung 5 — one plate for
 the anchor, one work for the rate, see the rungs below — and this project's rule
 for a rung-5 quantity is that its rung is written down, not that the quantity is
-withheld: 年命 and the 年神 bearings ship at the same grade.
+withheld: 年命 ships at the same grade.
 **That grade was passed on 2026-12-29**, when the counts of two calendars and four of
 their almanacs were read: § "紫氣 as two calendars counted it". 紫氣 travelled as a palace
 until then and travels as a degree since. The line under every board says that it is placed by a

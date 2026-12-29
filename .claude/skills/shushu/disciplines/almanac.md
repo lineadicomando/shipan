@@ -167,11 +167,12 @@ calendrical layer under every board" and § "The other boards").
    協紀 卷三十六 rejects (§ 8). The 禽象 (鬼金羊) are left out as late
    (卷一 「近代方有之」). Not a parameter.
 5. **十二神 (黃道 / 黑道) of the day**: 司命 子 · 勾陳 丑 · 青龍 寅 · 明堂 卯 · 天刑 辰
-   · 朱雀 巳 · 金匱 午 · 天德 未 · 白虎 申 · 玉堂 酉 · 天牢 戌 · 玄武 亥, turned
+   · 朱雀 巳 · 金匱 午 · 寶光 未 · 白虎 申 · 玉堂 酉 · 天牢 戌 · 玄武 亥, turned
    「以天罡加於建上」 (卷七). The 考原 卷五 gives the same as a table by month
    pairs — 「寅申青龍起子，卯酉起寅，辰戌起辰，巳亥起午，子午起申，丑未起戌」
-   *(web)* — which the engine's `dayGodOf` reproduces. 吉: 司命 青龍 明堂 金匱 天德
-   玉堂; 凶: the other six. *Divergence:* 曹震圭's 納甲 derivation and 邵泰衢's
+   *(web)* — which the engine's `dayGodOf` reproduces. 吉: 司命 青龍 明堂 金匱 寶光
+   玉堂; 凶: the other six. 寶光 is called 天德 in the older lists, and the 協紀 renames it
+   to part it from the month's virtue. *Divergence:* 曹震圭's 納甲 derivation and 邵泰衢's
    pairing with 建除, both rejected in 卷七 and neither enumerated there. Not
    modelled.
 6. **The hours' god**: the same rule one cycle down — 「視其日、其時所履之神」 —
@@ -270,7 +271,7 @@ The engine stops at § 3. Everything here is a reading, and each is somebody's.
    閉 as unfavourable for most acts; 建 is the month's own branch and its use is
    debated. The 協紀 gives each officer its own 宜忌 in 卷十 — quote that, not a
    gloss.
-3. **The day's gods and its 十二神**: a 黃道 day (司命 青龍 明堂 金匱 天德 玉堂) is
+3. **The day's gods and its 十二神**: a 黃道 day (司命 青龍 明堂 金匱 寶光 玉堂) is
    preferred by popular practice; the 協紀 says the pair 黃道/黑道 is only 吉/凶 by
    another name (卷七), so a consultant should not make it mean more.
 4. **The person.** The day's branch must not clash with the person's year branch

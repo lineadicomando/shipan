@@ -1061,7 +1061,7 @@ export const en = {
   'label.daygod.tianxing': 'the celestial punishment',
   'label.daygod.zhuque': 'the vermilion bird',
   'label.daygod.jingui': 'the golden coffer',
-  'label.daygod.tiande': 'the celestial virtue',
+  'label.daygod.baoguang': 'the precious light',
   'label.daygod.baihu': 'the white tiger',
   'label.daygod.yutang': 'the jade hall',
   'label.daygod.tianlao': 'the celestial prison',

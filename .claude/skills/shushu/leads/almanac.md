@@ -19,7 +19,8 @@ Each: what · why · what would settle it · on the shelf or not.
   open: the 考原 卷五 on a plate ☆, a second holder. For the user: a value, or
   the recorded variant as it stands. The same leaves mark 五不遇 by the hour's
   *branch* controlling the day's stem, on a third of the days only: a
-  practice seen, not a rule stated.
+  practice seen, not a rule stated. The 立成 of the 協紀 卷九, on the plate since
+  2026-12-29, prints four hours of 截路 on 戊 and 癸 and two of 五不遇 on 己 and 庚.
 - **《星歷考原》 卷二–六 are transcribed on zh.wikisource** *(web)*. They are not a
   witness, but they say exactly which leaf of a facsimile to look for, and they
   answer leads already open: 天乙's 陽/陰 (`liuren.guiren`, the one thing
@@ -43,9 +44,9 @@ Each: what · why · what would settle it · on the shelf or not.
   held by a test.)*
 - **A second runnable reference for the 神煞**: `lunisolar` (waterbeside,
   GPL-3.0, *web*) says its `theGods` plugin is built on the 協紀 卷九–十一.
-  Unlike `lunar-javascript` it names its source. Worth running against the
-  residuals: the 四德's unexplained misses, and 兵禁 · 四絕 · 四離,
-  which have no figure. Not on the shelf (`texts/README.md` § references).
+  Unlike `lunar-javascript` it names its source. Worth running against
+  兵禁 · 四絕 · 四離, which have no figure: the residuals of the first reference were
+  settled on the plate 2026-12-29. Not on the shelf (`texts/README.md` § references).
 - **卷七's other hour entries**: 天官貴人, 福星貴人, 八祿, 日建/破/合/害/刑, 九醜,
   旬中空亡 are rules of the day's stem or branch, stated in a clause, on the
   plate ★. 四大吉時 and 貴登天門時 need the 月將 — which is `liuren.yuejiang`'s

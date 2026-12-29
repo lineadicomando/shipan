@@ -401,7 +401,7 @@ describe('the board of a day', () => {
  * and to 《協紀辨方書》卷七, which is where each of them is stated.
  */
 const GOD_OF: Record<string, string> = {
-  青龙: '青龍', 明堂: '明堂', 天刑: '天刑', 朱雀: '朱雀', 金匮: '金匱', 天德: '天德',
+  青龙: '青龍', 明堂: '明堂', 天刑: '天刑', 朱雀: '朱雀', 金匮: '金匱', 天德: '寶光',
   白虎: '白虎', 玉堂: '玉堂', 天牢: '天牢', 玄武: '玄武', 司命: '司命', 勾陈: '勾陳',
 };
 const MARK_OF: Record<string, string> = { 贵人: 'guiren', 截空: 'jielu', 五不遇: 'wubuyu' };

@@ -170,7 +170,7 @@ export function lodgeOn(dayNumber: number): Lodge {
 
 export type DayGodId =
   | 'siming' | 'gouchen' | 'qinglong' | 'mingtang'
-  | 'tianxing' | 'zhuque' | 'jingui' | 'tiande'
+  | 'tianxing' | 'zhuque' | 'jingui' | 'baoguang'
   | 'baihu' | 'yutang' | 'tianlao' | 'xuanwu';
 
 export interface DayGod {
@@ -207,6 +207,10 @@ export interface DayGod {
  * 巳，金匱即是午，天德即是未，白虎即是申，玉堂即是酉，天牢即是戌，元武即是
  * 亥」 — each god simply *is* a branch — 「其法以天罡加於建上」.
  *
+ * **天德 in that list is 寶光 here, and the book renames it itself.** 天德 is also
+ * a virtue of the month, so the same 卷七 ends on 「此黃道亦名天德，以無別為嫌……
+ * 故取名寶光，以別於天德云」, and its table of the hours and its 月表 print 寶光.
+ *
  * The 四庫 text writes 元武, avoiding the 玄 of the reigning emperor's name.
  * The god is 玄武, as the 六壬 board already has it.
  */
@@ -215,7 +219,7 @@ const DAY_GODS: readonly DayGod[] = (
     ['siming', '司命', 'sīmìng', 'ji'], ['gouchen', '勾陳', 'gōuchén', 'xiong'],
     ['qinglong', '青龍', 'qīnglóng', 'ji'], ['mingtang', '明堂', 'míngtáng', 'ji'],
     ['tianxing', '天刑', 'tiānxíng', 'xiong'], ['zhuque', '朱雀', 'zhūquè', 'xiong'],
-    ['jingui', '金匱', 'jīnguì', 'ji'], ['tiande', '天德', 'tiāndé', 'ji'],
+    ['jingui', '金匱', 'jīnguì', 'ji'], ['baoguang', '寶光', 'bǎoguāng', 'ji'],
     ['baihu', '白虎', 'báihǔ', 'xiong'], ['yutang', '玉堂', 'yùtáng', 'ji'],
     ['tianlao', '天牢', 'tiānláo', 'xiong'], ['xuanwu', '玄武', 'xuánwǔ', 'xiong'],
   ] as const
@@ -731,11 +735,9 @@ export interface Shensha {
  *   the 按 settles: 「反此則為申酉」. Neither looks at the month at all.
  * - **三合** 「各與其月建㑹成三合局也」 — the other two of the month's triad.
  *   卷六 enumerates it too, and **one cell of the enumeration contradicts the
- *   rule**: the twelfth month reads 丑巳, which is the eighth month's entry
- *   repeated verbatim, where the rule gives 巳酉. A month cannot be in its own
- *   三合 list, since the list is what forms a triad *with* it, so this is a
- *   copying slip and not a divergence. The rule ships; the other eleven cells
- *   agree with it exactly.
+ *   rule**: the twelfth month reads 丑巳, the eighth month's entry repeated,
+ *   where the rule gives 巳酉. The slip is the printed list's: the ring drawn
+ *   on the leaf before it and the table of 卷九 both print 巳酉.
  * - **臨日** 「陽建之月在三合前辰，隂建之月在三合後辰」, which the 按 names as
  *   the 定 day and the 成 day. That reproduces all twelve of the enumeration.
  */
@@ -808,10 +810,9 @@ const SHENSHA: readonly {
   // 逆行六陽辰」. None of the three can fall on a yin branch.
   { id: 'yangde', hanzi: '陽德', pinyin: 'yángdé', valence: 'ji', holds: byMonth([6, 8, 10, 0, 2, 4, 6, 8, 10, 0, 2, 4]) },
   { id: 'tianma', hanzi: '天馬', pinyin: 'tiānmǎ', valence: 'ji', holds: byMonth([2, 4, 6, 8, 10, 0, 2, 4, 6, 8, 10, 0]) },
-  // **兵禁 is the one entry of this layer no reference carries at all.**
-  // `lunar-javascript` has no such name in either of its lists, so what looked
-  // like 91.7 % agreement was this engine's 303 days against a constant no.
-  // It rests on 「正月起寅，逆行六陽辰」 and on nothing that runs.
+  // **兵禁 is the one table of this layer no reference carries.** The book
+  // states it in 卷六, tabulates it in 卷九 and gives it its 忌 in 卷十, and its
+  // own 月表 leaves it out, as `lunar-javascript` does after them.
   { id: 'bingjin', hanzi: '兵禁', pinyin: 'bīngjìn', valence: 'xiong', holds: byMonth([6, 4, 2, 0, 10, 8, 6, 4, 2, 0, 10, 8]) },
   // 土符, enumerated month by month, and 曹震圭 gives the same thing by season:
   // 「春三月歴巳酉丑……夏三月歴寅午戌」 — a season's three months take a triad.

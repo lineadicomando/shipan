@@ -1027,7 +1027,7 @@ export const it: Record<MessageKey, string> = {
   'label.daygod.tianxing': 'il castigo celeste',
   'label.daygod.zhuque': 'l’uccello vermiglio',
   'label.daygod.jingui': 'lo scrigno d’oro',
-  'label.daygod.tiande': 'la virtù celeste',
+  'label.daygod.baoguang': 'la luce preziosa',
   'label.daygod.baihu': 'la tigre bianca',
   'label.daygod.yutang': 'la sala di giada',
   'label.daygod.tianlao': 'la prigione celeste',
