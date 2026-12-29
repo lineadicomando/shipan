@@ -191,6 +191,7 @@ phase.
 | 156 | [the board of an hour](156-the-board-of-an-hour.md) | done — 0.81.0: 太乙's 時計 on an instant and a place, one 局 a double hour, and the 時憲 frame measured and kept refused |
 | 157 | [who governs the month](157-who-governs-the-month.md) | done — 0.82.0: 人元司令 on the 八字 board, by the song of 《淵海子平》 or the first table of 《三命通會》 |
 | 158 | [the 奇門 plates read again](158-the-qimen-plates-read-again.md) | done — 0.83.0: the rows of 奇門 that stand on one print put to their plates blind, and four names of `stemPairs: xianji` corrected, two of them with a doubt recorded |
+| 159 | [the 奇門 plates, finished](159-the-qimen-plates-finished.md) | done — no version: the thirty-three fortunes of the 干論 and the five hours of `spirits: huwu` read a second time, and all of them agree |
 
 ## The rest of the record
 

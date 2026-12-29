@@ -3053,7 +3053,9 @@ engine's and the stems another board's — so the fault is the print's.
   and 戊戌 「乙休雖在乾會白虎」, and 陽遁五局 己巳 「丙生雖離上會元武」. Stem
   and gate are the engine's in all five. 玄武 stands at the sixth seat and
   白虎 at the fifth, where `spirits: dun` and `fixed` print 朱雀 and 勾陳 and
-  `baihu` prints 勾陳 sixth. 勾陳 and 朱雀 occur nowhere in the transcription,
+  `baihu` prints 勾陳 sixth. The five were read a second time on 2026-12-29,
+  sheets 141, 143, 144 and 149, and laid again: the words are as quoted, and
+  stem, gate and spirit are the engine's under `huwu`. 勾陳 and 朱雀 occur nowhere in the transcription,
   which locates and establishes nothing. Of the two yin entries, 陰遁五局 癸亥
   puts 玄武 sixth, as every value does, and 陰遁四局 甲子 puts it fifth. It is
   the fourth arrangement the runnable reference above prints, 白虎 fifth and
@@ -5768,6 +5770,19 @@ here; and 白虎猖狂 takes back its loss, 「若辛乘旺而乙逢生反可得
 fortunes under `stemPairs: xianji`, and none for the four, which keep the
 verse's under the other two values, nor for 日入地戶 at 乙 over 己. `test/stem-pairs.test.ts` holds each cell.
 No rung moves: the fortunes are one line's.
+
+**All thirty-three were read a second time on 2026-12-29**, the prose of the
+seventy-seven cells gone through again on the same sheets and the clauses written
+down before `verdicts.tsv` was opened. The table above had been seen, so this
+reading was not blind as that of the names was. The two agree at every fortune, and
+the boards of a year laid under `xianji` meet all seventy-seven cells and carry the
+same thirty-three.
+
+**One cell of the other forty-four is a near thing, 乙 over 庚** (365R–L). Its prose
+turns on the gate, 「相生主客皆利，尅制須分旺相以辨主客之用可也」, and then closes on
+「諸事主吉」, with nothing after it. It is counted with the cells that turn, since
+the closing words follow on the condition; read as a verdict on the whole, they
+would make it a thirty-fourth. It is laid with no fortune.
 
 ### What is deliberately not imported
 
