@@ -35,9 +35,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-29
 
-**0.91.0 is on `main` and not released**: phases 172 and 173, 八字 held to its printed texts, and the
-opening of the 大運 counted from the hour the board prints. https://shipan.it reads 0.90.0,
-tagged `v0.90.0`.
+**0.91.0** is what https://shipan.it reads, tagged `v0.91.0`: phases 172 and 173, 八字 held to
+its printed texts, and the opening of the 大運 counted from the hour the board prints.
 
 ## What to do next, in the user's order
 
