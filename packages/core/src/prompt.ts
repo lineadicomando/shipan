@@ -25,6 +25,14 @@ import { ChartError } from './errors.js';
 import type { TaiyiBoard, TaiyiDayBoard, TaiyiHourBoard, TaiyiOptions } from './taiyi.js';
 import type { ZiweiBoard } from './ziwei/index.js';
 
+/** What a prompt says of the frame, where `xiudu` lays a calendar's and not the stars'. */
+const QIZHENG_FRAME = {
+  shoushi: 'prompt.qizheng.frame.shoushi',
+  datong: 'prompt.qizheng.frame.datong',
+} as const;
+const qizhengFrame = (xiudu: QizhengBoard['options']['xiudu']) =>
+  xiudu === 'shoushi' || xiudu === 'datong' ? QIZHENG_FRAME[xiudu] : 'prompt.qizheng.frame';
+
 /**
  * The chart handed to somebody who will read it, with what they have to know.
  *
@@ -757,7 +765,7 @@ export function qizhengReadingPrompt(
     // table — `xiudu` says which, and the bound follows it. A model that
     // recites neither will read both as fact.
     `- ${t('prompt.qizheng.direction')}`,
-    `- ${t(board.options.xiudu === 'shoushi' ? 'prompt.qizheng.frame.shoushi' : 'prompt.qizheng.frame')}`,
+    `- ${t(qizhengFrame(board.options.xiudu))}`,
     // Where the palaces are cut follows the board too, and is said only when
     // it is the older cut: the default is what a model already assumes.
     ...(board.options.gong === 'ci' ? [`- ${t('prompt.qizheng.gong.ci')}`] : []),

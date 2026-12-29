@@ -9,7 +9,7 @@ import {
   standingOf,
   type QizhengOptions,
 } from '../src/qizheng.js';
-import { SHOUSHI_CI_ENTRY, SHOUSHI_CIRCLE, shoushiBoundaries } from '../src/shoushi.js';
+import { SHOUSHI_CI_ENTRY, SHOUSHI_CIRCLE, datongBoundaries, shoushiBoundaries } from '../src/shoushi.js';
 import { LODGES, type LodgeId } from '../src/almanac.js';
 import { resolveTime } from '../src/time.js';
 
@@ -88,12 +88,14 @@ describe('a board laid with gong: ci', () => {
       context,
     );
 
-  it.each(['juxing', 'shoushi'] as const)(
+  it.each(['juxing', 'shoushi', 'datong'] as const)(
     'stands every body in the palace whose entry is nearest behind it, under xiudu: %s',
     (xiudu) => {
       const board = laid({ gong: 'ci', xiudu });
       const boundaries =
-        xiudu === 'shoushi' ? shoushiBoundaries(julianDay) : lodgeBoundaries(julianDay, context);
+        xiudu === 'juxing'
+          ? lodgeBoundaries(julianDay, context)
+          : (xiudu === 'shoushi' ? shoushiBoundaries : datongBoundaries)(julianDay);
       const entries = ciEntries(boundaries);
       for (const one of [...board.governors, ...board.remainders]) {
         const entry = entries[one.palace.index] as number;

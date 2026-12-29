@@ -456,6 +456,10 @@ describe('the prompt for a board of 命', () => {
     const shoushi = laid({ xiudu: 'shoushi' });
     expect(shoushi).toContain('授時曆 shòushílì of 1281');
     expect(shoushi).not.toContain('measured from the determinative stars');
+
+    const datong = laid({ xiudu: 'datong' });
+    expect(datong).toContain('as the Ming calendar 大統曆 dàtǒnglì used them');
+    expect(datong).not.toContain('measured from the determinative stars');
   });
 
   it('names the 四化 table the 紫微斗數 board was laid on', () => {

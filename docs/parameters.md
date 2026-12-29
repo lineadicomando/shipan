@@ -36,7 +36,7 @@ test is the one above and it is applied to the witnesses as they are: one text
 in two states, or two texts.
 
 **A value named for a work is not a counter-example.** `sihua: quanshu` names
-《紫微斗數全書》 and `xiudu` names two 曆, because in those places the work *is*
+《紫微斗數全書》 and `xiudu` names three 曆, because in those places the work *is*
 the method — a 七政四餘 practitioner really does cast by 授時 degrees or by
 時憲 ones. What the name never means is «this copy rather than that copy of the
 same work».
@@ -416,7 +416,7 @@ almanac takes none of these at all. Both are below.
 | 六壬 | `fanyin` | what the last transmission of a 返吟 fǎnyín is under a control: `shang` (the branch over the middle one, the first again, as 《六壬經緯》 draws all sixty), `xing` (what the middle one punishes, or its 冲 chōng where it punishes itself, as 《御定六壬直指》 yùdìngliùrénzhízhǐ and the 視斯 have it) | `shang` |
 | 六壬 | `fuyin` | what the middle transmission of a 伏吟 fúyín is on the six 乙 yǐ days: `zhi` (the day's branch, as the 大全卷五 lists them), `chong` (the 冲 of the first, 辰戌未, as the 直指 has it) | `zhi` |
 | 曆注 | `shensha` | `xieji` (what 《協紀辨方書》 xiéjìbiànfāngshū ratifies in its 卷三 to 卷七, cut to the day and the direction, and to the twelve hours where a board is a day's), later a named lineage | `xieji` |
-| 七政四餘 | `xiudu` | where the 宿 begin: `juxing` (at the 距星 jùxīng, placed at the instant), or a 曆's frame — `shixian` (時憲曆 shíxiànlì), `shoushi` (授時曆 shòushílì, carried from 1281 by that 曆's own method) | `juxing` |
+| 七政四餘 | `xiudu` | where the 宿 begin: `juxing` (at the 距星 jùxīng, placed at the instant), or a 曆's frame — `shixian` (時憲曆 shíxiànlì), `shoushi` (授時曆 shòushílì, carried from 1281 by that 曆's own method), `datong` (大統曆 dàtǒnglì, the same table with its widths held and the solstice alone moving, as the Ming office used it) | `juxing` |
 | 七政四餘 | `ziqi` | whether 紫氣 enters as a fourth 餘, and by which calendar's count: `yinianyisu` (一年一宿 yīniányīxiù), the 時憲曆's from 1744; `datong` (大統曆 dàtǒnglì), the Ming calendar's, carried with the stars; or `off` | `yinianyisu` |
 | 七政四餘 | `luohou` | which node is 羅睺: `descending` (the 星命 law), `ascending` (湯若望 and the 時憲曆, as the 協紀's memorials report it) | `descending` |
 | 七政四餘 | `minggong` | `yuejiang` (立命 by 加時, the hour laid on the palace of the 月將 yuèjiàng), `ascendant` (the true rising degree) | `yuejiang` |
@@ -532,7 +532,8 @@ value belongs to `method`.
 written.** Both are the same discovery arriving twice: the 宿度 and the 十二次
 are one question and the sources answer it in two frames. `juxing` is the
 answer that commits to no epoch, which is why it is the default. Of the
-two 曆 frames `shoushi` is computed since and `shixian` still waits. `gong` had to exist because the palaces can be cut by
+曆 frames `shoushi` is computed since, `datong` is the same table held as it was printed, and
+`shixian` still waits. `gong` had to exist because the palaces can be cut by
 the seasons or by the stars and precession has parted the two by weeks — which
 is exactly the breakage this page opens by describing.
 

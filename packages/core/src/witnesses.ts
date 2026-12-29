@@ -91,7 +91,7 @@ export const WITNESSES = {
     kind: 'transmitted',
     name: { hanzi: '授時曆故', pinyin: 'shòushílìgù' },
   },
-  /** 《明史》, whose 曆志 gives the 大統曆's procedure for the four remainders. */
+  /** 《明史》, whose 曆志 gives the 大統曆's procedure for the Sun and the four remainders. */
   mingshi: {
     kind: 'transmitted',
     name: { hanzi: '明史', pinyin: 'míngshǐ' },

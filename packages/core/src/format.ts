@@ -37,7 +37,7 @@ import {
   type TaiyiSide,
 } from './taiyi.js';
 import type { SolarTerm } from './solar-terms.js';
-import { sayGanzhi } from './labels.js';
+import { qizhengFrameKey, sayGanzhi } from './labels.js';
 import { fromJulianDay } from './time.js';
 
 /**
@@ -1172,7 +1172,7 @@ export function formatQizheng(board: QizhengBoard, t: Translator): string {
   lines.push(
     '',
     `  ${t(carriesZiqi ? 'cli.value.fourRemainders' : 'cli.value.threeRemainders')}`,
-    `  ${t('cli.value.qizhengFrame')}`,
+    `  ${t(qizhengFrameKey(board))}`,
   );
 
   return lines.join('\n');

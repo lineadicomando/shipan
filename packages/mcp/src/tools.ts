@@ -486,7 +486,8 @@ export function registerComputeQizheng(server: McpServer, context: ToolContext):
         'the lodge boundaries are the determinative stars themselves**, placed at this instant ' +
         'with precession in them, so no table of 宿度 and no epoch enters — and ' +
         'correspondingly nothing published can be held against them; `xiudu: "shoushi"` lays ' +
-        'them by the 1281 calendar’s table instead. The block of schools under the pillars ' +
+        'them by the 1281 calendar’s table instead, and `xiudu: "datong"` by the same table as the ' +
+        'Ming calendar office used it. The block of schools under the pillars ' +
         'says which was laid: report the board as that. ' +
         'It names what the tradition names and stops. It does not read the 化曜 or the 十神, ' +
         'weigh a 度主, rank a palace or say what a placement means for a life; those need a ' +
@@ -496,10 +497,10 @@ export function registerComputeQizheng(server: McpServer, context: ToolContext):
         time: timeSchema,
         ...placeSchema,
         xiudu: z
-          .enum(['juxing', 'shoushi'])
+          .enum(['juxing', 'shoushi', 'datong'])
           .optional()
           .describe(
-            'Where the twenty-eight lodges begin, which decides the lodge and the degree of every body. Default juxing: each boundary taken from its determinative star as placed at this instant, which is this engine\'s own construction and no calendar\'s. shoushi: the lodges of the Shoushi calendar of 1281, carried to the instant by that calendar\'s own method from its equatorial widths and its rate of precession. The two agree to about a degree for lodges whose stars lie near the ecliptic and stand up to seven degrees apart for those that lie far from it, so a body can fall in a different lodge under each: say which frame the board was laid in.',
+            'Where the twenty-eight lodges begin, which decides the lodge and the degree of every body. Default juxing: each boundary taken from its determinative star as placed at this instant, which is this engine\'s own construction and no calendar\'s. shoushi: the lodges of the Shoushi calendar of 1281, carried to the instant by that calendar\'s own method from its equatorial widths and its rate of precession. datong: the same calendar’s lodges as the Ming state almanac of 1531 uses them, with the ecliptic widths of 1281 held and only the solstice moving among them; it stands within a degree of shoushi in the Ming and about two degrees from it today, near the equinoxes. The stars and either calendar agree to about a degree for lodges whose stars lie near the ecliptic and stand up to nine degrees apart for those that lie far from it, so a body can fall in a different lodge under each: say which frame the board was laid in.',
           ),
         gong: z
           .enum(['zhongqi', 'ci'])

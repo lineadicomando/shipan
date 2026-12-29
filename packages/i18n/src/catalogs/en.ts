@@ -3052,6 +3052,8 @@ export const en = {
     'Which 宿 xiù a body is in, and at what degree, is measured from the determinative stars 距星 jùxīng themselves, placed at the instant of this board. No 曆 lì’s table is copied and no epoch is assumed, which is what makes the frame right in the eleventh century and the twenty-third alike — and it also means there is nothing published to check it against. It stands on over-determination: twenty-eight widths each with a transmitted shape, a ring that must close on 360°, and 觜 zī as a one-degree needle only the right pair of stars threads. Weigh it as that, and not as a table somebody printed — and weigh it where a degree is doing work in what you write, not in a section of its own before the reading starts.',
   'prompt.qizheng.frame.shoushi':
     'Which 宿 xiù a body is in, and at what degree, is measured against the widths the 授時曆 shòushílì of 1281 gives the lodges along the equator, carried to the ecliptic and to the instant of this board by that calendar’s own method, as the 授時曆故 shòushílìgù sets it out. That is a calendar’s table and not the sky at this instant: for the lodges whose stars lie far from the ecliptic it can stand several degrees from where those stars are now, so a body near a boundary may sit in another lodge by the stars. Weigh it as that calendar’s frame, and weigh it where a degree is doing work in what you write, not in a section of its own before the reading starts.',
+  'prompt.qizheng.frame.datong':
+    'Which 宿 xiù a body is in, and at what degree, is measured against the lodges as the Ming calendar 大統曆 dàtǒnglì used them: the ecliptic widths the 授時曆 shòushílì printed for 1281, held as they were, with only the winter solstice moving among them. The state almanac of 1531 places its Sun on these lodges. That is a calendar’s table and not the sky at this instant: for the lodges whose stars lie far from the ecliptic it can stand several degrees from where those stars are now, so a body near a boundary may sit in another lodge by the stars. Weigh it as that calendar’s frame, and weigh it where a degree is doing work in what you write, not in a section of its own before the reading starts.',
   'prompt.qizheng.gong.ci':
     'The twelve palaces on this board are the 次 cì. Each opens at the lodge and degree the 授時曆 shòushílì table gives it, as the 星學大成 xīngxuédàchéng and the 張果星宗 zhāngguǒxīngzōng print it, so they move with the lodges and are unequal, between 27 and 33 degrees wide. They stand about half a palace from the palaces cut at the 中氣 zhōngqì, which most modern boards use, and the palace of the self follows the Sun’s palace under this cut. Read the palaces as this cut lays them, and say so where a palace is doing work in what you write, not in a section of its own.',
   'prompt.qizheng.limits':
@@ -3406,8 +3408,10 @@ export const en = {
     'at their determinative stars 距星 jùxīng, each placed in the sky at this instant',
   'form.qizheng.xiudu.shoushi':
     'where the 授時曆 shòushílì of 1281 puts them, carried to this instant by that calendar’s own method',
+  'form.qizheng.xiudu.datong':
+    'where the Ming calendar 大統曆 dàtǒnglì kept them, at the widths printed for 1281',
   'form.qizheng.xiudu.note':
-    'Every body on this board is stood against the lodges, so where a lodge begins decides which lodge a body is in and at what degree. The first reading takes each boundary from its star as the star stands now, and it is this engine’s own construction. The second takes the widths a calendar measured along the equator in 1281, carries them to the ecliptic by that calendar’s own geometry, and moves them as it says the sky moves. The two readings agree to about a degree for the lodges whose stars lie near the ecliptic. They stand as much as seven degrees apart for the lodges whose stars lie far from it, so a body can fall in a different lodge under each.',
+    'Every body on this board is stood against the lodges, so where a lodge begins decides which lodge a body is in and at what degree. The first reading takes each boundary from its star as the star stands now, and it is this engine’s own construction. The second takes the widths a calendar measured along the equator in 1281, carries them to the ecliptic by that calendar’s own geometry, and moves them as it says the sky moves. The third is the same calendar’s table as the Ming calendar office used it: the widths stay as they were printed for 1281, and only the winter solstice moves among them. The second and the third readings stand less than a degree apart in 1531 and up to about two degrees apart today. The first agrees with both to about a degree for the lodges whose stars lie near the ecliptic. It stands as much as nine degrees from them for the lodges whose stars lie far from it, so a body can fall in a different lodge under each reading.',
   'form.qizheng.luohou': 'Which node is 羅睺 luóhóu',
   'form.qizheng.luohou.descending': 'the descending node: the astrologers’ law',
   'form.qizheng.luohou.ascending': 'the ascending node: 湯若望 Tāng Ruòwàng and the 時憲曆 shíxiànlì',
@@ -3442,6 +3446,10 @@ export const en = {
     'no degree of the life and no great limits on this board: they are laid only when the palaces are cut at the 中氣 zhōngqì',
   'cli.value.qizhengFrame':
     'the lodges begin at their determinative stars, placed at this instant; no table of 宿度 xiùdù and no epoch enters',
+  'cli.value.qizhengFrame.shoushi':
+    'the lodges begin where the table of the 授時曆 shòushílì of 1281 puts them, worked again for this instant; they are not the stars of today',
+  'cli.value.qizhengFrame.datong':
+    'the lodges keep the widths printed for 1281, as the Ming calendar 大統曆 dàtǒnglì used them; they are not the stars of today',
 
   'cli.heading.taiyi': 'The Tai Yi board of {year}',
   'cli.heading.taiyiDay': 'The Tai Yi board of the day {date}',

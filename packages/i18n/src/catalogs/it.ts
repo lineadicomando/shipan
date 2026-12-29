@@ -2731,6 +2731,8 @@ export const it: Record<MessageKey, string> = {
     'In quale 宿 xiù si trovi un corpo, e a quale grado, è misurato dalle stelle determinative 距星 jùxīng stesse, collocate all’istante di questo quadro. Non si copia la tavola di alcun 曆 lì e non si assume alcuna epoca, il che è ciò che rende la cornice giusta nell’undicesimo secolo come nel ventitreesimo, e significa anche che non c’è nulla di pubblicato contro cui verificarla. Sta su una sovradeterminazione: ventotto ampiezze ciascuna con una forma trasmessa, un anello che deve chiudersi su 360°, e 觜 zī come un ago di un grado che solo la coppia giusta di stelle infila. Pesala per questo, e non come una tavola che qualcuno ha stampato, e pesala dove un grado sta facendo un lavoro in ciò che scrivi, non in una sezione a sé prima che la lettura cominci.',
   'prompt.qizheng.frame.shoushi':
     'In quale 宿 xiù si trovi un corpo, e a quale grado, è misurato contro le ampiezze che il 授時曆 shòushílì del 1281 dà alle dimore lungo l’equatore, portate all’eclittica e all’istante di questo quadro con il metodo di quel calendario, come lo espone il 授時曆故 shòushílìgù. È la tavola di un calendario e non il cielo di questo istante: per le dimore le cui stelle stanno lontane dall’eclittica può scostarsi di parecchi gradi da dove quelle stelle sono ora, quindi un corpo vicino a un confine può cadere, secondo le stelle, in un’altra dimora. Pesala come la cornice di quel calendario, e pesala dove un grado sta facendo un lavoro in ciò che scrivi, non in una sezione a sé prima che la lettura cominci.',
+  'prompt.qizheng.frame.datong':
+    'In quale 宿 xiù si trovi un corpo, e a quale grado, è misurato contro le dimore come le usava il calendario Ming 大統曆 dàtǒnglì: le ampiezze sull’eclittica che il 授時曆 shòushílì stampò per il 1281, tenute com’erano, con il solo solstizio d’inverno che si sposta fra loro. L’almanacco di Stato del 1531 colloca il suo Sole su queste dimore. È la tavola di un calendario e non il cielo di questo istante: per le dimore le cui stelle stanno lontane dall’eclittica può scostarsi di parecchi gradi da dove quelle stelle sono ora, quindi un corpo vicino a un confine può cadere, secondo le stelle, in un’altra dimora. Pesala come la cornice di quel calendario, e pesala dove un grado sta facendo un lavoro in ciò che scrivi, non in una sezione a sé prima che la lettura cominci.',
   'prompt.qizheng.gong.ci':
     'I dodici palazzi di questo quadro sono i 次 cì. Ciascuno si apre alla dimora e al grado che gli dà la tavola del 授時曆 shòushílì, come la stampano il 星學大成 xīngxuédàchéng e il 張果星宗 zhāngguǒxīngzōng; si muovono quindi con le dimore e sono disuguali, larghi fra 27 e 33 gradi. Distano circa mezzo palazzo dai palazzi tagliati ai 中氣 zhōngqì, che usa la maggior parte dei quadri moderni, e con questo taglio il palazzo della vita segue il palazzo del Sole. Leggi i palazzi come li dispone questo taglio, e dillo dove un palazzo sta facendo un lavoro in ciò che scrivi, non in una sezione a sé.',
   'prompt.qizheng.limits':
@@ -3005,8 +3007,10 @@ export const it: Record<MessageKey, string> = {
     'alle loro stelle determinative 距星 jùxīng, ciascuna collocata in cielo in questo istante',
   'form.qizheng.xiudu.shoushi':
     'dove le pone il 授時曆 shòushílì del 1281, portate a questo istante con il metodo di quel calendario',
+  'form.qizheng.xiudu.datong':
+    'dove le teneva il calendario Ming 大統曆 dàtǒnglì, con le ampiezze stampate per il 1281',
   'form.qizheng.xiudu.note':
-    'Ogni corpo di questa tavola è collocato rispetto alle dimore, perciò il punto in cui una dimora comincia decide in quale dimora sta un corpo e a quale grado. La prima lettura prende ogni confine dalla sua stella, dove la stella sta ora, ed è una costruzione propria del motore. La seconda prende le ampiezze che un calendario misurò lungo l’equatore nel 1281, le porta sull’eclittica con la geometria di quel calendario e le muove come esso dice che si muove il cielo. Le due letture concordano entro un grado circa per le dimore le cui stelle stanno vicino all’eclittica. Distano fino a sette gradi per le dimore le cui stelle ne stanno lontano, perciò un corpo può cadere in una dimora diversa sotto ciascuna.',
+    'Ogni corpo di questa tavola è collocato rispetto alle dimore, perciò il punto in cui una dimora comincia decide in quale dimora sta un corpo e a quale grado. La prima lettura prende ogni confine dalla sua stella, dove la stella sta ora, ed è una costruzione propria del motore. La seconda prende le ampiezze che un calendario misurò lungo l’equatore nel 1281, le porta sull’eclittica con la geometria di quel calendario e le muove come esso dice che si muove il cielo. La terza è la tavola dello stesso calendario come la usava l’ufficio del calendario Ming: le ampiezze restano quelle stampate per il 1281, e fra loro si sposta soltanto il solstizio d’inverno. La seconda e la terza lettura distano meno di un grado nel 1531 e fino a due gradi circa oggi. La prima concorda con entrambe entro un grado circa per le dimore le cui stelle stanno vicino all’eclittica. Se ne scosta fino a nove gradi per le dimore le cui stelle ne stanno lontano, perciò un corpo può cadere in una dimora diversa secondo la lettura scelta.',
   'form.qizheng.luohou': 'Il corpo 羅睺 luóhóu è',
   'form.qizheng.luohou.descending': 'il nodo discendente: la legge degli astrologi',
   'form.qizheng.luohou.ascending': 'il nodo ascendente: 湯若望 Tāng Ruòwàng e il 時憲曆 shíxiànlì',
@@ -3041,6 +3045,10 @@ export const it: Record<MessageKey, string> = {
     'nessun grado della vita e nessun grande limite su questa tavola: si dispongono solo quando i palazzi sono tagliati ai 中氣 zhōngqì',
   'cli.value.qizhengFrame':
     'le dimore cominciano alle loro stelle di riferimento, collocate a questo istante; nessuna tavola di 宿度 xiùdù e nessuna epoca vi entra',
+  'cli.value.qizhengFrame.shoushi':
+    'le dimore cominciano dove le pone la tavola del 授時曆 shòushílì del 1281, ricalcolata per questo istante; non sono le stelle di oggi',
+  'cli.value.qizhengFrame.datong':
+    'le dimore tengono le ampiezze stampate per il 1281, come le usava il calendario Ming 大統曆 dàtǒnglì; non sono le stelle di oggi',
 
   'cli.heading.taiyi': 'La tavola di Tai Yi del {year}',
   'cli.heading.taiyiDay': 'La tavola di Tai Yi del giorno {date}',

@@ -251,6 +251,36 @@ export function shoushiBoundaries(julianDayUT: number): readonly number[] {
 }
 
 /**
+ * The longitude at which each 宿 begins under `xiudu: datong`, aligned with `LODGES`.
+ *
+ * The office of the Ming cast by the 授時 procedure and did not work the ecliptic
+ * widths again: they stay as `SHOUSHI_XIUDU` prints them for 至元辛巳, and only the
+ * solstice moves back among them, 一分五十秒 of the equator a year from 箕十度, with
+ * no 消長. 「如求次年，累減歲差」: a year's step is taken once, at the solstice that
+ * opens it. The state almanac of 1531 stands on this, 353 days of 354.
+ *
+ * The solstice's place in 箕 is turned to the ecliptic by the table, as 《明史》 卷三十五
+ * has it: 「以至後赤道積度減之，餘以黃道率乘之」. It leaves 箕 in 1947, a case no text
+ * works; the same table is then read backwards from the lodge's opening, so that no
+ * boundary jumps on the day it is crossed.
+ */
+export function datongBoundaries(julianDayUT: number): readonly number[] {
+  const years = Math.floor((julianDayUT - EPOCH_JULIAN_DAY) / SUIZHOU);
+  const equator = SHOUSHI_EQUATOR.ji - JI_LEFT_AT_EPOCH - years * (ZHOUTIAN - SUIZHOU);
+  const solstice = Math.sign(equator) * afterSolstice(Math.abs(equator));
+  const opens = new Map<LodgeId, number>();
+  let run = 0;
+  for (const { id } of [...LODGES.slice(6), ...LODGES.slice(0, 6)]) {
+    opens.set(id, run);
+    run += SHOUSHI_XIUDU[id];
+  }
+  return LODGES.map(({ id }) => {
+    const past = (opens.get(id) as number) - solstice;
+    return (((270 + (past * 360) / SUIZHOU) % 360) + 360) % 360;
+  });
+}
+
+/**
  * What the same leaves say of the moment the table belongs to.
  *
  * The epoch is 至元辛巳, the winter solstice before it. The 箕 lodge ends, and

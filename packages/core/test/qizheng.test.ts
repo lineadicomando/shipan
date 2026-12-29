@@ -630,6 +630,31 @@ describe('a board laid in the 授時 frame', () => {
   });
 });
 
+describe('a board laid in the 大統 frame', () => {
+  it('stands 紫氣 where the almanac of 1531 prints it, on the frame it was printed in', () => {
+    // 斗十一度 on the eighteenth of the first month, which is day 2280290; midnight at 120°E, and an hour.
+    const laid = board(2280291 - 0.5 - 8 / 24 - 1 / 24, '子', { xiudu: 'datong', ziqi: 'datong' });
+    const ziqi = laid.remainders.find((one) => one.body.id === 'ziqi');
+    expect(ziqi?.lodge.hanzi).toBe('斗');
+    expect(ziqi?.lodgeDegree).toBeGreaterThan(11 * TO_DEGREES);
+    expect(ziqi?.lodgeDegree).toBeLessThan(12 * TO_DEGREES);
+  });
+
+  it('moves the lodges and no body the sky places', () => {
+    const julianDay = at('2026-08-15', '12:00');
+    const stars = board(julianDay, '午');
+    const datong = board(julianDay, '午', { xiudu: 'datong' });
+    expect(datong.governors.map((g) => g.longitude)).toEqual(stars.governors.map((g) => g.longitude));
+    expect(datong.options.xiudu).toBe('datong');
+    // The caption says what the lodges were laid by, on each of the three.
+    const caption = (laid: typeof stars) =>
+      qizhengLabels(((key: string) => key) as Parameters<typeof qizhengLabels>[0], laid).frame;
+    expect(caption(stars)).toBe('cli.value.qizhengFrame');
+    expect(caption(datong)).toBe('cli.value.qizhengFrame.datong');
+    expect(caption(board(julianDay, '午', { xiudu: 'shoushi' }))).toBe('cli.value.qizhengFrame.shoushi');
+  });
+});
+
 describe('the options it does not implement', () => {
   const julianDay = at('2026-08-15', '12:00');
   const refused: [keyof QizhengOptions, string][] = [

@@ -10934,6 +10934,74 @@ test's.
 
 Last checked 2026-12-29.
 
+### The Sun of 1531, and lodges held at the widths of 1281
+
+Written 2026-12-29, when the daily pages of the almanac of 1531 were read for the frame they
+stand in. **The office cast on the 授時 lodges as the table prints them, and did not work
+their widths again for the date.** `xiudu: shoushi` does work them again, because the text
+says to.
+
+**What was read.** The column 日 of 《大明嘉靖十年歲次辛卯七政躔度》, pdf pp. 3 to 15: the lodge
+and the whole 度 the Sun stands in, day by day, transcribed at 300 dpi before the engine was
+asked. Three hundred and fifty-four days; the leaf of the twelfth month is lacking in the copy.
+Eleven cells add the double hour and the 刻 at which the Sun enters a 宮. The Moon and the five
+planets of the same pages were not read: each stands by a theory of its own, and a theory's
+error is larger than what is asked of the frame here.
+
+**What it was laid from.** The Sun by the 三差 of 《授時曆故》 卷二, leaves 一 and 二, read on the
+plate: 立差 31, 平差 24600 and 定差 5133200 in 盈初縮末, with a limit of 88.909225 days, and 27, 22100
+and 4870600 in 縮初盈末, with 93.712025. The solstice by the 氣應 and the 歲周, which put it on 己酉 and
+the next on 甲寅, where the print has 冬至. The lodges by the printed 黃道宿次 of the same 卷二, and
+the place of the solstice among them by the 歲差: 250 years at 一分五十秒 from 箕十度 of the equator
+leave 6.25, which the table of the 黃赤道率 makes 箕 5.757 of the ecliptic. That is the procedure of
+《明史》 [卷三十五](https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷35), 推天正冬至日躔黃道宿次,
+「以至後赤道積度減之，餘以黃道率乘之」, read in a transcription. **Nothing is fitted.**
+
+| the lodges | days given back, of 354 |
+|---|---|
+| the printed widths held, `xiudu: datong` | 353 |
+| worked again for 1531, as `xiudu: shoushi` lays them | 244 |
+| the 距星 at the instant, `xiudu: juxing` | 71 |
+
+**The print settles from when the 歲差 is counted.** The transcription has it from the 甲子 of 洪武,
+1384, and notes that the 周應 of 1281 was kept there, 「殆傳習之誤耳」. Counted so the solstice of 1531
+would stand at 箕 7.8 of the equator, a degree and a half further on. The almanac has it
+where the count from 1281 puts it.
+
+**The Sun enters the 宮 where the 宿度過宮 table opens them.** All eleven entries, laid from the
+cells of `SHOUSHI_CI_ENTRY`, fall within twenty-one minutes of the 刻 printed; the 刻 of 寅 is
+blotted and only its hour was used. So an almanac of the state cut its palaces by the 次 in 1531,
+fixed among the lodges, and not at the 中氣. It is the cut of `gong: ci`, made by the 曆 the table
+belongs to, and not a second and independent text for it: the rung does not move. Nor does it say
+what an astrologer cast by.
+
+**The text and the practice part.** 《授時曆故》 has the widths worked again each time the 歲差 has
+moved a 度, 「每移一度，依術推變，各得當時宿度」, and by 1531 it had moved nearly four. The office let the
+solstice move and left the widths. On the engine's side the difference is what the reworking and
+the 消長 do together: nothing at the epoch, 0.14° at most in 1344, 0.63° in 1531, a little over two
+degrees in 2026, when a body falls in another lodge over a tenth of the circle. It is
+greatest near the equinoxes, at 壁, 奎, 軫 and 角. The wheels of the 鄭氏星案, which write whole 度 and
+end in 1376, cannot tell the two apart.
+
+**What moves.** `xiudu: shoushi` is what its text says and stays as it is, at rung 4. The almanac is
+a witness to the table and not to the reworking. **The widths held are a second rule, and
+`xiudu: datong` lays it**, on the user's word, 2026-12-29: 《明史》 for the procedure and the almanac
+for what the procedure was worked on. Under it `ziqi: datong` stands on the lodges it was counted
+on; under `shoushi` and `juxing` its 度 is carried into theirs, as before.
+
+**What it does where no text goes.** The solstice leaves 箕 in 1947, and the procedure, applied lodge by
+lodge, would then make every boundary jump a quarter of a degree in one night. The engine reads the
+same table backwards from the opening of 箕 instead, so nothing jumps. That is the engine's
+choice and no text's.
+
+**`xiudu: juxing` is not weighed by this.** It answers where the stars are, and the almanac
+answers where the 曆 put them. In 1531 the two part by up to nearly nine degrees.
+
+The transcription is `packages/core/test/sun-1531.txt`, and the figures are the test's,
+`shoushi.test.ts`, but for the row of the 距星 and the years other than 1531, which were measured once.
+
+Last checked 2026-12-29.
+
 ### 紫氣 in 1886, to a degree, and what a circuit closes on
 
 **Revised the same day by the section before.** The engine is no longer anchored on this
@@ -11106,6 +11174,7 @@ text lays, and the first frame a line holds is `xiudu: shoushi`.
 | Value | Held by | What the attribution rests on |
 |---|---|---|
 | `xiudu: shoushi` | 《授時曆故》, 黃宗羲; 《張果星宗》 | 卷二 carries the 黃道宿次 at 至元辛巳, twenty-seven lodges of twenty-eight on this print, the quadrants closing on their own sums. The second by its cases, the forty wheels of the 鄭氏星案, since 2026-12-29 |
+| `xiudu: datong` | 《明史》 | 卷三十五, 步日躔, for the place of the solstice; the state almanac of 1531 for the widths held as in 1281, its Sun on 353 days of 354, since 2026-12-29 |
 | `ziqi: yinianyisu` | 《清史稿》 | 卷五十, 紫氣用數: the rate and the dated place from which the 時憲曆 counted from 1744. The almanacs of 1833, 1887 and 1911 print it, since 2026-12-29 |
 | `ziqi: datong` | 《明史》, 《張果星宗》 | 卷三十六, 步四餘, which the almanac of 1531 prints to the day. The second by its cases, the wheels of the 鄭氏星案, since 2026-12-29 |
 | `luohou: descending` | 《星度指南》, 《張果星宗》 | the same board, 羅 in 亥 and 計 in 巳. The section calls it «the art's convention» and names no other text for it. The forty wheels of the 《張果星宗》 draw it too, on every one that prints 羅睺, since 2026-12-29 |
@@ -11113,7 +11182,7 @@ text lays, and the first frame a line holds is `xiudu: shoushi`.
 | `qixian: du` | 《張果星宗》, 《御定五星精義》, 《星學大成》 | 定限度法, 起大限法 and 起大限, each counting three degrees to a year from the 命度 with ten added |
 | `qixian: ri` | 《星度指南》 | 起大限法 and the 丙戌 case, counting three days to a year from the 中氣 with ten added |
 | `qixian: ming` | 《星學大成》 | 卷七 洞微百六限起例, 「命宮十五貌宮十」, and the ages of leaves 2–6, 相貌 entered at sixteen; the work holds `du` too, in 卷三; added 2026-12-24 |
-| `gong: ci` | 《星學大成》, 《張果星宗》 | the 授時 宿度過宮 wheel, printed in both and read on the plate in both, eight cells agreeing to the 秒; each work opens the limits on it |
+| `gong: ci` | 《星學大成》, 《張果星宗》 | the 授時 宿度過宮 wheel, printed in both and read on the plate in both, eight cells agreeing to the 秒; each work opens the limits on it. The state almanac of 1531 enters the Sun by it, eleven palaces of eleven |
 
 **Reported and not held.** `luohou: ascending`: the memorials at the head of
 the 《協紀辨方書》, 1740, report that the 《新法算書》 and the 時憲書 lay it so and

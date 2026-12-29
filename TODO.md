@@ -36,14 +36,15 @@ the direction from § "What to do next". Read a section of a file, not the file.
 ## Where it stands, 2026-12-29
 
 **0.92.0** is what https://shipan.it reads, tagged `v0.92.0`: phase 175, the 曆注 held to
-their printed texts, and the god of 未 renamed 寶光.
+their printed texts, and the god of 未 renamed 寶光. **0.93.0**, phase 176, is committed and
+not released: `xiudu: datong`, the lodges on which the state almanac of 1531 lays its Sun.
 
 ## What to do next, in the user's order
 
 **The next direction is not chosen.** Ask, and put these forward:
 
-- the daily planets of the four state almanacs, on the shelf and unread, which would weigh
-  `xiudu: shoushi` in 1531 and say what a 時憲 frame was (`leads/qizheng.md` of the `shushu` skill);
+- the daily places of the three Qing almanacs, on the shelf and unread, which would say what a
+  時憲 frame was (`leads/qizheng.md` of the `shushu` skill);
 - the choices the 曆注 leave open, which are the user's more than a text's: 截路空亡 at two
   hours or four, the hour entries of 卷七 not carried, a scan that reads the page
   (`leads/almanac.md`).

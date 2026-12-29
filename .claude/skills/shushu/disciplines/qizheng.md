@@ -162,7 +162,10 @@ A 宿 begins at its 距星 jùxīng. Who lays which frame:
 - 授時 黃道宿度 at 至元辛巳 (1281) carried by 授時曆故's method —
   `xiudu: shoushi`; the table is also in 元史 卷54 (*web transcription*,
   「右黃道宿度，依今曆所測赤道准冬至歲差所在算定…據歲差每移一度，依術推變，
-  各得當時宿度」), with **參 十度二十八分**;
+  各得當時宿度」), with **參 十度二十八分**. The state almanac of 1531 does not rework the
+  widths: it holds them and moves the solstice (register § "The Sun of 1531, and lodges held
+  at the widths of 1281"), up to 0.63° from `shoushi` then and two degrees
+  today, which is `xiudu: datong`;
 - 時憲/崇禎 table — `xiudu: shixian`, refused. 明史 卷25 天文志 prints the
   崇禎 黃道宿度 in 360° and 60′ — with 參 before 觜 — and 黃道交宮宿度 for
   **崇禎元年 (1628)**, an epoch (*web transcription*);

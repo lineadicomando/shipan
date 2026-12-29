@@ -1413,6 +1413,15 @@ export const QIZHENG_PARAMETERS: ParameterSet<QizhengOptions> = {
         // The second by its cases: the forty wheels of its 鄭氏星案 are drawn in it.
         heldBy: ['shoushiligu', 'xingzong'],
       },
+      {
+        id: 'datong',
+        name: { hanzi: '大統曆', pinyin: 'dàtǒnglì' },
+        says: 'form.qizheng.xiudu.datong',
+        note: 'form.qizheng.xiudu.note',
+        implemented: true,
+        // The procedure of its 卷三十五, and the state almanac of 1531 for the widths held.
+        heldBy: ['mingshi'],
+      },
     ],
     default: 'juxing',
   },

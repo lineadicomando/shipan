@@ -195,6 +195,14 @@ export interface QizhengLabels {
   frame: string;
 }
 
+/** The line that says what the lodges of a 七政四餘 board were laid by: the stars, or a calendar. */
+export function qizhengFrameKey(board: QizhengBoard): MessageKey {
+  const { xiudu } = board.options;
+  return xiudu === 'shoushi' || xiudu === 'datong'
+    ? `cli.value.qizhengFrame.${xiudu}`
+    : 'cli.value.qizhengFrame';
+}
+
 /**
  * The words a 七政四餘 drawing needs, for the board that is being drawn.
  *
@@ -226,7 +234,7 @@ export function qizhengLabels(t: Translator, board: QizhengBoard): QizhengLabels
         ? 'cli.value.fourRemainders'
         : 'cli.value.threeRemainders',
     ),
-    frame: t('cli.value.qizhengFrame'),
+    frame: t(qizhengFrameKey(board)),
   };
 }
 

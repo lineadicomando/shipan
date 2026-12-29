@@ -8,7 +8,7 @@ import {
 } from './ephemeris.js';
 import { BRANCHES, type Branch } from './ganzhi.js';
 import { QIZHENG_PARAMETERS, requireImplemented } from './parameters.js';
-import { SHOUSHI_CIRCLE, SHOUSHI_CI_ENTRY, SHOUSHI_XIUDU, shoushiBoundaries } from './shoushi.js';
+import { SHOUSHI_CIRCLE, SHOUSHI_CI_ENTRY, SHOUSHI_XIUDU, datongBoundaries, shoushiBoundaries } from './shoushi.js';
 import type { Element } from './types.js';
 
 /**
@@ -57,8 +57,11 @@ export interface QizhengOptions {
    * lays the frame by 《授時曆故》's own method from the 黃道宿次 of 至元辛巳
    * (see `shoushi.ts`). `shixian` is declared and refused until its table
    * arrives with an epoch that can be cited.
+   *
+   * `datong` is the same table as the Ming office used it: the widths held as
+   * they were printed for 至元辛巳, and the solstice alone moving among them.
    */
-  xiudu: 'juxing' | 'shixian' | 'shoushi';
+  xiudu: 'juxing' | 'shixian' | 'shoushi' | 'datong';
 
   /**
    * Whether 紫氣 enters, and by which count.
@@ -528,6 +531,7 @@ const DATONG_YEAR = 365.2425;
 export function ziqiLongitude(
   julianDayUT: number,
   count: 'yinianyisu' | 'datong' = 'yinianyisu',
+  boundaries: readonly number[] = shoushiBoundaries(julianDayUT),
 ): number {
   if (count === 'yinianyisu') {
     const { julianDay, longitude, speed } = SHIXIAN_ZIQI;
@@ -537,7 +541,6 @@ export function ziqiLongitude(
   const days = julianDayUT - julianDay + run;
   let du = (days - Math.floor(days / circuit) * circuit) / daysToDu;
   const from = LODGES.findIndex((lodge) => lodge.id === 'ji');
-  const boundaries = shoushiBoundaries(julianDayUT);
   for (let step = 0; ; step += 1) {
     const index = (from + step) % 28;
     const width = SHOUSHI_XIUDU[(LODGES[index] as Lodge).id];
@@ -633,6 +636,17 @@ export function ciEntries(boundaries: readonly number[]): readonly number[] {
   });
 }
 
+/** Where the twenty-eight 宿 begin at an instant, in the frame `xiudu` names. */
+function frameAt(
+  xiudu: QizhengOptions['xiudu'],
+  julianDay: number,
+  context: EphemerisContext,
+): readonly number[] {
+  if (xiudu === 'shoushi') return shoushiBoundaries(julianDay);
+  if (xiudu === 'datong') return datongBoundaries(julianDay);
+  return lodgeBoundaries(julianDay, context);
+}
+
 /**
  * Lays the board for an instant already resolved.
  *
@@ -651,8 +665,7 @@ export function qizhengBoard(
   // The stars themselves, placed at the instant, or the 授時曆's lodges
   // carried from its epoch by its own method. Either way a list of longitudes
   // aligned with `LODGES`, and everything below reads it the same.
-  const boundaries =
-    options.xiudu === 'shoushi' ? shoushiBoundaries(julianDay) : lodgeBoundaries(julianDay, context);
+  const boundaries = frameAt(options.xiudu, julianDay, context);
   const entries = options.gong === 'ci' ? ciEntries(boundaries) : undefined;
   const place = (body: QizhengBody, longitude: number, speed: number): Placement => ({
     ...standingOf(longitude, boundaries, entries),
@@ -687,7 +700,14 @@ export function qizhengBoard(
   // says three and means it.
   if (options.ziqi !== 'off') {
     remainders.push(
-      place(REMAINDERS.ziqi, ziqiLongitude(julianDay, options.ziqi), ZIQI_SPEED[options.ziqi]),
+      place(
+        REMAINDERS.ziqi,
+        // On the Ming office's own lodges its count needs no carrying into another frame.
+        options.xiudu === 'datong'
+          ? ziqiLongitude(julianDay, options.ziqi, boundaries)
+          : ziqiLongitude(julianDay, options.ziqi),
+        ZIQI_SPEED[options.ziqi],
+      ),
     );
   }
 

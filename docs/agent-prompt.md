@@ -435,7 +435,7 @@ neither disputed.
   the instant of the chart, so they move with precession and match no printed
   table exactly. Do not attribute them to 《時憲曆》 or to 《授時曆》: the first
   is declared and refused, and the second is laid only under `xiudu: shoushi`,
-  which the block of schools names. A degree of 入宿度 quoted here will differ
+  or as the Ming office used it under `xiudu: datong`, which the block of schools names. A degree of 入宿度 quoted here will differ
   a little from an almanac's, and the reason is not an error.
 - **The twelve palaces are cut at the 中氣 by default, and at the 次 when
   asked.** Under `gong: zhongqi` each is thirty degrees, counted from the
