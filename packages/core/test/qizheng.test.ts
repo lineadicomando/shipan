@@ -380,6 +380,13 @@ describe('紫氣, placed by rule and to a palace', () => {
     expect(found.get('yuebei')).toBe('亥');
     expect(found.get('jidu')).toBe('巳');
     expect(found.get('ziqi')).toBe('巳');
+    // The prose of the same case meets 炁 at 井 十七之十六, twenty degrees into 未 and
+    // so into 巳, and 計 at 星八, where the plate has it.
+    const jing = lodgeBoundaries(ANCHOR, context)[LODGES.findIndex((one) => one.hanzi === '井')] as number;
+    expect(Math.abs(ziqiLongitude(ANCHOR) - (jing + 16.5 + 60))).toBeLessThan(1);
+    const jidu = laid(ANCHOR).remainders.find((one) => one.body.id === 'jidu');
+    expect(jidu?.resolution === 'degree' && jidu.lodge.hanzi).toBe('星');
+    expect(jidu?.resolution === 'degree' && Math.ceil(jidu.lodgeDegree)).toBe(8);
   });
 
   /**
@@ -737,7 +744,7 @@ describe('the forty wheels of the 鄭氏星案', () => {
     }
   });
 
-  it('moves 紫氣 once round in twenty-eight years, some nine degrees ahead of the engine', () => {
+  it('moves 紫氣 once round in twenty-eight years, and off the line of the 1886 board', () => {
     const drawn = wheels.flatMap((wheel) =>
       wheel.placed
         .filter((placed) => placed.name === '炁' && blind(placed))
@@ -748,8 +755,8 @@ describe('the forty wheels of the 鄭氏星案', () => {
     );
     const ahead = drawn.map((one) => ({ ...one, by: signed(one.at - ziqiLongitude(one.julianDay)) }));
     const middle = median(ahead.map((one) => one.by));
-    expect(middle).toBeGreaterThan(9);
-    expect(middle).toBeLessThan(10);
+    expect(middle).toBeGreaterThan(4);
+    expect(middle).toBeLessThan(5);
     expect(ahead.filter((one) => Math.abs(one.by - middle) > 1.5).map((one) => one.id)).toEqual(
       ZIQI_APART,
     );

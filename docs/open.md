@@ -28,12 +28,6 @@ a work already held is not a witness.
 
 ## Held on the user's word
 
-**Asked on 2026-12-29 and not answered**: **紫氣's anchor, and a degree for it**
-(`docs/sources.md` § "紫氣 in 1886, to a degree, and what a circuit closes on"). The
-user approved moving it to the line of the 鄭氏星案 and giving it a degree, before it was
-found that the line does not pass through the 1886 board, which has a degree of its
-own. Asked again with that.
-
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,
   being 7 of the 19 seats `liurenLens` presses.

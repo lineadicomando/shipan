@@ -35,12 +35,9 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-29
 
-**0.86.1** is what https://shipan.it reads, tagged `v0.86.1`: phase 166, the forty
-wheels of the 鄭氏星案 against 七政四餘. 0.86.0 before it was phase 165, the ring of 長生
-by the polarity of the year.
-
-The repository is at **0.87.0**, not released: phase 167, the 《張果星宗》 as a holder by its
-cases. **Where 紫氣 is anchored waits on the user** (`docs/open.md`).
+**0.87.0** is what https://shipan.it reads, tagged `v0.87.0`: phase 167, the 《張果星宗》
+as a holder by its cases. The repository is ahead of it: phase 168, 紫氣 carried from the
+170° of the 1886 board, 0.88.0.
 
 ## What to do next, in the user's order
 

@@ -65,7 +65,7 @@ export interface QizhengOptions {
    *
    * `yinianyisu` is the default and places it **as a palace**: one circuit in
    * twenty-eight years from 《張果星宗》's 大數 10228, carried from 《星度指南》's
-   * 1886 board, which prints a palace and not a degree. See `ZIQI_DASHU` and
+   * 1886 board. See `ZIQI_DASHU` and
    * `ZIQI_ANCHOR` for both and what each is worth. `off` leaves it out, and the
    * board then says it carries 三餘.
    *
@@ -77,8 +77,7 @@ export interface QizhengOptions {
    * under the board says its rate rests on one work and its position on one
    * plate. That is rung 5 twice over — a grade this engine already ships in
    * 年命, the 年神 bearings and 太乙's 大將 and 參將, each with its rung written
-   * down rather than withheld. What would strengthen it is a second dated chart
-   * with 炁 on it. See `docs/sources.md` § 四餘.
+   * down rather than withheld. See `docs/sources.md` § 四餘.
    */
   ziqi: 'off' | 'yinianyisu';
 
@@ -388,8 +387,7 @@ export const LIMIT_YEARS: readonly { house: HouseId; years: number }[] = [
  *
  * 立命 by 加時 gives this and so does 紫氣, for opposite reasons: the first
  * because counting hours around a ring of twelve cannot produce a thirteenth
- * thing, the second because the one board it is anchored to prints a palace.
- * Both are the honest whole of what their rule states.
+ * thing, the second because its one anchor is good to a few degrees.
  */
 export interface PalaceStanding {
   /** The palace of the ring, as a branch. */
@@ -431,10 +429,8 @@ export interface DegreePlacement extends Standing, Placed {
  * One of the eleven, placed to a palace because that is all its rule gives.
  *
  * 紫氣 alone, and the missing fields are the point rather than an omission to
- * be filled in later. Its longitude is known modulo the resolution of the one
- * board that anchors it — 《星度指南》's 1886 chart puts 炁 in 巳宮 and no finer
- * — so a 入宿度 computed from it would be a number this engine invented. See
- * `ziqiLongitude`.
+ * be filled in later. Its longitude is known to the few degrees of the one
+ * board that anchors it, 《星度指南》's of 1886. See `ziqiLongitude`.
  */
 export interface PalacePlacement extends PalaceStanding, Placed {
   resolution: 'palace';
@@ -542,13 +538,17 @@ const ZIQI_SPEED = 360 / ZIQI_DASHU;
  * three remainders that can be checked**: it puts 羅 and 孛 in 亥 and 計 in 巳
  * where this engine computes 亥 3.55°, 亥 9.16° and 巳 3.55°.
  *
- * `longitude` is the middle of that palace and not a reading: the anchor is
- * worth ±15°, the hour is worth 0.003° at this rate and so does not matter,
- * and a placement carried from here is a palace. Nothing weighs the 大數
- * itself, its two checkable siblings erring by 0.01 % and 0.11 %, and that
- * residue is why the placement travels as a palace and with its rung stated.
+ * `longitude` is read twice on that board, good to two or three degrees: the
+ * plate has 炁 at 張 and ten-odd, and the prose, walking the limits, meets it at
+ * 井 十七之十六, twenty degrees into 未 and so into 巳. It was the middle of the
+ * palace, 165°, until 2026-12-29. The hour is worth 0.003° at this rate.
+ *
+ * **The rate is carried round the equinox.** The 大數 of the nodes in the same
+ * table closes on the stars, which would add 1.4° a century, two degrees by
+ * 2026. The forty wheels of the 鄭氏星案, five centuries earlier, do not lie on
+ * the line either way, so this anchor is for dates near its own.
  */
-const ZIQI_ANCHOR = { julianDay: 2410216.3438, longitude: 165 };
+const ZIQI_ANCHOR = { julianDay: 2410216.3438, longitude: 170 };
 
 /**
  * 紫氣's mean longitude at an instant, which is only ever read as a palace.

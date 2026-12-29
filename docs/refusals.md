@@ -263,7 +263,7 @@ it**.
 The rule gives a palace. Its rate is 《張果星宗》's 大數 10228, one circuit in
 twenty-eight years — a figure that work's own 總論 contradicts two columns
 later, 「凡二十九年行一周」 — and its dated position is 《星度指南》's 1886 board,
-which prints 炁 in 巳宮 and no finer. A 宿 is a stretch of some thirteen degrees
+read as 炁 in 巳宮 and no finer until 2026-12-29. A 宿 is a stretch of some thirteen degrees
 inside a palace of thirty, so a board known to the palace is not known to the
 lodge, and a `巳 12.40°` printed beside a measured 入宿度 would be this engine
 inventing the one number nobody handed it. The type says so rather than the
@@ -284,10 +284,9 @@ century or more from 1886, and forty arrived on 2026-12-29: the wheels of the
 鄭氏星案, of 1312 to 1376 (`docs/sources.md` § "The forty wheels of the 鄭氏星案").
 They decide twenty-eight against twenty-nine and print a lodge and a degree. The
 1886 board, read again the same day, gives a degree too, about 170° (§ "紫氣 in 1886, to
-a degree, and what a circuit closes on"). So the reason above holds for the anchor
-the engine uses and no longer for the shelf. The two do not lie on one line,
-and which of them the engine follows, and whether to a degree, is the user's to say:
-`docs/open.md`.
+a degree, and what a circuit closes on"), and the engine is anchored on it. The
+wheels do not lie on its line. A degree is the next step, on the user's word, with
+its margin beside it.
 
 ## The 十八飛星 placements
 

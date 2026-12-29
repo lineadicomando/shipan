@@ -10664,8 +10664,9 @@ the 大數: for `gong: ci` and for the rate of 紫氣 this is a text checked aga
 its own cases. For the 命度 and for 羅睺, 計都 and 月孛 it is a second work
 beside the 《星度指南》. Forty cases unanimous on a question make a holder, so the
 《張果星宗》 is declared one of `xiudu: shoushi` and of `luohou: descending` since the
-same day, on the user's word. **What is not decided** is where the engine's 紫氣 is
-anchored and whether it is given a degree: the next section.
+same day, on the user's word. Where the engine's 紫氣 is anchored is the next
+section; the nine and a half degrees above are from the anchor of 165° it had when the
+wheels were read, and are four and a half from the one it has.
 
 Last checked 2026-12-29.
 
@@ -10694,7 +10695,8 @@ reading of the other bodies, against the ephemeris:
 | 太陰 | 井 21–20 | 24° of 子 | 6.5° of 亥 |
 
 So it is good to two or three degrees, the Moon excepted, which the book has a day
-early. The anchor in the engine is 165°, the middle of the palace.
+early. **The engine is anchored there since 2026-12-29**, on the user's word: 170°, where
+it had been 165°, the middle of the palace.
 
 **A circuit of 10228 days closes on the stars, by the company it keeps.** The 總龜算法
 divides the Sun's days by 365.2550, a year of the stars. Its 6794 for 羅睺 is the
@@ -10712,7 +10714,9 @@ would look.
 
 **What follows for a date near ours.** From the board, 1886 to 2026 is five circuits,
 and the choice between equinox and stars is worth two degrees. From the wheels it is
-twenty-four, and the choice is worth nine and a half.
+twenty-four, and the choice is worth nine and a half. So the engine takes the board,
+and a chart of the fourteenth century is not laid as the 鄭氏星案 lays it: its 紫氣 stands
+four and a half degrees behind theirs.
 
 Last checked 2026-12-29.
 
