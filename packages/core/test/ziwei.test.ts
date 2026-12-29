@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
-import { BRANCHES, STEMS, ganzhiFrom } from '../src/ganzhi.js';
+import { BRANCHES, STEMS, ganzhiFrom, yearGanzhi } from '../src/ganzhi.js';
 import { nayin } from '../src/bazi/nayin.js';
-import { resolveMoment } from '../src/pillars.js';
+import { resolveMoment, type Moment } from '../src/pillars.js';
 import { initEphemeris } from '../src/ephemeris.js';
 import type { ChartError } from '../src/errors.js';
 import { DEFAULT_OPTIONS } from '../src/types.js';
@@ -787,5 +789,282 @@ describe('四化 — the table two modern schools move one cell of', () => {
     expect(laid.palaces.flatMap((palace) => palace.stars).some((seat) => seat.contested)).toBe(
       false,
     );
+  });
+});
+
+/**
+ * The 114 命圖 of 卷之六, which the work that states the rules drew by them.
+ *
+ * `mingtu-114.txt` is the plate as read, before the engine was asked. It is
+ * not a second witness to a rule: it says how the book applies its own, and at
+ * two points it does not draw what it states. What it parts by is listed whole,
+ * so a cell that starts to part, or stops, fails here.
+ */
+describe('the 114 charts the 南陽堂 block draws', () => {
+  const NAMES: Record<string, string> = {
+    紫: '紫微', 機: '天機', 陽: '太陽', 武: '武曲', 同: '天同', 廉: '廉貞', 府: '天府',
+    陰: '太陰', 貪: '貪狼', 巨: '巨門', 相: '天相', 梁: '天梁', 殺: '七殺', 破: '破軍',
+    昌: '文昌', 曲: '文曲', 輔: '左輔', 弼: '右弼', 魁: '天魁', 鉞: '天鉞', 祿: '祿存',
+    馬: '天馬', 羊: '擎羊', 陀: '陀羅', 火: '火星', 鈴: '鈴星', 劫: '地劫', 空: '天空',
+    傷: '天傷', 使: '天使', 刑: '天刑', 姚: '天姚', 台: '三台', 座: '八座', 哭: '天哭',
+    虛: '天虛', 龍: '龍池', 鳳: '鳳閣', 高: '台輔', 誥: '封誥',
+  };
+  const MAIN = new Set([...'紫機陽武同廉府陰貪巨相梁殺破'].map((glyph) => NAMES[glyph]));
+  const CIRCLE: Record<string, string> = { L: 'hualu', Q: 'huaquan', K: 'huake', J: 'huaji' };
+  const SEATS = [...'巳午未申酉戌亥子丑寅卯辰'];
+
+  const charts = readFileSync(new URL('./mingtu-114.txt', import.meta.url), 'utf8')
+    .split('\n')
+    .filter((line) => /^\d/.test(line))
+    .map((line) => {
+      const [head, death, ...cells] = line.split('|').map((part) => part.trim());
+      const [sheet, , sex, year, month, day, hour, bureau] = head.split(' ');
+      return {
+        sheet: Number(sheet),
+        sex,
+        year,
+        month: Number(month.replace('閏', '')),
+        leap: month.startsWith('閏'),
+        day: parseInt(day, 10),
+        hour,
+        bureau: Number(bureau),
+        age: Number(death.split(' ')[1] ?? 0),
+        palaces: cells.map((cell, at) => {
+          const [stars, marks = ''] = cell.split('/');
+          return {
+            branch: SEATS[at],
+            marks: [...marks],
+            stars: [...stars.matchAll(/([^LQKJ?])\??([LQKJ]?)\??/gu)].map((found) => ({
+              name: NAMES[found[1]],
+              circle: CIRCLE[found[2]],
+            })),
+          };
+        }),
+      };
+    });
+  type Chart = (typeof charts)[number];
+
+  const lay = (chart: Chart, options: Partial<ZiweiOptions> = {}): ZiweiBoard => {
+    const year = Array.from({ length: 60 }, (_, n) => 1984 + n).find(
+      (n) => yearGanzhi(n).hanzi === chart.year,
+    )!;
+    const moment = {
+      lunar: { year, month: chart.month, leap: chart.leap, day: chart.day },
+      hourBranch: BRANCHES.find((branch) => branch.hanzi === chart.hour)!,
+      pillars: { year: yearGanzhi(year) },
+    } as unknown as Moment;
+    return computeZiwei(moment, {
+      ...DEFAULT_ZIWEI_OPTIONS,
+      gender: chart.sex.endsWith('男') ? 'male' : 'female',
+      ...options,
+    });
+  };
+  const seatOf = (laid: ZiweiBoard, name: string): string | undefined =>
+    laid.palaces.find((palace) => palace.stars.some((seat) => seat.star.hanzi === name))?.branch
+      .hanzi;
+  const marked = (chart: Chart, mark: string): string | undefined =>
+    chart.palaces.find((palace) => palace.marks.includes(mark))?.branch;
+
+  /**
+   * Where the drawing was not made on the birth it prints: the fourteen stars
+   * stand as on another day, 462 has its 命 and its 身 changed over, which is
+   * the board of 卯 for every seat that hangs off the 命宮, and 483 counts an
+   * intercalary twelfth month as the twelfth.
+   */
+  const DRAWN_ON: Record<number, Partial<Chart>> = {
+    385: { day: 22 },
+    455: { day: 12 },
+    459: { day: 2 },
+    462: { hour: '卯' },
+    480: { day: 27 },
+  };
+
+  it('is the whole of them', () => {
+    expect(charts.map((chart) => chart.sheet)).toEqual(
+      Array.from({ length: 114 }, (_, n) => 383 + n),
+    );
+    expect(charts.every((chart) => chart.palaces.length === 12)).toBe(true);
+  });
+
+  it('seats every star the plate draws where the engine does, but for these', () => {
+    let drawn = 0;
+    const parted: string[] = [];
+    for (const chart of charts) {
+      const own = chart.leap ? lay({ ...chart, leap: false }) : lay(chart);
+      const hung = lay({ ...chart, leap: false, ...DRAWN_ON[chart.sheet] });
+      for (const palace of chart.palaces) {
+        for (const { name } of palace.stars) {
+          drawn += 1;
+          const off = MAIN.has(name) || name === '天傷' || name === '天使';
+          const seat = seatOf(off ? hung : own, name);
+          if (seat !== palace.branch) {
+            parted.push(`${chart.sheet} ${name} ${palace.branch}, not ${seat}`);
+          }
+        }
+      }
+    }
+    expect(drawn).toBe(4130);
+    expect(parted).toEqual([
+      '395 天相 申, not 戌',
+      '395 武曲 申, not 午',
+      '401 天馬 亥, not 申',
+      '402 三台 戌, not 午',
+      '402 八座 辰, not 申',
+      '405 鳳閣 卯, not 丑',
+      '406 八座 午, not 亥',
+      '429 廉貞 申, not 卯',
+      '429 文曲 卯, not 寅',
+      '430 文昌 丑, not 午',
+      '437 天空 戌, not 未',
+      '437 地劫 子, not 卯',
+      '455 龍池 巳, not 子',
+      '455 鳳閣 酉, not 寅',
+      '463 天姚 戌, not 酉',
+      '473 八座 亥, not 酉',
+      '483 八座 申, not 寅',
+      '484 八座 申, not 戌',
+      '488 左輔 子, not 寅',
+      '488 右弼 寅, not 子',
+    ]);
+  });
+
+  it('draws the 命宮, the 身宮, the bureau and the two rings of 祿存', () => {
+    const parted: string[] = [];
+    for (const chart of charts) {
+      const laid = lay({ ...chart, leap: false, ...DRAWN_ON[chart.sheet] });
+      if (laid.bureau.number !== chart.bureau) parted.push(`${chart.sheet} 局`);
+      const seats: Record<string, string | undefined> = {
+        命: laid.palaces[0].branch.hanzi,
+        身: laid.bodyBranch.hanzi,
+        博: laid.palaces.find((palace) => palace.boshi?.id === 'boshi')?.branch.hanzi,
+        力: laid.palaces.find((palace) => palace.boshi?.id === 'lishi')?.branch.hanzi,
+      };
+      for (const [mark, seat] of Object.entries(seats)) {
+        const at = marked(chart, mark);
+        if (at && at !== seat) parted.push(`${chart.sheet} ${mark} ${at}, not ${seat}`);
+      }
+    }
+    expect(parted).toEqual([
+      // Headed 土五 and 木三 over the stars of 火六, which is the right bureau.
+      '383 局',
+      '397 局',
+      '476 力 辰, not 寅',
+      '477 身 丑, not 戌',
+    ]);
+  });
+
+  it('ties the four 化 by the table of this block, 庚 apart from the shipped one', () => {
+    const tied = new Map<string, number>();
+    for (const chart of charts) {
+      const table = SIHUA[STEMS.find((stem) => stem.hanzi === chart.year[0])!.id];
+      for (const palace of chart.palaces) {
+        for (const { name, circle } of palace.stars) {
+          if (!circle) continue;
+          const at = Object.values(CIRCLE).indexOf(circle);
+          const own = ZIWEI_STARS.find((star) => star.id === table[at])!.hanzi;
+          const key = own === name ? 'as shipped' : `${chart.year[0]} ${circle} ${name}, not ${own}`;
+          tied.set(key, (tied.get(key) ?? 0) + 1);
+        }
+      }
+    }
+    expect(Object.fromEntries(tied)).toEqual({
+      'as shipped': 417,
+      // The block's own line, 庚日武同相: every 庚 chart that draws the cell.
+      '庚 huake 天同, not 太陰': 14,
+      '庚 huaji 天相, not 天同': 14,
+      // 445 writes 科 for the 祿 of 太陽, and 395 writes 武曲 for 文曲.
+      '庚 huake 太陽, not 太陰': 1,
+      '己 huaji 武曲, not 文曲': 1,
+    });
+  });
+
+  it('walks the ring of 長生 by the polarity of the year and not by the sex alone', () => {
+    const walked = new Map<string, number>();
+    const other: string[] = [];
+    for (const chart of charts) {
+      const from = marked(chart, '生');
+      const to = marked(chart, '沐');
+      if (!from || !to) {
+        other.push(`${chart.sheet} not drawn`);
+        continue;
+      }
+      const step = (SEATS.indexOf(to) - SEATS.indexOf(from) + 12) % 12;
+      const way = step === 1 ? 'forward' : step === 11 ? 'back' : `${step} on`;
+      walked.set(`${chart.sex} ${way}`, (walked.get(`${chart.sex} ${way}`) ?? 0) + 1);
+      const due = chart.sex === '陽男' || chart.sex === '陰女' ? 'forward' : 'back';
+      if (way !== due) other.push(`${chart.sheet} ${way}`);
+    }
+    expect(Object.fromEntries(walked)).toEqual({
+      '陽男 forward': 58,
+      '陽男 4 on': 1,
+      '陰男 back': 44,
+      '陰男 forward': 3,
+      '陽女 back': 3,
+      '陰女 forward': 2,
+    });
+    expect(other).toEqual([
+      // 389 has it under a blot, 445 and 455 leave the ring out, 429 misprints it.
+      '389 not drawn',
+      '395 forward',
+      '403 forward',
+      '429 4 on',
+      '445 not drawn',
+      '455 not drawn',
+      '463 forward',
+    ]);
+  });
+
+  it('opens the 大限 beside the 命宮 and starts the 小限 as the engine does', () => {
+    let drawn = 0;
+    const parted: string[] = [];
+    for (const chart of charts) {
+      const birth = { ...chart, leap: false, ...DRAWN_ON[chart.sheet] };
+      const holds = (laid: ZiweiBoard): string | undefined =>
+        laid.palaces.find(
+          ({ majorLimit }) => majorLimit!.from <= chart.age && chart.age <= majorLimit!.to,
+        )?.branch.hanzi;
+      const decade = marked(chart, 'D');
+      const year = marked(chart, 'X');
+      if (decade) {
+        drawn += 1;
+        if (decade !== holds(lay(birth))) {
+          const inside = decade === holds(lay(birth, { daxian: 'ming' }));
+          parted.push(`${chart.sheet} 大限${inside ? ' as `ming`' : ''}`);
+        }
+      }
+      if (year) {
+        const at = lay(birth).palaces.find((p) => p.minorLimitAge === ((chart.age - 1) % 12) + 1);
+        if (year !== at?.branch.hanzi) parted.push(`${chart.sheet} 小限`);
+      }
+    }
+    expect(drawn).toBe(94);
+    expect(parted).toEqual([
+      '390 大限 as `ming`',
+      '396 大限 as `ming`',
+      '401 大限 as `ming`',
+      '418 大限',
+      '418 小限',
+      '449 大限 as `ming`',
+      '450 大限 as `ming`',
+      '451 大限 as `ming`',
+      '456 大限',
+    ]);
+  });
+
+  it('seats 火星 and 鈴星 without the hour, wherever the hour would tell', () => {
+    let told = 0;
+    for (const chart of charts) {
+      if (chart.hour === '子') continue;
+      const counted = lay(chart, { huoling: 'hour' });
+      for (const palace of chart.palaces) {
+        for (const { name } of palace.stars) {
+          if (name !== '火星' && name !== '鈴星') continue;
+          told += 1;
+          expect(seatOf(lay(chart), name)).toBe(palace.branch);
+          expect(seatOf(counted, name)).not.toBe(palace.branch);
+        }
+      }
+    }
+    expect(told).toBe(192);
   });
 });

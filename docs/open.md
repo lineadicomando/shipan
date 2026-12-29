@@ -24,9 +24,14 @@ a work already held is not a witness.
 | `ji: yueji` | the user's word, «wait» (below); read as a procedure |
 | `yearBoundary: chunjie` | a holder. The default has none either |
 | `geChong: chong` | the rule as a sentence. 盧央's board for 940 shows it of 始擊; the 《統宗》卷七 states 格 by the facing palace alone, and on its 589 board adds a 格 of the 太歲, p. 69 |
-| `leapMonth: current`, `leapMonth: split` | a manual stating either. A program computes one |
+| `leapMonth: current`, `leapMonth: split` | a manual stating either. A program computes one, and one chart of 1581 and of the 南陽堂 block, 丙申年閏十二月, is drawn on `current` without a word |
 
 ## Held on the user's word
+
+**Put to the user on 2026-12-29, with `docs/sources.md` § "The 114 charts of 卷之六, and
+what the 捷覽 states for the same seats"**: a value of 紫微斗數 for the ring of 長生 turned
+by the polarity of the year; the 捷覽 as a holder of `sihua: zuofu` and, a seat apart,
+of `huoling: hour`.
 
 **Waiting, and not to be proposed again until the user moves them**:
 - **六壬's lessons and transmissions in the bare drawing** (2026-10-25): kept,

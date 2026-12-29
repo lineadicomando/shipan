@@ -58,7 +58,9 @@ History, as far as the texts reach:
 - ★ **南陽堂 woodblock, seven juan** (內閣文庫 copy via shuge.org). The
   adjudicator: every question opened against it is closed (`docs/sources.md`).
 - ★ **《紫微斗數捷覽》 (1581)**, 心一堂 facsimile + 點校本. Fourteen-star; works
-  `daxian: ming` both ways off one birth.
+  `daxian: ming` both ways off one birth. Its 四化 verse is `sihua: zuofu` whole,
+  it counts 火鈴 by the hour (for 巳酉丑 from 戌 and 卯, the reverse of `hour`), and
+  it turns the 長生 ring by 陽男陰女 / 陰男陽女. Charts at pdf 357–387.
 - 文光堂 woodblock of 《全書》 (心一堂, 虛白廬藏) and **潘國森 Pān Guósēn**'s
   collation of it against the 坊本 (title unconfirmed; bookseller blurb). A
   further recension, not held.
@@ -190,11 +192,11 @@ agrees on 甲乙丙丁己辛癸. The contested cells:
 | stem | reading | held by |
 |---|---|---|
 | 壬 科 | 天府 → `quanshu` | 《全書》 all three recensions; 王亭之 (web) |
-| 壬 科 | 左輔 → `zuofu` | ★ Han (中州派), ★ 北派 (worked examples); 陸斌兆, 欽天門, iztro, the 《全集》 per zh.wikipedia (web) |
-| 庚 科·忌 | 太陰·天同 (陰同) → `quanshu` | Wikisource 《全書》, ★ Han, ★ 第一冊; 陸斌兆, iztro (web) |
+| 壬 科 | 左輔 → `zuofu` | ★ 捷覽 (1581), ★ Han (中州派), ★ 北派 (worked examples); 陸斌兆, 欽天門, iztro, the 《全集》 per zh.wikipedia (web) |
+| 庚 科·忌 | 太陰·天同 (陰同) → `quanshu` | Wikisource 《全書》, ★ 捷覽 (1581), ★ Han, ★ 第一冊; 陸斌兆, iztro (web) |
 | 庚 科·忌 | 天同·太陰 (同陰) | 周宣屹 edition; «通行», 閩派 (天同不化忌) (web). A recension variant, settled in the register — **no value** |
 | 庚 科·忌 | 太陰·天相 (陰相) → `tianxiang` | ★ 第七冊 占驗派, for the 忌 only — the passage states no 科, and the 太陰 科 is 《全書》's cell kept. 天同 takes no transform |
-| 庚 科·忌 | 天同·天相 (同相) | 南陽堂 block; 吳師青's 鐵版神算 manuscript, and «北派» per web tables (web). **No value** — `tianxiang` moves the 忌 alone |
+| 庚 科·忌 | 天同·天相 (同相) | 南陽堂 block, in its verse and in fourteen charts of its 卷之六; 吳師青's 鐵版神算 manuscript, and «北派» per web tables (web). **No value** — `tianxiang` moves the 忌 alone |
 | 庚 科 | 天府 (陽武府同) | 王亭之's transmission (web); his teacher also left 陽武府相 |
 | 戊 科 | 右弼 | 《全書》 and everyone but 王亭之 |
 | 戊 科 | 太陽 | 王亭之 (web): 左輔 and 右弼, being 輔曜, never transform |
@@ -208,7 +210,8 @@ in force.
 word for word; 三台 / 八座 off 左輔 / 右弼 by day; 天哭 / 天虛 from 午 by year;
 龍池 / 鳳閣 by year; 台輔 / 封誥 by hour; 紅鸞 / 天喜 by year; 解神 off the birth
 year (= modern 年解); 截路空亡 by year stem; 旬中空亡 by the year's decade; the
-博士 ring from 祿存; the 長生 ring by bureau; 命主 by 命宮 branch, 身主 by year
+博士 ring from 祿存; the 長生 ring by bureau (男順女逆 in the 《全書》; by the
+polarity of the year too in the 捷覽 and in the 南陽堂's own 114 charts); 命主 by 命宮 branch, 身主 by year
 branch. Divergences found, none modelled:
 - **天傷 / 天使** swap for 陰男陽女 in 中州派 (初級講義, web; iztro
   `algorithm: 'zhongzhou'`).

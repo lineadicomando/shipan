@@ -13208,7 +13208,9 @@ from one.
 
 **壬 is confirmed, and that closes a question.** 「壬梁紫府武宿是」: 科 to 天府,
 where the 中州派 manual and 北派 both move it to 左輔. A Ming block against two
-modern schools is what the shipped reading now stands on.
+modern schools is what the shipped reading now stands on. **And against a Ming print
+of another work, since 2026-12-29**: the 捷覽 has 「壬梁紫左武」 (§ "The 114 charts of
+卷之六, and what the 捷覽 states for the same seats").
 
 **火星 and 鈴星 close the same way, and settle a variant on the side.** The
 block's 安火鈴二星訣 stands at the head of the same leaf — 「寅午戌人丑卯方，
@@ -13484,6 +13486,84 @@ and whether that 上 is a second physical volume nobody here holds or the series
 own binding division is not settled — the 《御定奇門寶鑑》第一冊 question exactly.
 Both halves bound here close on their own fourth 卷, so nothing read above is
 waiting on it.
+
+### The 114 charts of 卷之六, and what the 捷覽 states for the same seats
+
+**The Ming 南陽堂 block draws a hundred and fourteen charts, and all of them are
+held to the board.** 卷之六, 古今富貴貧賤夭壽命圖, sheets 383 to 496, one to a sheet:
+孔子 to 張侍郎, each on a lunar date and an hour, 94 of them with the 大限 of an age.
+The work that states the rules drew them, so they say how it applies its own and
+are no second witness to any. The births of the ancients are examples made up for
+the page. They were transcribed on 2026-12-29 before the engine was asked:
+`packages/core/test/mingtu-114.txt`, with a test that lists every cell that parts.
+
+**Of 4130 stars 4110 stand where the engine seats them**, once five charts are laid
+on the birth they were drawn on rather than the one they print. 385, 455, 459 and
+480 print a day that is not their board's: 二十 for 22, 十三 for 12, 初六 for 2 or 3,
+廿六 for 27. 462 has its 命 and its 身 changed over. The twenty others are
+stars misplaced on fourteen charts, five of them 八座. After the comparison six
+readings of mine were taken again on the enlarged plate and corrected: two
+ages (400, 493), two days (434, where a stroke is lost, and 469) and two stars of
+395, first read as the glyphs that were due.
+
+What the drawings say of each divergence:
+
+| | drawn | |
+|---|---|---|
+| 火星 and 鈴星 | 192 of 192, at every hour but 子 | `huoling: fixed` |
+| 大限 | 85 of 94 beside the 命宮; six in it (390, 396, 401, 449, 450, 451), three nowhere (418, 456 and 462 as printed) | `daxian: adjacent` |
+| 四化, nine stems | 387 of 388 circles as `sihua: quanshu`, 壬's 科 to 天府 in eleven of eleven, 戊's to 右弼 in eight of eight | `sihua: quanshu` |
+| 四化 at 庚 | 科 to 天同 and 忌 to 天相, fourteen of fourteen each | the block's own 「庚日武同相」, no value |
+| the ring of 長生 | by the polarity of the year with the sex, 107 of 111 | **not the rule the book states** |
+| an intercalary month | 483, 丙申年閏十二月: 命, 身, 左輔, 右弼, 天刑 and 天姚 on the twelfth | **not the rule the book states** |
+
+**The ring of 長生 is drawn one way and stated another.** 卷之三 has 「男命順女命逆」
+in small type beside 安長生沐浴…養, sheet 154, as both transcriptions do, and the
+engine walks by it. The charts walk forward for 58 陽男 and 2 陰女 and back for 44
+陰男 and 3 陽女; three 陰男 go forward (395, 403, 463), one ring is misprinted (429),
+two charts leave it out (445, 455) and one has 長生 under a blot (389), the rest of
+its ring going back. By the stated rule the 陰男 would go forward and the 陰女 back.
+
+**《紫微斗數捷覽》 (1581) states the rule the charts draw.** 定五局長生例, read on the
+Ming leaf, pdf 32, and in the 點校本, pdf 218:
+
+> 凡命以五行局為主，假如金四局，則巳宮安長生，陽男陰女順行，午宮安沐浴，未宮安冠帶，每宮
+> 各安一星。如陰男陽女，逆行，辰宮安沐浴，卯宮安冠帶，每一宮各安一星，餘仿此。
+
+It is stated, and worked both ways off one birth, as its 大限 is. It does
+not settle which the 《全書》 meant: that book's sentence stands in three copies, and
+its own drawings go against it. The engine has the sentence and no
+parameter for the other.
+
+**An intercalary month is counted as the one it repeats, once.** The same chart is
+in the 捷覽 (pdf 376), on the same date and with 命 in 寅. Under the 《全書》's own
+「凡有閏月俱要依此為例」 it would be in 卯. That is one birth in two prints and a
+drawing without a sentence: `leapMonth: current` still waits on a text that says it.
+
+**The 捷覽 prints charts too, 附今古命圖, pdf 357 to 387, and many are the block's.** They
+were looked over in the 點校本 and not transcribed. The twins share the birth and
+the fourteen stars and part where the two books' rules part, so each book laid
+them by its own table. 胡梅林 is on 廿七 there, where the block prints 廿六 over the
+board of 廿七; 嚴介溪 is on 廿二. Its rules, read on the Ming leaves (pdf 33 to 35) and
+in the 點校本 (222 and 224):
+
+- **安祿權科忌四化訣: 「庚日武陰同」 and 「壬梁紫左武」.** That is `sihua: zuofu` whole,
+  forty cells, in a print of 1581, where this register had it from modern manuals
+  alone. And 庚 with 太陰 for 科 and 天同 for 忌 is what is shipped, in a different
+  work from the 《全書》: of the three readings of that line it now has a Ming print
+  beside it. The four charts on 庚 and the four on 壬 that were looked at are drawn so.
+- **安火鈴星訣 counts by the hour**: 「假如申年辰年子年等生人，則自寅宮起子時，順數至本人生時安
+  火星，自戌宮起子時，順數至本人生時安鈴星。假如甲申年丑時生人，則卯宮安火，亥宮安鈴」. That
+  is `huoling: hour`, four centuries before the manual it was read in. **It is not
+  that value cell for cell**: for 巳酉丑 it seats 火 from 戌 and 鈴 from 卯, 「巳酉丑人戌火
+  卯鈴」, the reverse of the 《全書》 and of the manual, and its 茅狀元, 己巳 at 申, is
+  drawn so, 火星 in 午 and 鈴星 in 亥. The 點校本 notes the difference and does not
+  settle it.
+
+`packages/core/src/parameters.ts` does not name the 捷覽 for either value yet, nor
+declare the walk of the ring: both are put to the user.
+
+Last checked 2026-12-29.
 
 ### The other transmission, and why having it changes two stars and no rule
 
@@ -13908,6 +13988,10 @@ other side, since a sample with no 子 hour has no hour offset of zero in it.
 Two further births were left out because the two engines seat 紫微 apart for
 them, which is a matter of the calendar and not of these stars. The row is
 rung 1 for that run, on one manual's rule.
+
+**A print of 1581 states two of these before any manual**, read 2026-12-29: 「壬梁紫左
+武」, and 火星 and 鈴星 counted on by the hour. § "The 114 charts of 卷之六, and what the
+捷覽 states for the same seats" has both, and where the second parts by a seat.
 
 **These values are not yet attributed, which is a state and is said.**
 `palacePhase: branch`: the 《全書》 works 寅 alone, which both values give as wood.

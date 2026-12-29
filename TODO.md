@@ -41,7 +41,8 @@ the 720 boards of the 析義), which has no tag of its own.
 
 ## What to do next, in the user's order
 
-**The next direction is not chosen.** Ask. What is left of the lens's leads
+**The next direction is not chosen.** Ask. Three things about 紫微斗數 wait on an
+answer: `docs/open.md` § "Held on the user's word". What is left of the lens's leads
 (`docs/open-errands.md` § "The lens elsewhere") waits on a text. The review by
 levels was made on 2026-12-25. A second pass the same day read the rung of every
 row and closed all five levels.
