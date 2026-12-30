@@ -430,7 +430,7 @@ export type YearGodId =
   | 'sangmen' | 'diaoke' | 'baihu' | 'bingfu' | 'sifu' | 'dasha'
   | 'jiesha' | 'zaisha' | 'suisha'
   | 'dahao' | 'xiaohao' | 'suizhide'
-  | 'suide' | 'suidehe'
+  | 'suide' | 'suidehe' | 'suilu'
   | 'zoushu' | 'boshi' | 'lishi' | 'canshi' | 'pobaiwugui'
   | 'jinshen';
 
@@ -470,8 +470,8 @@ export interface YearGod {
  * The 年神 that stand on a direction, from the branch of the year.
  *
  * **The number is a boundary rather than a set.** These are the gods of
- * 《協紀辨方書》卷三 whose position it states outright and completely, in the
- * entry itself, without leaning on a god defined elsewhere — each was read one
+ * 《協紀辨方書》卷三, and 歲祿 of 卷八, whose position it states outright and
+ * completely, in the entry itself, without leaning on a god defined elsewhere — each was read one
  * at a time and each of the source's own enumerations is asserted in the
  * tests. `YEAR_GOD_IDS` is the list; what 卷三 carries beyond it, and why it
  * stays out, is in `docs/sources.md`.
@@ -508,6 +508,8 @@ const YEAR_GODS: readonly {
   byStem?: true;
   /** The seat is a trigram, given as a palace number. */
   byTrigram?: true;
+  /** Read from the year's stem and seated on a branch. */
+  stemToBranch?: true;
 }[] = [
   // 太歲 stands on the year's own branch.
   { id: 'taisui', hanzi: '太歲', pinyin: 'tàisuì', seat: (y) => y },
@@ -564,6 +566,10 @@ const YEAR_GODS: readonly {
   // the first, which is a third statement of the same fact.
   { id: 'suide', hanzi: '歲德', pinyin: 'suìdé', byStem: true, seat: (g) => [0, 6, 2, 8, 4, 0, 6, 2, 8, 4][g] as number },
   { id: 'suidehe', hanzi: '歲德合', pinyin: 'suìdéhé', byStem: true, seat: (g) => [5, 1, 7, 3, 9, 5, 1, 7, 3, 9][g] as number },
+  // 卷八, and the one entry of that juan seated as those of 卷三 are: 「甲年在寅，
+  // 乙年在卯，丙戊年在巳，丁己年在午，庚年在申，辛年在酉，壬年在亥，癸年在子」,
+  // 「歲祿者，歲干臨官方也」. The day's 祿 is the same table asked of a day.
+  { id: 'suilu', hanzi: '歲祿', pinyin: 'suìlù', stemToBranch: true, seat: (g) => RILU_SEATS[g] as number },
   // 破敗五鬼, from 厯例 and enumerated whole: 「甲壬年在巽，乙癸年在艮，丙年在
   // 坤，丁年在震，戊年在離，己年在坎，庚年在兑，辛年在乾」. Ten stems, ten
   // answers, nothing derived. Palace numbers: 巽4 艮8 坤2 震3 離9 坎1 兌7 乾6.
@@ -624,7 +630,7 @@ export const YEAR_GOD_IDS: readonly YearGodId[] = YEAR_GODS.map((g) => g.id);
 
 /** Where each of them stands, for a year. */
 export function yearGodsOf(year: Ganzhi): readonly YearGod[] {
-  return YEAR_GODS.map(({ id, hanzi, pinyin, seat, byStem, byTrigram }) => ({
+  return YEAR_GODS.map(({ id, hanzi, pinyin, seat, byStem, byTrigram, stemToBranch }) => ({
     id,
     hanzi,
     pinyin,
@@ -639,7 +645,10 @@ export function yearGodsOf(year: Ganzhi): readonly YearGod[] {
         } as const)
       : byStem
         ? ({ kind: 'stem', stem: STEMS[seat(year.stem.index)] as Stem } as const)
-        : ({ kind: 'branch', branch: BRANCHES[seat(year.branch.index)] as Branch } as const),
+        : ({
+            kind: 'branch',
+            branch: BRANCHES[seat(stemToBranch ? year.stem.index : year.branch.index)] as Branch,
+          } as const),
   }));
 }
 
@@ -1083,6 +1092,46 @@ export function shenshaOf(
   ];
 }
 
+export type MonthBearingId = 'xiaoyuejian' | 'dayuejian';
+
+/** A bearing held for a month: the palace it stands in, which may be the centre. */
+export interface MonthBearing {
+  id: MonthBearingId;
+  hanzi: string;
+  pinyin: string;
+  palace: Palace;
+}
+
+/**
+ * 小月建 and 大月建, 《協紀辨方書》卷八.
+ *
+ * **小月建** goes forward a palace a month, from the centre in a 陽 year and from
+ * 離 in a 陰 one: 「子寅辰午申戌為陽年，正月起中宮；丑卯巳未酉亥為陰年，正月起離
+ * 九，俱順飛九宮」.
+ *
+ * **大月建** goes back a palace a month, 「子午卯酉年正月起艮八，辰戌丑未年正月起中
+ * 五，寅申巳亥年正月起坤二」, and that is the count of `monthStarOf`: it stands in
+ * the palace the month's central star is at home in, 「其月到某宮，則其宮之星即入中宮而用事」. It is
+ * asked of that function rather than counted again, because the book makes them
+ * one thing. The rule by the year's stem that the 選擇宗鏡 gives is printed there
+ * and corrected; `docs/sources.md` records it.
+ *
+ * What either forbids is 宜忌 and stays in the book.
+ */
+export function monthBearingsOf(yearBranch: Branch, monthBranch: Branch): readonly MonthBearing[] {
+  const step = (monthBranch.index - 2 + 12) % 12;
+  const small = wrapNine((yearBranch.index % 2 === 0 ? 5 : 9) + step);
+  return [
+    { id: 'xiaoyuejian', hanzi: '小月建', pinyin: 'xiǎoyuèjiàn', palace: palace(small) },
+    {
+      id: 'dayuejian',
+      hanzi: '大月建',
+      pinyin: 'dàyuèjiàn',
+      palace: palace(monthStarOf(yearBranch, monthBranch).number),
+    },
+  ];
+}
+
 export interface Almanac {
   /** The officer holding the day. */
   officer: Officer;
@@ -1104,10 +1153,12 @@ export interface Almanac {
    * new year, exactly as it gives the whole of a 節's day to the new month.
    */
   year: Ganzhi;
-  /** The 年神 that stand on a bearing, from the branch of that year. */
+  /** The 年神 that stand on a bearing, from the pillar of that year. */
   yearGods: readonly YearGod[];
   /** 三元九星, the 紫白: the nine laid by that year, and by the month of the page. */
   nineStars: NineStarPlates;
+  /** 小月建 and 大月建, the palaces the month of the page seats them in. */
+  monthBearings: readonly MonthBearing[];
   /** The four virtues of the month, and whether this day carries each. */
   monthGods: readonly MonthGod[];
   /** The 神煞 this day carries, and the ones it does not. */
@@ -1174,6 +1225,7 @@ export function almanacAt(
       year: nineStarsFrom(yearStarOf(sexagenaryYear)),
       month: nineStarsFrom(monthStarOf(year.branch, monthBranch)),
     },
+    monthBearings: monthBearingsOf(year.branch, monthBranch),
     monthGods: monthGodsOf(monthBranch, day),
     shensha: shenshaOf(monthBranch, day, termOpeningTomorrow(julianDayUT, dayNumber, context)),
   };

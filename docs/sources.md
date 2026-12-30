@@ -8641,13 +8641,13 @@ The 月表 and the 立成 of the hours print 寶光; the 立成 of the months st
 The 四庫 text writes 元武 throughout, avoiding the 玄 of the reigning emperor's
 name. The god is 玄武, as the 六壬 board already has it.
 
-### 年神 — twenty-six bearings, and why the number is a boundary and not a set
+### 年神 — twenty-seven bearings, and why the number is a boundary and not a set
 
 The other axis. A chart chooses an hour **and a direction**, and the 年神 are
 what the almanac puts on the second — 卷三 describes each as 所理之地 or
 所在之方, a bearing held for a year.
 
-Twenty-six are implemented, which is all of 卷三 but one — the one being 日遊神, whose entry was empty in the copy read first and has since been read whole in another; § "What is not here" says what still keeps it out. Each of the twenty-six is one whose position 卷三 states outright and
+Twenty-seven are implemented, 歲祿 of 卷八 (§ "歲祿, 小月建 and 大月建 of 卷八") and twenty-six of 卷三, which is all of it but one — the one being 日遊神, whose entry was empty in the copy read first and has since been read whole in another; § "What is not here" says what still keeps it out. Each of the twenty-six is one whose position 卷三 states outright and
 completely, in its own entry, without leaning on a god defined elsewhere:
 
 | | the source's words | |
@@ -8681,7 +8681,7 @@ reference to speak of**. `lunar-javascript` returns a direction for 太歲 and
 for none of the others, and 太歲 is the one that needs no checking, being
 the year's branch by definition. So the evidence is tier 3: a text, quoted, and
 its own worked lists reproduced. **The text states each of them twice**: 卷九
-tabulates all twenty-six over the stems or the branches, the four corners, 金神
+tabulates all twenty-seven over the stems or the branches, the four corners, 金神
 and 災煞 with the rest, and agrees in every cell. That is a text checking itself,
 and the row stands on rung 4 since 2026-12-29.
 
@@ -8999,8 +8999,9 @@ wrong for seventy-two days of it, which is worse than not having one.
 
 The 協紀's 義例 runs from 卷三 to 卷八. This layer reads 卷三 for the year's
 bearings, 卷四 for 建除 and the 四德, 卷五 and 卷六 for the day 神煞, and 卷七
-for the 十二神 — and **卷七 has more in it than the 十二神, and of 卷八 it reads one
-entry**, 三元九星, § "三元九星 — the 紫白 of the year and of the month". Both were opened on the 四庫 woodblock on 2026-08-30, and what they
+for the 十二神 — and **卷七 has more in it than the 十二神, and of 卷八 it reads four
+entries**: 三元九星, § "三元九星 — the 紫白 of the year and of the month", and 歲祿, 小月建
+and 大月建, § "歲祿, 小月建 and 大月建 of 卷八". Both were opened on the 四庫 woodblock on 2026-08-30, and what they
 hold is written here so that the boundary is a statement rather than an
 impression.
 
@@ -9014,19 +9015,20 @@ day's pillar settles alone; the three that ask for the 月將 besides are left o
 **卷八 義例六** is twenty-four bearings and no days at all: 歲祿, 飛天祿,
 飛天馬, 飛宮貴人, 通天竅, 走馬六壬, 四利三元, 蓋山黃道, 三元九星, 八節三奇,
 巡山羅睺, 坐煞向煞, 灸退, 獨火, 浮天空亡, 陰府太歲, 天官符, 飛天官符,
-飛地官符, 飛大煞, 小月建, 大月建, 丙丁獨火, 月遊火. **三元九星 alone travels, and
-the first of them shows that the criterion is not what excludes them.** 歲祿 is
-stated the way every 卷三 entry the engine carries is stated — 「甲年在寅，乙年
+飛地官符, 飛大煞, 小月建, 大月建, 丙丁獨火, 月遊火. **三元九星, 歲祿,
+小月建 and 大月建 travel, and the first of them shows that the criterion is not what
+excludes the rest.** 歲祿 is stated the way every 卷三 entry the engine carries is stated — 「甲年在寅，乙年
 在卯，丙戊年在巳，丁己年在午，庚年在申，辛年在酉，壬年在亥，癸年在子」 — with a
 按 giving the mechanism, 「歲祿者，歲干臨官方也」, and a closing clause in which
 the source accounts for its own asymmetry: 「日祿見本條，月神皆從支取，故獨無月
 祿例」. Outright, complete, in its own entry, leaning on nothing defined
-elsewhere. It passes the test the twenty-six passed and it is not here.
+elsewhere. It passes the test the twenty-six of 卷三 passed, and
+is carried since 2026-12-30.
 
-So **the boundary is 卷三, 卷七 and one entry of 卷八, and not «what the 協紀 ratifies»**, and
+So **the boundary is 卷三, 卷七 and four entries of 卷八, and not «what the 協紀 ratifies»**, and
 `docs/parameters.md` says so in the parameter's own words. What would carry
 卷八 is not a source — the source is read, quoted and on the shelf — but the
-work of entering twenty-three more bearings and the tests that hold each to its
+work of weighing twenty more entries and the tests that hold each to its
 enumeration, which is the same work the twenty-six cost and is not owed to any
 refusal. Recorded here so that a reader counting bearings knows what the count
 is a count of.
@@ -9075,6 +9077,49 @@ reckoning that turns both on the date. The laying out rests on the text alone.
 star is good to build under is 宜忌. The nine carry no valence, and are not the
 nine stars of a dunjia plate, which share the count and are laid by the 局. The
 stars of a day and of an hour are not in this entry and are not computed.
+
+### 歲祿, 小月建 and 大月建 of 卷八
+
+Read 2026-12-30 on the 四庫 woodblock, `xieji-bianfang-skqs-juan07-08.pdf`, leaf 三
+(pdf pp. 104–105) and leaves 五十八 to 六十三 (pp. 214–224), and carried the same day
+on the user's word: 歲祿 as a bearing of the year in `yearGodsOf`, the other two as
+`monthBearingsOf`, handed over in `Almanac.monthBearings`.
+
+**歲祿** is the branch where the year's stem is at 臨官, 「歲祿者，歲干臨官方也」, ten
+cells printed as a wheel and as a sentence. The day's 祿 is the same table asked of
+a day. The 立成 of 卷九 prints the column again (內府, `ce05`, sheet 3), ten of ten.
+
+**小月建** goes forward a palace a month, from the centre in a 陽 year and from 離 in
+a 陰 one: 「子寅辰午申戌為陽年，正月起中宮；丑卯巳未酉亥為陰年，正月起離九，俱順飛九宮」. The 按
+derives both from one procedure, the 陽建 寅 or the 陰建 戌 of the first month laid at
+the centre, and calls the second opening 「捷法」, a short way to it.
+
+**大月建** goes back a palace a month, 「子午卯酉年正月起艮八，辰戌丑未年正月起中五，寅申巳亥年正月
+起坤二，逐月逆轉」. **It is the star at the centre of the month, said as a place**: the
+按 states it, 「月建即三元月九星入中宮之一星」, and 「其月到某宮，則其宮之星即入中宮而用事」. So the
+engine asks `monthStarOf` and counts nothing again, and every surface that shows a
+reader both says they are one fact. The two agreeing corroborates neither.
+
+**A second rule is recorded and has no parameter.** The same entry quotes the
+《選擇宗鏡》, which opens the count by the year's **stem**: 「甲丁庚癸年正月起艮八，乙戊辛年
+正月起中五，丙己壬年正月起坤二，逆行九宮」. The 按 says it was drawn from the ten years 甲子
+to 癸酉, where it agrees, and parts from 甲戌 on: 「是蓋止據甲子至癸酉十年而撮其例，遂致誤也。
+今依元經改正」. Counted here, the two agree on twenty years of the sixty, 甲子 to 癸酉
+and 甲午 to 癸卯. The rule is attributed and whole, and it is known only from the
+book that corrects it: the 《選擇宗鏡》 is not on the shelf. The user left it as a
+note on 2026-12-30.
+
+**What it was checked against.** The five wheels, 288 cells over twelve years and
+twelve months. Then the 年表 of the 內府 print for three years on which the two rules
+part, 甲戌 and 乙亥 (`ce07`, sheets 58 and 63) and 丙午 (`ce09`, sheet 17): seventy-two
+cells of seventy-two, and 大月建 by the branch. All are in
+`packages/core/test/month-bearings.test.ts`. It is one book checking itself.
+
+**What does not travel.** Both are bans on repairs and on moving earth, which is
+宜忌, and no valence is given them. Each holds the three of the 二十四山 its palace
+has, 「每宮亦占三位」, which the palace says already. That 小月建 harms children and
+大月建 the head of the house is told by the 按 in order to be refused: 「術士不明其義，乃因
+其大小名而謬為之說」.
 
 ### The twelve hours of a day, which 卷七 states
 

@@ -216,6 +216,11 @@ export function formatAlmanac(page: Almanac, t: Translator): string {
     })
     .join('   ');
 
+  const month = page.monthBearings.map(
+    ({ id, hanzi, pinyin, palace }) =>
+      `${hanzi} ${pinyin} ${t(`label.monthbearing.${id}` as MessageKey)} → ${t(`label.palace.${palace.id}` as MessageKey)} ${glyph(palace)}`,
+  );
+
   // The 神煞 the day carries, and only those: the list is mostly absences —
   // 天赦 falls a few times a year — and printing every «no» would bury the one
   // «yes». What each is *for* is 宜忌 and is not here.
@@ -235,6 +240,8 @@ export function formatAlmanac(page: Almanac, t: Translator): string {
     // and not a dash: the pillar is hanzi and the mark sits against it, and
     // `→` is spoken for one level down, where each god names its seat.
     `  ${pad(t('cli.field.yearGods'), 20)}${page.year.hanzi} · ${gods}`,
+    `  ${pad(t('cli.field.monthBearings'), 20)}  ${month.join('\n' + ' '.repeat(24))}`,
+    `${' '.repeat(24)}${t('cli.value.dayuejianSame')}`,
     `  ${pad(t('cli.field.yearStars'), 20)}  紫白 zǐbái`,
     ...nineStars(page.nineStars.year, t),
     `  ${pad(t('cli.field.monthStars'), 20)}  紫白 zǐbái`,

@@ -36,14 +36,15 @@ the direction from § "What to do next". Read a section of a file, not the file.
 ## Where it stands, 2026-12-30
 
 **0.96.0** is what https://shipan.it reads, tagged `v0.96.0`: phase 179, the 紫白 of the year
-and of the month on the almanac's page.
+and of the month on the almanac's page. **0.97.0** is built and not released: phase 180,
+歲祿, 小月建 and 大月建 on the same page.
 
 ## What to do next, in the user's order
 
 **The next direction is not chosen.** Ask, and put these forward:
 
 - the part of the 曆注 that no board carries and whose text is on the shelf: the other
-  twenty-three entries of 卷八 (`leads/almanac.md`), to be weighed one at a time.
+  twenty entries of 卷八 (`leads/almanac.md`), to be weighed one at a time.
 
 **Every part is held to its printed texts**, 奇門, 六壬, 太乙, 紫微斗數, 七政四餘 and 八字 in
 phases 158 to 173 and the 曆注 in 175. The review by levels closed on

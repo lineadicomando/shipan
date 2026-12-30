@@ -585,6 +585,22 @@
             }
           },
           {
+            "id": "suilu",
+            "hanzi": "歲祿",
+            "pinyin": "suìlù",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 5,
+                "id": "si",
+                "hanzi": "巳",
+                "pinyin": "sì",
+                "element": "huo",
+                "yang": false
+              }
+            }
+          },
+          {
             "id": "pobaiwugui",
             "hanzi": "破敗五鬼",
             "pinyin": "pòbàiwǔguǐ",
@@ -1022,6 +1038,36 @@
             }
           ]
         },
+        "monthBearings": [
+          {
+            "id": "xiaoyuejian",
+            "hanzi": "小月建",
+            "pinyin": "xiǎoyuèjiàn",
+            "palace": {
+              "number": 6,
+              "id": "qian",
+              "hanzi": "乾",
+              "pinyin": "qián",
+              "symbol": "☰",
+              "element": "jin",
+              "direction": "nw"
+            }
+          },
+          {
+            "id": "dayuejian",
+            "hanzi": "大月建",
+            "pinyin": "dàyuèjiàn",
+            "palace": {
+              "number": 1,
+              "id": "kan",
+              "hanzi": "坎",
+              "pinyin": "kǎn",
+              "symbol": "☵",
+              "element": "shui",
+              "direction": "n"
+            }
+          }
+        ],
         "monthGods": [
           {
             "id": "tiande",
@@ -2979,6 +3025,22 @@
             }
           },
           {
+            "id": "suilu",
+            "hanzi": "歲祿",
+            "pinyin": "suìlù",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 5,
+                "id": "si",
+                "hanzi": "巳",
+                "pinyin": "sì",
+                "element": "huo",
+                "yang": false
+              }
+            }
+          },
+          {
             "id": "pobaiwugui",
             "hanzi": "破敗五鬼",
             "pinyin": "pòbàiwǔguǐ",
@@ -3432,6 +3494,36 @@
             }
           ]
         },
+        "monthBearings": [
+          {
+            "id": "xiaoyuejian",
+            "hanzi": "小月建",
+            "pinyin": "xiǎoyuèjiàn",
+            "palace": {
+              "number": 1,
+              "id": "kan",
+              "hanzi": "坎",
+              "pinyin": "kǎn",
+              "symbol": "☵",
+              "element": "shui",
+              "direction": "n"
+            }
+          },
+          {
+            "id": "dayuejian",
+            "hanzi": "大月建",
+            "pinyin": "dàyuèjiàn",
+            "palace": {
+              "number": 3,
+              "id": "zhen",
+              "hanzi": "震",
+              "pinyin": "zhèn",
+              "symbol": "☳",
+              "element": "mu",
+              "direction": "e"
+            }
+          }
+        ],
         "monthGods": [
           {
             "id": "tiande",
@@ -5345,6 +5437,22 @@
             }
           },
           {
+            "id": "suilu",
+            "hanzi": "歲祿",
+            "pinyin": "suìlù",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 5,
+                "id": "si",
+                "hanzi": "巳",
+                "pinyin": "sì",
+                "element": "huo",
+                "yang": false
+              }
+            }
+          },
+          {
             "id": "pobaiwugui",
             "hanzi": "破敗五鬼",
             "pinyin": "pòbàiwǔguǐ",
@@ -5782,6 +5890,36 @@
             }
           ]
         },
+        "monthBearings": [
+          {
+            "id": "xiaoyuejian",
+            "hanzi": "小月建",
+            "pinyin": "xiǎoyuèjiàn",
+            "palace": {
+              "number": 6,
+              "id": "qian",
+              "hanzi": "乾",
+              "pinyin": "qián",
+              "symbol": "☰",
+              "element": "jin",
+              "direction": "nw"
+            }
+          },
+          {
+            "id": "dayuejian",
+            "hanzi": "大月建",
+            "pinyin": "dàyuèjiàn",
+            "palace": {
+              "number": 1,
+              "id": "kan",
+              "hanzi": "坎",
+              "pinyin": "kǎn",
+              "symbol": "☵",
+              "element": "shui",
+              "direction": "n"
+            }
+          }
+        ],
         "monthGods": [
           {
             "id": "tiande",
@@ -7578,6 +7716,22 @@
             }
           },
           {
+            "id": "suilu",
+            "hanzi": "歲祿",
+            "pinyin": "suìlù",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 5,
+                "id": "si",
+                "hanzi": "巳",
+                "pinyin": "sì",
+                "element": "huo",
+                "yang": false
+              }
+            }
+          },
+          {
             "id": "pobaiwugui",
             "hanzi": "破敗五鬼",
             "pinyin": "pòbàiwǔguǐ",
@@ -8015,6 +8169,36 @@
             }
           ]
         },
+        "monthBearings": [
+          {
+            "id": "xiaoyuejian",
+            "hanzi": "小月建",
+            "pinyin": "xiǎoyuèjiàn",
+            "palace": {
+              "number": 6,
+              "id": "qian",
+              "hanzi": "乾",
+              "pinyin": "qián",
+              "symbol": "☰",
+              "element": "jin",
+              "direction": "nw"
+            }
+          },
+          {
+            "id": "dayuejian",
+            "hanzi": "大月建",
+            "pinyin": "dàyuèjiàn",
+            "palace": {
+              "number": 1,
+              "id": "kan",
+              "hanzi": "坎",
+              "pinyin": "kǎn",
+              "symbol": "☵",
+              "element": "shui",
+              "direction": "n"
+            }
+          }
+        ],
         "monthGods": [
           {
             "id": "tiande",
@@ -9549,6 +9733,22 @@
             }
           },
           {
+            "id": "suilu",
+            "hanzi": "歲祿",
+            "pinyin": "suìlù",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 5,
+                "id": "si",
+                "hanzi": "巳",
+                "pinyin": "sì",
+                "element": "huo",
+                "yang": false
+              }
+            }
+          },
+          {
             "id": "pobaiwugui",
             "hanzi": "破敗五鬼",
             "pinyin": "pòbàiwǔguǐ",
@@ -9986,6 +10186,36 @@
             }
           ]
         },
+        "monthBearings": [
+          {
+            "id": "xiaoyuejian",
+            "hanzi": "小月建",
+            "pinyin": "xiǎoyuèjiàn",
+            "palace": {
+              "number": 6,
+              "id": "qian",
+              "hanzi": "乾",
+              "pinyin": "qián",
+              "symbol": "☰",
+              "element": "jin",
+              "direction": "nw"
+            }
+          },
+          {
+            "id": "dayuejian",
+            "hanzi": "大月建",
+            "pinyin": "dàyuèjiàn",
+            "palace": {
+              "number": 1,
+              "id": "kan",
+              "hanzi": "坎",
+              "pinyin": "kǎn",
+              "symbol": "☵",
+              "element": "shui",
+              "direction": "n"
+            }
+          }
+        ],
         "monthGods": [
           {
             "id": "tiande",

@@ -583,9 +583,12 @@ Not uniformly, and the difference matters when you are asked to justify one.
   implementation consulted carries 兵禁, 四絕 or 四離 — though the last two rest
   on solar terms this project verifies to the second, where 兵禁 rests on a
   table nothing checks. 地囊 follows the list the 協紀 corrects and not the older one it prints, and
-  臨日 is 吉 as that work has it, where others print 凶. Both are in `docs/sources.md`. The **twenty-six 年神** are
+  臨日 is 吉 as that work has it, where others print 凶. Both are in `docs/sources.md`. The **twenty-seven 年神** are
   the exception in this layer: they have no runnable reference at all, and rest
-  on 《協紀辨方書》卷三 with the source's own worked lists reproduced in tests.
+  on 《協紀辨方書》卷三, and 卷八 for 歲祿, with the source's own worked lists reproduced
+  in tests. So do **小月建** and **大月建** (`almanac.monthBearings`), a palace each for
+  the month. 大月建 is the home palace of the 紫白 star at the month's centre: never
+  report the two as agreeing.
   Say so if you quote a bearing. The **紫白** of the year and of the month
   (`almanac.nineStars`), nine stars each on a palace, are of the first kind:
   the star at the centre agrees with an independent implementation on every day

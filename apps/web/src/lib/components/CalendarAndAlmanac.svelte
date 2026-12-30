@@ -188,6 +188,20 @@
               {/each}
             </dd>
           {/if}
+
+          {#if page.monthBearings}
+            <dt>{t('cli.field.monthBearings')}</dt>
+            <dd>
+              {#each page.monthBearings as bearing}
+                <span class="bearing">
+                  <span class="glyph">{bearing.hanzi} {bearing.pinyin}</span>
+                  {t(`label.monthbearing.${bearing.id}` as MessageKey)}
+                  · {t(`label.palace.${bearing.palace.id}` as MessageKey)}
+                </span>
+              {/each}
+              <span class="bearing note">{t('cli.value.dayuejianSame')}</span>
+            </dd>
+          {/if}
         </dl>
       </div>
       {#if page.nineStars}
@@ -261,6 +275,8 @@
   }
   /* A run of gods wraps as a run, and no entry is ever split across a line. */
   .entry { display: inline-block; margin-inline-end: 0.6rem; white-space: nowrap; }
+  /* Two of them, each with its name in full: a line apiece, free to wrap. */
+  .bearing { display: block; }
   /* The virtue the day actually holds is the news. Weight, not colour, so the
      mark survives a sheet of paper. */
   .onday { font-weight: 600; }

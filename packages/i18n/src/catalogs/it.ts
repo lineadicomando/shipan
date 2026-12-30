@@ -1081,6 +1081,7 @@ export const it: Record<MessageKey, string> = {
 
   'label.yeargod.suide': 'la virtù dell’anno',
   'label.yeargod.suidehe': 'il compagno della virtù',
+  'label.yeargod.suilu': 'l’emolumento dell’anno',
 
   'label.yeargod.zoushu': 'l’estensore dei memoriali',
   'label.yeargod.boshi': 'l’erudito',
@@ -1089,6 +1090,9 @@ export const it: Record<MessageKey, string> = {
   'label.yeargod.pobaiwugui': 'i cinque spettri della rovina',
 
   'label.yeargod.jinshen': 'lo spirito del metallo',
+
+  'label.monthbearing.xiaoyuejian': 'il piccolo fondatore del mese',
+  'label.monthbearing.dayuejian': 'il grande fondatore del mese',
 
   'label.monthgod.tiande': 'la virtù del cielo',
   'label.monthgod.tiandehe': 'la virtù del cielo congiunta',
@@ -3125,6 +3129,9 @@ export const it: Record<MessageKey, string> = {
   'cli.field.monthGods': 'Virtù del mese',
   'cli.field.shensha': 'Il giorno porta',
   'cli.field.yearGods': 'Dèi dell’anno',
+  'cli.field.monthBearings': 'Direzioni del mese',
+  'cli.value.dayuejianSame':
+    'Il grande fondatore sta nel palazzo d’origine della stella volante che questo mese occupa il centro: è lo stesso dato, detto due volte.',
   'cli.field.yearStars': 'Stelle volanti dell’anno',
   'cli.field.monthStars': 'Stelle volanti del mese',
   'web.almanac.starsNote': 'Ogni casella è una direzione, con il sud in alto.',

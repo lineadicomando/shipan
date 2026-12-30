@@ -1119,6 +1119,7 @@ export const en = {
 
   'label.yeargod.suide': 'the virtue of the year',
   'label.yeargod.suidehe': 'the virtue’s companion',
+  'label.yeargod.suilu': 'the year’s emolument',
 
   'label.yeargod.zoushu': 'the memorialist',
   'label.yeargod.boshi': 'the erudite',
@@ -1127,6 +1128,9 @@ export const en = {
   'label.yeargod.pobaiwugui': 'the five ghosts of ruin',
 
   'label.yeargod.jinshen': 'the metal spirit',
+
+  'label.monthbearing.xiaoyuejian': 'the small founder of the month',
+  'label.monthbearing.dayuejian': 'the great founder of the month',
 
   'label.monthgod.tiande': 'the virtue of heaven',
   'label.monthgod.tiandehe': 'heaven’s virtue joined',
@@ -3529,6 +3533,9 @@ export const en = {
   'cli.field.monthGods': 'Virtues of the month',
   'cli.field.shensha': 'The day carries',
   'cli.field.yearGods': 'Year gods',
+  'cli.field.monthBearings': 'Bearings of the month',
+  'cli.value.dayuejianSame':
+    'The great founder stands where the flying star now at the centre has its home: it is the same fact stated twice.',
   'cli.field.yearStars': 'Flying stars of the year',
   'cli.field.monthStars': 'Flying stars of the month',
   'web.almanac.starsNote': 'Each square is a direction, with the south at the top.',
