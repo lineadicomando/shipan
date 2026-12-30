@@ -731,7 +731,8 @@ export function registerComputeTaiyi(server: McpServer, context: ToolContext): v
         '民基), 五福, and 大遊. It also names the conditions 卷三 states — 掩 擊 迫 囚 關 ' +
         '格 對 — each with the fortune that chapter gives it, and 杜, the word the 《太乙數統宗大全》 ' +
         'writes where both generals of one party stand in the centre, which comes with no ' +
-        'fortune because that work gives it none. ' +
+        'fortune because that work gives it none. 掩 of the host’s 大將 by 始擊 comes without one ' +
+        'too: the chapter makes it turn on whether the host’s count is 和, and names no test. ' +
         'The input is a year and nothing else, or under ji riji a date and nothing else, or under ' +
         'ji shiji a date, a time and a place, as every board of an hour takes them; never ' +
         'somebody’s birth. This board is 太乙主天 and its subject is the year, the day or the hour ' +

@@ -66,15 +66,8 @@ that is on the shelf.
 
 ## 8. Leads against the register
 
-- **The 統宗's own copy of the 歌 puts 丁 in 乾.** The shelf's
-  transcriptions of the 統宗 卷一 (`qimen-dunjia-tongzong-juan01-ctext.html`,
-  and `qimen-dunjia-tongzong-jianti.txt`, simplified, which collates with it
-  and is not independent) read 「更嫌六乙來臨二，丙丁臨六亦如之」. The register
-  names the 統宗 a holder of `dingTomb: gen` on its 四十格 (「丁奇艮宮」). If the
-  plate reads as the transcriptions, one work gives 丁 two palaces, as
-  吉凶格解 gives 乙 two. Check the 故宮 第426冊 print. It already divides on
-  乙: 卷十一 has 「入墓丁艮乙丙乾」 at series p. 148 and 「乙奇到坤」 at p. 150
-  (read on the plate 2026-10-25).
+- *(settled on the plate: the 統宗's own copy of the 歌 puts 丁 in 乾, `docs/sources.md`'s table
+  of the 歌's couplet, 卷一 奇門秘訣總賦.)*
 - **The Wikisource 歌 (羅通) puts 乙 in 乾**: 「更兼乙奇來臨六，丁奇臨八亦同時」.
   That is `yiTomb: qian` + `dingTomb: gen`, the 秘笈大全 verse's and 三璋's
   cells. The register's holders for `yiTomb: qian` do not include the 歌. The

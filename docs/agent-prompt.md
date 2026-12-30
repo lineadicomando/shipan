@@ -327,7 +327,10 @@ neither disputed.
   **杜 is printed with neither a sentence nor a fortune**: it is not 卷三's but
   the word the 《太乙數統宗大全》's 立成 writes where both generals of one party
   stand in the centre, and that work weighs it nowhere read. Report the
-  standing; do not lend it the 凶 its neighbours carry.
+  standing; do not lend it the 凶 its neighbours carry. **掩 has no fortune either
+  where its `partner` is `hostGeneral`**, 始擊 standing on the palace of the
+  host's 大將: 卷三 calls that 吉 if the host's count is 和 and 凶 if it is not, and
+  does not say by which test. `accord` is one of three and does not settle it.
 - **The received doctrine of 太乙 is dynastic and is not here.** What the
   manuals hang on this board is epochal — which state falls, which year an army
   breaks, 陽九之災 and 百六之厄 — dated, falsifiable by nobody, and read as

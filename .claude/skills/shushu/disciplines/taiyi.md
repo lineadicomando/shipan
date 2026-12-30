@@ -224,7 +224,8 @@ Register sections are cited as §. Parameters are `TaiyiOptions` in
     the units. This is `ding`.
 13. **The conditions** (`patterns`). Triggers as in 金鏡 卷三, read off the
     Wikisource text:
-    - **掩 yǎn**: 始擊 in 太乙's palace.
+    - **掩 yǎn**: 始擊 in 太乙's palace; and 始擊 in the palace of the host's 大將,
+      marked with `partner: hostGeneral` and without `valence`.
     - **擊 jī**: 始擊 one 辰 or one 宮 ahead of or behind 太乙.
     - **迫 pò**: 文昌 and the four generals beside 太乙. 宮迫 is slow, 辰迫 is
       fast, and 「上目無迫」.
@@ -336,7 +337,8 @@ are refused (§ "What 卷三 says each condition is").
 
 - **掩**: 「掩襲刼殺之義」.
   - 卷三 adds 「掩主大將，主人筭和吉，不和凶」. This is 始擊 sharing the host
-    general's palace, a sub-case the engine does not mark.
+    general's palace. The engine marks it and leaves the fortune out, 和 being
+    undefined there.
   - The 武經總要 writes 「始擊將大武掩主大將」 at 陽局 1 *(web)*.
   - 淘金歌: 「客目太乙同為掩，客非利兮…始擊掩主最為凶」.
 - **擊**: 「臣凌君，卑凌尊，下凌上，僭也」. The 統宗 cites 「迫灾輕而擊災重」.
@@ -454,7 +456,7 @@ same shape per 局 *(web)*:
     and generals (C). `accord` is the eye's test only.
   - `ding`: the 定目, 定算 and its generals (統宗).
   - `patterns`: 掩 擊 迫 囚 關 格 對 杜, each with `subject`, `partner`,
-    `palace`, `kind` (前/後 辰/宮) and, for the seven of 卷三, `valence` 凶;
+    `palace`, `kind` (前/後 辰/宮) and, for the seven of 卷三, `valence` 凶, save 掩 with a `partner`;
     six carry the 之義 `meaning` (對 has an omen list and none). 杜 carries
     neither (D). This is the input for 五將發.
   - `gate`: the 30-year 直使. It is not the 三門 of 卷四.
@@ -467,7 +469,6 @@ same shape per 局 *(web)*:
   - 長短, 三才, 孤單 (all derivable by the reader from `count`);
   - the digit lists;
   - 絕陽 and 絕陰 palaces;
-  - 掩 of the host's general by 始擊;
   - the elements of the roles.
 
   `docs/agent-prompt.md` and `prompt.taiyi.read` say which are the reader's.

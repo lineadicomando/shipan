@@ -13091,6 +13091,70 @@ leaves are on this art. Their 積年 to 嘉靖三十一年壬子 is 10 155 469, 
 
 Last checked 2026-12-24.
 
+### The dated years of the Ming manuscript, and the two sentences 卷三 and 卷六 add
+
+Read on 2026-12-30, on the plate in both copies: the 四庫, vol. 810 pp. 877–878 and
+901–902, and the Ming manuscript, sheets 43–51 and 81–87.
+
+**掩 has a second body.** 卷三 推掩法, alike in the two copies: 「掩主大將，主人筭和
+吉，不和凶」. 始擊 covers the host's 大將 as it covers 太乙, by standing in its palace.
+The engine marks it since that day, `yan` with `shiji` as subject and
+`hostGeneral` as `partner`, on six 局 of the 144. The 《統宗》's 立成 of 卷三十一,
+whose notes were transcribed for another question, is the check:
+
+| | 局 where the rule falls | the note beside the 始擊 |
+|---|---|---|
+| 陽 | 1, 10, 54 | 掩主大將 in all three; at 1 the second character is broken |
+| 陰 | 14 | 易氣關主大將, the same standing under the name of 關 |
+| 陰 | 10 | 外擊宮 |
+| 陰 | 26 | none |
+
+No other row of either table prints it. Three of six are therefore named as the
+金鏡 names them, and the 陰 table is not a second witness to the word.
+
+**It carries no fortune.** 卷三 makes it 吉 or 凶 by the host's count, 和 or not, and
+three tests of 和 are handed down (§ "陰陽和不和: three tests, and the one that
+travels") without the sentence saying which it means.
+
+**The count read against 太乙's palace is named, and the test stays uncomputed.**
+卷六 推陰陽以占厄會: 「太乙在陽宮筭得奇為重陽，厄在火；太乙在陰宮筭得偶為重陰，厄在
+水。若主人得主厄，若客得客厄也」. So each party's count is read, and the negative this
+register kept, that no count is named, was of 卷二 and of the 《統宗》卷六 and not of
+the work. The manuscript works one year by it: 876, 局 57, 太乙 in 三宮, 主算 10,
+「太乙在陽宮算得奇為重陽…厄在主」. **A count of ten is called odd there**, which holds
+if ten is read as one, as the 大將 reads it (「若得十置一」) and as the neighbouring
+推孤單 does, filing 一十 and 三十 under 孤陽. The case is a century and a half later than
+王希明. Left out on the user's word: it gives the names 和, 重陽 and 重陰 to the counts
+`accord` already names by the eye, and on the plain parity of the count the two
+part at 72 of the 144 counts of each table.
+
+**The manuscript dates years the 四庫 leaves out.** Under the rules of 卷三 and 卷六 it
+works a year each, from 494 BCE to 940, with 局, 太乙, eyes, counts and generals as
+the case needs them. The later ones cannot be 王希明's, who wrote about 730, so a
+later hand added them; when, the manuscript does not say. Twenty-five were laid,
+and **twenty agree with the engine in every value printed**: 311, 385, 618, 620,
+630, 683, 751, 756, 757, 830, 858, 876, 877, 893, 900, 905, 912, 916, 918 and 940.
+The five that part:
+
+| Year as printed | What parts | What it is |
+|---|---|---|
+| 夫差二年丁未, 494 BCE | 庚子元 局 44, where the epoch gives 56 | the board of 局 44, but for 主算 32 with a 大將 in 三宮, which wants 33; 丁未 does not fall on 局 44 of a 庚子元. Twelve years off the count the other cases keep |
+| 梁太清三年己巳, 549 | 局 17, where the year is 18 | the board of 局 17 whole, which is the year before |
+| 武德九年丙戌, 626 | 文昌 陽德 and 主算 6 | 局 23 has 陰德 and 16, in this work's own 立成 too |
+| 貞觀八年甲午, 634 | 主算 31 | 局 31 has 33, in this work's own 立成 too |
+| 開元十年庚戌, 722 | the name of the year | 722 is 壬戌, and the board is 722's |
+
+Of the twenty, 756, 757 and 876 are numbered a year low in their reign beside the right
+干支, which is what the board follows.
+
+**The conditions are named where the engine names them**: 掩 at 311, 擊 at 618, 關 at
+830, 客大將格太乙 at 858, 對 at 940. 830 and 912 are cases of the 《統宗》卷七 as well,
+so they are no new check. One line goes the other way: at 912, under 執提, 「此局主大將格對為
+提格」 uses 格 of the host's 大將, which `geHost: zhuke` marks and the default does not.
+It explains 提格 in a case by a later hand, and the trigger of 卷三 stays 客.
+
+Last checked 2026-12-30. The years are in `texts/taiyi/jinjing-juan03-06/`.
+
 ### Whose each value of a 太乙 board is
 
 Written 2026-10-07, under § "The standard, stated once". It attributes what
@@ -13367,8 +13431,9 @@ and moves no rung: the two rows stand on rung 5.
 The 《統宗》's 立成 labels all its counts by the third test and none by the
 first: § "《太乙數統宗大全》卷三十一: the second 立成".
 
-The test against 太乙's palace is not computed: no count is named for it, and
-choosing one would be a parameter with nobody behind either value. 王希明's
+The test against 太乙's palace is not computed. 卷六 names its count, each party's
+own, which corrects what is said above (read 2026-12-30): § "The dated years of
+the Ming manuscript, and the two sentences 卷三 and 卷六 add". 王希明's
 lists are not computed: three prints, three lists. Last checked 2026-10-11.
 
 ### What is not here
@@ -13615,7 +13680,7 @@ The third kind does not, and is the dynastic layer this engine declines.
 
 | | carried — what it **is** | left out — what it **foretells** |
 |---|---|---|
-| 掩 | 掩襲刼殺之義 | 嵗計遇之，王綱失序，臣張君弱，宜修徳以禳之 · 若掩太乙在陽絶之地君凶，隂絶之地臣誅 |
+| 掩 | 掩襲刼殺之義 | 嵗計遇之，王綱失序，臣張君弱，宜修徳以禳之 · 若掩太乙在陽絶之地君凶，隂絶之地臣誅 · 掩主大將，主人筭和吉，不和凶 |
 | 擊 | 所為撃者，臣凌君，卑凌尊，下凌上，僭也 | 嵗計遇之，將相相伐之義也 |
 | 迫 | 宫迫災㣲緩，辰迫災急疾 | 嵗計遇迫，人君慎之 |
 | 囚 | 囚者，簒戮之義也 | 若在陽氣絶氣之地大凶 · 若在絶陽絶隂之地自敗臣受誅 |

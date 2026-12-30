@@ -22,8 +22,7 @@ shelf.
 4. **Order of 涉害, and its count.** Built on 2026-10-30 as `shehai` and
    `shehaiFrom`. See § 3, item 3.
 5. *(merged into 4.)*
-6. **Direction of the generals.** The rule has witnesses (精解 ★, 增注 ★,
-   神定經 ☆) and no row in `docs/sources.tsv`. Add one. 陳公獻's 125 cases
+6. **Direction of the generals.** The rule has its row in `docs/sources.tsv`. 陳公獻's 125 cases
    lay the generals the engine's way wherever the noble's seat is right
    (`texts/liuren/zhinan-cases/`), which is his practice beside his 增注.
 7. **The 通書 clause 「冬至後用之 / 夏至後用之」** on 陽/陰貴 (星曆考原 卷五 ☆,
@@ -82,7 +81,7 @@ shelf.
 8. **返吟 「六日」.** The register checks the engine against 卷一's six days.
    大全卷五 and 《金匱經》 say four, with 丁未 and 己未 as 八專. Transmissions
    are identical, so the effect is on the name only.
-9. **The direction of the generals has no register row** (§ 7.6).
+9. *(settled: the direction of the generals has its row, § 7.6.)*
 
 ## 9. Bibliography
 

@@ -66,8 +66,10 @@ of [`docs/open.md`](open.md), and held to the code with it by
   and 《御定五星精義》 five, four and four; the 小限, 月限 and 童限; the 飛限, whose list and
   diagram in 《星學大成》卷七 part over which palace of the triad comes first; the 竹羅三限
   of the same 卷; the 距星 of 觜 and 參.
-- **太乙.** Two of the three tests of 陰陽和不和: 太乙's palace against a count, where
-  no count is named, and 王希明's lists, which a Ming manuscript gives clean and the 淘金歌 gives
+- **太乙.** Two of the three tests of 陰陽和不和: 太乙's palace against each
+  party's count, which 卷六 of the 金鏡 names, left uncomputed on the user's word of 2026-12-30
+  (`docs/sources.md` § "The dated years of the Ming manuscript, and the two sentences 卷三 and
+  卷六 add"), and 王希明's lists, which a Ming manuscript gives clean and the 淘金歌 gives
   otherwise. The
   eye's test is computed. The 太歲 as a body of 格, on the 《統宗》's 589 board. A
   fortune or a sentence for 杜, which is computed since 2026-10-15 on the word
@@ -102,9 +104,7 @@ of [`docs/open.md`](open.md), and held to the code with it by
 **Asked and not found, so not asked of the same works again**: a
 時計 board with a date on it, of 《太乙金鏡式經》卷六 and 卷九 and of the
 《統宗》卷四, 卷十八, 卷三十六 and the 144 boards of 卷三十二–三十五, whose only
-part left unread, the 命法 of 卷三十七–四十, takes a birth; the count read
-against 太乙's palace, of 金鏡 卷二, 《統宗》卷六 and 卷三十一 and 盧央
-pp. 477–479; a 起例 variant, of 《御定奇門大全》卷一–六十四, which
+part left unread, the 命法 of 卷三十七–四十, takes a birth; a 起例 variant, of 《御定奇門大全》卷一–六十四, which
 found `spiritSeat: yinshi`; the holders of
 the day and year boundaries, of 《三命通會》卷二 and 《命理新論》, of
 《淵海子平》卷一's 起例, and the day's of 洪丕謨's 第三章; the five phases

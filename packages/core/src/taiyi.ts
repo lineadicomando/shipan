@@ -512,11 +512,12 @@ export interface TaiyiPattern {
   /** The name said aloud, e.g. `yǎn`. */
   pinyin: string;
   /**
-   * 吉 or 凶, as 卷三 hands it down. All seven of its conditions are 凶.
+   * 吉 or 凶, as 卷三 hands it down: 凶, wherever it gives one outright.
    *
    * Absent on 杜, which no source read weighs: the 統宗 marks the standing in
    * a table and says nothing of it, and a fortune supplied here would be this
-   * engine's.
+   * engine's. Absent too on 掩 over the host's 大將, which 卷三 calls 吉 or 凶 as
+   * the host's count is 和 or not, without saying by which test.
    */
   valence?: Valence;
   /**
@@ -530,7 +531,7 @@ export interface TaiyiPattern {
   meaning?: string;
   /** Which body fell into it. */
   subject: TaiyiPatternSubject;
-  /** The other body, where the condition is a meeting of two: 關, and 杜. */
+  /** The other body, where the condition is a meeting of two: 關, 杜, and 掩 over the host's 大將. */
   partner?: TaiyiPatternSubject;
   /** Where, when the condition names a palace. */
   palace?: number;
@@ -1352,6 +1353,19 @@ function findTaiyiPatterns(input: {
   // 掩 — 「始擊將臨太乙宫謂之掩」. The guest's eye standing where 太乙 stands.
   if (upper === seat) {
     found.push(mark('yan', 'shiji', { palace }));
+  }
+
+  // 「掩主大將，主人筭和吉，不和凶」 — the same eye standing where the host's
+  // 大將 does. The chapter names that general and no other. The fortune turns
+  // on whether the host's count is 和, and three tests of 和 are handed down,
+  // so none is carried.
+  const covered = host.general.number;
+  if (onRing(covered) !== undefined && upper === seatOfPalace(covered)) {
+    const { valence: _conditional, ...rest } = mark('yan', 'shiji', {
+      partner: 'hostGeneral',
+      palace: covered,
+    });
+    found.push(rest);
   }
 
   // 擊 — 「客目在太乙前一辰為前擊，在太乙後一辰為後撃，在太乙前一宫為外宫

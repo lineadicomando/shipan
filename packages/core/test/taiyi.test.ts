@@ -1194,9 +1194,55 @@ describe('the named conditions', () => {
       .map((index) => taiyiJu(index + 1, 'yang', options))
       .filter((board) => board.patterns.some((pattern) => pattern.id === 'yan'));
     for (const board of found) {
-      expect(board.shiji.palace).toBe(board.taiyi.palace.number);
+      const over = board.patterns.some((pattern) => pattern.id === 'yan' && !pattern.partner);
+      expect(over).toBe(board.shiji.palace === board.taiyi.palace.number);
     }
     expect(found.length).toBeGreaterThan(0);
+  });
+
+  /**
+   * 卷三: 「掩主大將，主人筭和吉，不和凶」. The notes of the 《統宗》卷三十一 print 掩主大將
+   * at 陽局 1, 10 and 54 and nowhere else. On the 陰 table they write 關主大將
+   * for the same standing at 14, 外擊宮 at 10, and nothing at 26.
+   */
+  it('finds 掩 of the host’s 大將 where the 統宗 prints it, and gives it no fortune', () => {
+    const at = (dun: 'yang' | 'yin') =>
+      [...Array(72).keys()]
+        .map((index) => index + 1)
+        .filter((ju) =>
+          taiyiJu(ju, dun, options).patterns.some(
+            (pattern) => pattern.id === 'yan' && pattern.partner === 'hostGeneral',
+          ),
+        );
+    expect(at('yang')).toEqual([1, 10, 54]);
+    expect(at('yin')).toEqual([10, 14, 26]);
+
+    const mark = taiyiJu(1, 'yang', options).patterns.find((pattern) => pattern.id === 'yan');
+    expect(mark).toMatchObject({ subject: 'shiji', partner: 'hostGeneral', palace: 7 });
+    expect(mark).not.toHaveProperty('valence');
+  });
+
+  /**
+   * The Ming manuscript of the 金鏡 works each condition of 卷三 on a dated year
+   * the 四庫 copy leaves out, sheets 44 to 48. Two more of its cases do not lay:
+   * `docs/sources.md` § "The dated years of the Ming manuscript".
+   */
+  it('names the condition each dated year of the Ming manuscript is given for', () => {
+    const cases = [
+      // year, 局, 太乙, 文昌, 始擊, the mark
+      [311, 68, 8, '太神', '地主', 'yan:shiji'],
+      [618, 15, 6, '大威', '大武', 'ji:shiji'],
+      [830, 11, 4, '高叢', '陽德', 'guan:hostGeneral'],
+      [858, 39, 6, '陰主', '大義', 'ge:guestGeneral'],
+      [940, 49, 1, '太炅', '太陽', 'dui:wenchang'],
+    ] as const;
+    for (const [year, ju, palace, wenchang, shiji, name] of cases) {
+      const laid = taiyiBoard({ year }, options);
+      expect([laid.ju, laid.taiyi.palace.number, laid.wenchang.hanzi, laid.shiji.hanzi]).toEqual([
+        ju, palace, wenchang, shiji,
+      ]);
+      expect(laid.patterns.map((pattern) => `${pattern.id}:${pattern.subject}`)).toContain(name);
+    }
   });
 
   it('names 撃 and 迫 by the four distances 卷三 separates', () => {
@@ -1228,10 +1274,12 @@ describe('the named conditions', () => {
     }
   });
 
-  it('weighs every condition 卷三 states, because 卷三 does', () => {
+  it('weighs every condition 卷三 weighs outright', () => {
+    // 掩 over the host's 大將 turns on the host's 和, and carries no fortune.
     const patterns = [...Array(72).keys()]
       .flatMap((index) => taiyiJu(index + 1, 'yang', options).patterns)
-      .filter((pattern) => pattern.id !== 'du');
+      .filter((pattern) => pattern.id !== 'du')
+      .filter((pattern) => !(pattern.id === 'yan' && pattern.partner === 'hostGeneral'));
     expect(patterns.length).toBeGreaterThan(0);
     for (const pattern of patterns) {
       expect(pattern.valence?.hanzi).toBe('凶');

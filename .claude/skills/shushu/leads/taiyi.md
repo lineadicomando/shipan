@@ -12,9 +12,8 @@ the shelf.
   print, or 四庫 子部兵家. It is a dated (1044) third 立成 with generals,
   conditions, 和/不和 labels and verdicts. It is the external check the 立成
   verification lacks, and a sentence for 杜. **Not on the shelf.**
-- **掩 of the host's 大將 by 始擊**, which 金鏡 卷三 states (「掩主大將，主人筭和
-  吉不和凶」). Not computed. `TaiyiPatternSubject` has the host's general
-  (`hostGeneral`), but 掩 is marked on `shiji` alone, with no `partner`. **On the shelf** (金鏡 卷三); read it on the plate before building.
+- *(settled 2026-12-30: 掩 of the host's 大將 is computed, with no fortune; register § "The
+  dated years of the Ming manuscript, and the two sentences 卷三 and 卷六 add".)*
 - **地內/天外 and 內宮/外宮.** 卷四 lists 八三四 / 九二七六, with 一 missing in
   the 四庫. 卷三 lists 1–4 / 6–9. Two partitions in one work: a divergence to
   record and perhaps a parameter. Settle it on the 四庫 plate and the 統宗 卷五
@@ -53,12 +52,8 @@ None of these is a correction. Each says where a reading would look.
    2026-10-25*: the 金鏡 卷二 推五將所主法 and the 統宗 卷五 both give 始擊 火
    熒惑 and 文昌 土 鎮星, as the web text had it; 盧央's reverse is his, after
    a 《淘金》 not held. See the register § "What is not here".
-3. **"For 太乙's palace no count is named."** The register (§ "陰陽和不和")
-   says this. 金鏡 卷六 推陰陽以占厄會 reads *(web)* 「太乙在陽宮筭得奇為重陽厄在火，
-   太乙在陰宮筭得偶為重陰厄在水，若主人得主厄，若客得客厄」. That is each party's
-   count against the palace, with the 厄 falling on that party. The register
-   read 卷六 leaves 1–6 for the seven 術 boards. This passage (術 15) is
-   later in the juan and was apparently not put to the question.
+3. *(settled on the plate 2026-12-30: 金鏡 卷六 names each party's count for the test against
+   太乙's palace, and the test stays uncomputed on the user's word.)*
 4. **kintaiyi**, *run against the engine 2026-12-24*: register § "kintaiyi, run
    against the engine" (GitHub kentang2017/kintaiyi,
    MIT, since 2020). It offers four bases: 統宗 10 153 917, 金鏡 1 936 557,

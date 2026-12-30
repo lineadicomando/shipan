@@ -623,6 +623,7 @@ describe('the register weighs what a board hands out', () => {
       ding: ['定計目 and 定算 — the third eye and the third count'],
       patterns: [
         'the conditions of 卷三 — 掩, 擊, 迫, 關',
+        '掩 of the host\'s 大將 by 始擊',
         'the conditions of 卷三 — 囚, 格, 對, whose subjects two lineages dispute',
         '杜 — both generals of one party in the centre',
       ],
