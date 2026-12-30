@@ -35,9 +35,7 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-30
 
-**0.95.0** is what https://shipan.it reads, tagged `v0.95.0`: phase 178, nine more marks on the
-hours of a day, and a scan that can leave out what the almanac holds against a time or a
-bearing (`clearOf`). **0.96.0** is built and not released: phase 179, the 紫白 of the year
+**0.96.0** is what https://shipan.it reads, tagged `v0.96.0`: phase 179, the 紫白 of the year
 and of the month on the almanac's page.
 
 ## What to do next, in the user's order
