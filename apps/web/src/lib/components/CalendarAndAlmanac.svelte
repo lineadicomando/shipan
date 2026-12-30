@@ -19,7 +19,7 @@
 -->
 <script lang="ts">
   import type { MessageKey, Translator } from '@shipan/i18n';
-  import type { Moment } from '@shipan/core';
+  import type { Moment, YearGodSeat } from '@shipan/core';
 
   /**
    * The moment as data, not as a type: the client imports only types from
@@ -61,6 +61,23 @@
   /** The palaces as a board seats them, the south at the top. */
   const SQUARE = [4, 9, 2, 3, 5, 7, 8, 1, 6];
 </script>
+
+{#snippet bearing(seat: YearGodSeat)}
+  {#if seat.kind === 'branch'}
+    {t(`label.branch.${seat.branch.id}` as MessageKey)}
+  {:else if seat.kind === 'stem'}
+    {t(`label.stem.${seat.stem.id}` as MessageKey)}
+  {:else if seat.kind === 'trigram'}
+    {t(`label.palace.${seat.trigram.id}` as MessageKey)}
+  {:else if seat.kind === 'mountain'}
+    {t(`label.palace.${seat.palace.id}` as MessageKey)}
+    <span class="glyph">{seat.stem.hanzi} {seat.stem.pinyin}</span>
+  {:else if seat.kind === 'branches'}
+    {seat.branches.map((b) => t(`label.branch.${b.id}` as MessageKey)).join(', ')}
+  {:else}
+    {#each seat.seats as one, index}{#if index}{', '}{/if}{@render bearing(one)}{/each}
+  {/if}
+{/snippet}
 
 <div class="beside" class:on-side={onSide && !page}>
   <!--
@@ -175,17 +192,10 @@
               {#each page.yearGods as god}
                 <span class="entry">
                   <span class="glyph">{god.hanzi}</span>
-                  {god.seat.kind === 'branch'
-                    ? t(`label.branch.${god.seat.branch.id}` as MessageKey)
-                    : god.seat.kind === 'stem'
-                      ? t(`label.stem.${god.seat.stem.id}` as MessageKey)
-                      : god.seat.kind === 'trigram'
-                        ? t(`label.palace.${god.seat.trigram.id}` as MessageKey)
-                        : god.seat.branches
-                            .map((b) => t(`label.branch.${b.id}` as MessageKey))
-                            .join(', ')}
+                  {@render bearing(god.seat)}
                 </span>
               {/each}
+              <span class="bearing note">{t('cli.value.luohouApart')}</span>
             </dd>
           {/if}
 

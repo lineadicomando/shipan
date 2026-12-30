@@ -1129,6 +1129,13 @@ export const en = {
 
   'label.yeargod.jinshen': 'the metal spirit',
 
+  'label.yeargod.tianguanfu': 'the tally of the heavenly office',
+  'label.yeargod.jiutui': 'the cautery’s retreat',
+  'label.yeargod.xunshanluohou': 'Rahula patrolling the mountains',
+  'label.yeargod.duhuo': 'the lone fire',
+  'label.yeargod.futiankongwang': 'the void of the floating sky',
+  'label.yeargod.yinfutaisui': 'the year star of the underworld',
+
   'label.monthbearing.xiaoyuejian': 'the small founder of the month',
   'label.monthbearing.dayuejian': 'the great founder of the month',
 
@@ -3533,6 +3540,8 @@ export const en = {
   'cli.field.monthGods': 'Virtues of the month',
   'cli.field.shensha': 'The day carries',
   'cli.field.yearGods': 'Year gods',
+  'cli.value.luohouApart':
+    '巡山羅睺 xúnshānluóhóu is a direction of the year, named after Rahula, the son of the Buddha. The lunar node 羅睺 luóhóu is written the same way and is something else.',
   'cli.field.monthBearings': 'Bearings of the month',
   'cli.value.dayuejianSame':
     'The great founder stands where the flying star now at the centre has its home: it is the same fact stated twice.',

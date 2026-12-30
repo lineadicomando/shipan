@@ -8641,13 +8641,13 @@ The 月表 and the 立成 of the hours print 寶光; the 立成 of the months st
 The 四庫 text writes 元武 throughout, avoiding the 玄 of the reigning emperor's
 name. The god is 玄武, as the 六壬 board already has it.
 
-### 年神 — twenty-seven bearings, and why the number is a boundary and not a set
+### 年神 — thirty-three bearings, and why the number is a boundary and not a set
 
 The other axis. A chart chooses an hour **and a direction**, and the 年神 are
 what the almanac puts on the second — 卷三 describes each as 所理之地 or
 所在之方, a bearing held for a year.
 
-Twenty-seven are implemented, 歲祿 of 卷八 (§ "歲祿, 小月建 and 大月建 of 卷八") and twenty-six of 卷三, which is all of it but one — the one being 日遊神, whose entry was empty in the copy read first and has since been read whole in another; § "What is not here" says what still keeps it out. Each of the twenty-six is one whose position 卷三 states outright and
+Thirty-three are implemented, seven of 卷八 (§ "歲祿, 小月建 and 大月建 of 卷八" and § "Six more bearings of the year in 卷八, and what of it stays out") and twenty-six of 卷三, which is all of it but one — the one being 日遊神, whose entry was empty in the copy read first and has since been read whole in another; § "What is not here" says what still keeps it out. Each of the twenty-six is one whose position 卷三 states outright and
 completely, in its own entry, without leaning on a god defined elsewhere:
 
 | | the source's words | |
@@ -8681,7 +8681,7 @@ reference to speak of**. `lunar-javascript` returns a direction for 太歲 and
 for none of the others, and 太歲 is the one that needs no checking, being
 the year's branch by definition. So the evidence is tier 3: a text, quoted, and
 its own worked lists reproduced. **The text states each of them twice**: 卷九
-tabulates all twenty-seven over the stems or the branches, the four corners, 金神
+tabulates all thirty-three over the stems or the branches, the four corners, 金神
 and 災煞 with the rest, and agrees in every cell. That is a text checking itself,
 and the row stands on rung 4 since 2026-12-29.
 
@@ -8999,9 +8999,10 @@ wrong for seventy-two days of it, which is worse than not having one.
 
 The 協紀's 義例 runs from 卷三 to 卷八. This layer reads 卷三 for the year's
 bearings, 卷四 for 建除 and the 四德, 卷五 and 卷六 for the day 神煞, and 卷七
-for the 十二神 — and **卷七 has more in it than the 十二神, and of 卷八 it reads four
+for the 十二神 — and **卷七 has more in it than the 十二神, and of 卷八 it carries ten
 entries**: 三元九星, § "三元九星 — the 紫白 of the year and of the month", and 歲祿, 小月建
-and 大月建, § "歲祿, 小月建 and 大月建 of 卷八". Both were opened on the 四庫 woodblock on 2026-08-30, and what they
+and 大月建, § "歲祿, 小月建 and 大月建 of 卷八", and six more, § "Six more bearings of the year in
+卷八, and what of it stays out". Both were opened on the 四庫 woodblock on 2026-08-30, and what they
 hold is written here so that the boundary is a statement rather than an
 impression.
 
@@ -9015,8 +9016,8 @@ day's pillar settles alone; the three that ask for the 月將 besides are left o
 **卷八 義例六** is twenty-four bearings and no days at all: 歲祿, 飛天祿,
 飛天馬, 飛宮貴人, 通天竅, 走馬六壬, 四利三元, 蓋山黃道, 三元九星, 八節三奇,
 巡山羅睺, 坐煞向煞, 灸退, 獨火, 浮天空亡, 陰府太歲, 天官符, 飛天官符,
-飛地官符, 飛大煞, 小月建, 大月建, 丙丁獨火, 月遊火. **三元九星, 歲祿,
-小月建 and 大月建 travel, and the first of them shows that the criterion is not what
+飛地官符, 飛大煞, 小月建, 大月建, 丙丁獨火, 月遊火. **Ten of
+them travel, and the first of them shows that the criterion is not what
 excludes the rest.** 歲祿 is stated the way every 卷三 entry the engine carries is stated — 「甲年在寅，乙年
 在卯，丙戊年在巳，丁己年在午，庚年在申，辛年在酉，壬年在亥，癸年在子」 — with a
 按 giving the mechanism, 「歲祿者，歲干臨官方也」, and a closing clause in which
@@ -9025,13 +9026,11 @@ the source accounts for its own asymmetry: 「日祿見本條，月神皆從支�
 elsewhere. It passes the test the twenty-six of 卷三 passed, and
 is carried since 2026-12-30.
 
-So **the boundary is 卷三, 卷七 and four entries of 卷八, and not «what the 協紀 ratifies»**, and
-`docs/parameters.md` says so in the parameter's own words. What would carry
-卷八 is not a source — the source is read, quoted and on the shelf — but the
-work of weighing twenty more entries and the tests that hold each to its
-enumeration, which is the same work the twenty-six cost and is not owed to any
-refusal. Recorded here so that a reader counting bearings knows what the count
-is a count of.
+So **the boundary is 卷三, 卷七 and ten entries of 卷八, and not «what the 協紀 ratifies»**, and
+`docs/parameters.md` says so in the parameter's own words. Of the
+fourteen that are not carried, five wait their turn and nine stay out for reasons of
+their own. Recorded here so that a reader counting bearings knows what the count is a
+count of.
 
 **And this witness's own 目錄 is wrong about one of its sections.** 卷七's
 contents leaf prints 八**錄**, and the section it points at is headed 八**祿**
@@ -9120,6 +9119,63 @@ cells of seventy-two, and 大月建 by the branch. All are in
 has, 「每宮亦占三位」, which the palace says already. That 小月建 harms children and
 大月建 the head of the house is told by the 按 in order to be refused: 「術士不明其義，乃因
 其大小名而謬為之說」.
+
+### Six more bearings of the year in 卷八, and what of it stays out
+
+The whole juan was read on 2026-12-30 on the 四庫 woodblock, pdf pp. 98–235, and its
+twenty entries still open were weighed one by one. The user took six that day,
+`JUAN_EIGHT_GODS` in `almanac.ts`, and five more for a later step.
+
+| | the source's words | |
+|---|---|---|
+| 天官符, leaf 四十九 | 「申子辰年屬水，水臨官在亥，故以亥為天官符」, and so for the other three | a branch, the 臨官 of the year's triad |
+| 灸退, leaf 四十 | 「申子辰年在卯，巳酉丑年在子，寅午戌年在酉，亥卯未年在午」; the 按: 「三合死方也」 | a branch, the 死 of the triad |
+| 巡山羅睺, leaves 三十七–三十八 | 「為太歲前一位，子年在癸，丑年在艮，寅年在甲……」 | **a 山**, the next after the year's branch |
+| 獨火, leaves 四十一–四十二 | a wheel, and 「子年屬坎，對宮為離，即以離為本宮卦，下一爻變為艮……故子年以艮為獨火也」 | a trigram, one line changed |
+| 浮天空亡, leaves 四十三–四十四 | 「甲年離壬，乙年坎癸，丙年巽辛……」; 「以年干納甲之卦為本宮，取中爻變之卦」 | **a trigram and a 山**, by the year's stem |
+| 陰府太歲, leaves 四十五–四十八 | 「甲己年艮巽，乙庚年兌乾，丙辛年坎坤，丁壬年乾離，戊癸年坤震」 | **two trigrams**, by the year's stem |
+
+**Each is held twice.** The 立成 of 卷九 prints all six again (內府, `ce05`, sheets 4, 5, 7
+and 8), every cell the same, in `packages/core/test/almanac-plate.test.ts`. And
+`packages/core/test/juan-eight-gods.test.ts` works each out from the reason its entry
+gives. It is one book, and no second text.
+
+**A 山 carries its palace.** On the 二十四山 eight of the ten stems are bearings, two to
+a cardinal palace: the juan prints 「庚兌辛三位」 for 兌. The seat of 歲德 stays a bare
+stem, because 己 is in its table and is no 山.
+
+**What the entries dispute.**
+- *巡山羅睺.* The 通書 has another table, by triads. The 按 finds no sense in it, sees the
+  other rule through its cells and calls it 「傳寫之誤」. The name is Rahula's: the star
+  before the sovereign's is the heir's, and 「以佛子之名羅睺當之」. It is not the node of
+  七政四餘, and the page says so.
+- *浮天空亡.* The 通書 keeps the stem alone, 「取末而舍本」, and the 《選擇宗鏡》 bars both it and
+  the 山 facing it. The 按 returns to the 起例, which is the row above.
+- *陰府太歲.* The 通書 and the 起例 add stems and branches to the trigrams. The 按 keeps
+  the trigrams, 「今臺官用卦不用干，遵行已久，姑存其舊」. It holds the whole doctrine loosely.
+- *灸退.* 「其名義不可曉」, and it is kept because the 死 of a triad is a place that exists.
+
+**Five wait for the next step, on the user's word**: 飛天祿, 飛天馬, 飛天官符, 飛地官符 and
+飛大煞, a palace each for the month. All five lay the month at the centre and go forward
+until what is sought is met. Twenty-two of their wheels were set against that rule and
+agree in every cell. 飛天祿 and 飛天馬 have two rules: the 《通書》's by the branch alone,
+and the 《選擇宗鏡》's by the pillar, which the wheels follow, 「故用宗鏡之法……而並錄通書之說」.
+飛地官符 seeks the branch four ahead of the year's, 「太歲前五位」 counted with it.
+
+**Nine stay out**, each for a reason of its own:
+- *通天竅* and *走馬六壬*: the 按 reports that the 《選擇宗鏡》 finds each 「不足為據」, and keeps them
+  as handed down, 「相傳已久」 and 「不害於理」.
+- *四利三元*: twelve names round from 太歲, most of them bearings already here; and its
+  太陰 is three ahead of the year where 卷三's is two behind.
+- *坐煞向煞*: the stems between the 三煞 and the ones facing them, taken as the back and
+  the front of a building. A page has no building.
+- *丙丁獨火* and *月遊火*: the first is shunned only where it meets others, 「必與年獨火飛大煞併方忌」,
+  and the second is 「本不為凶」.
+- *蓋山黃道*: four stars a year with the stems and branches each takes, and of using 文曲
+  the 按 says 「其義未詳」. Its 廉貞 is 獨火, which is carried.
+- *飛宮貴人*: it flies the year's 天乙, whose table is a parameter of 六壬.
+- *八節三奇*: 乙, 丙 and 丁 on three palaces by the eight 節 and the year. A board of its own,
+  near dunjia, and a decision of its own.
 
 ### The twelve hours of a day, which 卷七 states
 

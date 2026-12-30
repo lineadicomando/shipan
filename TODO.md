@@ -36,14 +36,17 @@ the direction from § "What to do next". Read a section of a file, not the file.
 ## Where it stands, 2026-12-30
 
 **0.97.0** is what https://shipan.it reads, tagged `v0.97.0`: phase 180, 歲祿, 小月建 and
-大月建 on the almanac's page.
+大月建 on the almanac's page. **0.98.0** is built and not released: phase 181, six more bearings of
+the year from 卷八.
 
 ## What to do next, in the user's order
 
-**The next direction is not chosen.** Ask, and put these forward:
+- **the five bearings of the month of 卷八** that fly from the centre, 飛天祿, 飛天馬, 飛天官符, 飛地官符 and
+  飛大煞, on the user's word of 2026-12-30: read on the plate, the procedure checked
+  (`leads/almanac.md`). They join `monthBearings`. Put to the user first how much room the
+  row takes on the page, and whether the 通書's rule for two of them is a value or a note.
 
-- the part of the 曆注 that no board carries and whose text is on the shelf: the other
-  twenty entries of 卷八 (`leads/almanac.md`), to be weighed one at a time.
+After them the next direction is not chosen: ask.
 
 **Every part is held to its printed texts**, 奇門, 六壬, 太乙, 紫微斗數, 七政四餘 and 八字 in
 phases 158 to 173 and the 曆注 in 175. The review by levels closed on

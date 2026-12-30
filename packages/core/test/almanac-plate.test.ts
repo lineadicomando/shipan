@@ -35,6 +35,8 @@ const seatOf = (seat: YearGodSeat | MonthGodSeat | undefined): string => {
   if (seat.kind === 'branch') return seat.branch.hanzi;
   if (seat.kind === 'stem') return seat.stem.hanzi;
   if (seat.kind === 'trigram') return seat.trigram.hanzi;
+  if (seat.kind === 'mountain') return seat.stem.hanzi;
+  if (seat.kind === 'pair') return seat.seats.map(seatOf).join('');
   return sorted(seat.branches.map((b) => b.hanzi).join(''));
 };
 
@@ -44,6 +46,8 @@ describe('the 立成 of 協紀 卷九, on the plate', () => {
       歲德: '甲庚丙壬戊甲庚丙壬戊',
       歲德合: '己乙辛丁癸己乙辛丁癸',
       歲祿: '寅卯巳午巳午申酉亥子',
+      浮天空亡: '離壬,坎癸,巽辛,震庚,坤乙,乾甲,兌丁,艮丙,乾甲,坤乙',
+      陰府太歲: '艮巽,兌乾,坎坤,乾離,坤震,艮巽,兌乾,坎坤,乾離,坤震',
       破敗五鬼: '巽艮坤震離坎兌乾巽艮',
       金神: '午未申酉,辰巳,子丑寅卯午未,寅卯戌亥,子丑申酉,午未申酉,辰巳,子丑寅卯午未,寅卯戌亥,子丑申酉',
     };
@@ -58,6 +62,8 @@ describe('the 立成 of 協紀 卷九, on the plate', () => {
       太陰: '戌亥子丑寅卯辰巳午未申酉', 病符: '亥子丑寅卯辰巳午未申酉戌',
       劫煞: '巳寅亥申巳寅亥申巳寅亥申', 災煞: '午卯子酉午卯子酉午卯子酉',
       歲煞: '未辰丑戌未辰丑戌未辰丑戌', 大煞: '子酉午卯子酉午卯子酉午卯',
+      天官符: '亥申巳寅亥申巳寅亥申巳寅', 灸退: '卯子酉午卯子酉午卯子酉午',
+      巡山羅睺: '癸艮甲乙巽丙丁坤庚辛乾壬', 獨火: '艮震震坎巽巽兌離離坤乾乾',
       黃幡: '辰丑戌未辰丑戌未辰丑戌未', 豹尾: '戌未辰丑戌未辰丑戌未辰丑',
     };
     for (const year of SIXTY) {

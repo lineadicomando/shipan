@@ -111,6 +111,8 @@ const READINGS: Readonly<Record<string, string>> = {
   神煞: 'shénshà',
   // The nine stars of a year and of a month taken together; the engine names each.
   紫白: 'zǐbái',
+  // A god of the year, whose list no surface reads names from.
+  巡山羅睺: 'xúnshānluóhóu',
   一宮: 'yīgōng',
   卷二: 'juàn èr',
   湯若望: 'Tāng Ruòwàng',

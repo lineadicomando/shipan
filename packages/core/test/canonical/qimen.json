@@ -726,6 +726,156 @@
                 }
               ]
             }
+          },
+          {
+            "id": "tianguanfu",
+            "hanzi": "天官符",
+            "pinyin": "tiānguānfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 11,
+                "id": "hai",
+                "hanzi": "亥",
+                "pinyin": "hài",
+                "element": "shui",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "jiutui",
+            "hanzi": "灸退",
+            "pinyin": "jiǔtuì",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 3,
+                "id": "mao",
+                "hanzi": "卯",
+                "pinyin": "mǎo",
+                "element": "mu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "xunshanluohou",
+            "hanzi": "巡山羅睺",
+            "pinyin": "xúnshānluóhóu",
+            "seat": {
+              "kind": "mountain",
+              "stem": {
+                "index": 6,
+                "id": "geng",
+                "hanzi": "庚",
+                "pinyin": "gēng",
+                "element": "jin",
+                "yang": true
+              },
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              }
+            }
+          },
+          {
+            "id": "duhuo",
+            "hanzi": "獨火",
+            "pinyin": "dúhuǒ",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              }
+            }
+          },
+          {
+            "id": "futiankongwang",
+            "hanzi": "浮天空亡",
+            "pinyin": "fútiānkōngwáng",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 2,
+                    "id": "kun",
+                    "hanzi": "坤",
+                    "pinyin": "kūn",
+                    "symbol": "☷",
+                    "element": "tu",
+                    "direction": "sw"
+                  }
+                },
+                {
+                  "kind": "mountain",
+                  "stem": {
+                    "index": 1,
+                    "id": "yi",
+                    "hanzi": "乙",
+                    "pinyin": "yǐ",
+                    "element": "mu",
+                    "yang": false
+                  },
+                  "palace": {
+                    "number": 3,
+                    "id": "zhen",
+                    "hanzi": "震",
+                    "pinyin": "zhèn",
+                    "symbol": "☳",
+                    "element": "mu",
+                    "direction": "e"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "yinfutaisui",
+            "hanzi": "陰府太歲",
+            "pinyin": "yīnfǔtàisuì",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 2,
+                    "id": "kun",
+                    "hanzi": "坤",
+                    "pinyin": "kūn",
+                    "symbol": "☷",
+                    "element": "tu",
+                    "direction": "sw"
+                  }
+                },
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 3,
+                    "id": "zhen",
+                    "hanzi": "震",
+                    "pinyin": "zhèn",
+                    "symbol": "☳",
+                    "element": "mu",
+                    "direction": "e"
+                  }
+                }
+              ]
+            }
           }
         ],
         "nineStars": {
@@ -3182,6 +3332,156 @@
                 }
               ]
             }
+          },
+          {
+            "id": "tianguanfu",
+            "hanzi": "天官符",
+            "pinyin": "tiānguānfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 5,
+                "id": "si",
+                "hanzi": "巳",
+                "pinyin": "sì",
+                "element": "huo",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "jiutui",
+            "hanzi": "灸退",
+            "pinyin": "jiǔtuì",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 9,
+                "id": "you",
+                "hanzi": "酉",
+                "pinyin": "yǒu",
+                "element": "jin",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "xunshanluohou",
+            "hanzi": "巡山羅睺",
+            "pinyin": "xúnshānluóhóu",
+            "seat": {
+              "kind": "mountain",
+              "stem": {
+                "index": 3,
+                "id": "ding",
+                "hanzi": "丁",
+                "pinyin": "dīng",
+                "element": "huo",
+                "yang": false
+              },
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              }
+            }
+          },
+          {
+            "id": "duhuo",
+            "hanzi": "獨火",
+            "pinyin": "dúhuǒ",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              }
+            }
+          },
+          {
+            "id": "futiankongwang",
+            "hanzi": "浮天空亡",
+            "pinyin": "fútiānkōngwáng",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 4,
+                    "id": "xun",
+                    "hanzi": "巽",
+                    "pinyin": "xùn",
+                    "symbol": "☴",
+                    "element": "mu",
+                    "direction": "se"
+                  }
+                },
+                {
+                  "kind": "mountain",
+                  "stem": {
+                    "index": 7,
+                    "id": "xin",
+                    "hanzi": "辛",
+                    "pinyin": "xīn",
+                    "element": "jin",
+                    "yang": false
+                  },
+                  "palace": {
+                    "number": 7,
+                    "id": "dui",
+                    "hanzi": "兌",
+                    "pinyin": "duì",
+                    "symbol": "☱",
+                    "element": "jin",
+                    "direction": "w"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "yinfutaisui",
+            "hanzi": "陰府太歲",
+            "pinyin": "yīnfǔtàisuì",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 1,
+                    "id": "kan",
+                    "hanzi": "坎",
+                    "pinyin": "kǎn",
+                    "symbol": "☵",
+                    "element": "shui",
+                    "direction": "n"
+                  }
+                },
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 2,
+                    "id": "kun",
+                    "hanzi": "坤",
+                    "pinyin": "kūn",
+                    "symbol": "☷",
+                    "element": "tu",
+                    "direction": "sw"
+                  }
+                }
+              ]
+            }
           }
         ],
         "nineStars": {
@@ -5578,6 +5878,156 @@
                 }
               ]
             }
+          },
+          {
+            "id": "tianguanfu",
+            "hanzi": "天官符",
+            "pinyin": "tiānguānfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 11,
+                "id": "hai",
+                "hanzi": "亥",
+                "pinyin": "hài",
+                "element": "shui",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "jiutui",
+            "hanzi": "灸退",
+            "pinyin": "jiǔtuì",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 3,
+                "id": "mao",
+                "hanzi": "卯",
+                "pinyin": "mǎo",
+                "element": "mu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "xunshanluohou",
+            "hanzi": "巡山羅睺",
+            "pinyin": "xúnshānluóhóu",
+            "seat": {
+              "kind": "mountain",
+              "stem": {
+                "index": 6,
+                "id": "geng",
+                "hanzi": "庚",
+                "pinyin": "gēng",
+                "element": "jin",
+                "yang": true
+              },
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              }
+            }
+          },
+          {
+            "id": "duhuo",
+            "hanzi": "獨火",
+            "pinyin": "dúhuǒ",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              }
+            }
+          },
+          {
+            "id": "futiankongwang",
+            "hanzi": "浮天空亡",
+            "pinyin": "fútiānkōngwáng",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 2,
+                    "id": "kun",
+                    "hanzi": "坤",
+                    "pinyin": "kūn",
+                    "symbol": "☷",
+                    "element": "tu",
+                    "direction": "sw"
+                  }
+                },
+                {
+                  "kind": "mountain",
+                  "stem": {
+                    "index": 1,
+                    "id": "yi",
+                    "hanzi": "乙",
+                    "pinyin": "yǐ",
+                    "element": "mu",
+                    "yang": false
+                  },
+                  "palace": {
+                    "number": 3,
+                    "id": "zhen",
+                    "hanzi": "震",
+                    "pinyin": "zhèn",
+                    "symbol": "☳",
+                    "element": "mu",
+                    "direction": "e"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "yinfutaisui",
+            "hanzi": "陰府太歲",
+            "pinyin": "yīnfǔtàisuì",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 2,
+                    "id": "kun",
+                    "hanzi": "坤",
+                    "pinyin": "kūn",
+                    "symbol": "☷",
+                    "element": "tu",
+                    "direction": "sw"
+                  }
+                },
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 3,
+                    "id": "zhen",
+                    "hanzi": "震",
+                    "pinyin": "zhèn",
+                    "symbol": "☳",
+                    "element": "mu",
+                    "direction": "e"
+                  }
+                }
+              ]
+            }
           }
         ],
         "nineStars": {
@@ -7857,6 +8307,156 @@
                 }
               ]
             }
+          },
+          {
+            "id": "tianguanfu",
+            "hanzi": "天官符",
+            "pinyin": "tiānguānfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 11,
+                "id": "hai",
+                "hanzi": "亥",
+                "pinyin": "hài",
+                "element": "shui",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "jiutui",
+            "hanzi": "灸退",
+            "pinyin": "jiǔtuì",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 3,
+                "id": "mao",
+                "hanzi": "卯",
+                "pinyin": "mǎo",
+                "element": "mu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "xunshanluohou",
+            "hanzi": "巡山羅睺",
+            "pinyin": "xúnshānluóhóu",
+            "seat": {
+              "kind": "mountain",
+              "stem": {
+                "index": 6,
+                "id": "geng",
+                "hanzi": "庚",
+                "pinyin": "gēng",
+                "element": "jin",
+                "yang": true
+              },
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              }
+            }
+          },
+          {
+            "id": "duhuo",
+            "hanzi": "獨火",
+            "pinyin": "dúhuǒ",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              }
+            }
+          },
+          {
+            "id": "futiankongwang",
+            "hanzi": "浮天空亡",
+            "pinyin": "fútiānkōngwáng",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 2,
+                    "id": "kun",
+                    "hanzi": "坤",
+                    "pinyin": "kūn",
+                    "symbol": "☷",
+                    "element": "tu",
+                    "direction": "sw"
+                  }
+                },
+                {
+                  "kind": "mountain",
+                  "stem": {
+                    "index": 1,
+                    "id": "yi",
+                    "hanzi": "乙",
+                    "pinyin": "yǐ",
+                    "element": "mu",
+                    "yang": false
+                  },
+                  "palace": {
+                    "number": 3,
+                    "id": "zhen",
+                    "hanzi": "震",
+                    "pinyin": "zhèn",
+                    "symbol": "☳",
+                    "element": "mu",
+                    "direction": "e"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "yinfutaisui",
+            "hanzi": "陰府太歲",
+            "pinyin": "yīnfǔtàisuì",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 2,
+                    "id": "kun",
+                    "hanzi": "坤",
+                    "pinyin": "kūn",
+                    "symbol": "☷",
+                    "element": "tu",
+                    "direction": "sw"
+                  }
+                },
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 3,
+                    "id": "zhen",
+                    "hanzi": "震",
+                    "pinyin": "zhèn",
+                    "symbol": "☳",
+                    "element": "mu",
+                    "direction": "e"
+                  }
+                }
+              ]
+            }
           }
         ],
         "nineStars": {
@@ -9871,6 +10471,156 @@
                   "pinyin": "chǒu",
                   "element": "tu",
                   "yang": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "tianguanfu",
+            "hanzi": "天官符",
+            "pinyin": "tiānguānfú",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 11,
+                "id": "hai",
+                "hanzi": "亥",
+                "pinyin": "hài",
+                "element": "shui",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "jiutui",
+            "hanzi": "灸退",
+            "pinyin": "jiǔtuì",
+            "seat": {
+              "kind": "branch",
+              "branch": {
+                "index": 3,
+                "id": "mao",
+                "hanzi": "卯",
+                "pinyin": "mǎo",
+                "element": "mu",
+                "yang": false
+              }
+            }
+          },
+          {
+            "id": "xunshanluohou",
+            "hanzi": "巡山羅睺",
+            "pinyin": "xúnshānluóhóu",
+            "seat": {
+              "kind": "mountain",
+              "stem": {
+                "index": 6,
+                "id": "geng",
+                "hanzi": "庚",
+                "pinyin": "gēng",
+                "element": "jin",
+                "yang": true
+              },
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              }
+            }
+          },
+          {
+            "id": "duhuo",
+            "hanzi": "獨火",
+            "pinyin": "dúhuǒ",
+            "seat": {
+              "kind": "trigram",
+              "trigram": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              }
+            }
+          },
+          {
+            "id": "futiankongwang",
+            "hanzi": "浮天空亡",
+            "pinyin": "fútiānkōngwáng",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 2,
+                    "id": "kun",
+                    "hanzi": "坤",
+                    "pinyin": "kūn",
+                    "symbol": "☷",
+                    "element": "tu",
+                    "direction": "sw"
+                  }
+                },
+                {
+                  "kind": "mountain",
+                  "stem": {
+                    "index": 1,
+                    "id": "yi",
+                    "hanzi": "乙",
+                    "pinyin": "yǐ",
+                    "element": "mu",
+                    "yang": false
+                  },
+                  "palace": {
+                    "number": 3,
+                    "id": "zhen",
+                    "hanzi": "震",
+                    "pinyin": "zhèn",
+                    "symbol": "☳",
+                    "element": "mu",
+                    "direction": "e"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "yinfutaisui",
+            "hanzi": "陰府太歲",
+            "pinyin": "yīnfǔtàisuì",
+            "seat": {
+              "kind": "pair",
+              "seats": [
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 2,
+                    "id": "kun",
+                    "hanzi": "坤",
+                    "pinyin": "kūn",
+                    "symbol": "☷",
+                    "element": "tu",
+                    "direction": "sw"
+                  }
+                },
+                {
+                  "kind": "trigram",
+                  "trigram": {
+                    "number": 3,
+                    "id": "zhen",
+                    "hanzi": "震",
+                    "pinyin": "zhèn",
+                    "symbol": "☳",
+                    "element": "mu",
+                    "direction": "e"
+                  }
                 }
               ]
             }

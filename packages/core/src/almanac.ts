@@ -432,7 +432,9 @@ export type YearGodId =
   | 'dahao' | 'xiaohao' | 'suizhide'
   | 'suide' | 'suidehe' | 'suilu'
   | 'zoushu' | 'boshi' | 'lishi' | 'canshi' | 'pobaiwugui'
-  | 'jinshen';
+  | 'jinshen'
+  | 'tianguanfu' | 'jiutui' | 'xunshanluohou' | 'duhuo'
+  | 'futiankongwang' | 'yinfutaisui';
 
 /**
  * Where a 年神 stands — and it is not always a branch.
@@ -450,13 +452,28 @@ export type YearGodId =
  * palace it is, which is the one place this layer touches dunjia's own
  * vocabulary — and it touches it because the source's word *is* 艮, not
  * «northeast».
+ *
+ * **A 山 is not a stem.** 巡山羅睺 and 浮天空亡 of 卷八 stand on the 二十四山,
+ * where eight of the ten stems *are* bearings, two to a cardinal palace beside
+ * its trigram: the same juan prints the three together, 「庚兌辛三位」. So such a
+ * seat carries the palace as well, which the seat of 歲德 cannot.
  */
 export type YearGodSeat =
   | { kind: 'branch'; branch: Branch }
   | { kind: 'stem'; stem: Stem }
   | { kind: 'trigram'; trigram: Palace }
+  /** One of the 二十四山 named for a stem, with the palace it lies in. */
+  | YearGodMountain
   /** Several at once. Only 金神, which is not one bearing but a set of them. */
-  | { kind: 'branches'; branches: readonly Branch[] };
+  | { kind: 'branches'; branches: readonly Branch[] }
+  /** Two bearings held together: 浮天空亡 and 陰府太歲. */
+  | { kind: 'pair'; seats: readonly (YearGodMountain | { kind: 'trigram'; trigram: Palace })[] };
+
+export interface YearGodMountain {
+  kind: 'mountain';
+  stem: Stem;
+  palace: Palace;
+}
 
 export interface YearGod {
   id: YearGodId;
@@ -470,7 +487,7 @@ export interface YearGod {
  * The 年神 that stand on a direction, from the branch of the year.
  *
  * **The number is a boundary rather than a set.** These are the gods of
- * 《協紀辨方書》卷三, and 歲祿 of 卷八, whose position it states outright and
+ * 《協紀辨方書》卷三, and seven of 卷八, whose position it states outright and
  * completely, in the entry itself, without leaning on a god defined elsewhere — each was read one
  * at a time and each of the source's own enumerations is asserted in the
  * tests. `YEAR_GOD_IDS` is the list; what 卷三 carries beyond it, and why it
@@ -586,6 +603,73 @@ const YEAR_GODS: readonly {
   { id: 'jinshen', hanzi: '金神', pinyin: 'jīnshén', byStem: true, seat: (g) => g },
 ];
 
+/** One of the 二十四山 by its character: a trigram, or a stem in its palace. */
+function mountain(hanzi: string): YearGodMountain | { kind: 'trigram'; trigram: Palace } {
+  const trigram = PALACES.find((p) => p.hanzi === hanzi);
+  if (trigram) return { kind: 'trigram', trigram };
+  const stem = STEMS.find((s) => s.hanzi === hanzi) as Stem;
+  // 甲乙 in 震, 丙丁 in 離, 庚辛 in 兌, 壬癸 in 坎. 戊 and 己 are no 山.
+  const number = { mu: 3, huo: 9, jin: 7, shui: 1, tu: 5 }[stem.element];
+  return { kind: 'mountain', stem, palace: palace(number) };
+}
+
+/**
+ * The six of 卷八 that hold a bearing for a year, each as its entry prints it.
+ *
+ * 天官符 is the 臨官 of the phase the year's triad belongs to and 灸退 its 死,
+ * 「三合死方也」. 巡山羅睺 is the 山 just ahead of 太歲, 「太歲前一位」; it takes the
+ * Buddha's son's name and is not the node 羅睺 of a 七政四餘 board. 獨火 is the
+ * trigram facing the year's own with its lowest line changed. 浮天空亡 is the
+ * trigram the year's stem is 納 to with its middle line changed, and the stem
+ * that one takes in turn. 陰府太歲 is the two trigrams the year's 化氣 overcomes.
+ *
+ * Each is a table here and a derivation in `juan-eight-gods.test.ts`.
+ */
+const JUAN_EIGHT_GODS: readonly {
+  id: YearGodId;
+  hanzi: string;
+  pinyin: string;
+  at: (year: Ganzhi) => YearGodSeat;
+}[] = [
+  // 「申子辰年屬水，水臨官在亥，故以亥為天官符」, and 申 for 巳酉丑, 巳 for 寅午戌, 寅
+  // for 亥卯未 in the same words.
+  {
+    id: 'tianguanfu', hanzi: '天官符', pinyin: 'tiānguānfú',
+    at: ({ branch }) => ({ kind: 'branch', branch: BRANCHES[[11, 8, 5, 2][branch.index % 4] as number] as Branch }),
+  },
+  // 「申子辰年在卯，巳酉丑年在子，寅午戌年在酉，亥卯未年在午」.
+  {
+    id: 'jiutui', hanzi: '灸退', pinyin: 'jiǔtuì',
+    at: ({ branch }) => ({ kind: 'branch', branch: BRANCHES[[3, 0, 9, 6][branch.index % 4] as number] as Branch }),
+  },
+  // 「子年在癸，丑年在艮，寅年在甲，卯年在乙，辰年在巽，巳年在丙，午年在丁，未年在坤，
+  // 申年在庚，酉年在辛，戌年在乾，亥年在壬」.
+  {
+    id: 'xunshanluohou', hanzi: '巡山羅睺', pinyin: 'xúnshānluóhóu',
+    at: ({ branch }) => mountain('癸艮甲乙巽丙丁坤庚辛乾壬'[branch.index] as string),
+  },
+  // The wheel of leaf 四十一.
+  {
+    id: 'duhuo', hanzi: '獨火', pinyin: 'dúhuǒ',
+    at: ({ branch }) => mountain('艮震震坎巽巽兌離離坤乾乾'[branch.index] as string),
+  },
+  // 「甲年離壬，乙年坎癸，丙年巽辛，丁年震庚，戊年坤乙，己年乾甲，庚年兌丁，辛年艮丙，
+  // 壬年乾甲，癸年坤乙」.
+  {
+    id: 'futiankongwang', hanzi: '浮天空亡', pinyin: 'fútiānkōngwáng',
+    at: ({ stem }) => pairOf(['離壬', '坎癸', '巽辛', '震庚', '坤乙', '乾甲', '兌丁', '艮丙', '乾甲', '坤乙'][stem.index] as string),
+  },
+  // 「甲己年艮巽，乙庚年兌乾，丙辛年坎坤，丁壬年乾離，戊癸年坤震」.
+  {
+    id: 'yinfutaisui', hanzi: '陰府太歲', pinyin: 'yīnfǔtàisuì',
+    at: ({ stem }) => pairOf(['艮巽', '兌乾', '坎坤', '乾離', '坤震'][stem.index % 5] as string),
+  },
+];
+
+function pairOf(two: string): YearGodSeat {
+  return { kind: 'pair', seats: [...two].map(mountain) };
+}
+
 /**
  * 金神, which is not one bearing but several, and is found by running the
  * calendar rather than by looking anything up.
@@ -626,11 +710,12 @@ function cornerOf(yearBranch: number, step: number): number {
   return CORNERS[(quarter + step) % 4] as number;
 }
 
-export const YEAR_GOD_IDS: readonly YearGodId[] = YEAR_GODS.map((g) => g.id);
+export const YEAR_GOD_IDS: readonly YearGodId[] =
+  [...YEAR_GODS, ...JUAN_EIGHT_GODS].map((g) => g.id);
 
 /** Where each of them stands, for a year. */
 export function yearGodsOf(year: Ganzhi): readonly YearGod[] {
-  return YEAR_GODS.map(({ id, hanzi, pinyin, seat, byStem, byTrigram, stemToBranch }) => ({
+  const listed: YearGod[] = YEAR_GODS.map(({ id, hanzi, pinyin, seat, byStem, byTrigram, stemToBranch }) => ({
     id,
     hanzi,
     pinyin,
@@ -650,6 +735,10 @@ export function yearGodsOf(year: Ganzhi): readonly YearGod[] {
             branch: BRANCHES[seat(stemToBranch ? year.stem.index : year.branch.index)] as Branch,
           } as const),
   }));
+  return [
+    ...listed,
+    ...JUAN_EIGHT_GODS.map(({ id, hanzi, pinyin, at }) => ({ id, hanzi, pinyin, seat: at(year) })),
+  ];
 }
 
 export type NineStarId =

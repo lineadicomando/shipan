@@ -1091,6 +1091,13 @@ export const it: Record<MessageKey, string> = {
 
   'label.yeargod.jinshen': 'lo spirito del metallo',
 
+  'label.yeargod.tianguanfu': 'il segno dell’ufficio celeste',
+  'label.yeargod.jiutui': 'il ritiro del cauterio',
+  'label.yeargod.xunshanluohou': 'Rahula che pattuglia i monti',
+  'label.yeargod.duhuo': 'il fuoco solitario',
+  'label.yeargod.futiankongwang': 'il vuoto del cielo fluttuante',
+  'label.yeargod.yinfutaisui': 'la stella dell’anno degli inferi',
+
   'label.monthbearing.xiaoyuejian': 'il piccolo fondatore del mese',
   'label.monthbearing.dayuejian': 'il grande fondatore del mese',
 
@@ -3129,6 +3136,8 @@ export const it: Record<MessageKey, string> = {
   'cli.field.monthGods': 'Virtù del mese',
   'cli.field.shensha': 'Il giorno porta',
   'cli.field.yearGods': 'Dèi dell’anno',
+  'cli.value.luohouApart':
+    '巡山羅睺 xúnshānluóhóu è una direzione dell’anno e prende il nome da Rahula, il figlio del Buddha. Il nodo lunare 羅睺 luóhóu si scrive allo stesso modo ed è un’altra cosa.',
   'cli.field.monthBearings': 'Direzioni del mese',
   'cli.value.dayuejianSame':
     'Il grande fondatore sta nel palazzo d’origine della stella volante che questo mese occupa il centro: è lo stesso dato, detto due volte.',

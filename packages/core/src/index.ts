@@ -173,6 +173,7 @@ export {
   type OfficerId,
   type YearGod,
   type YearGodId,
+  type YearGodMountain,
   type YearGodSeat,
 } from './almanac.js';
 

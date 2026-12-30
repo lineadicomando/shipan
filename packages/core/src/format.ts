@@ -173,6 +173,10 @@ function seatOf(seat: YearGodSeat, t: Translator): string {
   if (seat.kind === 'trigram') {
     return `${t(`label.palace.${seat.trigram.id}` as MessageKey)} ${glyph(seat.trigram)}`;
   }
+  if (seat.kind === 'mountain') {
+    return `${t(`label.palace.${seat.palace.id}` as MessageKey)} ${glyph(seat.stem)}`;
+  }
+  if (seat.kind === 'pair') return seat.seats.map((one) => seatOf(one, t)).join(', ');
   // 金神 holds several at once, and they are said as a run rather than as a
   // list: the source names them that way too, 午未申酉.
   return seat.branches
@@ -240,6 +244,7 @@ export function formatAlmanac(page: Almanac, t: Translator): string {
     // and not a dash: the pillar is hanzi and the mark sits against it, and
     // `→` is spoken for one level down, where each god names its seat.
     `  ${pad(t('cli.field.yearGods'), 20)}${page.year.hanzi} · ${gods}`,
+    `${' '.repeat(24)}${t('cli.value.luohouApart')}`,
     `  ${pad(t('cli.field.monthBearings'), 20)}  ${month.join('\n' + ' '.repeat(24))}`,
     `${' '.repeat(24)}${t('cli.value.dayuejianSame')}`,
     `  ${pad(t('cli.field.yearStars'), 20)}  紫白 zǐbái`,
