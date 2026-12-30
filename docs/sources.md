@@ -8999,10 +8999,10 @@ wrong for seventy-two days of it, which is worse than not having one.
 
 The 協紀's 義例 runs from 卷三 to 卷八. This layer reads 卷三 for the year's
 bearings, 卷四 for 建除 and the 四德, 卷五 and 卷六 for the day 神煞, and 卷七
-for the 十二神 — and **卷七 has more in it than the 十二神, and of 卷八 it carries ten
+for the 十二神 — and **卷七 has more in it than the 十二神, and of 卷八 it carries fifteen
 entries**: 三元九星, § "三元九星 — the 紫白 of the year and of the month", and 歲祿, 小月建
-and 大月建, § "歲祿, 小月建 and 大月建 of 卷八", and six more, § "Six more bearings of the year in
-卷八, and what of it stays out". Both were opened on the 四庫 woodblock on 2026-08-30, and what they
+and 大月建, § "歲祿, 小月建 and 大月建 of 卷八", six more, § "Six more bearings of the year in
+卷八, and what of it stays out", and five of the month, § "The five that fly from the centre, a palace each for a month". Both were opened on the 四庫 woodblock on 2026-08-30, and what they
 hold is written here so that the boundary is a statement rather than an
 impression.
 
@@ -9026,7 +9026,7 @@ the source accounts for its own asymmetry: 「日祿見本條，月神皆從支�
 elsewhere. It passes the test the twenty-six of 卷三 passed, and
 is carried since 2026-12-30.
 
-So **the boundary is 卷三, 卷七 and ten entries of 卷八, and not «what the 協紀 ratifies»**, and
+So **the boundary is 卷三, 卷七 and fifteen entries of 卷八, and not «what the 協紀 ratifies»**, and
 `docs/parameters.md` says so in the parameter's own words. Of the
 fourteen that are not carried, five wait their turn and nine stay out for reasons of
 their own. Recorded here so that a reader counting bearings knows what the count is a
@@ -9124,7 +9124,7 @@ has, 「每宮亦占三位」, which the palace says already. That 小月建 har
 
 The whole juan was read on 2026-12-30 on the 四庫 woodblock, pdf pp. 98–235, and its
 twenty entries still open were weighed one by one. The user took six that day,
-`JUAN_EIGHT_GODS` in `almanac.ts`, and five more for a later step.
+`JUAN_EIGHT_GODS` in `almanac.ts`, and the five of the month after them.
 
 | | the source's words | |
 |---|---|---|
@@ -9155,12 +9155,7 @@ stem, because 己 is in its table and is no 山.
   the trigrams, 「今臺官用卦不用干，遵行已久，姑存其舊」. It holds the whole doctrine loosely.
 - *灸退.* 「其名義不可曉」, and it is kept because the 死 of a triad is a place that exists.
 
-**Five wait for the next step, on the user's word**: 飛天祿, 飛天馬, 飛天官符, 飛地官符 and
-飛大煞, a palace each for the month. All five lay the month at the centre and go forward
-until what is sought is met. Twenty-two of their wheels were set against that rule and
-agree in every cell. 飛天祿 and 飛天馬 have two rules: the 《通書》's by the branch alone,
-and the 《選擇宗鏡》's by the pillar, which the wheels follow, 「故用宗鏡之法……而並錄通書之說」.
-飛地官符 seeks the branch four ahead of the year's, 「太歲前五位」 counted with it.
+**The five that fly from the centre** came next: § "The five that fly from the centre, a palace each for a month".
 
 **Nine stay out**, each for a reason of its own:
 - *通天竅* and *走馬六壬*: the 按 reports that the 《選擇宗鏡》 finds each 「不足為據」, and keeps them
@@ -9176,6 +9171,45 @@ and the 《選擇宗鏡》's by the pillar, which the wheels follow, 「故用�
 - *飛宮貴人*: it flies the year's 天乙, whose table is a parameter of 六壬.
 - *八節三奇*: 乙, 丙 and 丁 on three palaces by the eight 節 and the year. A board of its own,
   near dunjia, and a decision of its own.
+
+### The five that fly from the centre, a palace each for a month
+
+飛天祿, 飛天馬, 飛天官符, 飛地官符 and 飛大煞, read 2026-12-30 on the 四庫 woodblock, leaves
+四 to 八 (pdf pp. 106–114) and 五十 to 五十七 (pp. 198–213), and carried the same day on the
+user's word: `monthBearingsOf`, handed over in `Almanac.monthBearings` after 小月建 and 大月建.
+
+**One procedure for the five**: 「以月建入中宮順飛九宮」, the month at the centre and a step
+forward to each palace, until what the year asks for is met.
+
+| | what is sought | the source's words |
+|---|---|---|
+| 飛天祿 | the pillar of the year's 祿 | 「先以五虎遁尋本年祿馬干支為真祿馬，次以月建入中宮，尋本年真祿馬在何宮」 |
+| 飛天馬 | the pillar of the year's 馬 | the same sentence |
+| 飛天官符 | the branch of the year's 天官符 | 「即本年天官符逐月飛弔之位」 |
+| 飛地官符 | the fifth branch from the year's, counted with it | 「太歲前五位為地官符」 |
+| 飛大煞 | the branch of the year's 大煞 | 「即本年大煞逐月飛弔之位」 |
+
+A pillar is met once in sixty steps and a branch once in twelve, so the first two run
+on a longer count than the others.
+
+**The first two have a second rule, recorded and with no parameter.** The 通書 looks for
+the branch alone, 「通書年神立成止取祿馬地支一字」, and the 按 works 甲子 and 乙丑 by both. In the
+second month of 甲子 the 通書 has both at 兌 and the 《選擇宗鏡》, by the pillar, at 坎. Counted
+here, the two rules agree on 342 months of 720 for 祿 and on 330 for 馬. The 按 finds both
+reasonable, 「二說皆為有理」, follows the 宗鏡 because it treats the 貴人 the same way, and prints
+the other for reference: 「故用宗鏡之法與貴人一例，而並錄通書之說以備參攷」. The wheels are the
+宗鏡's. The 通書's rule is known here from this page only.
+
+**What it was checked against.** The thirty-two wheels, every cell, over the sixty years;
+the case the 按 works; and the 年表 of 甲戌 in the 內府 print (`ce07`, sheets 56–58), the five of
+them over twelve months. The last three were read in 乙亥 (`ce07`, sheet 63) and 丙午
+(`ce09`, sheet 17) too. All but those two years are in
+`packages/core/test/month-bearings.test.ts`. It is one book checking itself.
+
+**What does not travel.** The entries call the first two fortunate and forbid repairs on
+the other three, which is 宜忌. 飛大煞 is printed with its old name beside it, 「舊名打頭火」, and
+the 按 changed it: 「打頭火名不雅馴，又嫌多立名色，易致失實，故名曰飛大煞以存本義云」. The three 山 of each
+palace are printed for the last three, and the palace says them already.
 
 ### The twelve hours of a day, which 卷七 states
 

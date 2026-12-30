@@ -1100,6 +1100,11 @@ export const it: Record<MessageKey, string> = {
 
   'label.monthbearing.xiaoyuejian': 'il piccolo fondatore del mese',
   'label.monthbearing.dayuejian': 'il grande fondatore del mese',
+  'label.monthbearing.feitianlu': 'l’emolumento volante',
+  'label.monthbearing.feitianma': 'il cavallo volante',
+  'label.monthbearing.feitianguanfu': 'il segno volante dell’ufficio celeste',
+  'label.monthbearing.feidiguanfu': 'il segno volante dell’ufficio terrestre',
+  'label.monthbearing.feidasha': 'la grande uccisione volante',
 
   'label.monthgod.tiande': 'la virtù del cielo',
   'label.monthgod.tiandehe': 'la virtù del cielo congiunta',

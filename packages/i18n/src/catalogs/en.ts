@@ -1138,6 +1138,11 @@ export const en = {
 
   'label.monthbearing.xiaoyuejian': 'the small founder of the month',
   'label.monthbearing.dayuejian': 'the great founder of the month',
+  'label.monthbearing.feitianlu': 'the flying emolument',
+  'label.monthbearing.feitianma': 'the flying horse',
+  'label.monthbearing.feitianguanfu': 'the flying tally of the heavenly office',
+  'label.monthbearing.feidiguanfu': 'the flying tally of the earthly office',
+  'label.monthbearing.feidasha': 'the flying great killing',
 
   'label.monthgod.tiande': 'the virtue of heaven',
   'label.monthgod.tiandehe': 'heaven’s virtue joined',

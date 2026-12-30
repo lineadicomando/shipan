@@ -1181,7 +1181,9 @@ export function shenshaOf(
   ];
 }
 
-export type MonthBearingId = 'xiaoyuejian' | 'dayuejian';
+export type MonthBearingId =
+  | 'xiaoyuejian' | 'dayuejian'
+  | 'feitianlu' | 'feitianma' | 'feitianguanfu' | 'feidiguanfu' | 'feidasha';
 
 /** A bearing held for a month: the palace it stands in, which may be the centre. */
 export interface MonthBearing {
@@ -1192,7 +1194,7 @@ export interface MonthBearing {
 }
 
 /**
- * 小月建 and 大月建, 《協紀辨方書》卷八.
+ * The bearings a month holds in 《協紀辨方書》卷八.
  *
  * **小月建** goes forward a palace a month, from the centre in a 陽 year and from
  * 離 in a 陰 one: 「子寅辰午申戌為陽年，正月起中宮；丑卯巳未酉亥為陰年，正月起離
@@ -1205,19 +1207,50 @@ export interface MonthBearing {
  * one thing. The rule by the year's stem that the 選擇宗鏡 gives is printed there
  * and corrected; `docs/sources.md` records it.
  *
- * What either forbids is 宜忌 and stays in the book.
+ * **The five that fly** are one procedure: 「以月建入中宮，順飛九宮」, the month at the
+ * centre and a step forward to each palace, until the thing sought is met.
+ * 飛天祿 and 飛天馬 seek a whole pillar, the one the year's 五虎遁 gives the branch
+ * of its 祿 or its 馬, so the count runs on the sixty: 「丙寅為真祿馬……二月丁卯入中宮，
+ * 順數丙寅在坎一」. The other three seek a branch, and run on the twelve.
+ *
+ * What any of them forbids or favours is 宜忌 and stays in the book.
  */
-export function monthBearingsOf(yearBranch: Branch, monthBranch: Branch): readonly MonthBearing[] {
-  const step = (monthBranch.index - 2 + 12) % 12;
-  const small = wrapNine((yearBranch.index % 2 === 0 ? 5 : 9) + step);
+export function monthBearingsOf(year: Ganzhi, monthBranch: Branch): readonly MonthBearing[] {
+  const born = year.branch.index;
+  const month = monthGanzhi(year.stem.index, monthBranch.index);
+  const small = wrapNine((born % 2 === 0 ? 5 : 9) + ((monthBranch.index - 2 + 12) % 12));
+  const toPillar = (branch: number): Palace =>
+    palace(wrapNine(5 + ((monthGanzhi(year.stem.index, branch).index - month.index + 60) % 60)));
+  const toBranch = (branch: number): Palace =>
+    palace(wrapNine(5 + ((branch - monthBranch.index + 12) % 12)));
+  const triad = (four: readonly number[]): number => four[born % 4] as number;
   return [
     { id: 'xiaoyuejian', hanzi: '小月建', pinyin: 'xiǎoyuèjiàn', palace: palace(small) },
     {
       id: 'dayuejian',
       hanzi: '大月建',
       pinyin: 'dàyuèjiàn',
-      palace: palace(monthStarOf(yearBranch, monthBranch).number),
+      palace: palace(monthStarOf(year.branch, monthBranch).number),
     },
+    {
+      id: 'feitianlu',
+      hanzi: '飛天祿',
+      pinyin: 'fēitiānlù',
+      palace: toPillar(RILU_SEATS[year.stem.index] as number),
+    },
+    // 歲馬 by the triad: 寅 for 申子辰, 亥 for 巳酉丑, 申 for 寅午戌, 巳 for 亥卯未.
+    { id: 'feitianma', hanzi: '飛天馬', pinyin: 'fēitiānmǎ', palace: toPillar(triad([2, 11, 8, 5])) },
+    // The year's own 天官符, flown: 「即本年天官符逐月飛弔之位」.
+    {
+      id: 'feitianguanfu',
+      hanzi: '飛天官符',
+      pinyin: 'fēitiānguānfú',
+      palace: toBranch(triad([11, 8, 5, 2])),
+    },
+    // 「太歲前五位為地官符」, the year's own branch counted: 子年在辰.
+    { id: 'feidiguanfu', hanzi: '飛地官符', pinyin: 'fēidìguānfú', palace: toBranch((born + 4) % 12) },
+    // The year's own 大煞, flown.
+    { id: 'feidasha', hanzi: '飛大煞', pinyin: 'fēidàshà', palace: toBranch(triad([0, 9, 6, 3])) },
   ];
 }
 
@@ -1246,7 +1279,7 @@ export interface Almanac {
   yearGods: readonly YearGod[];
   /** 三元九星, the 紫白: the nine laid by that year, and by the month of the page. */
   nineStars: NineStarPlates;
-  /** 小月建 and 大月建, the palaces the month of the page seats them in. */
+  /** 小月建, 大月建 and the five that fly, each in its palace for the month of the page. */
   monthBearings: readonly MonthBearing[];
   /** The four virtues of the month, and whether this day carries each. */
   monthGods: readonly MonthGod[];
@@ -1314,7 +1347,7 @@ export function almanacAt(
       year: nineStarsFrom(yearStarOf(sexagenaryYear)),
       month: nineStarsFrom(monthStarOf(year.branch, monthBranch)),
     },
-    monthBearings: monthBearingsOf(year.branch, monthBranch),
+    monthBearings: monthBearingsOf(year, monthBranch),
     monthGods: monthGodsOf(monthBranch, day),
     shensha: shenshaOf(monthBranch, day, termOpeningTomorrow(julianDayUT, dayNumber, context)),
   };

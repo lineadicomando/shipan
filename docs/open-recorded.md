@@ -90,7 +90,10 @@ of [`docs/open.md`](open.md), and held to the code with it by
   and 丑 too, would be a second holder and is not held. 大月建 opened by the year's stem,
   the 《選擇宗鏡》's rule as the 協紀 卷八 quotes and corrects it (`docs/sources.md` §
   "歲祿, 小月建 and 大月建 of 卷八"), left a note on the user's word of 2026-12-30: that book
-  on the shelf, or a second one laying it, would reopen it.
+  on the shelf, or a second one laying it, would reopen it. 飛天祿 and 飛天馬 sought by the
+  branch alone, the 通書's rule, which the same juan reports, calls reasonable and does not follow,
+  left a note on the user's word of the same day (§ "The five that fly from the centre, a palace each for a month"): a 通書 on the
+  shelf that lays it would make it a value.
 - **Not yet attributed.** The default of `earth`; who turns the year at 正月初一
   and the day at the 子 hour (盧央 describes it and holds nothing); the 大運 to the
   minute; the years lived by turns; a second value of `shensha`; the noble of 庚

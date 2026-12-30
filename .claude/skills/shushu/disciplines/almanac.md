@@ -183,13 +183,16 @@ calendrical layer under every board" and § "The other boards").
    歲枝德, 歲德 and 歲德合 (stems), 破敗五鬼 (a trigram), 奏書 · 博士 · 力士 · 蠶室
    (corner trigrams), 金神 (several branches). Seats are shared on purpose
    (「美惡不嫌同位」). *Not carried:* 日遊神 (read, a fifth seat kind — a room
-   quarter), 蠶室's divination and 蠶命 (disowned by the source), the other 14
+   quarter), 蠶室's divination and 蠶命 (disowned by the source), nine
    entries of 卷八, weighed in `docs/sources.md` § "Six more bearings of the year in 卷八, and
    what of it stays out". Not parameters. **三元九星 / 紫白** of year and month
    (協紀 卷八) are carried: `nineStars`, nine seats each, no valence. So are
    小月建 and 大月建: `monthBearings`, a palace each, no valence. 大月建 is the home palace of
    the month's central star, so it never confirms the 紫白. *Divergence:* the 選擇宗鏡
    opens 大月建 by the year's stem, which the 協紀 corrects. Not modelled.
+   In the same list, the five that fly: 飛天祿, 飛天馬 (to the *pillar* of the year's 祿 and 馬), 飛天官符,
+   飛地官符 and 飛大煞 (to a branch), the month at 中 and forward. *Divergence:* the 通書 seeks 祿 and 馬 by
+   the branch alone; the 協紀 follows the 宗鏡. Not modelled (`docs/sources.md` § "The five that fly from the centre, a palace each for a month").
 8. **四德 of the month**: 月德 (the yang stem of the month's triad phase: 丙 甲 壬
    庚), 月德合, 天德 (堪輿經: 「正月丁，二月坤，三月壬，四月辛，五月乾，六月甲，七月癸，
    八月艮，九月丙，十月乙，十一月巽，十二月庚」), 天德合 (none in the four 仲 months —
@@ -398,7 +401,7 @@ moment:
 | `lodge` (with its 七政) | 二十八宿值日 (§ 3.4); shipped without 宜忌 or 禽 |
 | `god` (`valence`) | 十二神 (§ 3.5); valence travels, the words 黃道/黑道 do not |
 | `year`, `yearGods[]` (`seat`: branch, stem, trigram, mountain, branches, pair) | 年神 (§ 3.7); bearings to avoid (§ 4.2.1, § 4.3) |
-| `nineStars`, `monthBearings[]` (`palace`) | 紫白, 小月建 and 大月建 (§ 3.7) |
+| `nineStars`, `monthBearings[]` (`palace`) | 紫白, 小月建, 大月建 and the five that fly (§ 3.7) |
 | `monthGods[]` (`seat`, `onDay`) | 四德 (§ 3.8); the «遇德» of the grading (§ 4.1) |
 | `shensha[]` (`valence`, `onDay`) | the day's 神煞 (§ 3.9) |
 

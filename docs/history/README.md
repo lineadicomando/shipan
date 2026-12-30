@@ -214,6 +214,7 @@ phase.
 | 179 | [the 紫白 of the year and of the month](179-the-stars-of-juan-eight.md) | done — 0.96.0: the 三元九星 of 協紀 卷八 on the almanac's page, two squares of nine |
 | 180 | [歲祿, 小月建 and 大月建](180-the-bearings-of-juan-eight.md) | done — 0.97.0: three more entries of 協紀 卷八 on the almanac's page, one of the year and two of the month |
 | 181 | [six more bearings of 卷八](181-six-more-of-juan-eight.md) | done — 0.98.0: the whole juan weighed, six bearings of the year carried, five of the month next, nine left out with their reasons |
+| 182 | [the five that fly from the centre](182-the-five-that-fly.md) | done — 0.99.0: 飛天祿 to 飛大煞, a palace each for the month; 卷八 closed |
 
 ## The rest of the record
 

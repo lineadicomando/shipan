@@ -130,7 +130,7 @@
   -->
   {#if page}
     <section>
-      <div class="whole">
+      <div>
         <h3>
           {t('web.almanac.heading')}
           <span class="glyph">曆注 lìzhù</span>
@@ -320,12 +320,13 @@
   .stars li:nth-child(-n + 6) { border-block-end-width: 1px; }
   .where { opacity: 0.75; }
 
-  /* On paper each part stays whole, and the sheet may turn between the list and
-     the squares, which carry captions of their own. Held together they are
-     taller than what most sheets have left. */
+  /* On paper the sheet may turn between two rows of the list, and between the
+     list and the squares, which carry captions of their own. Each row stays
+     whole. Held together they are taller than what most sheets have left. */
   @media print {
     .beside { display: block; }
     section + section { margin-block-start: 1rem; }
-    section:first-child, .whole, .squares { break-inside: avoid; }
+    section:first-child, .squares, dt, dd { break-inside: avoid; }
+    h3 { break-after: avoid; }
   }
 </style>

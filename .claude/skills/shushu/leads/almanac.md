@@ -64,11 +64,10 @@ Each: what · why · what would settle it · on the shelf or not.
 - *(settled 2026-12-30: six more bearings of the year of 卷八 are carried, and nine entries
   stay out with their reasons, `docs/sources.md` § "Six more bearings of the year in 卷八, and
   what of it stays out".)*
-- **飛天祿, 飛天馬, 飛天官符, 飛地官符 and 飛大煞** of 卷八 ★, a palace each for the month, wanted
-  by the user as the next step. Read on the plate; one procedure for the five, checked on
-  twenty-two wheels by `texts/almanac/xieji-juan08-rest/check.mjs`; ten wheels of 飛地官符 are
-  still to be set against it. The 年表 of 卷十四 to 十九 (內府, `ce07` to `ce09`) print them again, a year
-  to five sheets. To put to the user: the 通書's rule for the first two, a value or a note.
+- *(settled 2026-12-30: the five that fly from the centre are carried, 飛天祿 to 飛大煞. The 通書's rule
+  for the first two is a note: a 通書 on the shelf that lays it would make it a value.)*
+- The 年表 of 卷十四 to 十九 (內府, `ce07` to `ce09`), a year to five sheets, print every bearing of the
+  year and the month again: the place to check an entry of 卷八.
 - **《御定奇門大全》卷六十**, an almanac inside the 奇門 compilation ★: located,
   not read. A third witness for the 十二神 of hours and for 天赦.
 - **Works worth acquiring** ☆, none on the shelf: 《陰陽寶鑑剋擇通書》 (Yuan),

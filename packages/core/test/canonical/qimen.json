@@ -1216,6 +1216,74 @@
               "element": "shui",
               "direction": "n"
             }
+          },
+          {
+            "id": "feitianlu",
+            "hanzi": "飛天祿",
+            "pinyin": "fēitiānlù",
+            "palace": {
+              "number": 7,
+              "id": "dui",
+              "hanzi": "兌",
+              "pinyin": "duì",
+              "symbol": "☱",
+              "element": "jin",
+              "direction": "w"
+            }
+          },
+          {
+            "id": "feitianma",
+            "hanzi": "飛天馬",
+            "pinyin": "fēitiānmǎ",
+            "palace": {
+              "number": 1,
+              "id": "kan",
+              "hanzi": "坎",
+              "pinyin": "kǎn",
+              "symbol": "☵",
+              "element": "shui",
+              "direction": "n"
+            }
+          },
+          {
+            "id": "feitianguanfu",
+            "hanzi": "飛天官符",
+            "pinyin": "fēitiānguānfú",
+            "palace": {
+              "number": 4,
+              "id": "xun",
+              "hanzi": "巽",
+              "pinyin": "xùn",
+              "symbol": "☴",
+              "element": "mu",
+              "direction": "se"
+            }
+          },
+          {
+            "id": "feidiguanfu",
+            "hanzi": "飛地官符",
+            "pinyin": "fēidìguānfú",
+            "palace": {
+              "number": 5,
+              "id": "zhong",
+              "hanzi": "中",
+              "pinyin": "zhōng",
+              "element": "tu",
+              "direction": null
+            }
+          },
+          {
+            "id": "feidasha",
+            "hanzi": "飛大煞",
+            "pinyin": "fēidàshà",
+            "palace": {
+              "number": 5,
+              "id": "zhong",
+              "hanzi": "中",
+              "pinyin": "zhōng",
+              "element": "tu",
+              "direction": null
+            }
           }
         ],
         "monthGods": [
@@ -3822,6 +3890,76 @@
               "element": "mu",
               "direction": "e"
             }
+          },
+          {
+            "id": "feitianlu",
+            "hanzi": "飛天祿",
+            "pinyin": "fēitiānlù",
+            "palace": {
+              "number": 9,
+              "id": "li",
+              "hanzi": "離",
+              "pinyin": "lí",
+              "symbol": "☲",
+              "element": "huo",
+              "direction": "s"
+            }
+          },
+          {
+            "id": "feitianma",
+            "hanzi": "飛天馬",
+            "pinyin": "fēitiānmǎ",
+            "palace": {
+              "number": 6,
+              "id": "qian",
+              "hanzi": "乾",
+              "pinyin": "qián",
+              "symbol": "☰",
+              "element": "jin",
+              "direction": "nw"
+            }
+          },
+          {
+            "id": "feitianguanfu",
+            "hanzi": "飛天官符",
+            "pinyin": "fēitiānguānfú",
+            "palace": {
+              "number": 6,
+              "id": "qian",
+              "hanzi": "乾",
+              "pinyin": "qián",
+              "symbol": "☰",
+              "element": "jin",
+              "direction": "nw"
+            }
+          },
+          {
+            "id": "feidiguanfu",
+            "hanzi": "飛地官符",
+            "pinyin": "fēidìguānfú",
+            "palace": {
+              "number": 8,
+              "id": "gen",
+              "hanzi": "艮",
+              "pinyin": "gèn",
+              "symbol": "☶",
+              "element": "tu",
+              "direction": "ne"
+            }
+          },
+          {
+            "id": "feidasha",
+            "hanzi": "飛大煞",
+            "pinyin": "fēidàshà",
+            "palace": {
+              "number": 7,
+              "id": "dui",
+              "hanzi": "兌",
+              "pinyin": "duì",
+              "symbol": "☱",
+              "element": "jin",
+              "direction": "w"
+            }
           }
         ],
         "monthGods": [
@@ -6368,6 +6506,74 @@
               "element": "shui",
               "direction": "n"
             }
+          },
+          {
+            "id": "feitianlu",
+            "hanzi": "飛天祿",
+            "pinyin": "fēitiānlù",
+            "palace": {
+              "number": 7,
+              "id": "dui",
+              "hanzi": "兌",
+              "pinyin": "duì",
+              "symbol": "☱",
+              "element": "jin",
+              "direction": "w"
+            }
+          },
+          {
+            "id": "feitianma",
+            "hanzi": "飛天馬",
+            "pinyin": "fēitiānmǎ",
+            "palace": {
+              "number": 1,
+              "id": "kan",
+              "hanzi": "坎",
+              "pinyin": "kǎn",
+              "symbol": "☵",
+              "element": "shui",
+              "direction": "n"
+            }
+          },
+          {
+            "id": "feitianguanfu",
+            "hanzi": "飛天官符",
+            "pinyin": "fēitiānguānfú",
+            "palace": {
+              "number": 4,
+              "id": "xun",
+              "hanzi": "巽",
+              "pinyin": "xùn",
+              "symbol": "☴",
+              "element": "mu",
+              "direction": "se"
+            }
+          },
+          {
+            "id": "feidiguanfu",
+            "hanzi": "飛地官符",
+            "pinyin": "fēidìguānfú",
+            "palace": {
+              "number": 5,
+              "id": "zhong",
+              "hanzi": "中",
+              "pinyin": "zhōng",
+              "element": "tu",
+              "direction": null
+            }
+          },
+          {
+            "id": "feidasha",
+            "hanzi": "飛大煞",
+            "pinyin": "fēidàshà",
+            "palace": {
+              "number": 5,
+              "id": "zhong",
+              "hanzi": "中",
+              "pinyin": "zhōng",
+              "element": "tu",
+              "direction": null
+            }
           }
         ],
         "monthGods": [
@@ -8797,6 +9003,74 @@
               "element": "shui",
               "direction": "n"
             }
+          },
+          {
+            "id": "feitianlu",
+            "hanzi": "飛天祿",
+            "pinyin": "fēitiānlù",
+            "palace": {
+              "number": 7,
+              "id": "dui",
+              "hanzi": "兌",
+              "pinyin": "duì",
+              "symbol": "☱",
+              "element": "jin",
+              "direction": "w"
+            }
+          },
+          {
+            "id": "feitianma",
+            "hanzi": "飛天馬",
+            "pinyin": "fēitiānmǎ",
+            "palace": {
+              "number": 1,
+              "id": "kan",
+              "hanzi": "坎",
+              "pinyin": "kǎn",
+              "symbol": "☵",
+              "element": "shui",
+              "direction": "n"
+            }
+          },
+          {
+            "id": "feitianguanfu",
+            "hanzi": "飛天官符",
+            "pinyin": "fēitiānguānfú",
+            "palace": {
+              "number": 4,
+              "id": "xun",
+              "hanzi": "巽",
+              "pinyin": "xùn",
+              "symbol": "☴",
+              "element": "mu",
+              "direction": "se"
+            }
+          },
+          {
+            "id": "feidiguanfu",
+            "hanzi": "飛地官符",
+            "pinyin": "fēidìguānfú",
+            "palace": {
+              "number": 5,
+              "id": "zhong",
+              "hanzi": "中",
+              "pinyin": "zhōng",
+              "element": "tu",
+              "direction": null
+            }
+          },
+          {
+            "id": "feidasha",
+            "hanzi": "飛大煞",
+            "pinyin": "fēidàshà",
+            "palace": {
+              "number": 5,
+              "id": "zhong",
+              "hanzi": "中",
+              "pinyin": "zhōng",
+              "element": "tu",
+              "direction": null
+            }
           }
         ],
         "monthGods": [
@@ -10963,6 +11237,74 @@
               "symbol": "☵",
               "element": "shui",
               "direction": "n"
+            }
+          },
+          {
+            "id": "feitianlu",
+            "hanzi": "飛天祿",
+            "pinyin": "fēitiānlù",
+            "palace": {
+              "number": 7,
+              "id": "dui",
+              "hanzi": "兌",
+              "pinyin": "duì",
+              "symbol": "☱",
+              "element": "jin",
+              "direction": "w"
+            }
+          },
+          {
+            "id": "feitianma",
+            "hanzi": "飛天馬",
+            "pinyin": "fēitiānmǎ",
+            "palace": {
+              "number": 1,
+              "id": "kan",
+              "hanzi": "坎",
+              "pinyin": "kǎn",
+              "symbol": "☵",
+              "element": "shui",
+              "direction": "n"
+            }
+          },
+          {
+            "id": "feitianguanfu",
+            "hanzi": "飛天官符",
+            "pinyin": "fēitiānguānfú",
+            "palace": {
+              "number": 4,
+              "id": "xun",
+              "hanzi": "巽",
+              "pinyin": "xùn",
+              "symbol": "☴",
+              "element": "mu",
+              "direction": "se"
+            }
+          },
+          {
+            "id": "feidiguanfu",
+            "hanzi": "飛地官符",
+            "pinyin": "fēidìguānfú",
+            "palace": {
+              "number": 5,
+              "id": "zhong",
+              "hanzi": "中",
+              "pinyin": "zhōng",
+              "element": "tu",
+              "direction": null
+            }
+          },
+          {
+            "id": "feidasha",
+            "hanzi": "飛大煞",
+            "pinyin": "fēidàshà",
+            "palace": {
+              "number": 5,
+              "id": "zhong",
+              "hanzi": "中",
+              "pinyin": "zhōng",
+              "element": "tu",
+              "direction": null
             }
           }
         ],

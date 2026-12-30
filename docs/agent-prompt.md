@@ -588,7 +588,10 @@ Not uniformly, and the difference matters when you are asked to justify one.
   on 《協紀辨方書》卷三, and 卷八 for seven, with the source's own worked lists reproduced
   in tests. So do **小月建** and **大月建** (`almanac.monthBearings`), a palace each for
   the month. 大月建 is the home palace of the 紫白 star at the month's centre: never
-  report the two as agreeing.
+  report the two as agreeing. Five more follow them there, 飛天祿, 飛天馬, 飛天官符, 飛地官符 and
+  飛大煞: the month laid at the centre and stepped forward to what the year asks for. The
+  last three are the month's place for a bearing `yearGods` or the book names already, so
+  one name in both lists is one fact counted from the year and then from the month.
   Say so if you quote a bearing. 巡山羅睺 is one of them and is not the node 羅睺 of a
   七政四餘 board. The **紫白** of the year and of the month
   (`almanac.nineStars`), nine stars each on a palace, are of the first kind:
