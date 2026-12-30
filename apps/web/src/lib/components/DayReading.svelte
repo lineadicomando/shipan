@@ -90,8 +90,10 @@
 
 <!-- What the board was laid off, as the caption the ju is to an hour board. -->
 <div class="cast">
-  {@render theHalf()}
-  {#if pillars}<PillarPlate pillars={squares} {t} wide />{/if}
+  <div class="captioned">
+    {@render theHalf()}
+    {#if pillars}<PillarPlate pillars={squares} {t} wide />{/if}
+  </div>
   <CalendarAndAlmanac moment={chart.moment} {t} onSide={!pillars} />
 </div>
 
@@ -190,8 +192,8 @@
   /* An hour can hold several marks, and each is a name over its reading. */
   .hours .glyph + span:not(.glyph) { margin-block-start: 0.35rem; }
   @media print {
-    .cast { inline-size: auto; break-inside: avoid; }
+    .cast { inline-size: auto; }
     .half { text-align: start; }
-    tr, .anchors { break-inside: avoid; }
+    .captioned, tr, .anchors { break-inside: avoid; }
   }
 </style>

@@ -211,6 +211,7 @@ phase.
 | 176 | [the Sun of 1531](176-the-sun-of-1531.md) | done — 0.93.0: the state almanac lays its Sun on the 授時 lodges with the widths of 1281 held, 353 days of 354, and `xiudu: datong` lays them so |
 | 177 | [three Qing almanacs](177-three-qing-almanacs.md) | done — 0.94.0: the lodges of 1833 stand on the catalogue of 1744 and those of 1887 and 1911 on that of 1844, which `xiudu: shixian` lays; 奎 opens at η And on the default board |
 | 178 | [the hours of 卷七, and a scan that reads the page](178-the-hours-of-juan-seven.md) | done — 0.95.0: nine more marks on the hours of a day board, held to the 立成 of 卷九, and `clearOf`, by which a scan leaves out 歲破, 月破 and 截路空亡 |
+| 179 | [the 紫白 of the year and of the month](179-the-stars-of-juan-eight.md) | done — 0.96.0: the 三元九星 of 協紀 卷八 on the almanac's page, two squares of nine |
 
 ## The rest of the record
 

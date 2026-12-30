@@ -154,6 +154,7 @@
   centred on a page.
 -->
 <div class="cast" class:wide>
+<div class="captioned">
 {@render theJu()}
 
 <!--
@@ -179,6 +180,7 @@
   and asks this for none (`pillars`).
 -->
 {#if pillars}<PillarPlate pillars={squares} {t} {wide} />{/if}
+</div>
 
 <!--
   The calendar the chart was cast from, and the almanac page it was read
@@ -292,14 +294,15 @@
    *
    * And it stays with what it captions. A page break fell between the ju and
    * the four pillars, which left a line centred at the foot of one sheet over
-   * a plate at the head of the next — a caption to nothing, twice.
+   * a plate at the head of the next — a caption to nothing, twice. The
+   * almanac under them breaks where its own parts allow.
    */
   @media print {
-    .wide { inline-size: auto; break-inside: avoid; }
+    .wide { inline-size: auto; }
     .wide .ju { text-align: start; }
     /* Nine rows fit a sheet, and Firefox leaves the heads of the columns alone
        at the foot of one and sets the first row on the next. */
-    .scroller, .whole, .horses { break-inside: avoid; }
+    .captioned, .scroller, .whole, .horses { break-inside: avoid; }
   }
   /* Under the ju and above the board: they qualify the whole chart, as the ju
      does, and neither belongs to any one palace of it. */

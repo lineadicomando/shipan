@@ -712,6 +712,316 @@
             }
           }
         ],
+        "nineStars": {
+          "year": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            }
+          ],
+          "month": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            }
+          ]
+        },
         "monthGods": [
           {
             "id": "tiande",
@@ -2812,6 +3122,316 @@
             }
           }
         ],
+        "nineStars": {
+          "year": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            }
+          ],
+          "month": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            }
+          ]
+        },
         "monthGods": [
           {
             "id": "tiande",
@@ -4852,6 +5472,316 @@
             }
           }
         ],
+        "nineStars": {
+          "year": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            }
+          ],
+          "month": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            }
+          ]
+        },
         "monthGods": [
           {
             "id": "tiande",
@@ -6775,6 +7705,316 @@
             }
           }
         ],
+        "nineStars": {
+          "year": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            }
+          ],
+          "month": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            }
+          ]
+        },
         "monthGods": [
           {
             "id": "tiande",
@@ -8436,6 +9676,316 @@
             }
           }
         ],
+        "nineStars": {
+          "year": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            }
+          ],
+          "month": [
+            {
+              "palace": {
+                "number": 1,
+                "id": "kan",
+                "hanzi": "坎",
+                "pinyin": "kǎn",
+                "symbol": "☵",
+                "element": "shui",
+                "direction": "n"
+              },
+              "star": {
+                "id": "liubai",
+                "hanzi": "六白",
+                "pinyin": "liùbái",
+                "number": 6
+              }
+            },
+            {
+              "palace": {
+                "number": 2,
+                "id": "kun",
+                "hanzi": "坤",
+                "pinyin": "kūn",
+                "symbol": "☷",
+                "element": "tu",
+                "direction": "sw"
+              },
+              "star": {
+                "id": "qichi",
+                "hanzi": "七赤",
+                "pinyin": "qīchì",
+                "number": 7
+              }
+            },
+            {
+              "palace": {
+                "number": 3,
+                "id": "zhen",
+                "hanzi": "震",
+                "pinyin": "zhèn",
+                "symbol": "☳",
+                "element": "mu",
+                "direction": "e"
+              },
+              "star": {
+                "id": "babai",
+                "hanzi": "八白",
+                "pinyin": "bābái",
+                "number": 8
+              }
+            },
+            {
+              "palace": {
+                "number": 4,
+                "id": "xun",
+                "hanzi": "巽",
+                "pinyin": "xùn",
+                "symbol": "☴",
+                "element": "mu",
+                "direction": "se"
+              },
+              "star": {
+                "id": "jiuzi",
+                "hanzi": "九紫",
+                "pinyin": "jiǔzǐ",
+                "number": 9
+              }
+            },
+            {
+              "palace": {
+                "number": 5,
+                "id": "zhong",
+                "hanzi": "中",
+                "pinyin": "zhōng",
+                "element": "tu",
+                "direction": null
+              },
+              "star": {
+                "id": "yibai",
+                "hanzi": "一白",
+                "pinyin": "yībái",
+                "number": 1
+              }
+            },
+            {
+              "palace": {
+                "number": 6,
+                "id": "qian",
+                "hanzi": "乾",
+                "pinyin": "qián",
+                "symbol": "☰",
+                "element": "jin",
+                "direction": "nw"
+              },
+              "star": {
+                "id": "erhei",
+                "hanzi": "二黑",
+                "pinyin": "èrhēi",
+                "number": 2
+              }
+            },
+            {
+              "palace": {
+                "number": 7,
+                "id": "dui",
+                "hanzi": "兌",
+                "pinyin": "duì",
+                "symbol": "☱",
+                "element": "jin",
+                "direction": "w"
+              },
+              "star": {
+                "id": "sanbi",
+                "hanzi": "三碧",
+                "pinyin": "sānbì",
+                "number": 3
+              }
+            },
+            {
+              "palace": {
+                "number": 8,
+                "id": "gen",
+                "hanzi": "艮",
+                "pinyin": "gèn",
+                "symbol": "☶",
+                "element": "tu",
+                "direction": "ne"
+              },
+              "star": {
+                "id": "silv",
+                "hanzi": "四綠",
+                "pinyin": "sìlǜ",
+                "number": 4
+              }
+            },
+            {
+              "palace": {
+                "number": 9,
+                "id": "li",
+                "hanzi": "離",
+                "pinyin": "lí",
+                "symbol": "☲",
+                "element": "huo",
+                "direction": "s"
+              },
+              "star": {
+                "id": "wuhuang",
+                "hanzi": "五黃",
+                "pinyin": "wǔhuáng",
+                "number": 5
+              }
+            }
+          ]
+        },
         "monthGods": [
           {
             "id": "tiande",

@@ -183,8 +183,9 @@ calendrical layer under every board" and § "The other boards").
    歲枝德, 歲德 and 歲德合 (stems), 破敗五鬼 (a trigram), 奏書 · 博士 · 力士 · 蠶室
    (corner trigrams), 金神 (several branches). Seats are shared on purpose
    (「美惡不嫌同位」). *Not carried:* 日遊神 (read, a fifth seat kind — a room
-   quarter), 蠶室's divination and 蠶命 (disowned by the source), 三元九星 / 紫白
-   (考原 卷二, 協紀 卷八), the 24 bearings of 卷八 (歲祿 …). Not parameters.
+   quarter), 蠶室's divination and 蠶命 (disowned by the source), the other 23
+   entries of 卷八 (歲祿 …). Not parameters. **三元九星 / 紫白** of year and month
+   (協紀 卷八) are carried: `nineStars`, nine seats each, no valence.
 8. **四德 of the month**: 月德 (the yang stem of the month's triad phase: 丙 甲 壬
    庚), 月德合, 天德 (堪輿經: 「正月丁，二月坤，三月壬，四月辛，五月乾，六月甲，七月癸，
    八月艮，九月丙，十月乙，十一月巽，十二月庚」), 天德合 (none in the four 仲 months —
@@ -267,7 +268,7 @@ The engine stops at § 3. Everything here is a reading, and each is somebody's.
 
 1. **The year's bearings** for anything that moves earth or faces a direction:
    太歲 (do not break ground at it — 「太歲頭上動土」), 歲破 opposite it, the
-   三煞, 五黃 (紫白, not computed here). The engine's `yearGods` give the first
+   三煞, 五黃 (紫白, `nineStars`). The engine's `yearGods` give the first
    two and the 三煞.
 2. **The month's virtues and the day's officer.** 建除 in popular 通書 use: 成,
    開, 定 (and 除 for clearing, 滿 for receiving) are generally taken as

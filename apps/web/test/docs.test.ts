@@ -694,6 +694,10 @@ describe('the register weighs what a board hands out', () => {
       jie: ['the twenty-four solar terms'],
       year: ['the four pillars'],
       yearGods: ['年神 — twenty-six bearings'],
+      nineStars: [
+        '三元九星, the star at the centre of a year and of a month',
+        '三元九星, the other eight laid from the centre',
+      ],
       monthGods: ['四德 — 天德, 月德 and their 合'],
       shensha: ['神煞 — what a day carries or does not'],
     },

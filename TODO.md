@@ -37,14 +37,15 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 **0.95.0** is what https://shipan.it reads, tagged `v0.95.0`: phase 178, nine more marks on the
 hours of a day, and a scan that can leave out what the almanac holds against a time or a
-bearing (`clearOf`).
+bearing (`clearOf`). **0.96.0** is built and not released: phase 179, the 紫白 of the year
+and of the month on the almanac's page.
 
 ## What to do next, in the user's order
 
 **The next direction is not chosen.** Ask, and put these forward:
 
-- the parts of the 曆注 that no board carries and whose texts are on the shelf: the 紫白 of
-  year and month, and the twenty-four bearings of 卷八 (`leads/almanac.md`).
+- the part of the 曆注 that no board carries and whose text is on the shelf: the other
+  twenty-three entries of 卷八 (`leads/almanac.md`), to be weighed one at a time.
 
 **Every part is held to its printed texts**, 奇門, 六壬, 太乙, 紫微斗數, 七政四餘 and 八字 in
 phases 158 to 173 and the 曆注 in 175. The review by levels closed on

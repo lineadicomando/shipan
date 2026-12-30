@@ -1033,6 +1033,17 @@ export const it: Record<MessageKey, string> = {
   'label.daygod.tianlao': 'la prigione celeste',
   'label.daygod.xuanwu': 'il guerriero oscuro',
 
+  // I 紫白: un numero e un colore ciascuno. Nomi, e il colore qui non pronostica nulla.
+  'label.ninestar.yibai': 'uno bianco',
+  'label.ninestar.erhei': 'due nero',
+  'label.ninestar.sanbi': 'tre giada',
+  'label.ninestar.silv': 'quattro verde',
+  'label.ninestar.wuhuang': 'cinque giallo',
+  'label.ninestar.liubai': 'sei bianco',
+  'label.ninestar.qichi': 'sette rosso',
+  'label.ninestar.babai': 'otto bianco',
+  'label.ninestar.jiuzi': 'nove viola',
+
   'label.hourmark.guiren': 'il Nobile celeste',
   'label.hourmark.jielu': 'la strada tagliata',
   'label.hourmark.wubuyu': 'l’ora che non incontra',
@@ -2188,7 +2199,7 @@ export const it: Record<MessageKey, string> = {
   'notes.does.bazi':
     'I quattro pilastri letti per esteso: i tronchi nascosti, le dieci divinità, i dodici stadi, le immagini del 納音 nàyīn, i cicli di fortuna e un conteggio dei cinque elementi.',
   'notes.does.almanac':
-    'La pagina che un almanacco stampa per una data: l’ufficiale del giorno 建除 jiànchú, la dimora che lo tiene, le dodici divinità, gli orientamenti che l’anno fissa, e i 神煞 shénshà che un giorno porta o non porta.',
+    'La pagina che un almanacco stampa per una data: l’ufficiale del giorno 建除 jiànchú, la dimora che lo tiene, le dodici divinità, gli orientamenti che l’anno fissa, le stelle volanti 紫白 zǐbái dell’anno e del mese, e i 神煞 shénshà che un giorno porta o non porta.',
   'notes.does.nianming':
     'Dove una persona sta dentro una carta del momento: il pilastro del suo anno di nascita, e il pilastro dell’anno che sta vivendo.',
 
@@ -3114,6 +3125,9 @@ export const it: Record<MessageKey, string> = {
   'cli.field.monthGods': 'Virtù del mese',
   'cli.field.shensha': 'Il giorno porta',
   'cli.field.yearGods': 'Dèi dell’anno',
+  'cli.field.yearStars': 'Stelle volanti dell’anno',
+  'cli.field.monthStars': 'Stelle volanti del mese',
+  'web.almanac.starsNote': 'Ogni casella è una direzione, con il sud in alto.',
   'cli.field.lodge': 'Dimora del giorno',
   'cli.field.dayGod': 'Dio del giorno',
   'web.calendar.heading': 'Il calendario',

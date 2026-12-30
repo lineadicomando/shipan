@@ -13,7 +13,7 @@ import {
   type Ganzhi,
   type Stem,
 } from './ganzhi.js';
-import { PALACES, type Palace } from './dunjia/palaces.js';
+import { palace, PALACES, type Palace } from './dunjia/palaces.js';
 import { CHART_PARAMETERS, requireImplemented } from './parameters.js';
 import { VALENCE, unmetHour, type Valence, type ValenceId } from './dunjia/patterns.js';
 import { calendarDayNumber, CALENDAR_ZONE } from './lunar.js';
@@ -643,6 +643,92 @@ export function yearGodsOf(year: Ganzhi): readonly YearGod[] {
   }));
 }
 
+export type NineStarId =
+  | 'yibai' | 'erhei' | 'sanbi' | 'silv' | 'wuhuang'
+  | 'liubai' | 'qichi' | 'babai' | 'jiuzi';
+
+/** One of the 三元九星, which are numbers wearing colours: 一白 to 九紫. */
+export interface NineStar {
+  id: NineStarId;
+  hanzi: string;
+  pinyin: string;
+  /** 1 to 9, the palace of the 洛書 it is at home in. */
+  number: number;
+}
+
+/**
+ * The nine by number.
+ *
+ * Not the nine stars of a dunjia plate, 天蓬 to 天英, which share the count and
+ * the palaces and are laid by the 局. These are named for a number and a
+ * colour, and are laid by the year and the month alone.
+ */
+export const NINE_STARS: readonly NineStar[] = (
+  [
+    ['yibai', '一白', 'yībái'], ['erhei', '二黑', 'èrhēi'], ['sanbi', '三碧', 'sānbì'],
+    ['silv', '四綠', 'sìlǜ'], ['wuhuang', '五黃', 'wǔhuáng'], ['liubai', '六白', 'liùbái'],
+    ['qichi', '七赤', 'qīchì'], ['babai', '八白', 'bābái'], ['jiuzi', '九紫', 'jiǔzǐ'],
+  ] as const
+).map(([id, hanzi, pinyin], index) => ({ id, hanzi, pinyin, number: index + 1 }));
+
+export interface NineStarSeat {
+  palace: Palace;
+  star: NineStar;
+}
+
+/** The nine laid for a year and for a month, each in the order of the 洛書. */
+export interface NineStarPlates {
+  year: readonly NineStarSeat[];
+  month: readonly NineStarSeat[];
+}
+
+/** 1 to 9, for a count that has run past either end. */
+const wrapNine = (count: number): number => ((((count - 1) % 9) + 9) % 9) + 1;
+
+/**
+ * The star that enters the centre in a year: 三元年九星入中宮.
+ *
+ * 《協紀辨方書》卷八: 「康熙二十三年甲子為上元」, and 「上元甲子中宮起一白，中元甲子
+ * 起四綠，下元甲子起七赤，三元一百八十年而一週」, one star back a year. Sixty years
+ * back from 一 is 四 and sixty more is 七, so the three 元 are one count and
+ * nothing here asks which of them a year stands in.
+ *
+ * It takes the number of the year and not its pillar, because a pillar comes
+ * round in sixty and this in a hundred and eighty.
+ */
+export function yearStarOf(sexagenaryYear: number): NineStar {
+  return NINE_STARS[wrapNine(1 - (sexagenaryYear - 1684)) - 1] as NineStar;
+}
+
+/**
+ * The star that enters the centre in a month: 三元月九星入中宮.
+ *
+ * The first month opens on 八白 in a 子午卯酉 year, 五黃 in a 辰戌丑未 one and
+ * 二黑 in a 寅申巳亥 one, 「逐月逆轉」.
+ *
+ * The book's 按 disputes what the three groups of years are called and not
+ * where the stars stand: a true 元 of months is five years, and counted that
+ * way the table comes back the same. So it keeps the table, and no 元 is
+ * named here.
+ */
+export function monthStarOf(yearBranch: Branch, monthBranch: Branch): NineStar {
+  const first = 8 - 3 * (yearBranch.index % 3);
+  const step = (monthBranch.index - 2 + 12) % 12;
+  return NINE_STARS[wrapNine(first - step) - 1] as NineStar;
+}
+
+/**
+ * The nine laid out from the one at the centre: 「以其年所值星入中宮，順布九宮」.
+ *
+ * Forward through the palaces from 中 to 乾, 兌 and on, which in numbers is one
+ * addition: every palace is as far from its own star as the centre is from 五.
+ */
+export function nineStarsFrom(centre: NineStar): readonly NineStarSeat[] {
+  return NINE_STARS.map(({ number }) => ({
+    palace: palace(number),
+    star: NINE_STARS[wrapNine(centre.number + number - 5) - 1] as NineStar,
+  }));
+}
 
 export type MonthGodId = 'tiande' | 'tiandehe' | 'yuede' | 'yuedehe';
 
@@ -1020,6 +1106,8 @@ export interface Almanac {
   year: Ganzhi;
   /** The 年神 that stand on a bearing, from the branch of that year. */
   yearGods: readonly YearGod[];
+  /** 三元九星, the 紫白: the nine laid by that year, and by the month of the page. */
+  nineStars: NineStarPlates;
   /** The four virtues of the month, and whether this day carries each. */
   monthGods: readonly MonthGod[];
   /** The 神煞 this day carries, and the ones it does not. */
@@ -1069,7 +1157,8 @@ export function almanacAt(
   const jie = monthOpeningOn(julianDayUT, dayNumber, context);
   const day = dayGanzhi(dayNumber);
   const monthBranch = BRANCHES[jie.term.monthBranch as number] as Branch;
-  const year = yearGanzhi(sexagenaryYearOn(julianDayUT, dayNumber, context));
+  const sexagenaryYear = sexagenaryYearOn(julianDayUT, dayNumber, context);
+  const year = yearGanzhi(sexagenaryYear);
 
   return {
     officer: officerOf(monthBranch, day.branch),
@@ -1081,6 +1170,10 @@ export function almanacAt(
     doubled: calendarDayNumber(jie.julianDayUT) === dayNumber,
     year,
     yearGods: yearGodsOf(year),
+    nineStars: {
+      year: nineStarsFrom(yearStarOf(sexagenaryYear)),
+      month: nineStarsFrom(monthStarOf(year.branch, monthBranch)),
+    },
     monthGods: monthGodsOf(monthBranch, day),
     shensha: shenshaOf(monthBranch, day, termOpeningTomorrow(julianDayUT, dayNumber, context)),
   };

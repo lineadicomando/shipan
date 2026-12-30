@@ -8999,8 +8999,8 @@ wrong for seventy-two days of it, which is worse than not having one.
 
 The 協紀's 義例 runs from 卷三 to 卷八. This layer reads 卷三 for the year's
 bearings, 卷四 for 建除 and the 四德, 卷五 and 卷六 for the day 神煞, and 卷七
-for the 十二神 — and **卷七 has more in it than the 十二神, and 卷八 is not read
-at all.** Both were opened on the 四庫 woodblock on 2026-08-30, and what they
+for the 十二神 — and **卷七 has more in it than the 十二神, and of 卷八 it reads one
+entry**, 三元九星, § "三元九星 — the 紫白 of the year and of the month". Both were opened on the 四庫 woodblock on 2026-08-30, and what they
 hold is written here so that the boundary is a statement rather than an
 impression.
 
@@ -9014,7 +9014,7 @@ day's pillar settles alone; the three that ask for the 月將 besides are left o
 **卷八 義例六** is twenty-four bearings and no days at all: 歲祿, 飛天祿,
 飛天馬, 飛宮貴人, 通天竅, 走馬六壬, 四利三元, 蓋山黃道, 三元九星, 八節三奇,
 巡山羅睺, 坐煞向煞, 灸退, 獨火, 浮天空亡, 陰府太歲, 天官符, 飛天官符,
-飛地官符, 飛大煞, 小月建, 大月建, 丙丁獨火, 月遊火. **None of them travels, and
+飛地官符, 飛大煞, 小月建, 大月建, 丙丁獨火, 月遊火. **三元九星 alone travels, and
 the first of them shows that the criterion is not what excludes them.** 歲祿 is
 stated the way every 卷三 entry the engine carries is stated — 「甲年在寅，乙年
 在卯，丙戊年在巳，丁己年在午，庚年在申，辛年在酉，壬年在亥，癸年在子」 — with a
@@ -9023,10 +9023,10 @@ the source accounts for its own asymmetry: 「日祿見本條，月神皆從支�
 祿例」. Outright, complete, in its own entry, leaning on nothing defined
 elsewhere. It passes the test the twenty-six passed and it is not here.
 
-So **the boundary is 卷三 and 卷七 and not «what the 協紀 ratifies»**, and
+So **the boundary is 卷三, 卷七 and one entry of 卷八, and not «what the 協紀 ratifies»**, and
 `docs/parameters.md` says so in the parameter's own words. What would carry
 卷八 is not a source — the source is read, quoted and on the shelf — but the
-work of entering twenty-four more bearings and the tests that hold each to its
+work of entering twenty-three more bearings and the tests that hold each to its
 enumeration, which is the same work the twenty-six cost and is not owed to any
 refusal. Recorded here so that a reader counting bearings knows what the count
 is a count of.
@@ -9038,6 +9038,43 @@ seat taken as an auspicious hour, which settles it as 祿 and not as a variant
 worth carrying. The modern 華齡 typesetting reads 八祿 in both places. A table
 of contents is a witness to its own book and can be wrong about it, which is
 `docs/scans.md`'s rule one level further down.
+
+### 三元九星 — the 紫白 of the year and of the month
+
+Read 2026-12-30 on the 四庫 woodblock, `xieji-bianfang-skqs-juan07-08.pdf`, 卷八
+leaves 二十四 to 三十 (pdf pp. 146–158), and carried the same day on the user's
+word: `yearStarOf`, `monthStarOf` and `nineStarsFrom` in `almanac.ts`, handed
+over in `Almanac.nineStars`.
+
+**The year.** The table is headed 「康熙二十三年甲子為上元」, which is 1684, and
+the 考原 beside it states the count: 「上元甲子中宮起一白，中元甲子起四綠，下元甲子起
+七赤，三元一百八十年而一週」, one star back a year. The three 元 are therefore one
+unbroken count of nine, and the engine takes the number of the year, since a
+pillar returns in sixty.
+
+**The month.** 正月 opens on 八白 in a 子午卯酉 year, 五黃 in a 辰戌丑未 one and
+二黑 in a 寅申巳亥 one, and goes back a star a month; thirty-six cells printed.
+
+**The other eight** are laid forward from the centre, 「以其年所值星入中宮，順布九宮」,
+with 1684 worked out palace by palace.
+
+**What the 按 disputes is a name.** The 考原 calls the three groups of years
+上元, 中元 and 下元 of the months. The 按 answers that a 元 is a whole round of
+sixty, so five years of months; it counts that way, comes back to the same
+stars, and keeps the table: 「其例則不如三年一週之為便，故月九星入中宮之法仍用三年
+一週，第不用三元之名」. No 元 of months is named on any surface, and there is no
+second value.
+
+**What it was checked against.** Both printed tables and the worked year are
+asserted in `packages/core/test/nine-stars.test.ts`. `lunar-javascript` 1.7.7
+states the two centres by a formula of its own, and agrees on every day from
+1900 to 2099, 73 049 of them, the days of 立春 and of each 節 included, by its
+reckoning that turns both on the date. The laying out rests on the text alone.
+
+**What does not travel.** The book lays these for building and repairs; which
+star is good to build under is 宜忌. The nine carry no valence, and are not the
+nine stars of a dunjia plate, which share the count and are laid by the 局. The
+stars of a day and of an hour are not in this entry and are not computed.
 
 ### The twelve hours of a day, which 卷七 states
 

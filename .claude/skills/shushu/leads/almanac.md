@@ -59,9 +59,11 @@ Each: what · why · what would settle it · on the shelf or not.
 - **日遊神**: read whole in the 華齡 edition, refused for want of a seat kind
   and for being 宜忌-bound. The 考原 卷五 has it too *(web)*, with 「其義未明」.
   A decision, not a source.
-- **紫白 三元九星** of year and month (考原 卷二 *(web)*, 協紀 卷八 ★): what a 通勝
-  reader looks for first, and an almanac staple. Not computed; 卷八 is on the
-  shelf.
+- *(settled 2026-12-30: the 紫白 of year and month are carried, read in 協紀 卷八.)*
+- **The other twenty-three entries of 卷八** ★, 歲祿 the simplest: a branch to a
+  stem of the year. A mixed lot, some by the year, some by the month, 八節三奇 a
+  table of its own, and some the book reports with reserve. Each has to be read
+  on the plate and weighed alone; 小月建 and 大月建 are flown as the 紫白 are.
 - **《御定奇門大全》卷六十**, an almanac inside the 奇門 compilation ★: located,
   not read. A third witness for the 十二神 of hours and for 天赦.
 - **Works worth acquiring** ☆, none on the shelf: 《陰陽寶鑑剋擇通書》 (Yuan),

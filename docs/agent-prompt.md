@@ -586,7 +586,11 @@ Not uniformly, and the difference matters when you are asked to justify one.
   臨日 is 吉 as that work has it, where others print 凶. Both are in `docs/sources.md`. The **twenty-six 年神** are
   the exception in this layer: they have no runnable reference at all, and rest
   on 《協紀辨方書》卷三 with the source's own worked lists reproduced in tests.
-  Say so if you quote a bearing.
+  Say so if you quote a bearing. The **紫白** of the year and of the month
+  (`almanac.nineStars`), nine stars each on a palace, are of the first kind:
+  the star at the centre agrees with an independent implementation on every day
+  of 1900 to 2099. They are not the nine stars of the Qi Men plate, and they
+  carry no 吉 or 凶.
 
 - **The 太乙 board** — the weakest evidence in the engine, and the only kind
   available: **no fully independent implementation exists**. The one open

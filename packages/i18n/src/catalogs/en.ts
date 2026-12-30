@@ -1067,6 +1067,17 @@ export const en = {
   'label.daygod.tianlao': 'the celestial prison',
   'label.daygod.xuanwu': 'the dark warrior',
 
+  // The 紫白, a number and a colour each: names, and the colour foretells nothing here.
+  'label.ninestar.yibai': 'one white',
+  'label.ninestar.erhei': 'two black',
+  'label.ninestar.sanbi': 'three jade',
+  'label.ninestar.silv': 'four green',
+  'label.ninestar.wuhuang': 'five yellow',
+  'label.ninestar.liubai': 'six white',
+  'label.ninestar.qichi': 'seven red',
+  'label.ninestar.babai': 'eight white',
+  'label.ninestar.jiuzi': 'nine purple',
+
   // What an hour is flagged with off the day's pillar, 《協紀辨方書》卷七. Names,
   // each beside its glyphs; what an almanac advises under one is not here.
   'label.hourmark.guiren': 'the Heavenly Noble',
@@ -2462,7 +2473,7 @@ export const en = {
   'notes.does.bazi':
     'The four pillars read out: the concealed stems, the ten gods, the twelve stages, the images of 納音 nàyīn, the luck cycles, and a count of the five elements.',
   'notes.does.almanac':
-    'The page an almanac prints for a date: the officer of the day 建除 jiànchú, the lodge holding it, the twelve gods, the bearings the year fixes, and the 神煞 shénshà a day carries or does not.',
+    'The page an almanac prints for a date: the officer of the day 建除 jiànchú, the lodge holding it, the twelve gods, the bearings the year fixes, the flying stars 紫白 zǐbái of the year and of the month, and the 神煞 shénshà a day carries or does not.',
   'notes.does.nianming':
     'Where a person stands inside a chart of a moment — the pillar of their birth year, and the pillar of the year they are living.',
 
@@ -3518,6 +3529,9 @@ export const en = {
   'cli.field.monthGods': 'Virtues of the month',
   'cli.field.shensha': 'The day carries',
   'cli.field.yearGods': 'Year gods',
+  'cli.field.yearStars': 'Flying stars of the year',
+  'cli.field.monthStars': 'Flying stars of the month',
+  'web.almanac.starsNote': 'Each square is a direction, with the south at the top.',
   'cli.field.lodge': 'Lodge of the day',
   'cli.field.dayGod': 'God of the day',
   'web.calendar.heading': 'The calendar',

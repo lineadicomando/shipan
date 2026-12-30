@@ -1,5 +1,5 @@
 import type { MessageKey, Translator } from '@shipan/i18n';
-import type { Almanac, YearGodSeat } from './almanac.js';
+import type { Almanac, NineStarSeat, YearGodSeat } from './almanac.js';
 import { ELEMENTS, type Bazi } from './bazi/index.js';
 import { palace, YUAN_HANZI, YUAN_PINYIN, type QimenChart } from './dunjia/index.js';
 import type { DayChart } from './dunjia/rijia.js';
@@ -180,6 +180,23 @@ function seatOf(seat: YearGodSeat, t: Translator): string {
     .join(', ');
 }
 
+/**
+ * The nine in three rows with the south at the top, as a board is printed.
+ *
+ * Every cell says its direction, so the arrangement is a help and not a code.
+ */
+function nineStars(seats: readonly NineStarSeat[], t: Translator): string[] {
+  const cells = [[4, 9, 2], [3, 5, 7], [8, 1, 6]].map((row) =>
+    row.map((number) => {
+      const { palace, star } = seats.find((seat) => seat.palace.number === number) as NineStarSeat;
+      const where = t(`label.palace.${palace.id}` as MessageKey);
+      return `${where} · ${star.hanzi} ${star.pinyin} ${t(`label.ninestar.${star.id}` as MessageKey)}`;
+    }),
+  );
+  const width = Math.max(...cells.flat().map(printedWidth));
+  return cells.map((row) => `    ${row.map((cell) => pad(cell, width)).join('   ').trimEnd()}`);
+}
+
 export function formatAlmanac(page: Almanac, t: Translator): string {
   // Two lines, because they answer two questions. The first is what kind of
   // day this is; the second is which way things stand, which is the axis
@@ -218,6 +235,10 @@ export function formatAlmanac(page: Almanac, t: Translator): string {
     // and not a dash: the pillar is hanzi and the mark sits against it, and
     // `→` is spoken for one level down, where each god names its seat.
     `  ${pad(t('cli.field.yearGods'), 20)}${page.year.hanzi} · ${gods}`,
+    `  ${pad(t('cli.field.yearStars'), 20)}  紫白 zǐbái`,
+    ...nineStars(page.nineStars.year, t),
+    `  ${pad(t('cli.field.monthStars'), 20)}  紫白 zǐbái`,
+    ...nineStars(page.nineStars.month, t),
   ].join('\n');
 }
 

@@ -57,6 +57,9 @@
    * whole block would throw the calendar away to protect a 神煞.
    */
   const page = $derived(almanac ? moment?.almanac : undefined);
+
+  /** The palaces as a board seats them, the south at the top. */
+  const SQUARE = [4, 9, 2, 3, 5, 7, 8, 1, 6];
 </script>
 
 <div class="beside" class:on-side={onSide && !page}>
@@ -110,81 +113,110 @@
   -->
   {#if page}
     <section>
-      <h3>
-        {t('web.almanac.heading')}
-        <span class="glyph">曆注 lìzhù</span>
-      </h3>
-      <dl>
-        <dt>{t('cli.field.jianchu')}</dt>
-        <dd>
-          <span class="glyph">{page.officer.hanzi} {page.officer.pinyin}</span>
-          {t(`label.officer.${page.officer.id}` as MessageKey)}
-          · <span class="glyph">{page.day.hanzi}</span>
-          {#if page.doubled}<span class="note">({t('cli.value.jianchuDoubled')})</span>{/if}
-        </dd>
-
-        <dt>{t('cli.field.lodge')}</dt>
-        <dd>
-          <span class="glyph">{page.lodge.hanzi}{page.lodge.planet.hanzi} {page.lodge.pinyin}</span>
-          {t(`label.lodge.${page.lodge.id}` as MessageKey)}
-        </dd>
-
-        <dt>{t('cli.field.dayGod')}</dt>
-        <dd>
-          <span class="glyph">{page.god.hanzi} {page.god.pinyin}</span>
-          {t(`label.daygod.${page.god.id}` as MessageKey)}
-          <span class="glyph">{page.god.valence.hanzi}</span>
-        </dd>
-
-        {#if page.monthGods}
-          <dt>{t('cli.field.monthGods')}</dt>
+      <div class="whole">
+        <h3>
+          {t('web.almanac.heading')}
+          <span class="glyph">曆注 lìzhù</span>
+        </h3>
+        <dl>
+          <dt>{t('cli.field.jianchu')}</dt>
           <dd>
-            {#each page.monthGods as god}
-              <span class="entry">
-                <span class="glyph" class:onday={god.onDay}>{god.hanzi}</span>
-                {god.seat
-                  ? god.seat.kind === 'stem'
-                    ? t(`label.stem.${god.seat.stem.id}` as MessageKey)
-                    : t(`label.palace.${god.seat.trigram.id}` as MessageKey)
-                  : t('cli.none')}
-              </span>
-            {/each}
+            <span class="glyph">{page.officer.hanzi} {page.officer.pinyin}</span>
+            {t(`label.officer.${page.officer.id}` as MessageKey)}
+            · <span class="glyph">{page.day.hanzi}</span>
+            {#if page.doubled}<span class="note">({t('cli.value.jianchuDoubled')})</span>{/if}
           </dd>
-        {/if}
 
-        {#if page.shensha?.some((god) => god.onDay)}
-          <dt>{t('cli.field.shensha')}</dt>
+          <dt>{t('cli.field.lodge')}</dt>
           <dd>
-            {#each page.shensha.filter((god) => god.onDay) as god}
-              <span class="entry">
-                <span class="glyph">{god.hanzi}</span>
-                {t(`label.shensha.${god.id}` as MessageKey)}
-                <span class="glyph">{god.valence.hanzi}</span>
-              </span>
-            {/each}
+            <span class="glyph">{page.lodge.hanzi}{page.lodge.planet.hanzi} {page.lodge.pinyin}</span>
+            {t(`label.lodge.${page.lodge.id}` as MessageKey)}
           </dd>
-        {/if}
 
-        {#if page.yearGods}
-          <dt>{t('cli.field.yearGods')} <span class="glyph">{page.year.hanzi}</span></dt>
+          <dt>{t('cli.field.dayGod')}</dt>
           <dd>
-            {#each page.yearGods as god}
-              <span class="entry">
-                <span class="glyph">{god.hanzi}</span>
-                {god.seat.kind === 'branch'
-                  ? t(`label.branch.${god.seat.branch.id}` as MessageKey)
-                  : god.seat.kind === 'stem'
-                    ? t(`label.stem.${god.seat.stem.id}` as MessageKey)
-                    : god.seat.kind === 'trigram'
-                      ? t(`label.palace.${god.seat.trigram.id}` as MessageKey)
-                      : god.seat.branches
-                          .map((b) => t(`label.branch.${b.id}` as MessageKey))
-                          .join(', ')}
-              </span>
-            {/each}
+            <span class="glyph">{page.god.hanzi} {page.god.pinyin}</span>
+            {t(`label.daygod.${page.god.id}` as MessageKey)}
+            <span class="glyph">{page.god.valence.hanzi}</span>
           </dd>
-        {/if}
-      </dl>
+
+          {#if page.monthGods}
+            <dt>{t('cli.field.monthGods')}</dt>
+            <dd>
+              {#each page.monthGods as god}
+                <span class="entry">
+                  <span class="glyph" class:onday={god.onDay}>{god.hanzi}</span>
+                  {god.seat
+                    ? god.seat.kind === 'stem'
+                      ? t(`label.stem.${god.seat.stem.id}` as MessageKey)
+                      : t(`label.palace.${god.seat.trigram.id}` as MessageKey)
+                    : t('cli.none')}
+                </span>
+              {/each}
+            </dd>
+          {/if}
+
+          {#if page.shensha?.some((god) => god.onDay)}
+            <dt>{t('cli.field.shensha')}</dt>
+            <dd>
+              {#each page.shensha.filter((god) => god.onDay) as god}
+                <span class="entry">
+                  <span class="glyph">{god.hanzi}</span>
+                  {t(`label.shensha.${god.id}` as MessageKey)}
+                  <span class="glyph">{god.valence.hanzi}</span>
+                </span>
+              {/each}
+            </dd>
+          {/if}
+
+          {#if page.yearGods}
+            <dt>{t('cli.field.yearGods')} <span class="glyph">{page.year.hanzi}</span></dt>
+            <dd>
+              {#each page.yearGods as god}
+                <span class="entry">
+                  <span class="glyph">{god.hanzi}</span>
+                  {god.seat.kind === 'branch'
+                    ? t(`label.branch.${god.seat.branch.id}` as MessageKey)
+                    : god.seat.kind === 'stem'
+                      ? t(`label.stem.${god.seat.stem.id}` as MessageKey)
+                      : god.seat.kind === 'trigram'
+                        ? t(`label.palace.${god.seat.trigram.id}` as MessageKey)
+                        : god.seat.branches
+                            .map((b) => t(`label.branch.${b.id}` as MessageKey))
+                            .join(', ')}
+                </span>
+              {/each}
+            </dd>
+          {/if}
+        </dl>
+      </div>
+      {#if page.nineStars}
+        <div class="squares">
+          <div class="stars">
+            {#each [
+              { label: 'cli.field.yearStars', seats: page.nineStars.year },
+              { label: 'cli.field.monthStars', seats: page.nineStars.month },
+            ] as const as plate}
+              <figure>
+                <figcaption>{t(plate.label)} <span class="glyph">紫白 zǐbái</span></figcaption>
+                <ul>
+                  {#each SQUARE as number}
+                    {@const seat = plate.seats.find((one) => one.palace.number === number)}
+                    {#if seat}
+                      <li>
+                        <span class="where">{t(`label.palace.${seat.palace.id}` as MessageKey)}</span>
+                        <span>{t(`label.ninestar.${seat.star.id}` as MessageKey)}</span>
+                        <span class="glyph">{seat.star.hanzi} {seat.star.pinyin}</span>
+                      </li>
+                    {/if}
+                  {/each}
+                </ul>
+              </figure>
+            {/each}
+          </div>
+          <p class="note">{t('web.almanac.starsNote')}</p>
+        </div>
+      {/if}
     </section>
   {/if}
 </div>
@@ -233,9 +265,41 @@
      mark survives a sheet of paper. */
   .onday { font-weight: 600; }
   .note { opacity: 0.75; }
+  /* Two squares of nine, side by side where the column holds both. */
+  .stars {
+    display: grid;
+    gap: 0.75rem 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    margin-block-start: 0.75rem;
+  }
+  figure { margin: 0; break-inside: avoid; }
+  .stars + .note { margin-block: 0.5rem 1rem; }
+  figcaption { margin-block-end: 0.35rem; }
+  .stars ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--rule);
+  }
+  .stars li {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    padding: 0.35rem 0.2rem;
+    border: 0 solid var(--rule);
+  }
+  .stars li:not(:nth-child(3n)) { border-inline-end-width: 1px; }
+  .stars li:nth-child(-n + 6) { border-block-end-width: 1px; }
+  .where { opacity: 0.75; }
 
-  /* On paper it belongs with the board it stands beside. */
+  /* On paper each part stays whole, and the sheet may turn between the list and
+     the squares, which carry captions of their own. Held together they are
+     taller than what most sheets have left. */
   @media print {
-    .beside { break-inside: avoid; }
+    .beside { display: block; }
+    section + section { margin-block-start: 1rem; }
+    section:first-child, .whole, .squares { break-inside: avoid; }
   }
 </style>
