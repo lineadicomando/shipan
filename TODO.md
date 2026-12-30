@@ -35,9 +35,8 @@ the direction from § "What to do next". Read a section of a file, not the file.
 
 ## Where it stands, 2026-12-30
 
-**0.99.0** is what https://shipan.it reads, tagged `v0.99.0`: phases 181 and 182, six more
-bearings of the year from 卷八 and the five of the month that fly from the centre.
-**0.100.0** is built and not released: phase 183, 掩 of the host's 大將 on 太乙's boards.
+**0.100.0** is what https://shipan.it reads, tagged `v0.100.0`: phase 183, 掩 of the host's 大將 on
+太乙's boards.
 
 ## What to do next, in the user's order
 
